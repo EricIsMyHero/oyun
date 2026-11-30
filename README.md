@@ -1,5 +1,27 @@
 # Clash-A-Mana — Official Codex
 
+Clash-A-Mana is a browser game with a searchable card and spell Codex, a
+real-time deck battle against a bot, and a Survival mode with character upgrades.
+
+[Open the Codex](https://unecstudentshub.com/oyun/) · [Play Arena](https://unecstudentshub.com/oyun/arena/) · [Arena guide](docs/arena.md)
+
+## Running Locally
+
+Start a static server from the repository root so the browser can load the JSON data.
+
+```bash
+python3 -m http.server 3000 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:3000/` for the Codex or `http://127.0.0.1:3000/arena/` for
+the standalone Arena. Select **Game → Survival** in the Codex to start Survival.
+
+Run the Node.js regression suite from the same directory.
+
+```bash
+node --test tests/*.test.cjs
+```
+
 ## Real-time Arena
 
 Open [arena/index.html](arena/index.html) through the same HTTP server as the
@@ -208,26 +230,6 @@ are preserved.
   }
 }
 ```
-
-## Running Locally
-
-Open with any local server (required for fetch() calls to JSON files):
-
-```bash
-# Python
-python3 -m http.server 8080
-
-# Node.js
-npx serve .
-
-# VS Code
-Use the Live Server extension
-```
-
-Then open: `http://localhost:8080`
-
-> ⚠️ Do NOT open `index.html` directly as a file (`file://`).
-> The JSON fetches require a local HTTP server.
 
 ## Survival Arena
 
