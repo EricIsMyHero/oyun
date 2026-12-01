@@ -63,8 +63,9 @@ test('a flyer returns to its chosen corridor after pursuing an enemy',async()=>{
   assert.equal(u.memory.pursuing,undefined);
 });
 
-test('Gloop source data specifies 100 seconds and the matching star-level reference',async()=>{
+test('Gloop uses the authored balance stats and 100-second lifetime',async()=>{
   const {catalog}=await fixture(),def=catalog.byId.get('gloop');
+  assert.deepEqual([def.stats.speed,def.attack.damage,def.attack.interval,def.stats.sps],[750,8,1.25,6]);
   assert.equal(def.stats.life,100);assert.equal(def.raw.additionalStats.life,'100s');
   assert.match(def.raw.trait,/100 saniyə/);assert.match(def.raw.trait,/1%/);
   assert.match(def.raw.showlevels.level3,/100s » 120s/);
@@ -107,7 +108,7 @@ test('engulfed enemies cannot act, scout, collide or contest a pump and take dam
   assert.equal(isEntityVisible(e.state,1,t),false);assert.equal(isEntityVisible(e.state,0,t),false);
   assert.equal(visibilitySources(e.state,1).some(s=>s.x===t.x&&s.y===t.y),false);
   assert.equal(e.canTarget(u,t),false);assert.ok(!e.near(u,1).includes(t));
-  e.step(1);close(t.hp,990);assert.equal(t.shots,0);close(u.hp,990);
+  e.step(1);close(t.hp,1000);e.step(.25+1/30);close(t.hp,992);assert.equal(t.shots,0);close(u.hp,990);
   assert.equal(e.state.nodes[1].capturing,0);e.step(4);assert.equal(e.state.nodes[1].owner,0);
   u.stats.speed=800;e.step(.5);close(t.x,u.x);close(t.y,u.y);
   assert.doesNotThrow(()=>JSON.stringify(e.state),'captor references must not create state cycles');
@@ -116,7 +117,7 @@ test('engulfed enemies cannot act, scout, collide or contest a pump and take dam
 test('Gloop damages every captive using its current damage and attack interval',async()=>{
   const {e,gloop,dummy}=await fixture(),u=gloop(),a=dummy(1,{x:17.3,y:14}),b=dummy(1,{x:16.7,y:14});
   assert.equal(e.engulf(u,a),true);assert.equal(e.engulf(u,b),true);
-  u.stats.damage=20;e.status(u,'attackHaste',3,1);e.step(1);close(a.hp,960);close(b.hp,960);
+  u.stats.damage=20;e.status(u,'attackHaste',3,1);e.step(1.25+1/30);close(a.hp,960);close(b.hp,960);
   e.status(u,'silence',1);e.step(.9);close(a.hp,960);close(b.hp,960);
 });
 
@@ -146,11 +147,11 @@ test('engulfed cards cannot deal damage or take outside damage; Cleanse releases
 
 test('Gloop death releases survivors before its existing 150-damage explosion, exactly once',async()=>{
   const {e,gloop,dummy,distance}=await fixture(),u=gloop(),t=dummy(1,{x:17.4,y:14});
-  e.engulf(u,t);e.step(1);close(t.hp,990);
+  e.engulf(u,t);e.step(1.25+1/30);close(t.hp,992);
   e.damage(null,u,10000,{kind:'spell'});e.step(1/30);
-  assert.equal(t.engulfedBy,undefined);assert.equal(t.alive,true);close(t.hp,840);
+  assert.equal(t.engulfedBy,undefined);assert.equal(t.alive,true);close(t.hp,842);
   assert.ok(distance(u,t)>=u.radius+t.radius);assert.ok(e.units.includes(t));
-  assert.equal(e.state.effects.filter(fx=>fx.type==='explosion').length,1);e.step(.1);close(t.hp,840);
+  assert.equal(e.state.effects.filter(fx=>fx.type==='explosion').length,1);e.step(.1);close(t.hp,842);
 });
 
 test('Silence and natural expiry always release surviving captives',async()=>{
@@ -164,6 +165,6 @@ test('Silence and natural expiry always release surviving captives',async()=>{
 
 test('a captive killed during digestion is removed without leaving an occupied body',async()=>{
   const {e,gloop,dummy}=await fixture(),u=gloop(),t=dummy(1,{x:17.4,y:14},{health:5});
-  e.engulf(u,t);e.step(1);assert.equal(t.alive,false);assert.ok(!e.units.includes(t));
+  e.engulf(u,t);e.step(1.25+1/30);assert.equal(t.alive,false);assert.ok(!e.units.includes(t));
   assert.equal(e.captivesOf(u).length,0);assert.equal(t.engulfedBy,undefined);
 });

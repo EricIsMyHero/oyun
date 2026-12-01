@@ -141,7 +141,7 @@ async function minimapPixelAt(page,point) {
     await page.locator('#troop-tab').click();
     await page.locator('[data-inspect-card="nightfang"]').click();
     assert.equal(await page.locator('#inspector [data-stat="vision"] strong').textContent(),'12.5 tiles');
-    assert.equal(await page.locator('#inspector [data-stat="range"] strong').textContent(),'12 tiles');
+    assert.equal(await page.locator('#inspector [data-stat="range"] strong').textContent(),'8 tiles');
     assert.match(await page.locator('#inspector .profile-grid').textContent(),/Attack Distance0.5 tiles.*Projectile Width0.5 tiles/);
     await page.locator('#inspector-close').click();
 
@@ -650,8 +650,8 @@ async function minimapPixelAt(page,point) {
         arenaApp.startMatch();const e=arenaApp.engine;e.bot=false;e.state.units=[];
         const def=structuredClone(arenaApp.catalog.byId.get('maapp'));def.stats.speed=0;const [source]=e.spawn(def,0,{x:15,y:14},1,{count:1});
         const dummy=structuredClone(arenaApp.catalog.byId.get('hammies'));dummy.id='ascendant-browser-host';dummy.combat.attackType='none';Object.assign(dummy.stats,{health:1000,shield:0,damage:0,range:0,speed:0,dodge:0,healrecovery:0,shieldrecovery:0});
-        const [front]=e.spawn(dummy,1,{x:19,y:14},1,{count:1}),[back]=e.spawn(dummy,1,{x:11,y:14},1,{count:1});front.stats.damage=100;e.random=()=>.079;e._fire(source,front);source.cooldown=Infinity;e.setPaused(true);arenaApp.renderer.focusAt(source);window.ascendantFixture={source,dummy};return{front:front.hp,back:back.hp,shots:e.state.projectiles.length,reduced:e.statValue(front,'damage'),until:front.statuses.find(s=>s.kind==='statReduction').until,interval:e.attackInterval(source)};
-      });assert.deepEqual(radial,{front:998,back:998,shots:0,reduced:25,until:2,interval:.3});await settleFrame(page);
+        const [front]=e.spawn(dummy,1,{x:19,y:14},1,{count:1}),[back]=e.spawn(dummy,1,{x:11,y:14},1,{count:1});front.stats.damage=100;e.random=()=>.059;e._fire(source,front);source.cooldown=Infinity;e.setPaused(true);arenaApp.renderer.focusAt(source);window.ascendantFixture={source,dummy};return{front:front.hp,back:back.hp,shots:e.state.projectiles.length,reduced:e.statValue(front,'damage'),until:front.statuses.find(s=>s.kind==='statReduction').until,interval:e.attackInterval(source)};
+      });assert.deepEqual(radial,{front:998,back:998,shots:0,reduced:50,until:2,interval:.35});await settleFrame(page);
       const maappPoint=await clientPoint(page,{x:15,y:14});await page.evaluate(()=>arenaApp.engine.setPaused(false));await page.mouse.click(maappPoint.x,maappPoint.y);await page.locator('#inspector').waitFor({state:'visible'});assert.equal(await page.locator('[data-maapp-pulse]').count(),1);await page.screenshot({path:'/tmp/oyun-arena-maapp-pulse.png',fullPage:true});screenshots.push('/tmp/oyun-arena-maapp-pulse.png');await page.locator('#inspector-close').click();
       const rectangle=await page.evaluate(()=>{
         arenaApp.startMatch();const e=arenaApp.engine;e.bot=false;e.state.units=[];const def=structuredClone(arenaApp.catalog.byId.get('avara'));def.stats.speed=0;const [source]=e.spawn(def,0,{x:15,y:14},1,{count:1}),[target]=e.spawn(ascendantFixture.dummy,1,{x:17,y:14},1,{count:1}),[deep]=e.spawn(ascendantFixture.dummy,1,{x:19.8,y:14},1,{count:1});e._fire(source,target);source.cooldown=Infinity;e.setPaused(true);arenaApp.renderer.focusAt(source);window.ascendantFixture={...ascendantFixture,source,target,deep};return{hp:target.hp,deep:deep.hp,step:source.sequenceIndex,delay:e._attackDefinition(source).delay,slow:target.statuses.find(s=>s.kind==='slow').magnitude};
@@ -879,11 +879,11 @@ async function minimapPixelAt(page,point) {
       const [gloop]=e.spawn(arenaApp.catalog.byId.get('gloop'),0,{x:17,y:14},1,{count:1});gloop.stats.speed=0;
       const def=structuredClone(arenaApp.catalog.byId.get('hammies'));def.id='gloop-target';
       Object.assign(def.stats,{health:1000,shield:0,speed:0,damage:0,range:0,dodge:0,healrecovery:0});def.combat.attackType='none';
-      const [target]=e.spawn(def,1,{x:17.4,y:14},1,{count:1});e.step(1);e.setPaused(true);arenaApp.renderer.focusAt(gloop);
+      const [target]=e.spawn(def,1,{x:17.4,y:14},1,{count:1});e.step(1.25+1/30);e.setPaused(true);arenaApp.renderer.focusAt(gloop);
       window.gloopFixture={gloop,target};
       return {hp:target.hp,hostHp:gloop.hp,captive:target.engulfedBy===gloop.id,count:e.captivesOf(gloop).length};
     });
-    assert.equal(engulfed.captive,true);assert.equal(engulfed.count,1);assert.equal(engulfed.hp,990);assert.equal(engulfed.hostHp,990);
+    assert.equal(engulfed.captive,true);assert.equal(engulfed.count,1);assert.equal(engulfed.hp,992);assert.equal(engulfed.hostHp,990);
     await settleFrame(page);
     assert.equal(await page.evaluate(()=>arenaApp.renderer.shotTimes.has(gloopFixture.target.id)),false,'a swallowed portrait is not rendered');
     await page.screenshot({path:'/tmp/oyun-arena-gloop-captive.png',fullPage:true});screenshots.push('/tmp/oyun-arena-gloop-captive.png');

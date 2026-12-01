@@ -462,7 +462,7 @@ listed with their current missing-data reasons. **Nightfang** completes the
 original roster with
 **500 Projectile Width**, **500 Attack Distance**, and **12,500 Vision**. The
 Vision stat also gives his team a **12.5-tile scouting radius**, including while
-he is invisible; his existing **12,000 target-acquisition Range** is unchanged.
+he is invisible. His **8,000 target-acquisition Range** is eight tiles.
 Blind reduces both his sight and acquisition range normally. His native Eternal
 Shroud grants **12 seconds of invisibility on arrival**, then **3 seconds on
 every 60th successful hit**. Misses and fully prevented damage do not advance
@@ -624,7 +624,7 @@ deck, never on the current hand, deployment, proximity or a surviving partner:
 | --- | --- | --- |
 | Reacher | Soldier | 11 → 15 |
 | Bastra | Maapp or Avara | 9 → 11 |
-| Maapp | Bastra or Avara | 4 → 7 |
+| Maapp | Bastra or Avara | 3 → 7 |
 | Avara | Bastra or Maapp | 15 → 18 |
 | John Reynolds | Sheriff | 13 → 15 |
 
@@ -649,10 +649,10 @@ The existing website Power formula remains unchanged.
   per ally. Its 70-damage ranged shots bypass shields. Silence disables these
   proximity bonuses and shield bypass. Buildings and absent bodies do not count.
 - Maapp is light, with 5,000-point width and travel distance, five-tile Range
-  and 360° coverage. Its .30s attack pulses around itself, including enemies
-  behind it and flyers. Each successful hit has an 8% chance to reduce the
-  victim's Damage by 75% for 2s; the empowered form uses 10% for 3s with an
-  80% reduction. This uses
+  and 360° coverage. Both forms pulse every 0.35s, hitting enemies behind
+  Maapp and flyers. Each successful hit has a 6% chance to reduce the
+  victim's Damage by 50% for 2s. The empowered form has an 8% chance
+  to reduce Damage by 60% for 3s. This uses
   the standard Stat Reduction, immunity, duration and Cleanse rules.
 - John Reynolds has a 1,000-point strike width, 1,250-point attack distance and
   180° forward cone against ground targets. Critical basic attacks bypass
@@ -988,9 +988,9 @@ The requested card rebalances apply to both Codex data and Arena:
 | Card | Updated values |
 | --- | --- |
 | Frostshot | 0.25s Attack Speed, 1.40s Delay; still 2 × 11 Damage |
-| Deadscope | 125 Damage, 5.25s Attack Speed, 7-tile Range, 23.81 reference DPS |
+| Deadscope | 125 Damage, 5.25s Attack Speed, 7-tile Range, 24 reference DPS |
 | Avalith | Up to 60% interval reduction near the target |
-| Naar | 96 Damage, 3.75s Attack Speed, 25.6 reference DPS |
+| Naar | 96 Damage, 3.75s Attack Speed, 26 reference DPS |
 | Lyra | 180 Health, 45 Shield |
 | Mr. and Mrs. Ray | Both forms gain 6 charge/s within 2.5 tiles; 100 each waits for a valid enemy in attack range; 1250-point attack width |
 | XII Josh | One body per deployment |
@@ -1020,8 +1020,8 @@ The card audit also corrects four native interactions:
   same additional cap relative to their own starting chance.
 
 Deadscope and Naar's source DPS now uses their base Damage divided by their
-attack cycle, rounded to two decimals. It excludes criticals, passives and
-additional targets. Damage, intervals and the shared Power formula are unchanged.
+attack cycle, rounded to the nearest integer. The calculation uses base
+damage and timing.
 
 ## Status effects
 

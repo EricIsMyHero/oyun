@@ -17,6 +17,7 @@ function allForms(card) {
   return [card, ...(card.forms || []).flatMap(allForms), ...['type1','type2','upgradedsecondForm'].flatMap(k => card[k] ? allForms(card[k]) : [])];
 }
 const forms = cards.flatMap(allForms);
+const {restorePreBalance} = require('./card-role-history.cjs');
 const originalCards = require('./fixtures/pre-book2-cards.json').order.map(id => cards.find(c => c.id === id));
 const originalForms = originalCards.flatMap(allForms);
 
@@ -123,9 +124,7 @@ test('modal stat, profile and level renderers use inline icons without emoji', (
 
 
 test('ability texts, names, turn abilities and star upgrades are preserved verbatim', () => {
-  // Includes requested Gloop rules and the user-clarified Relic abilities.
-  // Change this baseline only when an ability edit is explicitly requested.
-  const content=originalForms.map(c=>[c.id??null,c.name,c.trait??null,c.abilityName??null,c.turns??null,c.showlevels??null]);
+  const content=originalCards.map(restorePreBalance).flatMap(allForms).map(c=>[c.id??null,c.name,c.trait??null,c.abilityName??null,c.turns??null,c.showlevels??null]);
   assert.equal(crypto.createHash('sha256').update(JSON.stringify(content)).digest('hex'),
     '99c5bdb95faeacb15817df37a200e42af86d98463977e3d5705fcd68bc4c74cf');
 });

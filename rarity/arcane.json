@@ -1346,18 +1346,18 @@
     "stats": {
       "health": "255",
       "shield": "0",
-      "damage": "2",
-      "sps": "20",
-      "attackSpeed": "0.10s",
+      "damage": "3",
+      "sps": "12",
+      "attackSpeed": "0.25s",
       "delay": "-",
       "mana": "15",
       "number": "1"
     },
     "trait": "Döyüş meydanının gizli qatili olan Nightfang, qarşıdurma başlayan kimi ilk 12 saniyə ərzində tamamilə görünməz olar. O, sürətli zərbələri ilə kölgələrdə qalmağı bacarır; döyüş ərzində etdiyi hər 60-cı vuruşda yenidən ekstra 3 saniyəlik görünməzlik statusu qazanar. Bu mexanika onu tutulması qeyri-mümkün olan bir təhlükəyə çevirir.",
     "additionalStats": {
-      "range": "12000",
+      "range": "8000",
       "speed": "1000",
-      "criticalChance": "10%",
+      "criticalChance": "25%",
       "criticDamage": "2x",
       "lifestealChance": "0%",
       "lifesteal": "25%",

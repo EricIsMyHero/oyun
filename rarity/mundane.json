@@ -326,9 +326,9 @@
     "stats": {
       "health": "1000",
       "shield": "0",
-      "damage": "10",
-      "sps": "10",
-      "attackSpeed": "1.00s",
+      "damage": "8",
+      "sps": "6",
+      "attackSpeed": "1.25s",
       "delay": "-",
       "mana": "10",
       "number": "1"
@@ -336,7 +336,7 @@
     "trait": "Gloop toxunduğu bütün uyğun rəqib kartları öz yapışqan kütləsinin içinə çəkərək onları hərəkətsiz qoyar, hücum etmələrinə mane olar və davamlı hasar verər. Onun döyüş meydanında 100 saniyəlik məhdud ömrü var və hər saniyə maksimum canının 1%-ni itirər. Ömrü başa çatdıqda və ya məhv edildikdə içindəki sağ qalan kartlar azad olar, daxili enerjisi isə partlayaraq ətrafındakı bütün rəqiblərə 150 hasar yetirər.",
     "additionalStats": {
       "range": "800",
-      "speed": "800",
+      "speed": "750",
       "criticalChance": "0%",
       "criticDamage": "1.5x",
       "lifestealChance": "0%",
@@ -353,7 +353,7 @@
       "life": "100s"
     },
     "showlevels": {
-      "level1": "+10% Hasar  |  10 » 11",
+      "level1": "+10% Hasar  |  8 » 8,8",
       "level2": "+5% Hasar Azaltma  |  0% » 5%",
       "level3": "+20% Ömür  |  100s » 120s"
     },

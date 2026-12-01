@@ -23,7 +23,7 @@ test('Nightfang completes all 138 roots with authored geometry and independent R
   const {catalog}=await fixture(),u=catalog.byId.get('nightfang');
   assert.equal(catalog.cards.filter(c=>c.ready).length,138);assert.deepEqual(u.reasons,[]);
   assert.equal(u.combat.attackWidth,500);assert.equal(u.combat.attackDistance,500);assert.equal(u.combat.scoutingRadius,12.5);
-  close(u.stats.vision,12500);close(u.stats.range,12000);close(u.attack.interval,.1);close(u.attack.damage,2);
+  close(u.stats.vision,12500);close(u.stats.range,8000);close(u.attack.interval,.25);close(u.attack.damage,3);close(u.stats.criticalChance,25);close(u.stats.sps,12);
 });
 
 test('Nightfang reveals 12.5 tiles even while invisible, sharing sight without increasing other card radii',async()=>{
@@ -36,8 +36,8 @@ test('Nightfang reveals 12.5 tiles even while invisible, sharing sight without i
 
 test('Blind reduces Nightfang sight and firing range by the same percentage and restores them on expiry',async()=>{
   const {e,vision,spawn}=await fixture(),u=spawn();e.status(u,'blind',2,.25);
-  close(vision.visibilitySources(e.state,0).find(s=>s.x===u.x&&s.y===u.y).radius,9.375);close(e._range(u),9);
-  e.step(2);close(vision.visibilitySources(e.state,0).find(s=>s.x===u.x&&s.y===u.y).radius,12.5);close(e._range(u),12);
+  close(vision.visibilitySources(e.state,0).find(s=>s.x===u.x&&s.y===u.y).radius,9.375);close(e._range(u),6);
+  e.step(2);close(vision.visibilitySources(e.state,0).find(s=>s.x===u.x&&s.y===u.y).radius,12.5);close(e._range(u),8);
 });
 
 test('Eternal Shroud initially lasts twelve seconds, permits outgoing attacks and breaks on incoming damage',async()=>{
@@ -75,9 +75,10 @@ test('Silence prevents new stealth without removing an existing shroud or resett
   e.step(1);for(let i=0;i<60;i++)hit(u,t);close(u.hits,120);close(u.statuses.find(s=>s.kind==='invisible').until,16);
 });
 
-test('Nightfang fires a real ranged projectile across twelve tiles despite its separate 500 attack-distance stat',async()=>{
-  const {e,spawn,dummy}=await fixture(),u=spawn(),t=dummy({x:26.9,y:14});u.cooldown=0;e.step(.04);u.cooldown=Infinity;
+test('Nightfang fires a real ranged projectile across nearly eight tiles despite its separate 500 attack-distance stat',async()=>{
+  const {e,spawn,dummy}=await fixture(),u=spawn(),outside=dummy({x:24,y:14});assert.equal(e._target(u),null);
+  const t=dummy({x:22.9,y:14});u.cooldown=0;e.step(.04);u.cooldown=Infinity;
   assert.equal(u.targetId,t.id);assert.equal(u.shots,1);assert.equal(e.state.projectiles.length,1);close(t.hp,1000);
-  const shot=e.state.projectiles[0];close(shot.width,.5);assert.ok(shot.range>=12);
-  e.step(2);close(t.hp,998);close(u.hits,1);assert.ok(u.statuses.some(s=>s.kind==='invisible'));
+  const shot=e.state.projectiles[0];close(shot.width,.5);assert.ok(shot.range>=8);
+  e.step(2);close(t.hp,997);close(outside.hp,1000);close(u.hits,1);assert.ok(u.statuses.some(s=>s.kind==='invisible'));
 });

@@ -75,7 +75,7 @@ test('Ironjaw earns no stacks from prevented damage or while silenced, and a Thi
  const thief=spawn('thief',0,{x:18,y:14}),donor=spawn('ironjaw',1,{x:19,y:14},{health:10000,shield:0,lifestealChance:25});assert.equal(e.stealAbility(thief),true);for(let i=0;i<60;i++)e._resolveHit(thief,donor,{damage:1,kind:'attack'});close(thief.stats.lifestealChance,25);close(thief.memory.ironjawSiphon,25);
 });
 
-test('Deadscope and Naar reference DPS matches their base per-hit damage and full attack cycle',async()=>{
- const{catalog}=await fixture();for(const[id,damage,interval,dps]of[['deadscope',125,5.25,23.81],['naar',96,3.75,25.6]]){const c=catalog.byId.get(id);close(c.stats.sps,dps);close(c.attack.damage,damage);close(c.attack.interval,interval);close(Math.round((damage/interval)*100)/100,dps);}
+test('Deadscope and Naar reference DPS rounds base damage per attack cycle',async()=>{
+ const{catalog}=await fixture();for(const[id,damage,interval,dps]of[['deadscope',125,5.25,24],['naar',96,3.75,26]]){const c=catalog.byId.get(id);close(c.stats.sps,dps);close(c.attack.damage,damage);close(c.attack.interval,interval);close(Math.round(damage/interval),dps);}
  assert.equal(catalog.cards.length,176);assert.equal(catalog.forms.length,241);assert.equal(catalog.cards.filter(c=>c.ready).length,138);
 });

@@ -473,7 +473,7 @@
       "health": "140",
       "shield": "20",
       "damage": "125",
-      "sps": "23.81",
+      "sps": "24",
       "attackSpeed": "5.25s",
       "delay": "-",
       "mana": "8",
@@ -669,7 +669,7 @@
       "mana": "7",
       "number": "1"
     },
-    "trait": "İlk <b>16</b> saniyə <b>+100%</b> Hız bonusu, ilk vuruşu ekstra <b>+30%</b> Hasar bonusu qazanar",
+    "trait": "İlk <b>16</b> saniyə <b>+50%</b> Hız bonusu, ilk vuruşu ekstra <b>+60%</b> Hasar bonusu qazanar",
     "additionalStats": {
       "range": "1000",
       "speed": "1500",

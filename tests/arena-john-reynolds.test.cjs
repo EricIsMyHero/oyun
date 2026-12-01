@@ -59,8 +59,8 @@ test('Silence and lethal damage cannot activate Johns horse call',async()=>{
  for(const lethal of [false,true]){const {e,spawn}=await fixture(),u=spawn();if(!lethal)e.status(u,'silence',10);e.damage(null,u,lethal?10000:u.maxHp*.08,{kind:'spell',bypassShield:true});assert.equal(u.statuses.some(s=>s.kind==='taunt'),false);close(u.memory.johnWhinnies||0,0);}
 });
 
-test('updated Maapp uses a 0.30-second interval in base and empowered forms',async()=>{
- const {e,spawn}=await fixture();for(const id of ['maapp','maapp/ascended']){const u=spawn(id);close(e.attackInterval(u),.3);close(u.def.attack.interval,.3);assert.match(u.def.raw.stats.attackSpeed,/0\.30/);}
+test('Maapp uses a 0.35-second interval in base and empowered forms',async()=>{
+ const {e,spawn}=await fixture();for(const id of ['maapp','maapp/ascended']){const u=spawn(id);close(e.attackInterval(u),.35);close(u.def.attack.interval,.35);assert.equal(u.def.raw.stats.attackSpeed,'0.35s');}
 });
 
 test('Sheriff in the same deck empowers John before either card is deployed and charges fifteen mana',async()=>{

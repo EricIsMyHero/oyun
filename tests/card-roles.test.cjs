@@ -1,4 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {restorePreBalance,rebalancedPower}=require('./card-role-history.cjs');
 const root=path.resolve(__dirname,'..'),taxonomy=require('../data/card-roles.json'),audit=require('../data/card-role-audit.json'),before=require('./fixtures/pre-role-gameplay.json');
 const cards=fs.readdirSync(path.join(root,'rarity')).filter(f=>f.endsWith('.json')).sort().flatMap(f=>JSON.parse(fs.readFileSync(path.join(root,'rarity',f))));
 function walk(c,key=c.id){return[[c,key],...(c.forms||[]).flatMap((f,i)=>walk(f,key+'/forms/'+i)),...['type1','type2','upgradedsecondForm'].flatMap(k=>c[k]?walk(c[k],key+'/'+k):[])];}
@@ -17,10 +18,10 @@ test('the audit reviews every entry exactly once and matches current labels',()=
  for(const row of audit.records){const c=byKey.get(row.key);assert.ok(c,row.key);assert.equal(c.class,row.after.class);assert.equal(c.subclass,row.after.subclass);assert.ok(row.reason.length>20);assert.equal(row.changed,JSON.stringify(row.before)!==JSON.stringify(row.after));}
 });
 
-test('role changes leave every other source field and every Power score identical',async()=>{
+test('role changes leave source data and Power intact after accounting for balance changes',async()=>{
  await import('../arena/js/power.mjs');
- for(const card of cards)assert.equal(crypto.createHash('sha256').update(JSON.stringify(withoutRoles(card))).digest('hex'),before.raw[card.id],card.id);
- for(const[c,key]of entries)assert.equal(globalThis.ClashCardPower.raw(c),before.power[key],key);
+ for(const card of cards)assert.equal(crypto.createHash('sha256').update(JSON.stringify(withoutRoles(restorePreBalance(card)))).digest('hex'),before.raw[card.id],card.id);
+ for(const[c,key]of entries)assert.equal(globalThis.ClashCardPower.raw(c),rebalancedPower[key]??before.power[key],key);
 });
 
 test('clear role mismatches, missing summons and obsolete placeholder classes are corrected',()=>{

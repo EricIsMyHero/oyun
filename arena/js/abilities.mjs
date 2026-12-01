@@ -213,7 +213,7 @@ export const ABILITIES = {
   },
   maapp:{hit(ctx,u,t,result){
     const up=ascended(u);
-    if(damageEvent(result)&&!t.isCastle&&!t.isBuilding&&ctx.random()<(up?.10:.08))ctx.status(t,'statReduction',up?3:2,0,u,{percent:true,stats:{damage:up?.8:.75}});
+    if(damageEvent(result)&&!t.isCastle&&!t.isBuilding&&ctx.random()<(up?.08:.06))ctx.status(t,'statReduction',up?3:2,0,u,{percent:true,stats:{damage:up?.6:.5}});
   }},
   'john-reynolds':{
     criticalPiercesShield:true,
@@ -401,8 +401,8 @@ export const ABILITIES = {
     if(parent){u.memory.followId=parent.id;}
   }},
   'feral-wolf':{
-    spawn(ctx,u){ctx.status(u,'speedBonus',16,1,u);},
-    attack(ctx,u,t,hit){if(!u.memory.firstHit)hit.damage*=1.3;},
+    spawn(ctx,u){ctx.status(u,'speedBonus',16,.5,u);},
+    attack(ctx,u,t,hit){if(!u.memory.firstHit)hit.damage*=1.6;},
     hit(ctx,u,t,r){if(damageEvent(r))u.memory.firstHit=true;},
   },
   trac:{damaged(ctx,u,s,r){

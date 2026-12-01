@@ -448,14 +448,14 @@ root.ClashPassivePower=Object.freeze([
     "key": "maapp",
     "name": "Maapp",
     "score": 75,
-    "signature": "[\"maapp\",\"Maapp\",\"8% şansla rəqibin hasarını 2 saniyəlik -75% azaldar\"]",
+    "signature": "[\"maapp\",\"Maapp\",\"6% şansla rəqibin hasarını 2 saniyəlik -50% azaldar\"]",
     "derived": false
   },
   {
     "key": "maapp/upgradedsecondForm",
     "name": "Maapp",
     "score": 100,
-    "signature": "[\"\",\"Maapp\",\"10% şansla rəqibin hasarını 3 saniyəlik -80% azaldar\"]",
+    "signature": "[\"\",\"Maapp\",\"8% şansla rəqibin hasarını 3 saniyəlik -60% azaldar\"]",
     "derived": false
   },
   {
@@ -1043,7 +1043,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "feral-wolf",
     "name": "Feral Wolf",
     "score": 75,
-    "signature": "[\"feral-wolf\",\"Feral Wolf\",\"İlk <b>16</b> saniyə <b>+100%</b> Hız bonusu, ilk vuruşu ekstra <b>+30%</b> Hasar bonusu qazanar\"]",
+    "signature": "[\"feral-wolf\",\"Feral Wolf\",\"İlk <b>16</b> saniyə <b>+50%</b> Hız bonusu, ilk vuruşu ekstra <b>+60%</b> Hasar bonusu qazanar\"]",
     "derived": false
   },
   {

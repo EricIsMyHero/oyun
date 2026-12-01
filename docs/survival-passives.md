@@ -62,7 +62,7 @@ Korluq rəqibin nişanlı atışını dayandırır, yolunu çaşdırır və təm
 | Deadscope (deadscope) | 1 | Öldürmədən sonra növbəti hücum dövrünə +20% hücum sürəti. |
 | Turtle (turtle) | 1 | Qalxan qırılanda 3 saniyə ərzində 75 qalxan yenilənir. Tutum yoxdursa 75 qalxan tutumu açılır; təkrar: 12s. |
 | Turtle-nin varisi (turtle-kin) | 1 | Yanında bir Turtle yoldaşı döyüşür. Turtle məhv olanda +100% baza hasarı (stat limiti daxilində). Bir dəfə. |
-| Feral Wolf (feral-wolf) | 1 | İlk 16 saniyə +100% hərəkət sürəti. İlk birbaşa vuruş +30% hasar. |
+| Feral Wolf (feral-wolf) | 1 | İlk 16 saniyə +50% hərəkət sürəti. İlk birbaşa vuruş +60% hasar. |
 | Trac (trac) | 1 | Alınan hər 24 faktiki hasar üçün +0,5% hasar azaltma və +0,5% hücum sürəti yığır. Ümumi limitlər 90%. |
 | Tornado (tornado) | 1 | Hər 6s bir hədəfi 2s burulğana çəkir, 4/s hasar, sonda 3,5 karo (140px) geri atır. Can 50%-dən aşağı ikən +2 baza hasarı. |
 | Dino (dino) | 1 | Hər birbaşa vuruş +2 baza hasarı yığır (maksimum +24, ümumi baza maksimum 200). |

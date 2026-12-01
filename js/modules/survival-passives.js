@@ -36,7 +36,7 @@ function survivalRegisterTrait(id, name, icon, description) {
   ['deadscope','Deadscope','✧','Öldürmədən sonra növbəti hücum dövrünə +20% hücum sürəti.'],
   ['turtle','Turtle','🐢','Qalxan qırılanda 3 saniyə ərzində 75 qalxan yenilənir. Tutum yoxdursa 75 qalxan tutumu açılır; təkrar: 12s.'],
   ['turtle-kin','Turtle-nin varisi','♧','Yanında bir Turtle yoldaşı döyüşür. Turtle məhv olanda +100% baza hasarı (stat limiti daxilində). Bir dəfə.'],
-  ['feral-wolf','Feral Wolf','🐺','İlk 16 saniyə +100% hərəkət sürəti. İlk birbaşa vuruş +30% hasar.'],
+  ['feral-wolf','Feral Wolf','🐺','İlk 16 saniyə +50% hərəkət sürəti. İlk birbaşa vuruş +60% hasar.'],
   ['trac','Trac','🔨','Alınan hər 24 faktiki hasar üçün +0,5% hasar azaltma və +0,5% hücum sürəti yığır. Ümumi limitlər 90%.'],
   ['tornado','Tornado','🌀','Hər 6s bir hədəfi 2s burulğana çəkir, 4/s hasar, sonda 3,5 karo (140px) geri atır. Can 50%-dən aşağı ikən +2 baza hasarı.'],
   ['dino','Dino','🦖','Hər birbaşa vuruş +2 baza hasarı yığır (maksimum +24, ümumi baza maksimum 200).'],
@@ -149,7 +149,7 @@ function survivalTraitSpeed() {
   const st=survivalState;
   if(st.traits.phase==='egg')return 0;
   let bonus=st.traits.chronoUntil>st.elapsed?0.25:0;
-  if(survivalPassiveLevel('feral-wolf')&&st.elapsed-survivalTraitMemory('feral-wolf').acquired<16)bonus+=1;
+  if(survivalPassiveLevel('feral-wolf')&&st.elapsed-survivalTraitMemory('feral-wolf').acquired<16)bonus+=0.5;
   return Math.min(5000,st.stats.speed*(1+bonus))/5;
 }
 function survivalIsHidden() {
@@ -186,7 +186,7 @@ function survivalTraitBeforeHit(enemy) {
   if(survivalPassiveLevel('nyra')) {out.bonus+=Math.min(1,Math.floor(st.traits.distance/1000)*0.2);if(st.traits.distance>=5000)out.pierce=1;}
   if(survivalPassiveLevel('x-bot'))out.bonus+=Math.min(2,Math.floor(idle/2)*0.05);
   if(survivalPassiveLevel('frostshot')&&idle>=18)out.bonus+=2.75;
-  if(survivalPassiveLevel('feral-wolf')&&survivalTraitMemory('feral-wolf').hits===0)out.bonus+=0.3;
+  if(survivalPassiveLevel('feral-wolf')&&survivalTraitMemory('feral-wolf').hits===0)out.bonus+=0.6;
   if(survivalPassiveLevel('shellbyte')&&survivalTraitMemory('shellbyte').ready)out.bonus+=0.5;
   if(survivalPassiveLevel('kai')&&survivalTraitMemory('kai').charge>=100)out.bonus+=0.6;
   if(survivalPassiveLevel('tribe')&&survivalTraitMemory('tribe').charge>=100)out.bonus+=(st.traits.attackWeapon||st.cfg.weapon)==='spear'?2:1;

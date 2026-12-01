@@ -282,13 +282,13 @@
       "health": "110",
       "shield": "80",
       "damage": "2",
-      "sps": "8",
-      "attackSpeed": "0.30s",
+      "sps": "6",
+      "attackSpeed": "0.35s",
       "delay": "-",
-      "mana": "4",
+      "mana": "3",
       "number": "1"
     },
-    "trait": "8% şansla rəqibin hasarını 2 saniyəlik -75% azaldar",
+    "trait": "6% şansla rəqibin hasarını 2 saniyəlik -50% azaldar",
     "additionalStats": {
       "range": "5000",
       "speed": "1100",
@@ -310,9 +310,9 @@
     "effects": [
       {
         "type": "stat-reduction",
-        "chance": 15,
-        "duration": 4,
-        "amount": 90
+        "chance": 6,
+        "duration": 2,
+        "amount": 50
       }
     ],
     "showlevels": {
@@ -334,13 +334,13 @@
         "health": "110",
         "shield": "100",
         "damage": "3",
-        "sps": "12",
-        "attackSpeed": "0.30s",
+        "sps": "9",
+        "attackSpeed": "0.35s",
         "delay": "-",
         "mana": "7",
         "number": "1"
       },
-      "trait": "10% şansla rəqibin hasarını 3 saniyəlik -80% azaldar",
+      "trait": "8% şansla rəqibin hasarını 3 saniyəlik -60% azaldar",
       "additionalStats": {
         "range": "5000",
         "speed": "1100",
