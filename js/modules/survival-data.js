@@ -151,7 +151,7 @@ function survivalCardConfig(card) {
   const rarity = String(card.rarity || 'mundane').toLowerCase();
   const color = SURVIVAL_RARITY_COLORS[SURVIVAL_RARITIES.indexOf(rarity)] || '#a5b4fc';
   const innate = SURVIVAL_PASSIVES[card.id] ? card.id : null;
-  return { id: card.id, name: card.name, cardName: card.name, cardGroup: card.group || form.group,
+  return { id: card.id, name: card.name, cardName: card.name, cardGroup: card.imageGroup ?? (card.group || form.group),
     rarity, role: card.class || form.class || 'Specialist', stats, weapon, innate,
     maxHealth: stats.health, speed: stats.speed / 5, radius: 18,
     emoji: SURVIVAL_WEAPONS[weapon].icon, color, glow: color + '66',

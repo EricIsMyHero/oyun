@@ -1819,7 +1819,8 @@
       "Entity"
     ],
     "rarity": "Familiar",
-    "group": "",
+    "group": "Bataqlıq",
+    "imageGroup": "",
     "abilityName": "",
     "stats": {
       "health": "195",

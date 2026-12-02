@@ -45,6 +45,27 @@ test('numeric combat data keeps source scale, seconds, Count and successive hits
   assert.equal(byId.get('tribe').combat.attackDistance,750);
 });
 
+test('Bataqlıq members retain their artwork paths in the Arena catalog',async()=>{
+  const {buildCatalog}=await catalogModule();
+  const {byId}=buildCatalog(rawCards,rawSpells);
+  const groups=require('../data/groups.json');
+  const members=[
+    ['gloop','/ancients/gloop.jpg'],
+    ['venomora','/the-nether-flux/venomora.jpg'],
+    ['witch','/witch.jpg'],
+    ['plauge','/plauge.jpg'],
+    ['toxic','/the-nether-flux/toxic.jpg'],
+  ];
+  const group=groups.find(g=>g.name==='Bataqlıq');
+  assert.deepEqual(group.members,members.map(([id])=>byId.get(id).name));
+  for(const [id,imagePath] of members){
+    const card=byId.get(id);
+    assert.equal(card.group,group.name,id);
+    assert.equal(new URL(card.image).pathname,imagePath,id);
+    assert.deepEqual(groups.filter(g=>g.members.includes(card.name)),[group],id);
+  }
+});
+
 test('every ready definition preserves all 24 numerical stat keys and explicit missing-data locks',async()=>{
   const {buildCatalog}=await catalogModule();
   const {STAT_KEYS}=await import(pathToFileURL(path.join(root,'arena/js/rules.mjs')).href);

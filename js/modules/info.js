@@ -17,7 +17,7 @@ async function initInfo() {
   try {
     const [infoRes, groupRes] = await Promise.all([
       fetch('data/info.json', {cache:'no-cache'}),
-      fetch('data/groups.json'),
+      fetch('data/groups.json', {cache:'no-cache'}),
     ]);
     infoData   = await infoRes.json();
     groupsData = await groupRes.json();

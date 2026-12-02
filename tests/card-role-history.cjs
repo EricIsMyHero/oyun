@@ -38,4 +38,11 @@ function restorePreBalance(card){
  return restored;
 }
 const rebalancedPower={nightfang:336,maapp:410,'maapp/upgradedsecondForm':428,gloop:463};
-module.exports={restoreHistoricalRoles,restorePreBalance,rebalancedPower};
+const previousGroups={gloop:'ancients',venomora:'the-nether-flux',witch:'',plauge:'',toxic:'the-nether-flux'};
+function restorePreFaction(card){
+ if(!Object.hasOwn(previousGroups,card.id))return card;
+ const restored={...card,group:previousGroups[card.id]};
+ delete restored.imageGroup;
+ return restored;
+}
+module.exports={restoreHistoricalRoles,restorePreBalance,restorePreFaction,rebalancedPower};

@@ -1,4 +1,4 @@
-const {restoreHistoricalRoles,restorePreBalance}=require('./card-role-history.cjs');
+const {restoreHistoricalRoles,restorePreBalance,restorePreFaction}=require('./card-role-history.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),manifest=require('../data/card-imports/book2.json'),before=require('./fixtures/pre-book2-cards.json');
 const files=fs.readdirSync(path.join(root,'rarity')).filter(f=>f.endsWith('.json'));
@@ -9,7 +9,7 @@ test('Book2 retains all originals apart from rarity moves and explicitly authori
  assert.equal(cards.length,176);assert.equal(cards.flatMap(walk).length,241);assert.equal(byId.size,cards.length);assert.equal(manifest.newCards.length,29);
  assert.deepEqual(new Set(manifest.newCards.map(c=>c.id)),new Set(cards.filter(c=>!before.order.includes(c.id)&&c.sourceWorkbook?.file!=='Book1.xlsx').map(c=>c.id)));
  for(const id of before.order){
-  const c=restoreHistoricalRoles(restorePreBalance(byId.get(id)));assert.ok(c,id);delete c.rarity;
+  const c=restoreHistoricalRoles(restorePreBalance(restorePreFaction(byId.get(id))));assert.ok(c,id);delete c.rarity;
   // Restore the earlier post-import corrections, too.
   if(id==='ironjaw')c.trait='Hər hasar verdikdə Can Çalma şansı <b>+0,5%</b> artar <b>(Max:25%)</b>';
   if(id==='tphoenix'){c.combatStats.multiTarget=false;c.combatStats.maxTargets=1;}

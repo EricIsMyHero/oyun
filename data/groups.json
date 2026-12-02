@@ -118,7 +118,6 @@
     "color": "#e8c95a",
     "icon": "fa-landmark",
     "members": [
-      "Gloop",
       "Freak",
       "Tornado",
       "Tphoenix",
@@ -274,9 +273,7 @@
     "members": [
       "Magmara",
       "Magma",
-      "Toxic",
       "Shellbyte",
-      "Venomora",
       "Stormblade",
       "Blank"
     ]
@@ -427,6 +424,19 @@
     "color": "#7f1d1d",
     "members": [
       "The Seven Sins"
+    ]
+  },
+  {
+    "name": "Bataqlıq",
+    "description": "-",
+    "color": "#4d7c0f",
+    "icon": "fa-droplet",
+    "members": [
+      "Gloop",
+      "Venomora",
+      "Witch",
+      "Plauge",
+      "Toxic"
     ]
   }
 ]

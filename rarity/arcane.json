@@ -624,7 +624,8 @@
       "Alien"
     ],
     "rarity": "Arcane",
-    "group": "the-nether-flux",
+    "group": "Bataqlıq",
+    "imageGroup": "the-nether-flux",
     "abilityName": "",
     "stats": {
       "health": "120",

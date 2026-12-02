@@ -321,7 +321,8 @@
       "Alien"
     ],
     "rarity": "Mundane",
-    "group": "ancients",
+    "group": "Bataqlıq",
+    "imageGroup": "ancients",
     "abilityName": "Devouring Abyss",
     "stats": {
       "health": "1000",
@@ -447,7 +448,8 @@
       "Alien"
     ],
     "rarity": "Mundane",
-    "group": "the-nether-flux",
+    "group": "Bataqlıq",
+    "imageGroup": "the-nether-flux",
     "abilityName": "",
     "stats": {
       "health": "250",
