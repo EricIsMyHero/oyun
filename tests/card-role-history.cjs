@@ -41,8 +41,6 @@ const rebalancedPower={nightfang:336,maapp:410,'maapp/upgradedsecondForm':428,gl
 const previousGroups={gloop:'ancients',venomora:'the-nether-flux',witch:'',plauge:'',toxic:'the-nether-flux'};
 function restorePreFaction(card){
  if(!Object.hasOwn(previousGroups,card.id))return card;
- const restored={...card,group:previousGroups[card.id]};
- delete restored.imageGroup;
- return restored;
+ return {...card,group:previousGroups[card.id]};
 }
 module.exports={restoreHistoricalRoles,restorePreBalance,restorePreFaction,rebalancedPower};

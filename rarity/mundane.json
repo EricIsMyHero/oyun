@@ -322,7 +322,6 @@
     ],
     "rarity": "Mundane",
     "group": "the-dreadful-swamp",
-    "imageGroup": "ancients",
     "abilityName": "Devouring Abyss",
     "stats": {
       "health": "1000",
@@ -449,7 +448,6 @@
     ],
     "rarity": "Mundane",
     "group": "the-dreadful-swamp",
-    "imageGroup": "the-nether-flux",
     "abilityName": "",
     "stats": {
       "health": "250",

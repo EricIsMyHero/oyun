@@ -46,7 +46,7 @@ function _primaryFormSource(card) {
 /* ── Build the image URL for a card ── */
 function getCardImg(card) {
   const src     = _primaryFormSource(card);
-  const group   = slugify(src.imageGroup ?? card.imageGroup ?? (src.group || card.group || ''));
+  const group   = slugify(src.group || card.group || '');
   const imgKey  = slugify(src.id || card.id || src.name || card.name || '');
   return group
     ? `${GITHUB_BASE}/${group}/${imgKey}.jpg`

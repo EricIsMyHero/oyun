@@ -10,7 +10,7 @@ export function slugify(text='') {
 const creature = value => ({'İnsan':'Human','Heyvan':'Animal','Ölü':'Dead','Uzaylı':'Alien','Ruh':'Spirit','Varlıq':'Entity'}[value]||value);
 export function imageFor(raw,parent=null) {
   const source=raw.isDual&&raw.type1?raw.type1:raw;
-  const group=slugify(source.imageGroup ?? raw.imageGroup ?? (source.group || raw.group || parent?.group || ''));
+  const group=slugify(source.group||raw.group||parent?.group||'');
   const key=slugify(source.id||raw.id||source.name||raw.name||'');
   return `${R2}/${group?`${group}/`:''}${key}.jpg`;
 }
