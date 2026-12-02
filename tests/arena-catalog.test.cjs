@@ -45,8 +45,8 @@ test('numeric combat data keeps source scale, seconds, Count and successive hits
   assert.equal(byId.get('tribe').combat.attackDistance,750);
 });
 
-test('Bataqlıq members retain their artwork paths in the Arena catalog',async()=>{
-  const {buildCatalog}=await catalogModule();
+test('The Dreadful Swamp uses the usual faction ID and preserves member artwork paths',async()=>{
+  const {buildCatalog,slugify}=await catalogModule();
   const {byId}=buildCatalog(rawCards,rawSpells);
   const groups=require('../data/groups.json');
   const members=[
@@ -56,11 +56,11 @@ test('Bataqlıq members retain their artwork paths in the Arena catalog',async()
     ['plauge','/plauge.jpg'],
     ['toxic','/the-nether-flux/toxic.jpg'],
   ];
-  const group=groups.find(g=>g.name==='Bataqlıq');
+  const group=groups.find(g=>g.name==='The Dreadful Swamp');
   assert.deepEqual(group.members,members.map(([id])=>byId.get(id).name));
   for(const [id,imagePath] of members){
     const card=byId.get(id);
-    assert.equal(card.group,group.name,id);
+    assert.equal(card.group,slugify(group.name),id);
     assert.equal(new URL(card.image).pathname,imagePath,id);
     assert.deepEqual(groups.filter(g=>g.members.includes(card.name)),[group],id);
   }
