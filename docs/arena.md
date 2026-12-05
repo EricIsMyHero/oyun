@@ -938,9 +938,8 @@ The engine keeps these quantities separate:
 - **Projectile Width** describes one strike or projectile. Arc and impact area
   are independent dimensions. Numeric spell Range is a radius; rectangular
   dimensions are full width and height, and Global covers the arena.
-- **A × B** means A successive hits for B damage each. A burst keeps its target.
-  Soldier deploys one unit and fires one 6-damage round every 0.50 seconds.
-  The 15th round starts a 2-second reload.
+- **A × B** means A successive hits for B damage each, including Soldier's
+  `15x3`. It does not mean A units or A different enemies. A burst keeps its target.
 - **Attack Speed** is the interval between successive hits, in seconds. After
   the final hit, the normal interval plus **Delay** elapses before a new burst.
   A complete repeating burst therefore takes `hitCount × AttackSpeed + Delay`,
@@ -1013,9 +1012,8 @@ The card audit also corrects four native interactions:
 - Venom Fangs transfers 0.5 effective Critical Chance points per successful hit.
   A permanent per-unit adjustment survives Leno I, Bethe and Srail recomputing
   their base chance, as well as Cleanse or the thief dying. Transfers stop at
-  zero for the victim or 100 for the recipient. Hailey gains +1 critical chance
-  point per hit for 3 seconds, refreshing up to 15 points. Mimic and Format
-  snapshot the current effective chance;
+  zero for the victim or 100 for the recipient. Hailey can earn stolen points
+  back with new hits. Mimic and Format snapshot the current effective chance;
   a fresh form does not apply the previous body's adjustment twice.
 - Ironjaw's +25% is an additional bonus. Fifty successful hits add 0.5 points
   each to the authored 25%, reaching 50%. Copied/stolen versions receive the

@@ -12,10 +12,9 @@ function survivalRegisterTrait(id, name, icon, description) {
   ['twins','Twins','♊','Daimi bir Twin yoldaşı. Biri öləndə sağ qalan +200% maksimum can və +100% baza hasarı alır (stat limitləri daxilində). Sən ölsən idarə qalan Twin-ə keçir. Bir dəfə.'],
   ['bethe','Bethe','🎯','Hər öldürmə 10 saniyəlik +5% kritik şansı verir. Yüklər ayrı-ayrı bitir; ümumi şans maksimum 100%.'],
   ['snaykies','Snaykies','🐍','Vuruşlar qalxandan tam keçir və 2 saniyə ərzində hər saniyə 4 zəhər hasarı verir.'],
-  ['soldier','Soldier','🪖','Hər uğurlu vuruş 1 saniyəlik +1% hərəkət və hücum sürəti qazandırır. Maksimum +25%, müddət hər vuruşda yenilənir.'],
-  ['b-b','B-B','🛡','Can 40%-dən aşağıdırsa +10% hasar azaltma. Ümumi limit 90%.'],
+  ['soldier','Soldier','🪖','Uçan rəqiblərə +33% hasar.'],
   ['bees','Bees','🐝','Hər 3 saniyə bir fədai arı yoldaşı. İlk zərbədə 8×2 zəhər hasarı qoyur və özü məhv olur; oyunçu ölmür.'],
-  ['hailey','Hailey','☽','Hər birbaşa vuruş 3 saniyəlik +1% kritik şansı qazandırır. Maksimum +15%, müddət hər vuruşda yenilənir.'],
+  ['hailey','Hailey','☽','Vuruşlar yaxın ətrafa da sıçrayır (360°); hər birbaşa vuruş +0,5% kritik şansı yığır. Ümumi limit 100%.'],
   ['angels','Angels','👼','Hər 0,4 saniyədə Angel yoldaşı (maksimum 6). Hər Angel ölümü sağ qalan Angel-lərə +1 hasar verir. Yoldaşların ömrü 8s-dir.'],
   ['boomix','Boomix','↔','Mərmilər mənzilin sonunda geri qayıdır, hər gedişdə hər rəqibə bir dəfə dəyə bilir. Uçuş vaxtı +20% hasar azaltma.'],
   ['phewphew','PhewPhew','🔻','Rəqibin qalxanına +100% hasar.'],
@@ -33,7 +32,7 @@ function survivalRegisterTrait(id, name, icon, description) {
   ['hornets','Hornets','🪽','Uçan rəqiblərdən 50%, Heyvan tipindən 25% daha az hasar alırsan.'],
   ['warborn','Warborn','🏰','Hər 6 saniyə itirilmiş qalxanın 20%-ni bərpa edir.'],
   ['x-bot','X-Bot','⏳','Hasar vermədiyin hər 2 saniyə +5% növbəti vuruş hasarı (maksimum +200%). Vuranda sıfırlanır.'],
-  ['nyra','Nyra','👟','Hərəkətdə saniyədə 20 yük yığır. 100 yükdə növbəti birbaşa zərbə ikiqat hasar verir və yük sıfırlanır.'],
+  ['nyra','Nyra','👟','Getdiyin hər 5000 vahid (1000px) üçün +20% hasar (maksimum +100%). 25000 vahiddə vuruşlar qalxandan keçir.'],
   ['deadscope','Deadscope','✧','Öldürmədən sonra növbəti hücum dövrünə +20% hücum sürəti.'],
   ['turtle','Turtle','🐢','Qalxan qırılanda 3 saniyə ərzində 75 qalxan yenilənir. Tutum yoxdursa 75 qalxan tutumu açılır; təkrar: 12s.'],
   ['turtle-kin','Turtle-nin varisi','♧','Yanında bir Turtle yoldaşı döyüşür. Turtle məhv olanda +100% baza hasarı (stat limiti daxilində). Bir dəfə.'],
@@ -117,21 +116,10 @@ function survivalTraitAcquire(id) {
   if(id==='mecha-shield' && st.stats.shield<25) survivalGrantStat('shield',25-st.stats.shield);
   if(id==='freak') m.used=false;
 }
-function survivalRhythm(id) {
-  if(!survivalPassiveLevel(id))return 0;
-  const memory=survivalTraitMemory(id);
-  if(memory.until<=survivalState.elapsed)memory.value=0;
-  return memory.value;
-}
-function survivalRefreshRhythm(id,limit,duration) {
-  const memory=survivalTraitMemory(id);
-  memory.value=Math.min(limit,survivalRhythm(id)+1);
-  memory.until=survivalState.elapsed+duration;
-}
 function survivalTraitCrit() {
   const st=survivalState;
   let chance=st.stats.criticalChance;
-  chance+=survivalRhythm('hailey');
+  if(survivalPassiveLevel('hailey')) chance+=survivalTraitMemory('hailey').value;
   if(survivalPassiveLevel('bethe')) chance+=survivalTraitStacks('bethe');
   if(survivalPassiveLevel('srail')) {
     const facing=st.player.facing||0;
@@ -148,7 +136,7 @@ function survivalTraitLifestealChance() {
 }
 function survivalTraitHaste() {
   const st=survivalState, now=st.elapsed;
-  let bonus=(st.traits.chronoUntil>now?25:0)+survivalRhythm('soldier');
+  let bonus=st.traits.chronoUntil>now?25:0;
   for(const [id,value] of [['fire-archer',70],['sophie',40]]) if(survivalPassiveLevel(id)&&survivalTraitMemory(id).until>now)bonus+=value;
   if(survivalPassiveLevel('deadscope')&&survivalTraitMemory('deadscope').ready)bonus+=20;
   if(survivalPassiveLevel('void-striker')&&survivalTraitMemory('void-striker').ready)bonus+=20;
@@ -160,7 +148,7 @@ function survivalTraitHaste() {
 function survivalTraitSpeed() {
   const st=survivalState;
   if(st.traits.phase==='egg')return 0;
-  let bonus=(st.traits.chronoUntil>st.elapsed?0.25:0)+survivalRhythm('soldier')/100;
+  let bonus=st.traits.chronoUntil>st.elapsed?0.25:0;
   if(survivalPassiveLevel('feral-wolf')&&st.elapsed-survivalTraitMemory('feral-wolf').acquired<16)bonus+=0.5;
   return Math.min(5000,st.stats.speed*(1+bonus))/5;
 }
@@ -193,8 +181,9 @@ function survivalTraitBeforeHit(enemy) {
   const st=survivalState, idle=st.elapsed-st.traits.lastDamage;
   const out={bonus:0,flat:0,pierce:0,shieldMultiplier:1,forceCrit:false,idle};
   if(survivalPassiveLevel('executioner')&&enemy.hp<enemy.maxHp*0.5)out.bonus+=1;
+  if(survivalPassiveLevel('soldier')&&enemy.flying)out.bonus+=0.33;
   if(survivalPassiveLevel('pirate-girls'))out.bonus+=0.75*Math.min(1,Math.hypot(enemy.x-st.player.x,enemy.y-st.player.y)/500);
-  out.wanderReady=!!survivalPassiveLevel('nyra')&&survivalTraitMemory('nyra').charge>=100-1e-9;
+  if(survivalPassiveLevel('nyra')) {out.bonus+=Math.min(1,Math.floor(st.traits.distance/1000)*0.2);if(st.traits.distance>=5000)out.pierce=1;}
   if(survivalPassiveLevel('x-bot'))out.bonus+=Math.min(2,Math.floor(idle/2)*0.05);
   if(survivalPassiveLevel('frostshot')&&idle>=18)out.bonus+=2.75;
   if(survivalPassiveLevel('feral-wolf')&&survivalTraitMemory('feral-wolf').hits===0)out.bonus+=0.6;
@@ -268,8 +257,11 @@ function survivalTraitsOnHit(enemy,actual,mod) {
   if(survivalPassiveLevel('frostshot'))survivalSetSlow(enemy,0.4,3);
   if(survivalPassiveLevel('frostmaw'))survivalSetSlow(enemy,0.2,2);
   for(const id of ['feral-wolf','shadow-reaper'])if(survivalPassiveLevel(id))survivalTraitMemory(id).hits++;
-  if(survivalPassiveLevel('soldier'))survivalRefreshRhythm('soldier',25,1);
-  if(survivalPassiveLevel('hailey'))survivalRefreshRhythm('hailey',15,3);
+  if(survivalPassiveLevel('hailey')){
+    const m=survivalTraitMemory('hailey');m.value=Math.min(100,m.value+0.5);
+    survivalTraitArea(st.player.x,st.player.y,110,actual*0.25,enemy);
+    survivalRing(st.player.x,st.player.y,'#e9d5ff',110,0.2);
+  }
   if(survivalPassiveLevel('ironjaw')){const m=survivalTraitMemory('ironjaw');m.value=Math.min(25,m.value+0.5);}
   if(survivalPassiveLevel('dino')){const m=survivalTraitMemory('dino');m.value=Math.min(24,m.value+2);}
   if(survivalPassiveLevel('phoenix')||st.traits.phase==='phoenix'){const m=survivalTraitMemory('phoenix');m.value=Math.min(200,m.value+1);}
@@ -425,10 +417,6 @@ function survivalTraitsTick(dt) {
 }
 function survivalTraitMoved(distance,dt) {
   const st=survivalState;st.traits.distance+=distance;
-  if(distance>0&&survivalPassiveLevel('nyra')){
-    const memory=survivalTraitMemory('nyra'),charge=memory.charge+20*dt;
-    memory.charge=charge>=100-1e-9?100:charge;
-  }
   if(survivalPassiveLevel('sunrise')&&distance>0){const m=survivalTraitMemory('sunrise');m.clock+=dt;while(m.clock>=0.6&&m.value<210){m.clock-=0.6;m.value++;survivalGrantStat('health',1);}}
 }
 function survivalTraitsEnemyTick(e,dt) {

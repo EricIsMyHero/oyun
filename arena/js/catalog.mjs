@@ -53,18 +53,10 @@ function normalizeCard(raw,parent=null,id=raw.id||slugify(raw.name)) {
   }else if(!parsed)modeReasons.push('The slash-separated attack modes are not fully defined for this combat profile.');
   stats.damage=parsed?.damage||0;
   const attack={...(parsed||{count:1,damage:0}),interval:num(raw.stats?.attackSpeed),delay:num(raw.stats?.delay)};
-  const magazine=raw.nativeAbilities?.magazine;
-  if(magazine){
-    stats.number=magazine.deploymentCount;
-    attack.count=num(raw.stats.number);
-    attack.magazine={...magazine};
-  }
   if(sequence)attack.sequence=sequence;
   if(modes)attack.modes=modes;
   const combat=parseCombat(raw);
   const reasons=[...modeReasons];
-  if(magazine&&(!Number.isInteger(attack.count)||attack.count<1||attack.count!==magazine.capacity||
-    !(magazine.reload>0)||!Number.isInteger(stats.number)||stats.number<1))reasons.push('The magazine profile is incomplete.');
   if(!combat?.healthless&&(!raw.stats||num(raw.stats.health,NaN)<=0||!Number.isFinite(num(raw.stats.health,NaN))))reasons.push('A positive Health value is not authored.');
   if(combat?.healthless&&!(stats.life>0))reasons.push('A positive lifetime for the healthless form is not authored.');
   if(!combat)reasons.push('The essential combat profile is not authored.');

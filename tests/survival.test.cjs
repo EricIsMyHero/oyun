@@ -29,7 +29,6 @@ function game(character = 'soldier') {
     const cfg = SURVIVAL_CHARACTERS[id];
     Object.assign(cfg.stats, {health:hp, shield:0, damage, speed, range, attackSpeed:interval, criticalChance:0, criticDamage:2, number:1});
     cfg.maxHealth = hp;
-    if(id==='soldier'){delete cfg.weaponSpec;cfg.innate=null;}
   }
   survivalVisible = true; startSurvivalRun('${character}');`);
   return { run, context, state: () => run('survivalState'), elements };
@@ -515,7 +514,7 @@ test('unnamed cards receive melee or ranged equipment by range rather than class
 });
 
 test('rifle fires exactly three bullets at the same point despite target death or a nearer enemy', () => {
-  const g = game();
+  const g = equipmentGame('soldier');
   g.run(`survivalState.stats.delay=0; survivalState.enemies=[
     {x:780,y:270,hp:100,maxHp:100,radius:16}, {x:480,y:600,hp:100,maxHp:100,radius:16}]; survivalUpdate(0)`);
   assert.equal(g.state().bullets.length, 1);
@@ -531,7 +530,7 @@ test('rifle fires exactly three bullets at the same point despite target death o
 });
 
 test('rifle Count upgrades extend the same volley, not multi-target projectile fans', () => {
-  const g = game(); enemy(g);
+  const g = equipmentGame('soldier'); enemy(g);
   offer(g,'stat:number');
   g.run('survivalAttack(survivalState.weapons[0]); survivalShoot(survivalState.weapons[0])');
   assert.equal(g.state().weapons[0].shotsLeft, 4);
@@ -627,8 +626,8 @@ test('hammer hits a true 40x40 target area, light axe hits only one, bow shoots 
   assert.equal(bow.state().bullets.length,1);assert.equal(bow.state().bullets[0].arrow,true);assert.equal(bow.state().bullets[0].speed,700);
 });
 
-test('all 92 passives initialize and survive event/timer simulation without NaN or slot leaks',()=>{
-  const g=game();const ids=Array.from(g.run('Object.keys(SURVIVAL_PASSIVES)'));assert.equal(ids.length,92);
+test('all 91 passives initialize and survive event/timer simulation without NaN or slot leaks',()=>{
+  const g=game();const ids=Array.from(g.run('Object.keys(SURVIVAL_PASSIVES)'));assert.equal(ids.length,91);
   for(const id of ids){
     g.run(`startSurvivalRun('soldier');Math.random=()=>0.99;survivalState.player.contactCd=1e9;survivalState.spawnCd=1e9;survivalAddPassive('${id}');survivalState.enemies=[{x:700,y:270,hp:10000,maxHp:10000,radius:16,shield:100,charge:100}];survivalState.player.hp=70`);
     for(let i=0;i<10;i++)g.run('survivalDamageEnemy(survivalState.enemies[0],1,"#fff");survivalUpdate(0.05)');
@@ -692,7 +691,8 @@ test('Bethe kill crit stacks and Nurse lifesteal stacks expire separately',()=>{
   advance(g,5.1);assert.equal(g.run('survivalTraitCrit()'),5);assert.equal(g.run('survivalTraitBaseDamage(null)'),5);
 });
 
-test('Hornets distinguish flying and animal targets; shield bonus uses actual damage budget',()=>{
+test('Soldier/Hornets distinguish flying and animal targets; shield bonus uses actual damage budget',()=>{
+  const soldier=traitGame('soldier');const e=enemy(soldier,'flying:true');hit(soldier);assert.ok(Math.abs(e.hp-86.7)<1e-8);
   const hornets=traitGame('hornets');hornets.run('survivalState.player.contactCd=0;survivalTakeDamage({hp:100,damage:8,flying:true})');assert.equal(hornets.state().player.hp,96);
   hornets.run('survivalState.player.contactCd=0;survivalTakeDamage({hp:100,damage:8,species:"Animal"})');assert.equal(hornets.state().player.hp,90);
   const shield=traitGame('phewphew');const target=enemy(shield,'shield:20');hit(shield);assert.equal(target.shield,0);assert.equal(target.hp,100);assert.equal(shield.state().stats.sps,20);
@@ -744,9 +744,10 @@ test('Albert resets its same-target streak, Dino caps at +24 and Phoenix at 200 
   assert.equal(phoenix.state().enemies[0].shield,1000);assert.equal(phoenix.run('survivalTraitBaseDamage(null)'),200);
 });
 
-test('Frostshot and X-Bot idle bonuses reset on real damage',()=>{
+test('Frostshot and X-Bot idle bonuses reset on real damage; Nyra gains travel-based shield pierce',()=>{
   const frost=traitGame('frostshot');const e=enemy(frost,'hp:1000,maxHp:1000');frost.run('survivalState.elapsed=18');hit(frost);assert.equal(e.hp,962.5);hit(frost);assert.equal(e.hp,952.5);
   const bot=traitGame('x-bot');enemy(bot);bot.run('survivalState.elapsed=4');assert.equal(hit(bot),11);
+  const nyra=traitGame('nyra');const target=enemy(nyra,'shield:100');nyra.run('survivalTraitMoved(5000,1)');hit(nyra);assert.equal(target.shield,100);assert.equal(target.hp,80);
 });
 
 test('Warborn restores 20% missing shield; Turtle restores exactly 75 over three seconds',()=>{
@@ -895,113 +896,12 @@ test('public HTML loads a complete Survival runtime without a separate passive s
   }
   assert.equal(vm.runInContext('typeof survivalTraitsInit',context),'function');
   assert.equal(vm.runInContext('Object.keys(survivalTraitsInit().memory).length',context),0);
-  assert.equal(vm.runInContext('Object.keys(SURVIVAL_PASSIVES).length',context),92);
+  assert.equal(vm.runInContext('Object.keys(SURVIVAL_PASSIVES).length',context),91);
 });
 
 test('role metadata audit preserves every established Survival starting weapon and gameplay config',()=>{
  const before=require('./fixtures/pre-role-gameplay.json'),crypto=require('node:crypto'),g=game();
  const {restorePreBalance,restorePreFaction}=require('./card-role-history.cjs');
  const cards=fs.readdirSync(path.join(__dirname,'../rarity')).filter(f=>f.endsWith('.json')).flatMap(f=>JSON.parse(fs.readFileSync(path.join(__dirname,'../rarity',f))));
- for(const card of cards){
-   g.context.card=restorePreBalance(restorePreFaction(card));
-   const config=JSON.parse(g.run('JSON.stringify(survivalCardConfig(card))'));
-   assert.equal(config.role,card.class,card.id);
-   if(card.id==='b-b'){
-     assert.equal(config.weapon,'hammer');
-     assert.equal(config.innate,'b-b');
-     continue;
-   }
-   assert.equal(config.weapon,before.survival[card.id].weapon,card.id);
-   delete config.role;
-   assert.equal(crypto.createHash('sha256').update(JSON.stringify(config)).digest('hex'),before.survival[card.id].hash,card.id);
- }
-});
-
-test('Soldier rifle shoots individual rounds and reloads after 15, with an ammo HUD', () => {
-  const g = equipmentGame('soldier'), st = g.state();
-  assert.equal(st.cfg.innate, 'soldier');
-  assert.deepEqual([st.weapons[0].id, st.stats.damage, st.stats.attackSpeed], ['rifle', 6, .5]);
-  enemy(g, 'x:920, radius:0, hp:1000, maxHp:1000');
-  // Record projectiles at launch. No hits occur, so cadence is independent of Rhythm.
-  g.run(`const rounds=[];
-    const shootRound=survivalShoot;
-    survivalShoot=(weapon)=>{const before=survivalState.bullets.length;shootRound(weapon);
-      if(survivalState.bullets.length>before)rounds.push({time:survivalState.elapsed,damage:survivalState.bullets.at(-1).damage});};`);
-  g.run('survivalState.enemies[0].y=270; survivalState.enemies[0].attackSpeed=100; survivalState.player.contactCd=1e9; survivalUpdate(0)');
-  // Clear the projectile after recording it so the stationary target never grants haste.
-  for(let i=0;i<180;i++)g.run('survivalState.bullets.length=0;survivalState.enemies[0].x=920;survivalState.enemies[0].y=270;survivalUpdate(.05)');
-  const rounds=Array.from(g.run('rounds'));
-  assert.equal(rounds.length,16);
-  for(let i=0;i<15;i++){
-    assert.ok(Math.abs(rounds[i].time-i*.5)<1e-8);
-    assert.equal(rounds[i].damage,6);
-  }
-  assert.ok(Math.abs(rounds[15].time-9)<1e-8);
-  st.elapsed=8;
-  st.weapons[0].reloadUntil=9;
-  g.run('updateSurvivalHUD()');
-  assert.match(g.elements.get('survival-native-status').textContent,/Doldurma.*1.0s/);
-});
-
-test('Soldier and Hailey refresh only successful hit stacks, cap and expire independently', () => {
-  const g=traitGame('soldier','hailey');
-  enemy(g,'hp:10000,maxHp:10000');
-  for(let i=0;i<30;i++)hit(g,1);
-  assert.equal(g.run('survivalHaste()'),25);
-  assert.equal(g.run('survivalTraitSpeed()'),287.5);
-  assert.equal(g.run('survivalTraitCrit()'),15);
-  g.run('survivalState.elapsed=.8');
-  hit(g,1);
-  g.run('survivalState.elapsed=1.79;updateSurvivalHUD()');
-  assert.match(g.elements.get('survival-native-status').textContent,/Döyüş Ritmi.*25%.*Kəskin Ritm.*15%/);
-  g.run('survivalState.elapsed=1.81');
-  assert.equal(g.run('survivalHaste()'),0);
-  assert.equal(g.run('survivalTraitCrit()'),15);
-  g.run('survivalState.elapsed=3.8');
-  assert.equal(g.run('survivalTraitCrit()'),0);
-  g.run('survivalDamageEnemy(survivalState.enemies[0],10,"#fff",false)');
-  assert.equal(g.run('survivalHaste()'),0);
-  assert.equal(g.run('survivalTraitCrit()'),0);
-});
-
-test('Nyra builds charge only while moving and spends it on one direct hit within the DPS budget', () => {
-  const g=equipmentGame('nyra');
-  assert.equal(g.state().weapons[0].id,'bow');
-  assert.equal(g.state().cfg.innate,'nyra');
-  quiet(g);
-  advance(g,5);
-  assert.equal(g.run('survivalTraitMemory("nyra").charge'),0);
-  for(const key of ['d','a','d','a','d']){
-    g.run('survivalKeys.'+key+'=true');
-    advance(g,1);
-    g.run('survivalKeys.'+key+'=false');
-  }
-  const target=enemy(g,'hp:10000,maxHp:10000');
-  assert.equal(g.run('survivalTraitMemory("nyra").charge'),100);
-  g.run('updateSurvivalHUD()');
-  assert.match(g.elements.get('survival-native-status').textContent,/100\/100/);
-  g.run('survivalDamageEnemy(survivalState.enemies[0],499,"#fff",false)');
-  assert.equal(g.run('survivalTraitMemory("nyra").charge'),100);
-  assert.equal(hit(g,8),1);
-  assert.equal(g.state().stats.sps,500);
-  assert.equal(g.run('survivalTraitMemory("nyra").charge'),0);
-  g.run('survivalState.elapsed+=1;survivalTraitMoved(1,5)');
-  assert.equal(hit(g,8),16);
-  assert.equal(hit(g,8),8);
-  assert.equal(target.hp,9476);
-});
-
-test('B-B starts with the heavy hammer and Iron Will applies only below 40%, up to 90% total', () => {
-  const g=equipmentGame('b-b'), st=g.state();
-  assert.equal(st.weapons[0].id,'hammer');
-  assert.equal(st.cfg.innate,'b-b');
-  g.run('survivalState.player.shield=0;survivalState.stats.damageminimiser=0;survivalState.player.hp=240');
-  const take=()=>g.run('survivalState.player.contactCd=0;survivalTakeDamage({hp:100,damage:10})');
-  take();
-  assert.equal(st.player.hp,230);
-  take();
-  assert.equal(st.player.hp,221);
-  st.stats.damageminimiser=88;
-  take();
-  assert.equal(st.player.hp,220);
+ for(const card of cards){g.context.card=restorePreBalance(restorePreFaction(card));const config=JSON.parse(g.run('JSON.stringify(survivalCardConfig(card))'));assert.equal(config.role,card.class,card.id);assert.equal(config.weapon,before.survival[card.id].weapon,card.id);delete config.role;assert.equal(crypto.createHash('sha256').update(JSON.stringify(config)).digest('hex'),before.survival[card.id].hash,card.id);}
 });

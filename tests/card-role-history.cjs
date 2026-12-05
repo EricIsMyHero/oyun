@@ -1,6 +1,5 @@
 /* Restore only role labels explicitly superseded by the user-requested audit.
    Historical snapshots continue protecting every other field unchanged. */
-const preNative=require('./fixtures/pre-native-rebalance.json');
 const audit=require('../data/card-role-audit.json');
 const records=new Map(audit.records.map(row=>[row.key,row]));
 function restoreHistoricalRoles(card,key=card.id){
@@ -26,7 +25,7 @@ const preBalance={
  naar:{stats:{sps:'25.6'}},
 };
 function restorePreBalance(card){
- const previous=preBalance[card.id]??preNative[card.id];
+ const previous=preBalance[card.id];
  if(!previous)return card;
  const restored=structuredClone(card);
  function restore(form,fields){
@@ -36,10 +35,9 @@ function restorePreBalance(card){
   }
  }
  restore(restored,previous);
- if(Object.hasOwn(preNative,card.id))delete restored.nativeAbilities;
  return restored;
 }
-const rebalancedPower={nightfang:336,maapp:410,'maapp/upgradedsecondForm':428,gloop:463,soldier:334,nyra:351,'b-b':327,hailey:336};
+const rebalancedPower={nightfang:336,maapp:410,'maapp/upgradedsecondForm':428,gloop:463};
 const previousGroups={gloop:'ancients',venomora:'the-nether-flux',witch:'',plauge:'',toxic:'the-nether-flux'};
 function restorePreFaction(card){
  if(!Object.hasOwn(previousGroups,card.id))return card;

@@ -239,7 +239,7 @@ with search and rarity filters. Failed files can be retried without losing the
 available roster. Multi-form cards start in their first form. Except for the
 explicit loadouts below, Range ≤1500 selects melee (axe / Dumpsy orbits);
 longer range selects a wand for Mage/Support or a rifle for other classes. These are arena adaptations, not implementations of all
-138 original card traits. Cards with a supported passive start with it equipped. There are now **92 passives**; see the full [passive catalog](docs/survival-passives.md).
+138 original card traits. Cards with a supported passive start with it equipped. There are now **91 passives**; see the full [passive catalog](docs/survival-passives.md).
 
 Move using WASD / arrows or the joystick. Attacks are automatic. **P / Esc**
 pauses; leaving Survival or hiding the tab freezes combat. **Space** with the
@@ -250,23 +250,21 @@ Every level pauses the run and offers **3 upgrades; choose exactly one** by
 click/touch or keys 1–3. Excess XP opens successive choices. A run holds **4
 weapons including the starting weapon**, and **4 passives including any innate
 passive**. Full slots allow equipped upgrades only. Weapons reach level 8 and
-the 18 scalable passives level 5. The 74 exact-rule passives are single-rank; maxed options disappear. Consumable choices remain available
+the 18 scalable passives level 5. The 73 exact-rule passives are single-rank; maxed options disappear. Consumable choices remain available
 at full progression. Inspect an equipped item by clicking or tapping its slot.
 
 Weapons: Soldier rifle, Henry axe, heavy hammer, bow, light axe, sword, dual swords, scythe, spear, mana wand,
-Dumpsy orbits, fire nova and chain lightning. Other cards with the rifle fire three sequential
+Dumpsy orbits, fire nova and chain lightning. The rifle fires three sequential
 bullets at a single point locked at volley start; death or movement of the target
-does not redirect later bullets. Count upgrades add shots to that volley. The next
-volley can select a new point. Soldier fires individual rounds from a 15-round
-magazine, followed by a 2-second reload.
+does not redirect later bullets. Count upgrades add shots to that volley, rather
+than spreading each shot among targets. The next volley can select a new point.
 
 | Weapon | Base attack | Timing | Starting cards |
 |--------|-------------|--------|----------------|
-| Soldier rifle | 6 damage per round; 15 rounds per magazine | 0.50s between shots, 2s reload | Soldier |
 | Sword | 12 damage to all enemies in a 135° sector; 150px range | 1.25s | King, Mimic, Blesser, XII Josh, Bio Mech, Stormblade, Azrith, Fallen Angel, Ali, SlasherX |
 | Dual swords | 2×6 damage in a locked 90° sector; 135px range | First hit, second hit 0.50s later, then 0.75s recovery before the next pair | Nightprowler, Malvaris |
 | Scythe | 28 damage to all enemies within a 360° area; 160px range | 2.00s | Hailey, Shadow Reaper, Bloodraider |
-| Heavy hammer | 90 damage in a 40×40px (1×1) square centered on its target; 120px reach | 3.00s | Lord, Trac, Earthshakers, Warborn, B-B |
+| Heavy hammer | 90 damage in a 40×40px (1×1) square centered on its target; 120px reach | 3.00s | Lord, Trac, Earthshakers, Warborn |
 | Bow | 8 damage per arrow; 600px range | 0.80s | Hunter, JS, Skyhunter, Fire Archer, Nyra |
 | Light axe | 6 damage, exactly one target; 130px range | 0.75s | Hell boy, Collector |
 | Spear | 20 damage through a narrow 24px-wide thrust; 240px reach | 1.75s | Wong, Void Striker, Tribe, Lumina |

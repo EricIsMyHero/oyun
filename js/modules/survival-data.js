@@ -84,7 +84,6 @@ function survivalClampStat(id, value) {
 // Explicit equipment takes precedence over the general range-based archetype.
 const SURVIVAL_MELEE_RANGE = 1500;
 const SURVIVAL_STARTING_WEAPONS = {
-  soldier: 'rifle', 'b-b': 'hammer',
   lord: 'hammer', trac: 'hammer', earthshakers: 'hammer', warborn: 'hammer',
   hunter: 'bow', js: 'bow', skyhunter: 'bow', 'fire-archer': 'bow', nyra: 'bow',
   'hell-boy': 'lightAxe', collector: 'lightAxe',
@@ -138,10 +137,8 @@ function survivalCardConfig(card) {
   stats.sps = 0; // measured damage, never trusted from a theoretical Codex value
   const role = String(card.class || form.class || '').toLowerCase();
   const weapon = survivalChooseStartingWeapon(card, stats, role);
-  const magazine = weapon==='rifle' ? card.nativeAbilities?.magazine : null;
-  const weaponSpec = magazine ? {...SURVIVAL_WEAPONS.rifle,damage:stats.damage,interval:stats.attackSpeed*1000,magazine:magazine.capacity,reload:magazine.reload} : null;
-  const equipment = weaponSpec || SURVIVAL_WEAPONS[weapon];
-  if ((card.id!=='soldier'&&SURVIVAL_STARTING_WEAPONS[card.id])||weaponSpec) {
+  const equipment = SURVIVAL_WEAPONS[weapon];
+  if (SURVIVAL_STARTING_WEAPONS[card.id]) {
     // The user's arena loadouts replace these offensive Codex values only.
     stats.damage = equipment.damage;
     stats.attackSpeed = equipment.interval / 1000;
@@ -153,17 +150,16 @@ function survivalCardConfig(card) {
   }
   const rarity = String(card.rarity || 'mundane').toLowerCase();
   const color = SURVIVAL_RARITY_COLORS[SURVIVAL_RARITIES.indexOf(rarity)] || '#a5b4fc';
-  const innate = (SURVIVAL_PASSIVES[card.id] || weaponSpec) ? card.id : null;
+  const innate = SURVIVAL_PASSIVES[card.id] ? card.id : null;
   return { id: card.id, name: card.name, cardName: card.name, cardGroup: card.group || form.group,
     rarity, role: card.class || form.class || 'Specialist', stats, weapon, innate,
-    ...(weaponSpec ? {weaponSpec} : {}),
     maxHealth: stats.health, speed: stats.speed / 5, radius: 18,
     emoji: SURVIVAL_WEAPONS[weapon].icon, color, glow: color + '66',
-    desc: `${SURVIVAL_WEAPONS[weapon].name} · ${innate ? (SURVIVAL_PASSIVES[innate]?.name || card.name) + ' passivi' : 'Sərbəst passiv quruluşu'}` };
+    desc: `${SURVIVAL_WEAPONS[weapon].name} · ${innate ? SURVIVAL_PASSIVES[innate].name + ' passivi' : 'Sərbəst passiv quruluşu'}` };
 }
 // Available even if a rarity request fails; successful requests replace these
 // with the repository data. Form cards use their first form, not invented stats.
 const SURVIVAL_CHARACTERS = Object.fromEntries([
-  { id:'soldier', name:'Soldier', group:'mission-1', rarity:'Mundane', class:'Marksman', stats:{health:200,shield:120,damage:6,attackSpeed:.5,mana:9}, additionalStats:{range:6000,speed:1050,criticalChance:5,criticDamage:1.5}, nativeAbilities:{magazine:{capacity:15,reload:2}} },
+  { id:'soldier', name:'Soldier', group:'mission-1', rarity:'Mundane', class:'Marksman', stats:{health:140,shield:120,damage:5,attackSpeed:2,mana:9}, additionalStats:{range:4000,speed:1050} },
   { id:'henry', name:'Henry', group:'twisted-farm', rarity:'Mundane', class:'Fighter', stats:{health:440,damage:45,attackSpeed:0.9,mana:9}, additionalStats:{range:1200,speed:800} },
 ].map(card => [card.id, survivalCardConfig(card)]));

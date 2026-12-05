@@ -31,9 +31,9 @@ test('numeric combat data keeps source scale, seconds, Count and successive hits
   const soldier=byId.get('soldier');
   assert.equal(soldier.ready,true);
   assert.equal(soldier.stats.number,1);
-  assert.equal(soldier.stats.range,6000);
+  assert.equal(soldier.stats.range,4000);
   assert.equal(soldier.stats.speed,1050);
-  assert.deepEqual([soldier.attack.count,soldier.attack.damage,soldier.attack.interval,soldier.attack.delay],[15,6,.5,0]);
+  assert.deepEqual([soldier.attack.count,soldier.attack.damage,soldier.attack.interval,soldier.attack.delay],[15,3,.2,1.75]);
   const hammies=byId.get('hammies');
   assert.equal(hammies.stats.number,3);
   assert.equal(hammies.attack.count,1);

@@ -4,7 +4,7 @@ import { gateBlocked, tickTopology, topologyWaypoint, gateTravelBlocked } from '
 import { createEnvironment, tickEnvironment, terrainSlow } from './environment.mjs';
 import { ABILITIES } from './abilities.mjs';
 import { visibilitySources, isEntityVisible } from './vision.mjs';
-import { CONTROL_STATUSES, NEGATIVE_STATUSES as NEGATIVE, STATUS_INTERVALS, statusKind, statusParameters, statValue, statModifiers, statusMagnitude, effectDefinition, canApplyStatuses, canRemoveStatus, weaknessDurationMultiplier, bonusMultiplier } from './statuses.mjs';
+import { NEGATIVE_STATUSES as NEGATIVE, STATUS_INTERVALS, statusKind, statusParameters, statValue, statModifiers, statusMagnitude, effectDefinition, canApplyStatuses, canRemoveStatus, weaknessDurationMultiplier, bonusMultiplier } from './statuses.mjs';
 import { buildBotLoadout, createBotState, tickBot } from './bot.mjs';
 import { resolveDeckCard } from './ascension.mjs';
 
@@ -87,7 +87,7 @@ export class ArenaEngine {
     for(const key of behavior.conditionalStats||[])donor.stats[key]=donor.def.stats[key];
     if(behavior.lifeDecay)delete donor.lifeDecay;
     u.def={...original,id:donor.def.id,variantId:donor.def.variantId,rootId:original.rootId||original.id,forms:donor.def.forms,ascension:donor.def.ascension,
-      raw:{...original.raw,trait:donor.def.raw.trait,abilityName:donor.def.raw.abilityName,mechanicStats:donor.def.raw.mechanicStats,nativeAbilities:donor.def.raw.nativeAbilities}};
+      raw:{...original.raw,trait:donor.def.raw.trait,abilityName:donor.def.raw.abilityName,mechanicStats:donor.def.raw.mechanicStats}};
     if(behavior.lifeDecay)u.lifeDecay={...behavior.lifeDecay,next:this.time+behavior.lifeDecay.interval};
     this._hook('spawn',u);this._spawnCompanions(u);this.fx('capture',donor.x,donor.y,{side:u.side,color:'#d0b3ee'});return true;
   }
@@ -161,7 +161,7 @@ export class ArenaEngine {
   }
   possess(source,host){
     if(!canApplyStatuses(source,this.time))return false;
-    if(!source?.alive||!this.ability(source)?.possessor||source.possessingId||source.engulfedBy||source.banished||['silence','stun','imprisonment','airborne','frozen'].some(kind=>has(source,kind,this.time))||!host?.alive||host.isBuilding||host.healthless||host.possessedBy||has(host,'controlImmune',this.time)||!this._legalTarget(source,host)||distance(source,host)>this._range(source)+host.radius+EPS)return false;
+    if(!source?.alive||!this.ability(source)?.possessor||source.possessingId||source.engulfedBy||source.banished||['silence','stun','imprisonment','airborne','frozen'].some(kind=>has(source,kind,this.time))||!host?.alive||host.isBuilding||host.healthless||host.possessedBy||!this._legalTarget(source,host)||distance(source,host)>this._range(source)+host.radius+EPS)return false;
     const bank=this.collectWhisperCritical(source),missed=this._abilityMiss(source,host);
     bank.penalized=missed||has(host,'predominance',this.time);bank.durationFactor=bank.penalized?.75:1;
     bank.startedAt=this.time;bank.until=this.time+(num(source.def.raw?.mechanicStats?.controlDuration,14)+bank.bonusSeconds)*bank.durationFactor;
@@ -667,14 +667,6 @@ export class ArenaEngine {
     // A successful killing blow can mark its victim before the death queue runs.
     if(!target?.alive&&!(target&&['soulMark','ink','curse'].includes(kind)&&extra.onLethalHit&&!target.memory?.deathResolved))return null;
     if(target.healthless&&NEGATIVE.has(kind))return null;
-    if(CONTROL_STATUSES.has(kind)&&has(target,'controlImmune',this.time))return null;
-    if(kind==='controlImmune'){
-      this._removeStatuses(target,s=>CONTROL_STATUSES.has(s.kind));
-      if(target.possessedBy){
-        const controller=this.units.find(u=>u.id===target.possessedBy);
-        if(controller)this.endPossession(controller);
-      }
-    }
     if(extra.groundOnly&&target.def?.combat?.groundEffectImmune)return null;
     if(NEGATIVE.has(kind)&&source?.alive&&source!==target&&!extra.reflectedStatus&&this._hook('negativeStatus',target,source,kind)){
       const mirror=this.status(source,kind,duration,magnitude,target,{...extra,originalSide:source.side,reflectedStatus:true,scheduled:true});
@@ -717,12 +709,9 @@ export class ArenaEngine {
     return entries;
   }
   _removeNegativeBelow(target,remover){
-    this._removeStatuses(target,s=>canRemoveStatus(s.kind,remover));
-  }
-  _removeStatuses(target,shouldRemove){
     const removed=new Set();
     target.statuses=target.statuses.filter(s=>{
-      if(shouldRemove(s)){removed.add(s.kind);return false;}return true;
+      if(canRemoveStatus(s.kind,remover)){removed.add(s.kind);return false;}return true;
     });
     if(removed.has('parasite'))for(const id of [...(target.parasiteIds||[])]){const source=this.units.find(t=>t.id===id);if(source)this.endParasite(source);}
     if(removed.has('imprisonment')&&target.banished)this.returnBanished(target,false);
@@ -740,7 +729,7 @@ export class ArenaEngine {
     return true;
   }
   banish(source,target,duration=10){
-    if(!source?.alive||!target?.alive||target.banished||target.isCastle||target.isBuilding||has(target,'controlImmune',this.time)||!this._canHit(source,target))return false;
+    if(!source?.alive||!target?.alive||target.banished||target.isCastle||target.isBuilding||!this._canHit(source,target))return false;
     const effect=this.status(target,'imprisonment',duration,0,source,{banish:true});if(!effect)return false;
     target.memory.banish={origin:{x:target.x,y:target.y},sourceId:source.id};target.banished=true;
     target.targetId=null;target.burstTargetId=null;target.burstIndex=0;target.moving=false;
@@ -774,7 +763,7 @@ export class ArenaEngine {
   }
   captivesOf(host){return this.units.filter(u=>u.alive&&u.engulfedBy===host.id);}
   engulf(host,target,{radius=host?.radius,vortex=false}={}){
-    if(!host?.alive||host.engulfedBy||!target?.alive||target.engulfedBy||target.isCastle||target.isBuilding||has(target,'controlImmune',this.time)||!this._canHit(host,target))return false;
+    if(!host?.alive||host.engulfedBy||!target?.alive||target.engulfedBy||target.isCastle||target.isBuilding||!this._canHit(host,target))return false;
     if(distance(host,target)>radius+target.radius+EPS)return false;
     const status=this.status(target,'engulfed',Infinity,0,host);
     if(!status)return false;
@@ -948,7 +937,7 @@ export class ArenaEngine {
   }
   push(target,awayFrom,tiles,origin=target,source=this.abilityContext?.source||(origin!==target?origin:awayFrom)){
     if(!canApplyStatuses(source,this.time))return false;
-    if(!target?.alive||target.healthless||target.engulfedBy||target.possessingId||target.parasitizingId||target.fusedInto||target.isCastle||target.isBuilding||tiles<=0||has(target,'predominance',this.time)||has(target,'controlImmune',this.time))return;
+    if(!target?.alive||target.healthless||target.engulfedBy||target.possessingId||target.parasitizingId||target.fusedInto||target.isCastle||target.isBuilding||tiles<=0||has(target,'predominance',this.time))return;
     let dx=origin.x-awayFrom.x,dy=origin.y-awayFrom.y,len=Math.hypot(dx,dy);
     if(!len){dx=target.side?-1:1;dy=0;len=1;}
     const p={x:clamp(origin.x+dx/len*tiles,.5,this.map.width-.5),y:clamp(origin.y+dy/len*tiles,.5,this.map.height-.5)};
@@ -1047,7 +1036,7 @@ export class ArenaEngine {
   _preparing(u){return this.time-(u.memory.preparationBorn??u.born)<(this.ability(u)?.preparationTime||0)-EPS;}
   _holding(u){return this._preparing(u)||!!this.ability(u)?.holdsPosition?.(this,u);}
   _move(u,target,dt){
-    if(this._holding(u)||has(u,'siegeStance',this.time)||u.isBuilding||this.ability(u)?.immobile||u.possessingId||u.parasitizingId||u.fusedInto||['root','stun','imprisonment','airborne','frozen'].some(kind=>has(u,kind,this.time)))return;
+    if(this._holding(u)||u.isBuilding||this.ability(u)?.immobile||u.possessingId||u.parasitizingId||u.fusedInto||['root','stun','imprisonment','airborne','frozen'].some(kind=>has(u,kind,this.time)))return;
     const movement=u.def.combat?.movementType;
     let destination;
     if(target)destination=target;
@@ -1074,8 +1063,8 @@ export class ArenaEngine {
     }else delete u.memory.leavingCourtyard;
     let dx=destination.x-u.x,dy=destination.y-u.y,d=Math.hypot(dx,dy);
     if(d<EPS)return;
-    let slow=Math.max(strongest(u,'slow',this.time),strongest(u,'movementSlow',this.time),strongest(u,'ink',this.time));if(has(u,'poison',this.time)&&!has(u,'controlImmune',this.time))slow=Math.max(slow,.1);slow=Math.max(slow,terrainSlow(this,u));
-    let speed=this.statValue(u,'speed')/1000*(1+strongest(u,'speedBonus',this.time)+strongest(u,'bulwarkRush',this.time)+strongest(u,'combatRhythm',this.time)/100)*(1-clamp(slow,0,.95));
+    let slow=Math.max(strongest(u,'slow',this.time),strongest(u,'movementSlow',this.time),strongest(u,'ink',this.time));if(has(u,'poison',this.time))slow=Math.max(slow,.1);slow=Math.max(slow,terrainSlow(this,u));
+    let speed=this.statValue(u,'speed')/1000*(1+strongest(u,'speedBonus',this.time))*(1-clamp(slow,0,.95));
     if(has(u,'fear',this.time)){dx=-dx;dy=-dy;}
     const travel=Math.min(d,speed*dt),p={x:u.x+dx/d*travel,y:u.y+dy/d*travel};
     u.facingX=dx/d;u.facingY=dy/d;
@@ -1176,46 +1165,14 @@ export class ArenaEngine {
     const center=p.areaOrigin==='front'?{x:u.x+dx*height/2,y:u.y+dy*height/2}:target;
     return {x:center.x,y:center.y,width:height,height:width,dx,dy,angle:Math.atan2(dy,dx)};
   }
-  _reloadMagazine(u){
-    const magazine=u.def.attack?.magazine;
-    if(!magazine)return;
-    if(u.memory.reloadUntil>this.time+EPS)return;
-    if(u.memory.ammo==null||u.memory.reloadUntil){
-      u.memory.ammo=magazine.capacity;
-      delete u.memory.reloadUntil;
-    }
-  }
-  hasReturningVolley(u){
-    return this.state.projectiles.some(shot=>!shot.done&&shot.volley&&shot.source===u);
-  }
-  returningVolley(u,target,{range,spacing,damage}){
-    const profile={attackType:'ranged',attackDistance:range*1000,attackWidth:750,attackShape:'line',multiTarget:true,maxTargets:null};
-    for(const offset of [-spacing/2,spacing/2]){
-      const shot=this._projectile(u,target,{damage,kind:'ability',secondary:true,accuracyChecked:true},profile);
-      this._offsetShot(shot,offset);
-      Object.assign(shot,{ability:true,volley:true,returning:'outbound',remaining:range,ttl:range/RULES.projectileSpeed*4+2,kind:'arrow',color:'#9cf3dd'});
-    }
-  }
-  _offsetShot(shot,offset){
-    shot.x-=shot.dy*offset;shot.y+=shot.dx*offset;
-    shot.prevX=shot.x;shot.prevY=shot.y;shot.origin={x:shot.x,y:shot.y};
-  }
   _fire(u,target){
-    if(u.memory.returningShotId||this.hasReturningVolley(u)||this.ability(u)?.noBasicAttack||this._pool(u)?.kind==='ray'||u.rayDash)return;
+    if(u.memory.returningShotId||this.ability(u)?.noBasicAttack||this._pool(u)?.kind==='ray'||u.rayDash)return;
     if(this._holding(u))return;
-    this._reloadMagazine(u);
-    if(u.memory.reloadUntil>this.time+EPS)return;
     this.prepareWeapon(u,target);
     const booster=this.ability(u)?.burstBoost;
     if(booster&&u.burstIndex===0){const state=u.memory.burstBoost||={queued:false,active:false};state.active=state.queued;state.queued=false;}
     const attack=this._attackDefinition(u),profile=this._profile(u),mode=u.attackMode;
     if(!(attack.damage>0))return;
-    const reloading=!!u.def.attack?.magazine&&--u.memory.ammo===0;
-    if(reloading){
-      const duration=u.def.attack.magazine.reload;
-      u.memory.reloadUntil=this.time+duration;
-      this.fx('status',u.x,u.y,{side:u.side,unitId:u.id,statusKind:'reloading',duration:.7});
-    }
     const index=u.burstIndex;
     u.shots++;u.memory.lastAttack=this.time;
     const hit={damage:mode||attack.sequence||attack.modes?statValue(u,'damage',this.time,attack.damage):this.statValue(u,'damage',attack.damage),kind:'attack',bypassShield:false,critical:false,secondary:false,burstIndex:index,sequenceIndex:u.sequenceIndex,combat:profile};
@@ -1240,18 +1197,12 @@ export class ArenaEngine {
         if(p.areaOrigin){const area=this._strikeArea(u,target,p);this.fx('blastArea',area.x,area.y,{...area,side:u.side,color:'#ffc5a2',duration:.6});}
         else this.fx(p.instantArea?'wave':'slash',u.x,u.y,{side:u.side,radius:this._reach(u,p),angle:p.attackAngle||0,dx:target.x-u.x,dy:target.y-u.y,duration:p.instantArea?.5:.24});
       }
-      if(hit.extraArrows){
-        for(let i=0;i<hit.extraArrows;i++){
-          const arrow=this._projectile(u,target,{...hit,secondary:true,extraArrows:0},profile);
-          this._offsetShot(arrow,(i%2===0?-1:1)*.26);
-        }
-      }
     }else this.fx('miss',target.x,target.y,{side:u.side});
     const interval=Math.max(.01,this.attackInterval(u,hit.haste||0)*num(hit.intervalScale,1));
     const returning=hit.returning&&this.state.projectiles.find(shot=>shot.id===u.memory.returningShotId);
     if(returning)returning.recovery=interval;
     u.burstIndex++;
-    if(reloading||u.burstIndex>=Math.max(1,attack.count)){
+    if(u.burstIndex>=Math.max(1,attack.count)){
       u.burstIndex=0;u.burstTargetId=null;u.sequenceIndex++;u.attacks++;
       if(booster){this._cancelBurstBoost(u);if(!has(u,'silence',this.time)&&this.random()<booster.chance)this.useAbility(u,()=>{u.memory.burstBoost.queued=true;});}
       // Returning weapons can count recovery from launch or from the catch.
@@ -1263,7 +1214,6 @@ export class ArenaEngine {
         if(!has(u,'silence',this.time)&&!has(u,'imprisonment',this.time))this.push(captive,{x:u.x-vector.x,y:u.y-vector.y},releaseDistance,u);
       }
     }else{u.burstTargetId=target.id;u.cooldown=interval;}
-    if(reloading)u.cooldown=u.def.attack.magazine.reload;
     if(mode){
       mode.remaining--;u.memory.wongShots=(u.memory.wongShots||0)+1;
       if(mode.remaining<=0){
@@ -1273,7 +1223,7 @@ export class ArenaEngine {
     }
   }
   attackInterval(u,extraHaste=0){
-    const attack=this._attackDefinition(u),haste=strongest(u,'attackHaste',this.time)+strongest(u,'combatRhythm',this.time)/100+strongest(u,'siegeStance',this.time)+extraHaste,slow=Math.max(strongest(u,'slow',this.time),strongest(u,'ink',this.time));
+    const attack=this._attackDefinition(u),haste=strongest(u,'attackHaste',this.time)+extraHaste,slow=Math.max(strongest(u,'slow',this.time),strongest(u,'ink',this.time));
     const base=u.attackMode||u.def.attack?.sequence||u.def.attack?.modes?statValue(u,'attackSpeed',this.time,attack.interval):this.statValue(u,'attackSpeed',attack.interval);
     return Math.max(.01,base/(1+haste)/(1-clamp(slow,0,.95)));
   }
@@ -1291,19 +1241,18 @@ export class ArenaEngine {
     this.state.projectiles.push(shot);
     return shot;
   }
-  abilityProjectile(source,target,damage,{range,kind='orb',color='#c5a7ff',impactSize=null,deathBlast=null,cardOnly=false,statusesOnHit=[],statusOnContact=false}={}){
+  abilityProjectile(source,target,damage,{range,kind='orb',color='#c5a7ff',impactSize=null,deathBlast=null,cardOnly=false,statusesOnHit=[]}={}){
     if(!source?.alive||!this._legalTarget(source,target)||this._abilityMiss(source,target))return false;
     const reach=Math.max(0,num(range))+(target.radius||0);
     if(distance(source,target)>reach+EPS)return false;
     const profile={attackType:'ranged',attackWidth:500,attackDistance:reach*1000,attackShape:impactSize?'square':'single',multiTarget:!!impactSize,maxTargets:impactSize?null:1,impactSize,cardOnly};
-    const shot=this._projectile(source,target,{damage,kind:'ability',secondary:true,critical:false,accuracyChecked:true,deathBlast,statusesOnHit,statusOnContact},profile);
+    const shot=this._projectile(source,target,{damage,kind:'ability',secondary:true,critical:false,accuracyChecked:true,deathBlast,statusesOnHit},profile);
     shot.homing=true;shot.ability=true;shot.kind=kind;shot.color=color;
     return true;
   }
   _resolveAbilityHit(shot,target){
     const result=this.damage(shot.source,target,shot.hit.damage,shot.hit);
-    if(result.total>0&&shot.volley)this._hook('abilityHit',shot.source,target,result);
-    if((result.total>0||shot.hit.statusOnContact)&&!target.isBuilding&&!target.isCastle)for(const effect of shot.hit.statusesOnHit||[])this.status(target,effect.kind,effect.duration,effect.magnitude||0,shot.source,{scheduled:true,...effect.extra});
+    if(result.total>0&&!target.isBuilding&&!target.isCastle)for(const effect of shot.hit.statusesOnHit||[])this.status(target,effect.kind,effect.duration,effect.magnitude||0,shot.source,{scheduled:true,...effect.extra});
     return result;
   }
   _catchProjectile(shot){
@@ -1462,15 +1411,6 @@ export class ArenaEngine {
         }
         continue;
       }
-      if(field.kind==='nyra-rain'){
-        if(field.left>0&&field.next<=this.time+EPS){
-          for(const u of targets)if(this._canHit(field.source,u))this.damage(field.source,u,field.damage,
-            {kind:'ability',secondary:true,accuracyChecked:true,persistentField:true,fieldSide:field.side});
-          this.fx('arrowRain',field.x,field.y,{side:field.side,radius:field.shape.radius,color:'#bcddff',duration:.4});
-          field.left--;field.next+=field.interval;
-        }
-        continue;
-      }
       if(field.kind==='suppression'){for(const u of targets)this.status(u,'suppression',.1,1,field.source,{area:true});continue;}
       for(const u of targets)this.status(u,field.kind==='roots'?'slow':'curse',.1,field.kind==='roots'?.15:.4,field.source,{groundOnly:field.kind==='roots',area:true});
       if(field.left>0&&field.next<=this.time+EPS){
@@ -1523,7 +1463,7 @@ export class ArenaEngine {
       if(d>=min)continue;if(d<.001){dx=0;dy=(i%2?1:-1)*.001;d=.001;}
       const overlap=Math.min(.04,(min-d)*.3),total=a.mass+b.mass;
       for(const [u,sign,weight] of [[a,1,b.mass/total],[b,-1,a.mass/total]]){
-        if(this._holding(u)||['siegeStance','stun','root','imprisonment','airborne','frozen'].some(kind=>has(u,kind,this.time)))continue;
+        if(this._holding(u)||['stun','root','imprisonment','airborne','frozen'].some(kind=>has(u,kind,this.time)))continue;
         const p={x:u.x+dx/d*overlap*sign*weight,y:u.y+dy/d*overlap*sign*weight};
         if(this.isWalkable(p)&&!gateTravelBlocked(this,u,p)&&!this.castles.some(c=>c.alive&&distance(p,c)<c.radius+u.radius)){u.x=p.x;u.y=p.y;}
       }
@@ -1605,7 +1545,7 @@ export class ArenaEngine {
     // Snapshot prevents summons from taking an extra action in their birth tick.
     for(const u of [...this.units]){
       if(!u.alive)continue;
-      u.moving=false;u.cooldown-=dt;this._reloadMagazine(u);
+      u.moving=false;u.cooldown-=dt;
       this._statuses(u,dt);
       if(!u.alive)continue;
       this._temporaryFlight(u);
