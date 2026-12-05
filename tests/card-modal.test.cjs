@@ -45,7 +45,7 @@ test('original cards retain complete combat profiles while the imported roster g
 test('burst damage is independent from simultaneous target count, including distinct dual forms', () => {
   assert.equal(cards.find(c => c.id === 'soldier').combatStats.maxTargets, 1);
   assert.equal(cards.find(c => c.id === 'tenta').combatStats.maxTargets, 5);
-  assert.equal(cards.find(c => c.id === 'hailey').combatStats.attackAngle, 360);
+  assert.equal(cards.find(c => c.id === 'hailey').combatStats.attackAngle, null);
   assert.equal(cards.find(c => c.id === 'hailey').combatStats.attackWidth, 1000);
   const ray = cards.find(c => c.id === 'mr-and-mrs-ray');
   assert.equal(ray.type1.combatStats.multiTarget, true);
@@ -221,9 +221,9 @@ test('single-target width defaults to 500 points while authored widths and non-a
 
 test('Mundane projectile geometry follows the requested values, including Mini Freaks', () => {
   const expected={
-    hammies:[500,500], 'b-b':[500,500], scrapy:[500,500], nitrox:[500,2400], nortex:[500,500], gloop:[1000,500],
+    hammies:[500,500], 'b-b':[500,1500], scrapy:[500,500], nitrox:[500,2400], nortex:[500,500], gloop:[1000,500],
     venomora:[500,500], blocker:[500,500], fen:[1000,3600], ben:[500,500], freak:[500,500], nightprowler:[1250,1000],
-    twins:[1000,500], bethe:[1250,1100], snaykies:[500,500], soldier:[500,500], bees:[500,500], hailey:[1000,1100],
+    twins:[1000,500], bethe:[1250,1100], snaykies:[500,500], soldier:[500,500], bees:[500,500], hailey:[1000,1500],
     angels:[500,500], boomix:[500,500], phewphew:[500,500], 'chrono-mage':[500,500], 'aegis-guard':[500,500],
     ironjaw:[500,500], 'm-manager':[500,500], srail:[1500,500], cryon:[500,2000],
   };

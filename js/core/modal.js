@@ -276,7 +276,7 @@ function buildStatTiles(defs, source) {
     const raw = source[def.key];
     const value = modalStatDisplay(def.key, raw);
     const rating = modalStatRating(def, raw);
-    const hint = MODAL_STAT_HINTS[def.key] || '';
+    const hint = def.hint || MODAL_STAT_HINTS[def.key] || '';
     const ratingLabel = rating === null ? 'No comparison data' : `Relative rating: ${rating}/5`;
     return `<div class="modal-stat-tile${String(value).length > 9 ? ' modal-stat-tile--wide-value' : ''}" data-stat="${def.key}" style="--stat-color:var(--modal-color)" title="${modalEscape(hint)}">
       <span class="modal-stat-label">${modalIcon(def.key)}<span>${def.label}</span></span>
@@ -388,6 +388,8 @@ function buildModalStats(card) {
   const ordered = ['health','shield','damage','sps','attackSpeed','delay','mana','number','range','speed','criticDamage','criticalChance','lifesteal','lifestealChance'];
   const remaining = ['dodge','vision','healBonus','healrecovery','shieldrecovery','damageminimiser','criticdamageminimiser','flexibility','shieldtakendamage','life'];
   const values = { ...card.additionalStats, ...card.stats };
+  const magazine = card.nativeAbilities?.magazine;
+  if(magazine)defs.number={...defs.number,label:'Magazine',hint:magazine.capacity+' rounds · '+magazine.reload+'s reload'};
   const names = ['Primary Stats','Recovery & Defense','Combat Profile'];
   const bodies = [
     `<div class="modal-stat-grid">${buildStatTiles(ordered.map(k => defs[k]), values)}</div>`,

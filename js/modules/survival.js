@@ -14,9 +14,10 @@ function survivalRegisterTrait(id, name, icon, description) {
   ['twins','Twins','♊','Daimi bir Twin yoldaşı. Biri öləndə sağ qalan +200% maksimum can və +100% baza hasarı alır (stat limitləri daxilində). Sən ölsən idarə qalan Twin-ə keçir. Bir dəfə.'],
   ['bethe','Bethe','🎯','Hər öldürmə 10 saniyəlik +5% kritik şansı verir. Yüklər ayrı-ayrı bitir; ümumi şans maksimum 100%.'],
   ['snaykies','Snaykies','🐍','Vuruşlar qalxandan tam keçir və 2 saniyə ərzində hər saniyə 4 zəhər hasarı verir.'],
-  ['soldier','Soldier','🪖','Uçan rəqiblərə +33% hasar.'],
+  ['soldier','Soldier','🪖','Hər uğurlu vuruş 1 saniyəlik +1% hərəkət və hücum sürəti qazandırır. Maksimum +25%, müddət hər vuruşda yenilənir.'],
+  ['b-b','B-B','🛡','Can 40%-dən aşağıdırsa +10% hasar azaltma. Ümumi limit 90%.'],
   ['bees','Bees','🐝','Hər 3 saniyə bir fədai arı yoldaşı. İlk zərbədə 8×2 zəhər hasarı qoyur və özü məhv olur; oyunçu ölmür.'],
-  ['hailey','Hailey','☽','Vuruşlar yaxın ətrafa da sıçrayır (360°); hər birbaşa vuruş +0,5% kritik şansı yığır. Ümumi limit 100%.'],
+  ['hailey','Hailey','☽','Hər birbaşa vuruş 3 saniyəlik +1% kritik şansı qazandırır. Maksimum +15%, müddət hər vuruşda yenilənir.'],
   ['angels','Angels','👼','Hər 0,4 saniyədə Angel yoldaşı (maksimum 6). Hər Angel ölümü sağ qalan Angel-lərə +1 hasar verir. Yoldaşların ömrü 8s-dir.'],
   ['boomix','Boomix','↔','Mərmilər mənzilin sonunda geri qayıdır, hər gedişdə hər rəqibə bir dəfə dəyə bilir. Uçuş vaxtı +20% hasar azaltma.'],
   ['phewphew','PhewPhew','🔻','Rəqibin qalxanına +100% hasar.'],
@@ -34,7 +35,7 @@ function survivalRegisterTrait(id, name, icon, description) {
   ['hornets','Hornets','🪽','Uçan rəqiblərdən 50%, Heyvan tipindən 25% daha az hasar alırsan.'],
   ['warborn','Warborn','🏰','Hər 6 saniyə itirilmiş qalxanın 20%-ni bərpa edir.'],
   ['x-bot','X-Bot','⏳','Hasar vermədiyin hər 2 saniyə +5% növbəti vuruş hasarı (maksimum +200%). Vuranda sıfırlanır.'],
-  ['nyra','Nyra','👟','Getdiyin hər 5000 vahid (1000px) üçün +20% hasar (maksimum +100%). 25000 vahiddə vuruşlar qalxandan keçir.'],
+  ['nyra','Nyra','👟','Hərəkətdə saniyədə 20 yük yığır. 100 yükdə növbəti birbaşa zərbə ikiqat hasar verir və yük sıfırlanır.'],
   ['deadscope','Deadscope','✧','Öldürmədən sonra növbəti hücum dövrünə +20% hücum sürəti.'],
   ['turtle','Turtle','🐢','Qalxan qırılanda 3 saniyə ərzində 75 qalxan yenilənir. Tutum yoxdursa 75 qalxan tutumu açılır; təkrar: 12s.'],
   ['turtle-kin','Turtle-nin varisi','♧','Yanında bir Turtle yoldaşı döyüşür. Turtle məhv olanda +100% baza hasarı (stat limiti daxilində). Bir dəfə.'],
@@ -118,10 +119,21 @@ function survivalTraitAcquire(id) {
   if(id==='mecha-shield' && st.stats.shield<25) survivalGrantStat('shield',25-st.stats.shield);
   if(id==='freak') m.used=false;
 }
+function survivalRhythm(id) {
+  if(!survivalPassiveLevel(id))return 0;
+  const memory=survivalTraitMemory(id);
+  if(memory.until<=survivalState.elapsed)memory.value=0;
+  return memory.value;
+}
+function survivalRefreshRhythm(id,limit,duration) {
+  const memory=survivalTraitMemory(id);
+  memory.value=Math.min(limit,survivalRhythm(id)+1);
+  memory.until=survivalState.elapsed+duration;
+}
 function survivalTraitCrit() {
   const st=survivalState;
   let chance=st.stats.criticalChance;
-  if(survivalPassiveLevel('hailey')) chance+=survivalTraitMemory('hailey').value;
+  chance+=survivalRhythm('hailey');
   if(survivalPassiveLevel('bethe')) chance+=survivalTraitStacks('bethe');
   if(survivalPassiveLevel('srail')) {
     const facing=st.player.facing||0;
@@ -138,7 +150,7 @@ function survivalTraitLifestealChance() {
 }
 function survivalTraitHaste() {
   const st=survivalState, now=st.elapsed;
-  let bonus=st.traits.chronoUntil>now?25:0;
+  let bonus=(st.traits.chronoUntil>now?25:0)+survivalRhythm('soldier');
   for(const [id,value] of [['fire-archer',70],['sophie',40]]) if(survivalPassiveLevel(id)&&survivalTraitMemory(id).until>now)bonus+=value;
   if(survivalPassiveLevel('deadscope')&&survivalTraitMemory('deadscope').ready)bonus+=20;
   if(survivalPassiveLevel('void-striker')&&survivalTraitMemory('void-striker').ready)bonus+=20;
@@ -150,7 +162,7 @@ function survivalTraitHaste() {
 function survivalTraitSpeed() {
   const st=survivalState;
   if(st.traits.phase==='egg')return 0;
-  let bonus=st.traits.chronoUntil>st.elapsed?0.25:0;
+  let bonus=(st.traits.chronoUntil>st.elapsed?0.25:0)+survivalRhythm('soldier')/100;
   if(survivalPassiveLevel('feral-wolf')&&st.elapsed-survivalTraitMemory('feral-wolf').acquired<16)bonus+=0.5;
   return Math.min(5000,st.stats.speed*(1+bonus))/5;
 }
@@ -183,9 +195,8 @@ function survivalTraitBeforeHit(enemy) {
   const st=survivalState, idle=st.elapsed-st.traits.lastDamage;
   const out={bonus:0,flat:0,pierce:0,shieldMultiplier:1,forceCrit:false,idle};
   if(survivalPassiveLevel('executioner')&&enemy.hp<enemy.maxHp*0.5)out.bonus+=1;
-  if(survivalPassiveLevel('soldier')&&enemy.flying)out.bonus+=0.33;
   if(survivalPassiveLevel('pirate-girls'))out.bonus+=0.75*Math.min(1,Math.hypot(enemy.x-st.player.x,enemy.y-st.player.y)/500);
-  if(survivalPassiveLevel('nyra')) {out.bonus+=Math.min(1,Math.floor(st.traits.distance/1000)*0.2);if(st.traits.distance>=5000)out.pierce=1;}
+  out.wanderReady=!!survivalPassiveLevel('nyra')&&survivalTraitMemory('nyra').charge>=100-1e-9;
   if(survivalPassiveLevel('x-bot'))out.bonus+=Math.min(2,Math.floor(idle/2)*0.05);
   if(survivalPassiveLevel('frostshot')&&idle>=18)out.bonus+=2.75;
   if(survivalPassiveLevel('feral-wolf')&&survivalTraitMemory('feral-wolf').hits===0)out.bonus+=0.6;
@@ -259,11 +270,8 @@ function survivalTraitsOnHit(enemy,actual,mod) {
   if(survivalPassiveLevel('frostshot'))survivalSetSlow(enemy,0.4,3);
   if(survivalPassiveLevel('frostmaw'))survivalSetSlow(enemy,0.2,2);
   for(const id of ['feral-wolf','shadow-reaper'])if(survivalPassiveLevel(id))survivalTraitMemory(id).hits++;
-  if(survivalPassiveLevel('hailey')){
-    const m=survivalTraitMemory('hailey');m.value=Math.min(100,m.value+0.5);
-    survivalTraitArea(st.player.x,st.player.y,110,actual*0.25,enemy);
-    survivalRing(st.player.x,st.player.y,'#e9d5ff',110,0.2);
-  }
+  if(survivalPassiveLevel('soldier'))survivalRefreshRhythm('soldier',25,1);
+  if(survivalPassiveLevel('hailey'))survivalRefreshRhythm('hailey',15,3);
   if(survivalPassiveLevel('ironjaw')){const m=survivalTraitMemory('ironjaw');m.value=Math.min(25,m.value+0.5);}
   if(survivalPassiveLevel('dino')){const m=survivalTraitMemory('dino');m.value=Math.min(24,m.value+2);}
   if(survivalPassiveLevel('phoenix')||st.traits.phase==='phoenix'){const m=survivalTraitMemory('phoenix');m.value=Math.min(200,m.value+1);}
@@ -419,6 +427,10 @@ function survivalTraitsTick(dt) {
 }
 function survivalTraitMoved(distance,dt) {
   const st=survivalState;st.traits.distance+=distance;
+  if(distance>0&&survivalPassiveLevel('nyra')){
+    const memory=survivalTraitMemory('nyra'),charge=memory.charge+20*dt;
+    memory.charge=charge>=100-1e-9?100:charge;
+  }
   if(survivalPassiveLevel('sunrise')&&distance>0){const m=survivalTraitMemory('sunrise');m.clock+=dt;while(m.clock>=0.6&&m.value<210){m.clock-=0.6;m.value++;survivalGrantStat('health',1);}}
 }
 function survivalTraitsEnemyTick(e,dt) {
@@ -778,11 +790,11 @@ function survivalUpgradePool() {
   return pool;
 }
 function survivalWeaponDescription(id, level) {
-  const def = SURVIVAL_WEAPONS[id];
-  const factor = survivalState ? survivalState.stats.damage / SURVIVAL_WEAPONS[survivalState.cfg.weapon].damage : 1;
+  const def = survivalWeaponSpec(id);
+  const factor = survivalState ? survivalState.stats.damage / survivalWeaponSpec(survivalState.cfg.weapon).damage : 1;
   const damage = +(def.damage * (1 + (level - 1) * 0.3) * factor).toFixed(1);
   const details = {
-    rifle: `${survivalState ? survivalBurstCount({id, level}) : 3 + Math.floor((level - 1) / 3)} güllə eyni nöqtəyə`,
+    rifle: def.magazine ? def.magazine + ' güllə · ' + def.reload + 's doldurma' : `${survivalState ? survivalBurstCount({id, level}) : 3 + Math.floor((level - 1) / 3)} güllə eyni nöqtəyə`,
     hammer: '1×1 (40×40 piksel) sahəyə ağır zərbə',
     bow: 'Uzaq mənzilli ox',
     lightAxe: 'Yalnız bir hədəfə çevik balta zərbəsi',
@@ -954,7 +966,7 @@ function survivalHaste() {
 }
 function survivalWeaponInterval(weapon) {
   const st = survivalState;
-  return Math.max(50, SURVIVAL_WEAPONS[weapon.id].interval / SURVIVAL_WEAPONS[st.cfg.weapon].interval *
+  return Math.max(50, survivalWeaponSpec(weapon.id).interval / survivalWeaponSpec(st.cfg.weapon).interval *
     st.cfg.stats.attackSpeed * 1000 / (1 + survivalHaste() / 100));
 }
 function survivalDamageRate() {
@@ -998,7 +1010,8 @@ function survivalTakeDamage(enemy) {
   const critical = Math.random() * 100 < (enemy.criticalChance || 0);
   const multiplier = critical ? 1 + ((enemy.criticDamage || 1.5) - 1) * (1 - stats.criticdamageminimiser / 100) : 1;
   const reduction = Math.min(90, stats.damageminimiser + survivalPassiveLevel('reacher') * 3 + (survivalPassiveLevel('trac') ? survivalTraitMemory('trac').value : 0));
-  let damage = (enemy.damage || SURVIVAL_CONTACT_DMG) * multiplier * Math.max(0.1, (1 - reduction / 100) * survivalTraitDefense(enemy));
+  const ironWill=survivalPassiveLevel('b-b')&&st.player.hp<st.stats.health*.4?10:0;
+  let damage = (enemy.damage || SURVIVAL_CONTACT_DMG) * multiplier * Math.max(0.1, (1 - Math.min(90,reduction+ironWill) / 100) * survivalTraitDefense(enemy));
   const previousShield = p.shield;
   const shieldFactor = Math.max(0.1, stats.shieldtakendamage / 100);
   const shieldLoss = Math.min(p.shield, damage * shieldFactor);
@@ -1038,8 +1051,9 @@ function survivalDamageEnemy(enemy, amount, color, onHit = true, quiet = false) 
     if (st.player.shield > 0) bonus += survivalPassiveLevel('azrith') * 0.1;
     bonus += survivalPassiveLevel('lyra') * 0.06 * (1 - st.player.hp / stats.health);
     bonus += survivalPassiveLevel('skyhunter') * 0.08 * Math.min(1, Math.hypot(enemy.x - st.player.x, enemy.y - st.player.y) / 500);
-    damage = damage * survivalTraitBaseDamage(enemy) / SURVIVAL_WEAPONS[st.cfg.weapon].damage * (1 + bonus) * (crit ? stats.criticDamage : 1) + trait.flat;
+    damage = damage * survivalTraitBaseDamage(enemy) / survivalWeaponSpec(st.cfg.weapon).damage * (1 + bonus) * (crit ? stats.criticDamage : 1) + trait.flat;
   }
+  if (trait?.wanderReady) damage*=2;
   if (enemy.curseTime > 0) damage *= 1 + survivalPassiveLevel('artist') * 0.1;
   damage = Math.max(0, Math.min(damage, SURVIVAL_STAT_DEFS.sps.cap - survivalDamageRate()));
   if (damage <= 0) return 0;
@@ -1061,7 +1075,8 @@ function survivalDamageEnemy(enemy, amount, color, onHit = true, quiet = false) 
     survivalText(enemy.x, enemy.y - 15, `${crit ? '✦ ' : ''}${survivalFormat(actual)}`, crit ? '#fde68a' : color);
     survivalParticles(enemy.x, enemy.y, color, crit ? 7 : 3);
   }
-  if (!onHit) return actual;
+  if (!onHit||actual<=0) return actual;
+  if(trait.wanderReady)survivalTraitMemory('nyra').charge=0;
   if (hpLoss > 0 && Math.random() * 100 < survivalTraitLifestealChance()) { survivalHeal(hpLoss * stats.lifesteal / 100); survivalTraitLifesteal(); }
   const slow = survivalPassiveLevel('venomora');
   if (slow) { enemy.slowTime = 2; enemy.slowAmount = (25 + (slow - 1) * 5) / 100; }
@@ -1101,13 +1116,26 @@ function survivalDamageEnemy(enemy, amount, color, onHit = true, quiet = false) 
   return actual;
 }
 
+function survivalWeaponSpec(id){
+  return (id==='rifle'&&survivalState?.cfg.weaponSpec)||SURVIVAL_WEAPONS[id];
+}
+function survivalMagazineReady(weapon,spec){
+  if(!spec.magazine)return true;
+  if(weapon.reloadUntil>survivalState.elapsed+1e-9)return false;
+  if(weapon.ammo==null||weapon.reloadUntil){
+    weapon.ammo=spec.magazine;
+    if(weapon.reloadUntil)weapon.cd=0;
+    weapon.reloadUntil=0;
+  }
+  return true;
+}
 function survivalBurstCount(weapon) {
   const st = survivalState;
   return Math.min(15, 3 + Math.floor((weapon.level - 1) / 3) + Math.max(0, st.stats.number - st.cfg.stats.number));
 }
 function survivalShoot(weapon) {
-  const st = survivalState, def = SURVIVAL_WEAPONS[weapon.id], p = st.player;
-  if (st.bullets.length >= 900) return;
+  const st = survivalState, def = survivalWeaponSpec(weapon.id), p = st.player;
+  if (st.bullets.length >= 900||!survivalMagazineReady(weapon,def)) return;
   const range = survivalWeaponRange(weapon);
   const targets = st.enemies.filter(e => e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) <= range)
     .sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y));
@@ -1129,10 +1157,11 @@ function survivalShoot(weapon) {
       damage: def.damage * (1 + (weapon.level - 1) * 0.3), color: def.color,
       arrow: weapon.id === 'bow', boomerang: !!survivalPassiveLevel('boomix'), ttl: 6, remaining: range, speed, pierce: weapon.id === 'wand' ? 2 + Math.floor(weapon.level / 3) : 1, targets: new Set() });
   }
+  if(def.magazine&&--weapon.ammo===0)weapon.reloadUntil=st.elapsed+def.reload;
   survivalParticles(p.x, p.y, def.color, 3);
 }
 function survivalWeaponRecovery(weapon) {
-  const def = SURVIVAL_WEAPONS[weapon.id];
+  const def = survivalWeaponSpec(weapon.id);
   return (def.recovery || 0) * survivalWeaponInterval(weapon) / def.interval;
 }
 function survivalWeaponCycleInterval(weapon) {
@@ -1176,13 +1205,17 @@ function survivalOrbitPositions(weapon) {
   }));
 }
 function survivalAttack(weapon) {
-  const st = survivalState, def = SURVIVAL_WEAPONS[weapon.id], p = st.player;
+  const st = survivalState, def = survivalWeaponSpec(weapon.id), p = st.player;
   const damage = def.damage * (1 + (weapon.level - 1) * 0.3);
   weapon.didAttack=!!survivalNearestEnemy(survivalWeaponRange(weapon)+(def.kind==='orbit'?30:0));
   if(weapon.didAttack)survivalTraitsOnAttack(weapon);
   if (def.kind === 'burst') {
     const target = survivalNearestEnemy(survivalWeaponRange(weapon));
     weapon.aim = target ? { x: target.x, y: target.y } : null;
+    if(def.magazine){
+      if(target)survivalShoot(weapon);
+      return;
+    }
     weapon.shotsLeft = target ? survivalBurstCount(weapon) : 0;
     weapon.shotCd = 0;
   } else if (def.kind === 'sweep' || def.kind === 'twin-sweep' || def.kind === 'thrust') {
@@ -1276,6 +1309,7 @@ function survivalUpdate(dt) {
   if (st.spawnCd <= 0) { survivalSpawnEnemy(); st.spawnCd = survivalSpawnInterval(st.elapsed); }
 
   if (st.traits.phase !== 'egg') st.weapons.forEach(w => {
+    if(!survivalMagazineReady(w,survivalWeaponSpec(w.id)))return;
     // Tick existing combos before starting attacks: a newly queued second hit
     // must not consume the first hit's frame or fire early.
     if (w.combo) {
@@ -1544,6 +1578,22 @@ function updateSurvivalHUD() {
   for(const [key,value] of Object.entries(liveStats)){
     const node=document.getElementById(`survival-stat-${key}`), def=SURVIVAL_STAT_DEFS[key];
     const text=survivalFormat(value)+def.unit;if(node && node.textContent!==text)node.textContent=text;
+  }
+  const native=document.getElementById('survival-native-status');
+  if(native){
+    const meters=[];
+    if(st.cfg.weaponSpec){
+      const rifle=st.weapons.find(w=>w.id==='rifle'),spec=st.cfg.weaponSpec;
+      if(rifle)meters.push(rifle.reloadUntil>st.elapsed?`Doldurma · ${(rifle.reloadUntil-st.elapsed).toFixed(1)}s`: `Güllə · ${rifle.ammo??spec.magazine}/${spec.magazine}`);
+    }
+    for(const [id,name,cap] of [['soldier','Döyüş Ritmi',25],['hailey','Kəskin Ritm',15]]){
+      if(!survivalPassiveLevel(id))continue;
+      const value=survivalRhythm(id),left=Math.max(0,survivalTraitMemory(id).until-st.elapsed);
+      meters.push(`${name} · +${value}% / ${cap}%${value?` · ${left.toFixed(1)}s`:''}`);
+    }
+    if(survivalPassiveLevel('nyra'))meters.push(`Səyyah Enerjisi · ${Math.floor(survivalTraitMemory('nyra').charge+1e-8)}/100`);
+    if(survivalPassiveLevel('b-b')&&p.hp<st.stats.health*.4)meters.push('Dəmir İradə · +10% Hasar Azaltma');
+    native.textContent=meters.join('  |  ');native.hidden=!meters.length;
   }
   const dps = document.getElementById('survival-stat-sps');
   if (dps) dps.textContent = survivalFormat(st.stats.sps);

@@ -2,6 +2,7 @@
 import { RULES, clamp, addCharge } from './rules.mjs';
 import { STATUS_INTERVALS, hasStatus, transferCriticalChance } from './statuses.mjs';
 import { LATE_ABILITIES } from './late-abilities.mjs';
+import { FOUR_CARD_ABILITIES } from './four-card-abilities.mjs';
 
 const animal = u => (u?.def?.type || []).includes('Animal');
 const airborne = u => u?.def?.combat?.movementType === 'flying';
@@ -243,7 +244,6 @@ export const ABILITIES = {
     },
   },
   hammies:{spawn(ctx,u){ctx.status(u,'speedBonus',12,.2,u);}},
-  'b-b':{incoming(ctx,u,s,hit){if(animal(s))hit.damage*=.4;}},
   scrapy:{attack(ctx,u,t,hit){hit.bypassShield=true;if(ctx.random()<.25)hit.damage*=1.5;}},
   nitrox:{tick(ctx,u){aura(ctx,u,'attackHaste',.12);}},
   nortex:{attack(ctx,u,t,hit){hit.damage*=1+.4*hit.burstIndex;}},
@@ -311,7 +311,6 @@ export const ABILITIES = {
     hit(ctx,u,t,r){if(!t.isCastle)markCriticalKills(ctx,u,r);},
     tick(ctx,u){u.memory.criticalKills=(u.memory.criticalKills||[]).filter(end=>end>ctx.time);u.stats.criticalChance=clamp(u.def.stats.criticalChance+u.memory.criticalKills.length*5,0,100);},
   },
-  soldier:{attack(ctx,u,t,hit){if(airborne(t))hit.damage*=1.33;}},
   angels:{
     spawnSchedule:{initialGap:.4,gapStep:.05},
     unitDeath(ctx,u,dead){
@@ -327,12 +326,6 @@ export const ABILITIES = {
   snaykies:{attack(ctx,u,t,hit){hit.bypassShield=true;},hit(ctx,u,t,r){poisonHit(ctx,u,t,r,2,4);}},
   bees:{hit(ctx,u,t,r){if(!damageEvent(r)||u.memory.sacrificed)return;u.memory.sacrificed=true;poisonHit(ctx,u,t,r,8,2);ctx.damage(null,u,u.hp+u.shield+1,{kind:'sacrifice',bypassShield:true,secondary:true});}},
   phewphew:{attack(ctx,u,t,hit){hit.shieldMultiplier=2;}},
-  hailey:{hit(ctx,u,t,r){
-    if(!damageEvent(r))return;
-    // New earned chance can replace stolen points even at the base stat cap.
-    const recovered=Math.min(.5,Math.max(0,-(u.criticalChanceOffset||0)));
-    u.criticalChanceOffset=(u.criticalChanceOffset||0)+recovered;u.stats.criticalChance=Math.min(100,u.stats.criticalChance+.5-recovered);
-  }},
   'chrono-mage':{attack(ctx,u,t,hit){
     if(u.shots%5||u.memory.lastWave===u.shots)return;u.memory.lastWave=u.shots;
     allies(ctx,u).forEach(a=>{ctx.status(a,'speedBonus',5,.25,u);ctx.status(a,'attackHaste',5,.25,u);});
@@ -379,11 +372,6 @@ export const ABILITIES = {
     spawn(ctx,u){u.memory.lastDamage=ctx.time;},
     attack(ctx,u,t,hit){hit.damage*=1+Math.floor((ctx.time-u.memory.lastDamage)/2)*.05;},
     hit(ctx,u,t,r){if(damageEvent(r))u.memory.lastDamage=ctx.time;},
-  },
-  nyra:{
-    spawn(ctx,u){u.memory.previous={x:u.x,y:u.y};u.memory.walked=0;},
-    tick(ctx,u){const p=u.memory.previous;u.memory.walked+=Math.hypot(u.x-p.x,u.y-p.y);u.memory.previous={x:u.x,y:u.y};},
-    attack(ctx,u,t,hit){if(u.memory.walked>=25)hit.damage*=2;},
   },
   deadscope:{
     hit(ctx,u,t,r){if(r.killed&&!t.isCastle)u.memory.nextHaste=true;},
@@ -789,7 +777,7 @@ export const ABILITIES = {
 
 /* These are author-data gaps, not substitute versions of the native abilities. */
 export const ABILITY_GAPS = {};
-Object.assign(ABILITIES,LATE_ABILITIES);
+Object.assign(ABILITIES,LATE_ABILITIES,FOUR_CARD_ABILITIES);
 for(const id of ['reacher','bastra','maapp','avara','john-reynolds'])ABILITIES[`${id}/ascended`]=ABILITIES[id];
 
 // Phoenix is a reachable form rather than a separately selectable root card.

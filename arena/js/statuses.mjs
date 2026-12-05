@@ -15,6 +15,14 @@ export const STATUS_HIERARCHY=Object.freeze([
   ['invisible','reflection','fearless','berserk','regen'],
 ].map(tier=>Object.freeze(tier)));
 const ranks=new Map(STATUS_HIERARCHY.flatMap((tier,index)=>tier.map(kind=>[kind,STATUS_HIERARCHY.length-index])));
+// Control immunity leaves damaging afflictions such as Curse and Poison in play.
+export const CONTROL_STATUSES=new Set(['slow','movementSlow','stun','root','silence','blind',
+  'misfortune','imprisonment','suppression','fear','conversion','airborne','betrayal','frozen','knockback','taunted','engulfed','parasite','ink']);
+export function ironWillBonus(u,time){
+  const spec=u?.def?.raw?.nativeAbilities?.ironWill;
+  if(!spec||u.passiveDisabled||u.def.passiveDisabled||hasStatus(u,'silence',time)||hasStatus(u,'imprisonment',time))return 0;
+  return u.hp<statValue(u,'health',time,u.maxHp)*spec.threshold?spec.reduction:0;
+}
 const BONUS_STATUSES=new Set(['damageBonus','attackHaste','speedBonus','protection','defense','spellProtection','allStatsBonus','blessedShield']);
 const aliases={heal:'regen',healing:'regen',bleeding:'bleed',invisibility:'invisible',reflection:'reflection',statreduction:'statReduction',knockback:'knockback',movementslow:'movementSlow',healblock:'healBlock',attackhaste:'attackHaste',damagebonus:'damageBonus',speedbonus:'speedBonus',absoluteweakness:'absoluteWeakness'};
 // Locked possession is deliberately outside the set removed by Cleanse.
@@ -69,7 +77,8 @@ export function statValue(u,key,time,base=num(u?.stats?.[key])) {
   }
   // Native tick handlers may rebuild their base chance; theft survives those
   // updates and transfers exact percentage points after temporary modifiers.
-  if(key==='criticalChance')value=clamp(value+num(u?.criticalChanceOffset),0,100);
+  if(key==='criticalChance')value=clamp(value+statusMagnitude(u,'sharpRhythm',time)+num(u?.criticalChanceOffset),0,100);
+  if(key==='damageminimiser')value+=ironWillBonus(u,time);
   return Math.max(0,value);
 }
 

@@ -405,20 +405,20 @@
     ],
     "rarity": "Familiar",
     "group": "the-nomads",
-    "abilityName": "",
+    "abilityName": "Wanderer Energy",
     "stats": {
-      "health": "130",
+      "health": "180",
       "shield": "90",
       "damage": "18",
-      "sps": "22",
-      "attackSpeed": "0.80s",
+      "sps": "14",
+      "attackSpeed": "1.25s",
       "delay": "-",
       "mana": "7",
       "number": "1"
     },
-    "trait": "<b>25,000</b> karo gedərsə <b>+100%</b> Hasar bonusu qazanar",
+    "trait": "Hərəkətdə saniyədə 20 yük yığır (maksimum 100). Növbəti normal ox 100 yükdə ikiqat hasar verir və yükü sıfırlayır. Ox yağışı (8s, 3 × 9 sahə hasarı), lənət oxu (12s, 4s alınan hasar +25%) və tam yüklə dörd üçoxlu atış (15s).",
     "additionalStats": {
-      "range": "2100",
+      "range": "6000",
       "speed": "1500",
       "criticalChance": "5%",
       "criticDamage": "1.5x",
@@ -437,7 +437,7 @@
     },
     "showlevels": {
       "level1": "+50% Öz. Hasar Bonusu  |  100% » 150%",
-      "level2": "+5% Menzil  |  2100 » 2205",
+      "level2": "+5% Menzil  |  6000 » 6300",
       "level3": "+5% Kritik Şansı  |  5% » 10%"
     },
     "story": "",
@@ -450,7 +450,7 @@
       "attackShape": "single",
       "attackWidth": 500,
       "weight": "light",
-      "targets": "both",
+      "targets": "ground",
       "attackDistance": 500,
       "attackDistanceMatchesRange": false,
       "attackAngle": null,
@@ -458,6 +458,29 @@
       "projectileEndEffect": null,
       "movementType": "ground",
       "groundEffectImmune": false
+    },
+    "nativeAbilities": {
+      "wander": {
+        "perSecond": 20,
+        "multiplier": 2
+      },
+      "rain": {
+        "cooldown": 8,
+        "waves": 3,
+        "interval": 0.45,
+        "radius": 1700,
+        "damage": 9
+      },
+      "curse": {
+        "cooldown": 12,
+        "duration": 4,
+        "vulnerability": 0.25
+      },
+      "ultimate": {
+        "cooldown": 15,
+        "shots": 4,
+        "extraArrows": 2
+      }
     }
   },
   {

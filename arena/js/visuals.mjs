@@ -1,5 +1,5 @@
 import { clamp, RAY_CHARGE } from './rules.mjs';
-import { statusKind, effectDefinition } from './statuses.mjs';
+import { statusKind, effectDefinition, ironWillBonus } from './statuses.mjs';
 
 // The same hand-drawn symbols are used on the battlefield and in the inspector.
 // Paths use a 20×20 view box; there are no emoji or font-dependent glyphs.
@@ -31,6 +31,12 @@ export const ICON_PATHS = Object.freeze({
 });
 const visual=(label,color,icon,priority)=>Object.freeze({label,color,icon,priority});
 const STATUS_VISUALS=Object.freeze({
+  ironWill:visual('Iron Will','#acd4ef','shield',26),reloading:visual('Reloading','#ffd79c','clock',18),
+  combatRhythm:visual('Combat Rhythm','#ffce98','sword',27),sharpRhythm:visual('Sharp Rhythm','#8eeed7','sword',27),
+  siegeStance:visual('Firing Stance','#ffd589','target',24),bulwarkRush:visual('Bulwark Rush','#a9daf4','wind',24),
+  swordSpin:visual('Sword Storm','#93f7da','sword',25),controlImmune:visual('Control Immunity','#ffe098','shield',23),
+  returningSwords:visual('Returning Swords','#a1eedd','sword',24),
+  wanderReady:visual('Empowered Arrow','#ffdfa8','charge',27),tripleShot:visual('Triple Shot','#ffda91','target',25),
   blessed:visual('Blessed','#f4dca0','blessing',-1),
   frozen:visual('Frozen','#b9f1ff','frost',0),stun:visual('Stun','#ffe09b','stun',1),
   airborne:visual('Airborne','#cae2ff','wind',2),imprisonment:visual('Imprisonment','#b8beff','lock',3),
@@ -71,9 +77,22 @@ export function statusBadges(statuses=[],time=0){
     const kind=statusKind(s.kind)==='movementSlow'?'slow':statusKind(s.kind),v=statusVisual(kind);
     const previous=groups.get(kind);
     if(previous){previous.count++;previous.until=Math.max(previous.until,s.until??Infinity);}
-    else groups.set(kind,{...effectDefinition(kind,{area:s.category==='crowd-control'}),...v,count:1,until:s.until??Infinity});
+    else groups.set(kind,{...effectDefinition(kind,{area:s.category==='crowd-control'}),...v,count:['combatRhythm','sharpRhythm','tripleShot'].includes(kind)?s.magnitude:1,until:s.until??Infinity});
   }
   return [...groups.values()].sort((a,b)=>a.priority-b.priority||a.kind.localeCompare(b.kind));
+}
+
+export function presentedStatuses(unit,time,projectiles=[]){
+  const result=(unit.statuses||[]).filter(s=>s.until>time+1e-7);
+  const iron=ironWillBonus(unit,time);
+  if(iron)result.push({kind:'ironWill',until:Infinity,magnitude:iron});
+  if(unit.memory?.reloadUntil>time+1e-7)result.push({kind:'reloading',until:unit.memory?.reloadUntil});
+  if(unit.def?.raw?.nativeAbilities?.swords&&projectiles.some(p=>p.volley&&!p.done&&p.source===unit)){
+    result.push({kind:'returningSwords',until:Infinity});
+  }
+  if(unit.memory?.wanderCharge>=100-1e-7)result.push({kind:'wanderReady',until:Infinity});
+  if(unit.memory?.extraVolleys>0)result.push({kind:'tripleShot',until:Infinity,magnitude:unit.memory.extraVolleys});
+  return result;
 }
 
 const CHARGE_CARDS=new Set(['laura','kai','wong','tribe','shellbyte','ali','unara','clara']);
@@ -86,6 +105,7 @@ export function nativeCharge(unit,time=0){
   if(id.startsWith('mr-and-mrs-ray/')){key='rayCharge';max=RAY_CHARGE.maximum;label='Twin Charge';color='#e5bf9a';}
   else if(/^ase\/type[12]$/.test(id)){key='parts';max=4;label='Robot Parts';}
   else if(id==='artist'){key='artistCharge';label='Ink Charge';color='#c99ae6';}
+  else if(unit.def?.raw?.nativeAbilities?.ultimate)label='Ultimate Charge';
   else if(!CHARGE_CARDS.has(id))return null;
   const total=Number.isFinite(memory[key])?clamp(memory[key],0,max):0;
   if(unit.rayFusion?.until>time){const ratio=clamp((unit.rayFusion.until-time)/(unit.rayFusion.until-unit.rayFusion.born),0,1);return{key,label:'Fusion Active',color:'#f4dca0',total,value:ratio*100,max:100,ready:false,active:true,segmented:false,ratio,caption:'ACTIVE'};}
@@ -95,6 +115,7 @@ export function nativeCharge(unit,time=0){
 }
 
 const FIELDS=Object.freeze({
+  'nyra-rain':{label:'Arrow Rain',color:'#f0d697',icon:'target',texture:'runes'},
   roots:{label:'Roots',color:'#a9d77f',icon:'root',texture:'roots'},
   'nightfall-curse':{label:'Nightfall Curse',color:'#c3a0f7',icon:'curse',texture:'runes'},
   suppression:{label:'Spirit of the Wild',color:'#8bdfdc',icon:'lock',texture:'runes'},

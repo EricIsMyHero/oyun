@@ -48,7 +48,7 @@ test('arena catalog preserves every source definition and exposes honest data lo
   assert.equal(c.byId.get('tphoenix').ready,true);assert.equal(c.byId.get('tornado').ready,true);
   assert.equal(c.byId.get('nightfang').ready,true);assert.deepEqual(c.byId.get('nightfang').reasons,[]);
   assert.match(c.spellById.get('crystalline-prison').reasons.join(' '),/conflict/);
-  assert.equal(c.byId.get('soldier').attack.count,15);assert.equal(c.byId.get('soldier').attack.damage,3);
+  assert.equal(c.byId.get('soldier').attack.count,15);assert.equal(c.byId.get('soldier').attack.damage,6);
   assert.deepEqual(c.byId.get('kai').attack.sequence.map(x=>x.damage),[9,9,21]);
   assert.equal(c.byId.get('tribe').variants.reduce((n,x)=>n+x.count,0),5);
   assert.equal(c.byId.get('scrapy').combat.attackAngle,2*Math.atan(.5/(2*.5))*180/Math.PI);
@@ -113,7 +113,6 @@ const cases={
   ali:({ctx,u,t,rule,records})=>{rule.tick(ctx,u,25);assert.equal(records.statuses.length,0,'Ali cannot charge alone');t.side=u.side;rule.tick(ctx,u,25);assert.equal(records.statuses.length,2);assert.ok(records.statuses.every(s=>s.kind==='untouchable'&&s.duration===3));close(u.memory.charge,0);},
   worms:({ctx,u,t,rule,result,records})=>{rule.spawn(ctx,u);assert.equal(records.statuses[0].kind,'invisible');rule.hit(ctx,u,t,result);assert.equal(u.statuses.some(s=>s.kind==='invisible'),false);assert.equal(records.statuses[1].kind,'stun');assert.equal(records.statuses[1].duration,.8);rule.hit(ctx,u,t,result);assert.equal(records.statuses.length,2);},
   hammies:({ctx,u,rule,records})=>{rule.spawn(ctx,u);assert.equal(records.statuses[0].duration,12);close(records.statuses[0].magnitude,.2);},
-  'b-b':({ctx,u,t,rule,hit})=>{t.def={...t.def,type:['Animal']};rule.incoming(ctx,u,t,hit);close(hit.damage,4);},
   scrapy:({ctx,u,t,rule,hit})=>{rule.attack(ctx,u,t,hit);close(hit.damage,15);assert.ok(hit.bypassShield);},
   nitrox:({ctx,u,t,rule,records})=>{t.side=0;rule.tick(ctx,u);assert.equal(records.statuses[0].kind,'attackHaste');close(records.statuses[0].magnitude,.12);},
   gloop:({ctx,u,rule,records})=>{assert.equal(u.stats.life,100);assert.deepEqual(rule.lifeDecay,{fraction:.01,interval:1});assert.equal(rule.contactAttack,true);rule.death(ctx,u);assert.equal(records.damage[0].amount,150);},
@@ -125,12 +124,10 @@ const cases={
   'freak/mini-freaks':({ctx,u,rule,records,hit,t})=>{rule.attack(ctx,u,t,hit);assert.equal(hit.combat.maxTargets,1);rule.death(ctx,u);assert.equal(records.damage[0].amount,50);},
   twins:({ctx,u,rule})=>{const twin={...u,id:'other',stats:{...u.stats},memory:{}};ctx.units.push(twin);rule.death(ctx,u);assert.equal(twin.maxHp,u.maxHp*3);assert.equal(twin.stats.damage,u.stats.damage*2);},
   bethe:({ctx,u,t,rule,result})=>{rule.hit(ctx,u,t,{...result,killed:true});rule.tick(ctx,u);assert.equal(u.stats.criticalChance,u.def.stats.criticalChance+5);ctx.time=11;rule.tick(ctx,u);assert.equal(u.stats.criticalChance,u.def.stats.criticalChance);},
-  soldier:({ctx,u,t,rule,hit})=>{t.def={...t.def,combat:{movementType:'flying'}};rule.attack(ctx,u,t,hit);close(hit.damage,13.3);},
   snaykies:({ctx,u,t,rule,hit,result,records})=>{rule.attack(ctx,u,t,hit);assert.equal(hit.bypassShield,true);rule.hit(ctx,u,t,result);assert.equal(records.statuses[0].duration,1.5);assert.equal(records.statuses[0].amount,4);},
   bees:({ctx,u,t,rule,result,records})=>{rule.hit(ctx,u,t,result);assert.equal(records.statuses[0].duration,6);assert.equal(records.statuses[0].amount,2);assert.equal(u.alive,false);rule.hit(ctx,u,t,result);assert.equal(records.statuses.length,1);},
   toxic:({ctx,u,t,rule,result,records})=>{rule.hit(ctx,u,t,result);assert.equal(records.statuses[0].duration,1.5);assert.equal(records.statuses[0].amount,3);},
   phewphew:({ctx,u,t,rule,hit})=>{rule.attack(ctx,u,t,hit);assert.equal(hit.shieldMultiplier,2);},
-  hailey:({ctx,u,t,rule,result})=>{rule.hit(ctx,u,t,result);close(u.stats.criticalChance,u.def.stats.criticalChance+.5);},
   'chrono-mage':({ctx,u,t,rule,hit,records})=>{u.shots=5;const ally={...u,id:'ally',memory:{},statuses:[]};ctx.units.push(ally);rule.attack(ctx,u,t,hit);assert.ok(records.statuses.some(x=>x.kind==='attackHaste'&&x.duration===5));assert.ok(records.statuses.some(x=>x.kind==='slow'&&x.duration===8));},
   'aegis-guard':({ctx,u,t,rule,records})=>{t.side=0;rule.tick(ctx,u);assert.equal(records.statuses[0].kind,'protection');close(records.statuses[0].magnitude,.15);},
   ironjaw:({ctx,u,t,rule,result})=>{rule.hit(ctx,u,t,result);close(u.stats.lifestealChance,u.def.stats.lifestealChance+.5);for(let i=0;i<100;i++)rule.hit(ctx,u,t,result);assert.equal(u.stats.lifestealChance,50);assert.equal(u.memory.ironjawSiphon,25);},
@@ -141,7 +138,6 @@ const cases={
   hornets:({ctx,u,t,rule,hit})=>{t.def={...t.def,type:['Animal'],combat:{movementType:'flying'}};rule.incoming(ctx,u,t,hit);close(hit.damage,3.75);},
   warborn:({ctx,u,rule})=>{u.maxShield=100;u.shield=0;rule.tick(ctx,u,6);close(u.shield,20);},
   'x-bot':({ctx,u,t,rule,hit,result})=>{rule.spawn(ctx,u);ctx.time=4;rule.attack(ctx,u,t,hit);close(hit.damage,11);rule.hit(ctx,u,t,result);assert.equal(u.memory.lastDamage,4);},
-  nyra:({ctx,u,t,rule,hit})=>{rule.spawn(ctx,u);u.x+=25;rule.tick(ctx,u);rule.attack(ctx,u,t,hit);close(hit.damage,20);},
   deadscope:({ctx,u,t,rule,hit,result})=>{rule.hit(ctx,u,t,{...result,killed:true});rule.attack(ctx,u,t,hit);close(hit.haste,.2);assert.equal(u.memory.nextHaste,false);},
   turtle:({ctx,u,rule,records})=>{rule.spawn(ctx,u);assert.equal(records.spawn[0].options.count,4);u.shield=0;rule.damaged(ctx,u,null,{shieldDamage:10});rule.tick(ctx,u,1);close(u.shield,25);rule.death(ctx,u);const child=ctx.units.find(x=>x.def.id==='turtle/mini-turtles');assert.equal(child.stats.damage,child.def.stats.damage*2);},
   'turtle/mini-turtles':({ctx,u,rule,catalog})=>{const parent={...u,id:'parent',def:catalog.byId.get('turtle')};ctx.units.push(parent);rule.tick(ctx,u);assert.equal(u.memory.followId,'parent');},
@@ -221,8 +217,8 @@ test('every enabled native card and reachable form has a behavioral test',async(
   function verify(card){
     if(card.choiceRequired){card.typeVariants.filter(form=>form.ready).forEach(verify);return;}
     assert.ok(ABILITIES[card.id],card.id);
-    // Apex behavior is exercised with the real engine in arena-apex.test.cjs.
-    assert.ok(cases[card.id]||['Apex','Emergent','Ethereal'].includes(card.rarity)||['stormblade','umbra'].includes(card.id),`${card.id} missing behavioral assertion`);
+    // Apex and the four new combat profiles have dedicated engine suites.
+    assert.ok(cases[card.id]||['Apex','Emergent','Ethereal'].includes(card.rarity)||['stormblade','umbra','soldier','nyra','b-b','hailey'].includes(card.id),`${card.id} missing behavioral assertion`);
     card.forms.forEach(verify);if(card.ascended)verify(card.ascended);
   }
   catalog.cards.filter(x=>x.ready).forEach(verify);

@@ -1,6 +1,6 @@
 # Survival passiv kataloqu
 
-91 passiv; hər gedişdə başlanğıc passiv daxil maksimum 4 yuva. Yeni dəqiq qaydalı passivlər tək səviyyəlidir; əvvəlki 18 güclənən passiv maksimum 5 səviyyədir. Frostshot və Snaykies yeni istənilən qaydaları istifadə edir.
+92 passiv; hər gedişdə başlanğıc passiv daxil maksimum 4 yuva. Yeni dəqiq qaydalı passivlər tək səviyyəlidir; əvvəlki 18 güclənən passiv maksimum 5 səviyyədir. Frostshot və Snaykies yeni istənilən qaydaları istifadə edir.
 
 Bütün real hasar (yoldaş, partlayış və DOT daxil) 500/s büdcəsinə tabedir. Təkrar DOT müddəti yenilənir; ikinci effekt mənbəyi ayrıca sayılır. Əlavə hasar passivləri bir-birini rekursiv aktivləşdirmir. Kritik şansı 100%, baza hasarı 200, can 1000, sürət 5000, hasar azaltma və hücum bonusu 90% limitlərini keçmir.
 
@@ -39,9 +39,10 @@ Korluq rəqibin nişanlı atışını dayandırır, yolunu çaşdırır və təm
 | Nightprowler (nightprowler) | 1 | 2 saniyə hasar verməsən görünməz olursan. Növbəti birbaşa vuruş 4 saniyə bədbəxtlik verir: rəqib 25% zəif vurur. |
 | Twins (twins) | 1 | Daimi bir Twin yoldaşı. Biri öləndə sağ qalan +200% maksimum can və +100% baza hasarı alır (stat limitləri daxilində). Sən ölsən idarə qalan Twin-ə keçir. Bir dəfə. |
 | Bethe (bethe) | 1 | Hər öldürmə 10 saniyəlik +5% kritik şansı verir. Yüklər ayrı-ayrı bitir; ümumi şans maksimum 100%. |
-| Soldier (soldier) | 1 | Uçan rəqiblərə +33% hasar. |
+| Soldier (soldier) | 1 | Hər uğurlu vuruş 1 saniyəlik +1% hərəkət və hücum sürəti verir. Maksimum +25%, hər vuruşda taymer yenilənir. |
+| B-B (b-b) | 1 | Can 40%-dən aşağı olduqda +10% hasar azaltma. Ümumi limit 90%. |
 | Bees (bees) | 1 | Hər 3 saniyə bir fədai arı yoldaşı. İlk zərbədə 8×2 zəhər hasarı qoyur və özü məhv olur; oyunçu ölmür. |
-| Hailey (hailey) | 1 | Vuruşlar yaxın ətrafa da sıçrayır (360°); hər birbaşa vuruş +0,5% kritik şansı yığır. Ümumi limit 100%. |
+| Hailey (hailey) | 1 | Hər birbaşa vuruş 3 saniyəlik +1% kritik şansı verir. Maksimum +15%, hər vuruşda taymer yenilənir. |
 | Angels (angels) | 1 | Hər 0,4 saniyədə Angel yoldaşı (maksimum 6). Hər Angel ölümü sağ qalan Angel-lərə +1 hasar verir. Yoldaşların ömrü 8s-dir. |
 | Boomix (boomix) | 1 | Mərmilər mənzilin sonunda geri qayıdır, hər gedişdə hər rəqibə bir dəfə dəyə bilir. Uçuş vaxtı +20% hasar azaltma. |
 | PhewPhew (phewphew) | 1 | Rəqibin qalxanına +100% hasar. |
@@ -58,7 +59,7 @@ Korluq rəqibin nişanlı atışını dayandırır, yolunu çaşdırır və təm
 | Hornets (hornets) | 1 | Uçan rəqiblərdən 50%, Heyvan tipindən 25% daha az hasar alırsan. |
 | Warborn (warborn) | 1 | Hər 6 saniyə itirilmiş qalxanın 20%-ni bərpa edir. |
 | X-Bot (x-bot) | 1 | Hasar vermədiyin hər 2 saniyə +5% növbəti vuruş hasarı (maksimum +200%). Vuranda sıfırlanır. |
-| Nyra (nyra) | 1 | Getdiyin hər 5000 vahid (1000px) üçün +20% hasar (maksimum +100%). 25000 vahiddə vuruşlar qalxandan keçir. |
+| Nyra (nyra) | 1 | Hərəkətdə saniyədə 20 yük yığır. 100 yükdə növbəti birbaşa zərbə ikiqat hasar verir və yük sıfırlanır. |
 | Deadscope (deadscope) | 1 | Öldürmədən sonra növbəti hücum dövrünə +20% hücum sürəti. |
 | Turtle (turtle) | 1 | Qalxan qırılanda 3 saniyə ərzində 75 qalxan yenilənir. Tutum yoxdursa 75 qalxan tutumu açılır; təkrar: 12s. |
 | Turtle-nin varisi (turtle-kin) | 1 | Yanında bir Turtle yoldaşı döyüşür. Turtle məhv olanda +100% baza hasarı (stat limiti daxilində). Bir dəfə. |

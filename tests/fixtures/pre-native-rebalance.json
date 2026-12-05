@@ -1,0 +1,89 @@
+{
+  "soldier": {
+    "stats": {
+      "health": "140",
+      "damage": "15x3",
+      "number": "1",
+      "attackSpeed": "0.20s",
+      "delay": "1.75s",
+      "sps": "15"
+    },
+    "additionalStats": {
+      "range": "4000",
+      "criticalChance": "10%"
+    },
+    "combatStats": {
+      "targets": "both"
+    },
+    "abilityName": "Anti-Air Caliber",
+    "trait": "Soldier döyüş meydanındakı hava təhlükələrini zərərsizləşdirmək üçün xüsusi sursatdan istifadə edir. Göydə uçan bütün rəqib kartlara qarşı əlavə +33% hasar verər.",
+    "showlevels": {
+      "level1": "+3% Range  |  4000 » 4120",
+      "level3": "+33% Ability DMG Bonus  |  33% » 66%"
+    }
+  },
+  "nyra": {
+    "stats": {
+      "health": "130",
+      "attackSpeed": "0.80s",
+      "sps": "22"
+    },
+    "additionalStats": {
+      "range": "2100"
+    },
+    "combatStats": {
+      "targets": "both"
+    },
+    "abilityName": "",
+    "trait": "<b>25,000</b> karo gedərsə <b>+100%</b> Hasar bonusu qazanar",
+    "showlevels": {
+      "level2": "+5% Menzil  |  2100 » 2205"
+    }
+  },
+  "b-b": {
+    "stats": {
+      "health": "325",
+      "damage": "20",
+      "attackSpeed": "1.10s",
+      "sps": "18"
+    },
+    "additionalStats": {
+      "range": "1000",
+      "criticalChance": "15%"
+    },
+    "combatStats": {
+      "attackDistance": 500
+    },
+    "abilityName": "",
+    "trait": "<b>*Heyvan*</b> tipli kartlardan <b>-60%</b> daha az hasar alar",
+    "showlevels": {
+      "level1": "+5% Saldırı Hızı  |  1,1s » 1,045s",
+      "level2": "+5% Kritik Şansı  |  15% » 20%",
+      "level3": "+10% Hasar  |  20 » 22"
+    }
+  },
+  "hailey": {
+    "stats": {
+      "health": "270",
+      "damage": "44",
+      "sps": "29"
+    },
+    "additionalStats": {
+      "range": "1100",
+      "criticalChance": "10%"
+    },
+    "combatStats": {
+      "multiTarget": true,
+      "maxTargets": null,
+      "attackShape": "circle",
+      "attackDistance": 1100,
+      "attackAngle": 360
+    },
+    "abilityName": "",
+    "trait": "<b>360°</b> Hasar verər, hasar verdikcə <b>+0,5%</b> Kritik Şansı qazanar.",
+    "showlevels": {
+      "level2": "+0,5% Öz. Kritik Şansı  |  0,5% » 1%",
+      "level3": "+6% Saldırı Hızı  |  1,37s » 1,288s"
+    }
+  }
+}

@@ -1015,7 +1015,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "nyra",
     "name": "Nyra",
     "score": 100,
-    "signature": "[\"nyra\",\"Nyra\",\"<b>25,000</b> karo gedərsə <b>+100%</b> Hasar bonusu qazanar\"]",
+    "signature": "[\"nyra\",\"Nyra\",\"Hərəkətdə saniyədə 20 yük yığır (maksimum 100). Növbəti normal ox 100 yükdə ikiqat hasar verir və yükü sıfırlayır. Ox yağışı (8s, 3 × 9 sahə hasarı), lənət oxu (12s, 4s alınan hasar +25%) və tam yüklə dörd üçoxlu atış (15s).\"]",
     "derived": false
   },
   {
@@ -1176,7 +1176,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "b-b",
     "name": "B-B",
     "score": 75,
-    "signature": "[\"b-b\",\"B-B\",\"<b>*Heyvan*</b> tipli kartlardan <b>-60%</b> daha az hasar alar\"]",
+    "signature": "[\"b-b\",\"B-B\",\"Canı 40%-dən aşağı olanda +10% hasar azaltma. Sürətli Hücum (5s, 2s ikiqat hərəkət sürəti, ilk normal vuruş kritikdir və effekti bitirir), Sarsıdıcı Nərə (7s, 3s −30% hərəkət sürəti) və tam yüklə Sərsəmlədici Sıçrayış (15s, 50 hasar, 1s stun).\"]",
     "derived": false
   },
   {
@@ -1288,7 +1288,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "soldier",
     "name": "Soldier",
     "score": 50,
-    "signature": "[\"soldier\",\"Soldier\",\"Soldier döyüş meydanındakı hava təhlükələrini zərərsizləşdirmək üçün xüsusi sursatdan istifadə edir. Göydə uçan bütün rəqib kartlara qarşı əlavə +33% hasar verər.\"]",
+    "signature": "[\"soldier\",\"Soldier\",\"Hər uğurlu vuruş 1 saniyəlik +1% hərəkət və hücum sürəti verir (maksimum +25%, taymer yenilənir). 15 gülləlik maqazin, hər güllə 6 hasar və 2 saniyəlik doldurma. İrəli sıçrayış (5s), sabit atəş (15s, 3s +50% hücum sürəti), tam yüklə bomba (26s, 4 + hədəfin maksimum canının 18%-i).\"]",
     "derived": false
   },
   {
@@ -1302,7 +1302,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "hailey",
     "name": "Hailey",
     "score": 100,
-    "signature": "[\"hailey\",\"Hailey\",\"<b>360°</b> Hasar verər, hasar verdikcə <b>+0,5%</b> Kritik Şansı qazanar.\"]",
+    "signature": "[\"hailey\",\"Hailey\",\"Hər uğurlu vuruş 3 saniyəlik +1% kritik şansı verir (maksimum +15%, taymer yenilənir). İki Bumeranq Qılınc (10s, hər keçiddə 24 hasar; qayıdanadək normal atış yoxdur), Qılınc Fırtınası (8s, 2.4s-də 10 × 6 hasar) və tam yüklə Mütləq Üstünlük (20s, 10s +25% hücum sürəti, +30% hərəkət sürəti və CC toxunulmazlığı).\"]",
     "derived": false
   },
   {

@@ -1,7 +1,7 @@
 import { loadCatalog } from './catalog.mjs';
 import { ArenaEngine } from './engine.mjs';
 import { ArenaRenderer } from './renderer.mjs';
-import { statusIconSVG, statusVisual, nativeCharge } from './visuals.mjs';
+import { statusIconSVG, statusVisual, nativeCharge, presentedStatuses } from './visuals.mjs';
 import { RULES, STAT_KEYS, num, RAY_CHARGE } from './rules.mjs';
 import { MAP, ARENAS, distance } from './map.mjs';
 import { isEntityVisible, isPointVisible } from './vision.mjs';
@@ -170,6 +170,7 @@ function profileMarkup(def) {
   const p=def.raw?.combatStats||def.combat||{},distanceValue=p.attackDistanceMatchesRange?num(def.raw?.additionalStats?.range):p.attackDistance;
   const shapeLabel=shape=>shape==='square'?'Area':shape==='single'?'Single target':label(shape)||'—';
   const pairs=[['Attack Distance',formatValue('range',distanceValue)],['Projectile Width',formatValue('range',p.attackWidth??(p.multiTarget===false?500:null))],['Attack Arc',p.attackSequence?p.attackSequence.map(x=>x.attackAngle?`${x.attackAngle}°`:'—').join(' / '):p.attackAngle!=null?`${p.attackAngle}°`:'—'],['Attack Shape',p.attackSequence?p.attackSequence.map(hit=>shapeLabel(hit.attackShape)).join(' / '):shapeLabel(p.attackShape)],['Attack Type',label(p.attackType)||'—'],['Multiple Targets',p.attackSequence?'Conditional':p.multiTarget?(p.maxTargets?`Up to ${p.maxTargets}`:'Targets in area'):'Single target'],['Targets',p.targets==='both'?'Ground & air':label(p.targets)||'—'],['Movement',label(p.movementType)||'—'],['Ground Effect Immunity',p.groundEffectImmune?'Yes':'No'],['Weight',label(p.weight)||'—'],['Creature Type',(Array.isArray(def.type)?def.type:[def.type||'']).join(' / ')||'—'],['Impact Area',p.attackSequence?p.attackSequence.map(hit=>hit.impactSize||'—').join(' / '):p.impactSize||'—'],['End of Attack',p.projectileEndEffect==='explode'?'Explodes':'—']];
+  if(def.attack?.magazine)pairs.push(['Magazine',def.attack.magazine.capacity+' rounds'],['Reload',def.attack.magazine.reload+'s']);
   return pairs.map(([name,value])=>`<div class="profile-item"><span>${name}</span><strong>${escapeHTML(value)}</strong>${name==='Attack Distance'&&p.refreshStatsOnTransform?'<small data-copy-stats-note>Base form. Stats and combat profile refresh from the copied enemy after transformation.</small>':''}</div>`).join('');
 }
 function openInspector(def,kind='card',unit=null) {
@@ -187,13 +188,13 @@ function openInspector(def,kind='card',unit=null) {
   const selected=(kind==='spell'?state.spellDeck:state.deck).includes(def.id);
   const image=def.image?`<img src="${escapeHTML(def.image)}" alt="" draggable="false"><span class="art-initials" hidden>${escapeHTML(initials(def.name))}</span>`:`<span class="art-initials">${escapeHTML(initials(def.name))}</span>`;
   const stats=kind==='spell'?Object.entries(raw.stats||{}).map(([key,value])=>`<div class="inspector-stat" data-spell-stat="${escapeHTML(key)}"><span>${escapeHTML(({damageToCard:'Unit Damage',damageToCastle:'Castle Damage',timeBetweenDamage:'Hit Interval',energy:'Energy',charge:'Charge',lifetime:'Lifetime',attackSpeed:'Attack Speed'})[key]||label(key))}</span><strong>${escapeHTML(formatValue(key,value))}</strong></div>`).join(''):STAT_ORDER.map(key=>{
-    let value=values[key];
+    let value=key==='number'&&def.attack?.magazine?def.stats.number:values[key];
     if(unit){
       const base=num(def.stats?.[key],num(unit.stats[key])),blind=['range','vision'].includes(key)?statusMagnitude(unit,'blind',state.engine.time):0;
       const attack=state.engine._attackDefinition(unit),variable=unit.def.attack?.sequence||unit.def.attack?.modes;
       let effective=state.engine.statValue(unit,key)*(1-blind);
       if(variable&&key==='damage')effective=state.engine.statValue({...unit,stats:{...unit.stats,damage:attack.damage}},key);
-      if(variable&&key==='attackSpeed')effective=state.engine.attackInterval(unit);
+      if(key==='attackSpeed')effective=state.engine.attackInterval(unit);
       if(variable&&key==='delay')effective=state.engine.statValue({...unit,stats:{...unit.stats,delay:attack.delay}},key);
       if(variable&&key==='range')effective=state.engine._range(unit)*1000;
       if(key==='range'&&unit.def.id==='r-1')effective=state.engine._range(unit)*1000;
@@ -210,9 +211,9 @@ function openInspector(def,kind='card',unit=null) {
     return `<div class="inspector-stat" data-stat="${key}"><span>${STAT_LABELS[key]}</span><strong>${escapeHTML(formatValue(key,value))}</strong></div>`;
   }).join('');
   const ability=raw.trait??raw.treat??'';
-  const liveEffects=unit?(unit.statuses||[]).filter(s=>s.until>state.engine.time+1e-7).map(s=>{
+  const liveEffects=unit?presentedStatuses(unit,state.engine.time,state.engine.state.projectiles).map(s=>{
     const names={regen:'Heal',invisible:'Invisibility',bleed:'Bleeding',statReduction:'Stat Reduction'};
-    const name=names[s.kind]||label(s.kind.replace(/([a-z])([A-Z])/g,'$1 $2'));
+    const name=names[s.kind]||statusVisual(s.kind).label;
     const definition=effectDefinition(s.kind,{area:s.category==='crowd-control'}),category={control:'Control','crowd-control':'Crowd Control',stacking:'Stacking up status effects'}[definition.category];
     const description=`${definition.polarity==='negative'?'Negative':'Positive'} · ${category}${definition.singleTargetOnly?' · Single target only':''}`;
     return `<span class="live-status" title="${escapeHTML(description)}" data-polarity="${definition.polarity}" data-category="${definition.category}" style="--status-color:${statusVisual(s.kind).color}" data-status="${escapeHTML(s.kind)}">${statusIconSVG(s.kind)}${escapeHTML(name)} <small>${s.kind==='ink'?`${s.stacks} / 21 · ${Math.round(s.magnitude*100)}% slow`:Number.isFinite(s.until)?`${Math.max(.1,s.until-state.engine.time).toFixed(1)}s`:'Ongoing'}</small></span>`;
@@ -233,6 +234,9 @@ function openInspector(def,kind='card',unit=null) {
   else if(raw.ascension?.partnerIds)$('inspector-content').querySelector('.inspector-body').insertAdjacentHTML('afterbegin',`<section class="live-status-section" data-partner-ready><h3>Partner Bonus Available</h3><p>Add ${raw.ascension.partnerIds.map(id=>escapeHTML(state.catalog.byId.get(id)?.name||id)).join(' or ')} to the same deck.</p></section>`);
   if(unit){
     const notes=[];
+    const magazine=unit.def.attack?.magazine;
+    if(magazine)notes.push('<section class="live-status-section"><h3>Magazine · '+(unit.memory.ammo??magazine.capacity)+' / '+magazine.capacity+'</h3><p>Reload time · '+magazine.reload+'s</p></section>');
+    if(unit.def.raw?.nativeAbilities?.wander)notes.push('<section class="live-status-section"><h3>Wanderer Energy · '+Math.floor(unit.memory.wanderCharge||0)+' / 100</h3><p>Triple shots remaining · '+(unit.memory.extraVolleys||0)+'</p></section>');
     const vulnerability=(unit.statuses||[]).find(s=>s.kind==='absoluteWeakness'&&s.until>state.engine.time)||(unit.statuses||[]).find(s=>s.kind==='weakness'&&s.until>state.engine.time);
     if(vulnerability){const absolute=vulnerability.kind==='absoluteWeakness';notes.push(`<section class="live-status-section" data-vulnerability="${vulnerability.kind}"><h3>${absolute?'Absolute Weakness':'Weakness'}</h3><p>Incoming negative Control / Crowd Control lasts ${absolute?'33':'25'}% longer. Burn, Poison, Bleeding, Slow and Frozen last ${absolute?'50':'33'}% longer.${absolute?'<br>Cannot apply status effects. Active and new buff bonuses are 30% weaker; permanent native passive gains remain unchanged.':''}</p></section>`);}
     if(unit.def.rarity==='Emergent')notes.push(`<section class="live-status-section" data-emergent-deployment="${unit.deploymentNumber}"><h3>Deployment ${unit.deploymentNumber}</h3><p>Successful placements are counted separately for each card and player, and reset each match.</p></section>`);
