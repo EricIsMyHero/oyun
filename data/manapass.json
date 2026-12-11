@@ -1,619 +1,214 @@
 {
-  "tiers": [
-    {
-      "tier": 0,
-      "free": { "qty": 10, "item": "Ruby Piece" },
-      "pass": { "qty": 25, "item": "Ruby Piece" },
-      "plus": { "qty": 50, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 1,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 100, "item": "Card Piece" },
-      "plus": { "qty": 125, "item": "Card Piece" }
-    },
-    {
-      "tier": 2,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 125, "item": "Gold" }
-    },
-    {
-      "tier": 3,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 4,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 3, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 5,
-      "free": { "qty": 1, "item": "Dungeon Key" },
-      "pass": { "qty": 1, "item": "Mundane chest" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 6,
-      "free": { "qty": 75, "item": "Gold" },
-      "pass": { "qty": 100, "item": "Card Piece" },
-      "plus": { "qty": 125, "item": "Card Piece" }
-    },
-    {
-      "tier": 7,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 125, "item": "Gold" }
-    },
-    {
-      "tier": 8,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 4, "item": "Tower Gear Piece" },
-      "plus": { "qty": 6, "item": "Tower Gear Piece" }
-    },
-    {
-      "tier": 9,
-      "free": { "qty": 2, "item": "Tower Gear Piece" },
-      "pass": { "qty": 3, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 10,
-      "free": { "qty": 1, "item": "Mundane chest" },
-      "pass": { "qty": 1, "item": "Dungeon Key" },
-      "plus": { "qty": 1, "item": "Dungeon Key" }
-    },
-    {
-      "tier": 11,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 100, "item": "Card Piece" },
-      "plus": { "qty": 125, "item": "Card Piece" }
-    },
-    {
-      "tier": 12,
-      "free": { "qty": 75, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 125, "item": "Gold" }
-    },
-    {
-      "tier": 13,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 14,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 3, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 15,
-      "free": { "qty": 5, "item": "Ruby Piece" },
-      "pass": { "qty": 1, "item": "Mundane chest" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 16,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 100, "item": "Card Piece" },
-      "plus": { "qty": 100, "item": "Card Piece" }
-    },
-    {
-      "tier": 17,
-      "free": { "qty": 100, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 18,
-      "free": { "qty": 2, "item": "Tower Gear Piece" },
-      "pass": { "qty": 4, "item": "Tower Gear Piece" },
-      "plus": { "qty": 2, "item": "Tower Gear Piece" }
-    },
-    {
-      "tier": 19,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 5, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 20,
-      "free": { "qty": 1, "item": "Mundane chest" },
-      "pass": { "qty": 1, "item": "Power Up Piece" },
-      "plus": { "qty": 1, "item": "Power Up Piece" }
-    },
-    {
-      "tier": 21,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 100, "item": "Card Piece" },
-      "plus": { "qty": 100, "item": "Card Piece" }
-    },
-    {
-      "tier": 22,
-      "free": { "qty": 100, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 23,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 24,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 3, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 25,
-      "free": { "qty": 1, "item": "Power Up Piece" },
-      "pass": { "qty": 1, "item": "Familiar chest" },
-      "plus": { "qty": 75, "item": "Card Piece" }
-    },
-    {
-      "tier": 26,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 100, "item": "Card Piece" },
-      "plus": { "qty": 125, "item": "Card Piece" }
-    },
-    {
-      "tier": 27,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 28,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 4, "item": "Tower Gear Piece" },
-      "plus": { "qty": 4, "item": "Tower Gear Piece" }
-    },
-    {
-      "tier": 29,
-      "free": { "qty": 2, "item": "Tower Gear Piece" },
-      "pass": { "qty": 3, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 30,
-      "free": { "qty": 5, "item": "Ruby Piece" },
-      "pass": { "qty": 1, "item": "Dungeon Key" },
-      "plus": { "qty": 1, "item": "Dungeon Key" }
-    },
-    {
-      "tier": 31,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 125, "item": "Card Piece" },
-      "plus": { "qty": 125, "item": "Card Piece" }
-    },
-    {
-      "tier": 32,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 33,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 34,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 3, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 35,
-      "free": { "qty": 1, "item": "Dungeon Key" },
-      "pass": { "qty": 1, "item": "Familiar chest" },
-      "plus": { "qty": 1, "item": "Relic chest" }
-    },
-    {
-      "tier": 36,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 100, "item": "Card Piece" },
-      "plus": { "qty": 125, "item": "Card Piece" }
-    },
-    {
-      "tier": 37,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 100, "item": "Gold" }
-    },
-    {
-      "tier": 38,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 4, "item": "Tower Gear Piece" },
-      "plus": { "qty": 2, "item": "Tower Gear Piece" }
-    },
-    {
-      "tier": 39,
-      "free": { "qty": 2, "item": "Tower Gear Piece" },
-      "pass": { "qty": 3, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 40,
-      "free": { "qty": 1, "item": "Mundane chest" },
-      "pass": { "qty": 1, "item": "Power Up Piece" },
-      "plus": { "qty": 1, "item": "Power Up Piece" }
-    },
-    {
-      "tier": 41,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 125, "item": "Card Piece" },
-      "plus": { "qty": 150, "item": "Card Piece" }
-    },
-    {
-      "tier": 42,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 100, "item": "Gold" },
-      "plus": { "qty": 125, "item": "Gold" }
-    },
-    {
-      "tier": 43,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 44,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 1, "item": "Dungeon Key" },
-      "plus": { "qty": 1, "item": "Dungeon Key" }
-    },
-    {
-      "tier": 45,
-      "free": { "qty": 1, "item": "Power Up Piece" },
-      "pass": { "qty": 1, "item": "Familiar chest" },
-      "plus": { "qty": 1, "item": "Relic chest" }
-    },
-    {
-      "tier": 46,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 125, "item": "Card Piece" },
-      "plus": { "qty": 125, "item": "Card Piece" }
-    },
-    {
-      "tier": 47,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 100, "item": "Gold" },
-      "plus": { "qty": 6, "item": "Tower Gear Piece" }
-    },
-    {
-      "tier": 48,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 4, "item": "Tower Gear Piece" },
-      "plus": { "qty": 100, "item": "Gold" }
-    },
-    {
-      "tier": 49,
-      "free": { "qty": 2, "item": "Tower Gear Piece" },
-      "pass": { "qty": 3, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 50,
-      "free": { "qty": 10, "item": "Ruby Piece" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 10, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 51,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 200, "item": "Card Piece" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 52,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 53,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 2, "item": "Tower Gear Piece" },
-      "plus": { "qty": 6, "item": "Tower Gear Piece" }
-    },
-    {
-      "tier": 54,
-      "free": { "qty": 2, "item": "Tower Gear Piece" },
-      "pass": { "qty": 3, "item": "Card Shard" },
-      "plus": { "qty": 250, "item": "Card Piece" }
-    },
-    {
-      "tier": 55,
-      "free": { "qty": 1, "item": "Dungeon Key" },
-      "pass": { "qty": 1, "item": "Dungeon Key" },
-      "plus": { "qty": 1, "item": "Dungeon Key" }
-    },
-    {
-      "tier": 56,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 175, "item": "Card Piece" },
-      "plus": { "qty": 200, "item": "Card Piece" }
-    },
-    {
-      "tier": 57,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 58,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 59,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 5, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 60,
-      "free": { "qty": 1, "item": "Familiar chest" },
-      "pass": { "qty": 1, "item": "Power Up Piece" },
-      "plus": { "qty": 1, "item": "Power Up Piece" }
-    },
-    {
-      "tier": 61,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 150, "item": "Card Piece" },
-      "plus": { "qty": 175, "item": "Card Piece" }
-    },
-    {
-      "tier": 62,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 63,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 2, "item": "Tower Gear Piece" },
-      "plus": { "qty": 6, "item": "Tower Gear Piece" }
-    },
-    {
-      "tier": 64,
-      "free": { "qty": 2, "item": "Tower Gear Piece" },
-      "pass": { "qty": 3, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 65,
-      "free": { "qty": 10, "item": "Ruby Piece" },
-      "pass": { "qty": 1, "item": "Arcane chest" },
-      "plus": { "qty": 1, "item": "Relic chest" }
-    },
-    {
-      "tier": 66,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 150, "item": "Card Piece" },
-      "plus": { "qty": 175, "item": "Card Piece" }
-    },
-    {
-      "tier": 67,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 68,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 69,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 5, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 70,
-      "free": { "qty": 1, "item": "Power Up Piece" },
-      "pass": { "qty": 1, "item": "Power Up Piece" },
-      "plus": { "qty": 1, "item": "Power Up Piece" }
-    },
-    {
-      "tier": 71,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 225, "item": "Card Piece" },
-      "plus": { "qty": 250, "item": "Card Piece" }
-    },
-    {
-      "tier": 72,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 73,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 2, "item": "Tower Gear Piece" },
-      "plus": { "qty": 6, "item": "Tower Gear Piece" }
-    },
-    {
-      "tier": 74,
-      "free": { "qty": 2, "item": "Tower Gear Piece" },
-      "pass": { "qty": 5, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 75,
-      "free": { "qty": 1, "item": "Familiar chest" },
-      "pass": { "qty": 1, "item": "Arcane chest" },
-      "plus": { "qty": 1, "item": "Relic chest" }
-    },
-    {
-      "tier": 76,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 225, "item": "Card Piece" },
-      "plus": { "qty": 250, "item": "Card Piece" }
-    },
-    {
-      "tier": 77,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 78,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 79,
-      "free": { "qty": 2, "item": "Tower Gear Piece" },
-      "pass": { "qty": 5, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 80,
-      "free": { "qty": 5, "item": "Ruby Piece" },
-      "pass": { "qty": 1, "item": "Dungeon Key" },
-      "plus": { "qty": 1, "item": "Dungeon Key" }
-    },
-    {
-      "tier": 81,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 225, "item": "Card Piece" },
-      "plus": { "qty": 250, "item": "Card Piece" }
-    },
-    {
-      "tier": 82,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 100, "item": "Gold" }
-    },
-    {
-      "tier": 83,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 2, "item": "Tower Gear Piece" },
-      "plus": { "qty": 1, "item": "Arcane chest" }
-    },
-    {
-      "tier": 84,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 5, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 85,
-      "free": { "qty": 1, "item": "Dungeon Key" },
-      "pass": { "qty": 1, "item": "Arcane chest" },
-      "plus": { "qty": 6, "item": "Tower Gear Piece" }
-    },
-    {
-      "tier": 86,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 225, "item": "Card Piece" },
-      "plus": { "qty": 250, "item": "Card Piece" }
-    },
-    {
-      "tier": 87,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 100, "item": "Gold" }
-    },
-    {
-      "tier": 88,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 89,
-      "free": { "qty": 2, "item": "Tower Gear Piece" },
-      "pass": { "qty": 5, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 90,
-      "free": { "qty": 5, "item": "Ruby Piece" },
-      "pass": { "qty": 1, "item": "Power Up Piece" },
-      "plus": { "qty": 1, "item": "Power Up Piece" }
-    },
-    {
-      "tier": 91,
-      "free": { "qty": 75, "item": "Card Piece" },
-      "pass": { "qty": 150, "item": "Card Piece" },
-      "plus": { "qty": 175, "item": "Card Piece" }
-    },
-    {
-      "tier": 92,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 93,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 2, "item": "Tower Gear Piece" },
-      "plus": { "qty": 6, "item": "Tower Gear Piece" }
-    },
-    {
-      "tier": 94,
-      "free": { "qty": 125, "item": "Card Piece" },
-      "pass": { "qty": 5, "item": "Card Shard" },
-      "plus": { "qty": 5, "item": "Card Shard" }
-    },
-    {
-      "tier": 95,
-      "free": { "qty": 1, "item": "Dungeon Key" },
-      "pass": { "qty": 1, "item": "Arcane chest" },
-      "plus": { "qty": 1, "item": "Relic chest" }
-    },
-    {
-      "tier": 96,
-      "free": { "qty": 175, "item": "Card Piece" },
-      "pass": { "qty": 250, "item": "Card Piece" },
-      "plus": { "qty": 275, "item": "Card Piece" }
-    },
-    {
-      "tier": 97,
-      "free": { "qty": 100, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
-    },
-    {
-      "tier": 98,
-      "free": { "qty": 2, "item": "Card Shard" },
-      "pass": { "qty": 200, "item": "Card Piece" },
-      "plus": { "qty": 5, "item": "Ruby Piece" }
-    },
-    {
-      "tier": 99,
-      "free": { "qty": 175, "item": "Card Piece" },
-      "pass": { "qty": 5, "item": "Ruby Piece" },
-      "plus": { "qty": 200, "item": "Card Piece" }
-    },
-    {
-      "tier": 100,
-      "free": { "qty": 50, "item": "Gold" },
-      "pass": { "qty": 75, "item": "Gold" },
-      "plus": { "qty": 75, "item": "Gold" }
+  "plans": {
+    "silver": {
+      "name": "Mana Pass Silver",
+      "cents": 0
+    },
+    "gold": {
+      "name": "Mana Pass Gold",
+      "cents": 599
+    },
+    "diamond": {
+      "name": "Mana Pass Diamond",
+      "cents": 1199
     }
-  ],
-  "bonus": {
-    "label": "Every 1000 Mana Points",
-    "free": { "qty": 250, "item": "Card Piece" },
-    "pass": { "qty": 500, "item": "Card Piece" },
-    "plus": { "qty": 750, "item": "Card Piece" },
-    "free2": { "qty": 125, "item": "Gold" },
-    "pass2": { "qty": 250, "item": "Gold" },
-    "plus2": { "qty": 375, "item": "Gold" }
-  }
+  },
+  "rewards": {
+    "gold": {
+      "name": "Gold",
+      "icon": "🪙"
+    },
+    "card-piece": {
+      "name": "Card Piece",
+      "icon": "🃏"
+    },
+    "card-shard": {
+      "name": "Card Shard",
+      "icon": "✨"
+    },
+    "ruby-piece": {
+      "name": "Ruby Piece",
+      "icon": "🔴"
+    },
+    "dungeon-key": {
+      "name": "Dungeon Key",
+      "icon": "🗝️"
+    },
+    "tower-gear-piece": {
+      "name": "Tower Gear Piece",
+      "icon": "⚙️"
+    },
+    "power-up-piece": {
+      "name": "Power Up Piece",
+      "icon": "🔋"
+    },
+    "mundane-chest": {
+      "name": "Mundane Chest",
+      "icon": "📦"
+    },
+    "familiar-chest": {
+      "name": "Familiar Chest",
+      "icon": "🟢"
+    },
+    "arcane-chest": {
+      "name": "Arcane Chest",
+      "icon": "🔮"
+    },
+    "relic-chest": {
+      "name": "Relic Chest",
+      "icon": "🟥"
+    },
+    "ascendant-chest": {
+      "name": "Ascendant Chest",
+      "icon": "🟠"
+    },
+    "apex-chest": {
+      "name": "Apex Chest",
+      "icon": "🟡"
+    },
+    "emergent-chest": {
+      "name": "Emergent Chest",
+      "icon": "💠"
+    },
+    "ethereal-chest": {
+      "name": "Ethereal Chest",
+      "icon": "🟣"
+    },
+    "mana-shard": {
+      "name": "Mana Shard",
+      "icon": "✦"
+    },
+    "crimson-crown": {
+      "name": "Crimson Crown",
+      "icon": "👑",
+      "kind": "Avatar"
+    },
+    "azure-core-border": {
+      "name": "Azure Core Border",
+      "icon": "🔵",
+      "kind": "Frame"
+    },
+    "mana-crackle": {
+      "name": "Mana Crackle",
+      "icon": "⚡",
+      "kind": "Battle Emote"
+    },
+    "void-coliseum": {
+      "name": "Void Coliseum",
+      "icon": "🌑",
+      "kind": "Arena Skin"
+    },
+    "stagnantias-chosen": {
+      "name": "Stagnantia’s Chosen",
+      "icon": "📜",
+      "kind": "Player Title"
+    },
+    "ethereal-shimmer": {
+      "name": "Ethereal Shimmer",
+      "icon": "🌟",
+      "kind": "Card Effect"
+    }
+  },
+  "tiers": [
+    {"tier": 1, "silver": ["gold", 75], "gold": ["gold", 75], "diamond": ["gold", 100]},
+    {"tier": 2, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["card-piece", 120]},
+    {"tier": 3, "silver": ["card-shard", 5], "gold": ["card-shard", 6], "diamond": ["card-shard", 8]},
+    {"tier": 4, "silver": ["ruby-piece", 5], "gold": ["ruby-piece", 5], "diamond": ["ruby-piece", 5]},
+    {"tier": 5, "silver": ["mundane-chest", 1], "gold": ["mundane-chest", 1], "diamond": ["tower-gear-piece", 5]},
+    {"tier": 6, "silver": ["tower-gear-piece", 1], "gold": ["tower-gear-piece", 3], "diamond": ["power-up-piece", 1]},
+    {"tier": 7, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["card-piece", 120]},
+    {"tier": 8, "silver": ["gold", 75], "gold": ["gold", 75], "diamond": ["gold", 100]},
+    {"tier": 9, "silver": ["dungeon-key", 1], "gold": ["dungeon-key", 1], "diamond": ["dungeon-key", 1]},
+    {"tier": 10, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["card-piece", 120]},
+    {"tier": 11, "silver": ["tower-gear-piece", 2], "gold": ["card-shard", 6], "diamond": ["card-shard", 8]},
+    {"tier": 12, "silver": ["gold", 75], "gold": ["power-up-piece", 1], "diamond": ["relic-chest", 1]},
+    {"tier": 13, "silver": ["card-piece", 100], "gold": ["ruby-piece", 5], "diamond": ["ruby-piece", 5]},
+    {"tier": 14, "silver": ["card-shard", 5], "gold": ["tower-gear-piece", 3], "diamond": ["mana-shard", 1]},
+    {"tier": 15, "silver": ["mundane-chest", 1], "gold": ["card-piece", 100], "diamond": ["tower-gear-piece", 5]},
+    {"tier": 16, "silver": ["ruby-piece", 5], "gold": ["gold", 100], "diamond": ["card-piece", 120]},
+    {"tier": 17, "silver": ["card-piece", 100], "gold": ["mundane-chest", 1], "diamond": ["power-up-piece", 1]},
+    {"tier": 18, "silver": ["gold", 75], "gold": ["card-piece", 100], "diamond": ["gold", 100]},
+    {"tier": 19, "silver": ["card-piece", 100], "gold": ["gold", 75], "diamond": ["card-piece", 120]},
+    {"tier": 20, "silver": ["power-up-piece", 1], "gold": ["card-piece", 100], "diamond": ["mana-crackle", 1]},
+    {"tier": 21, "silver": ["tower-gear-piece", 2], "gold": ["card-shard", 6], "diamond": ["gold", 100]},
+    {"tier": 22, "silver": ["gold", 75], "gold": ["ruby-piece", 5], "diamond": ["card-piece", 120]},
+    {"tier": 23, "silver": ["card-piece", 100], "gold": ["tower-gear-piece", 3], "diamond": ["card-shard", 8]},
+    {"tier": 24, "silver": ["card-shard", 5], "gold": ["mana-shard", 1], "diamond": ["ruby-piece", 5]},
+    {"tier": 25, "silver": ["mundane-chest", 1], "gold": ["card-piece", 150], "diamond": ["tower-gear-piece", 5]},
+    {"tier": 26, "silver": ["ruby-piece", 5], "gold": ["gold", 75], "diamond": ["card-piece", 120]},
+    {"tier": 27, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["relic-chest", 1]},
+    {"tier": 28, "silver": ["gold", 75], "gold": ["gold", 100], "diamond": ["gold", 100]},
+    {"tier": 29, "silver": ["tower-gear-piece", 1], "gold": ["mundane-chest", 1], "diamond": ["card-piece", 120]},
+    {"tier": 30, "silver": ["card-piece", 100], "gold": ["crimson-crown", 1], "diamond": ["card-shard", 8]},
+    {"tier": 31, "silver": ["dungeon-key", 1], "gold": ["dungeon-key", 1], "diamond": ["dungeon-key", 1]},
+    {"tier": 32, "silver": ["gold", 75], "gold": ["card-piece", 100], "diamond": ["ruby-piece", 5]},
+    {"tier": 33, "silver": ["card-piece", 100], "gold": ["power-up-piece", 1], "diamond": ["power-up-piece", 1]},
+    {"tier": 34, "silver": ["mana-shard", 1], "gold": ["card-shard", 6], "diamond": ["tower-gear-piece", 5]},
+    {"tier": 35, "silver": ["card-shard", 5], "gold": ["ruby-piece", 5], "diamond": ["mana-shard", 1]},
+    {"tier": 36, "silver": ["ruby-piece", 5], "gold": ["tower-gear-piece", 3], "diamond": ["card-piece", 120]},
+    {"tier": 37, "silver": ["mundane-chest", 1], "gold": ["card-piece", 100], "diamond": ["gold", 100]},
+    {"tier": 38, "silver": ["card-piece", 100], "gold": ["gold", 75], "diamond": ["card-piece", 120]},
+    {"tier": 39, "silver": ["tower-gear-piece", 2], "gold": ["card-piece", 100], "diamond": ["gold", 100]},
+    {"tier": 40, "silver": ["gold", 75], "gold": ["familiar-chest", 1], "diamond": ["void-coliseum", 1]},
+    {"tier": 41, "silver": ["card-piece", 100], "gold": ["gold", 75], "diamond": ["card-piece", 120]},
+    {"tier": 42, "silver": ["gold", 75], "gold": ["card-piece", 100], "diamond": ["relic-chest", 1]},
+    {"tier": 43, "silver": ["card-piece", 100], "gold": ["card-shard", 6], "diamond": ["card-shard", 8]},
+    {"tier": 44, "silver": ["card-shard", 5], "gold": ["ruby-piece", 5], "diamond": ["ruby-piece", 5]},
+    {"tier": 45, "silver": ["ruby-piece", 5], "gold": ["tower-gear-piece", 3], "diamond": ["tower-gear-piece", 5]},
+    {"tier": 46, "silver": ["tower-gear-piece", 2], "gold": ["card-piece", 100], "diamond": ["card-piece", 120]},
+    {"tier": 47, "silver": ["card-piece", 100], "gold": ["gold", 100], "diamond": ["gold", 100]},
+    {"tier": 48, "silver": ["gold", 75], "gold": ["power-up-piece", 1], "diamond": ["power-up-piece", 1]},
+    {"tier": 49, "silver": ["mundane-chest", 1], "gold": ["card-piece", 150], "diamond": ["card-piece", 120]},
+    {"tier": 50, "silver": ["dungeon-key", 1], "gold": ["dungeon-key", 1], "diamond": ["dungeon-key", 1]},
+    {"tier": 51, "silver": ["card-piece", 100], "gold": ["gold", 75], "diamond": ["card-shard", 8]},
+    {"tier": 52, "silver": ["gold", 75], "gold": ["familiar-chest", 1], "diamond": ["ruby-piece", 5]},
+    {"tier": 53, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["tower-gear-piece", 5]},
+    {"tier": 54, "silver": ["card-shard", 5], "gold": ["card-shard", 6], "diamond": ["ascendant-chest", 1]},
+    {"tier": 55, "silver": ["power-up-piece", 1], "gold": ["mana-shard", 1], "diamond": ["card-piece", 120]},
+    {"tier": 56, "silver": ["ruby-piece", 5], "gold": ["ruby-piece", 5], "diamond": ["mana-shard", 1]},
+    {"tier": 57, "silver": ["tower-gear-piece", 1], "gold": ["tower-gear-piece", 3], "diamond": ["gold", 100]},
+    {"tier": 58, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["card-piece", 120]},
+    {"tier": 59, "silver": ["gold", 75], "gold": ["gold", 75], "diamond": ["gold", 100]},
+    {"tier": 60, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["stagnantias-chosen", 1]},
+    {"tier": 61, "silver": ["tower-gear-piece", 2], "gold": ["card-shard", 6], "diamond": ["card-piece", 120]},
+    {"tier": 62, "silver": ["gold", 75], "gold": ["ruby-piece", 5], "diamond": ["power-up-piece", 1]},
+    {"tier": 63, "silver": ["card-piece", 100], "gold": ["tower-gear-piece", 3], "diamond": ["card-shard", 8]},
+    {"tier": 64, "silver": ["card-shard", 5], "gold": ["card-piece", 100], "diamond": ["ruby-piece", 5]},
+    {"tier": 65, "silver": ["familiar-chest", 1], "gold": ["familiar-chest", 1], "diamond": ["ascendant-chest", 1]},
+    {"tier": 66, "silver": ["ruby-piece", 5], "gold": ["gold", 100], "diamond": ["tower-gear-piece", 5]},
+    {"tier": 67, "silver": ["card-piece", 100], "gold": ["power-up-piece", 1], "diamond": ["card-piece", 120]},
+    {"tier": 68, "silver": ["gold", 75], "gold": ["card-piece", 100], "diamond": ["gold", 100]},
+    {"tier": 69, "silver": ["card-piece", 100], "gold": ["gold", 75], "diamond": ["card-piece", 120]},
+    {"tier": 70, "silver": ["tower-gear-piece", 2], "gold": ["azure-core-border", 1], "diamond": ["card-shard", 8]},
+    {"tier": 71, "silver": ["gold", 75], "gold": ["card-piece", 100], "diamond": ["ruby-piece", 5]},
+    {"tier": 72, "silver": ["dungeon-key", 1], "gold": ["dungeon-key", 1], "diamond": ["dungeon-key", 1]},
+    {"tier": 73, "silver": ["card-piece", 100], "gold": ["card-shard", 6], "diamond": ["tower-gear-piece", 5]},
+    {"tier": 74, "silver": ["card-shard", 5], "gold": ["ruby-piece", 5], "diamond": ["card-piece", 120]},
+    {"tier": 75, "silver": ["ruby-piece", 5], "gold": ["tower-gear-piece", 3], "diamond": ["apex-chest", 1]},
+    {"tier": 76, "silver": ["card-piece", 100], "gold": ["arcane-chest", 1], "diamond": ["gold", 100]},
+    {"tier": 77, "silver": ["gold", 75], "gold": ["card-piece", 150], "diamond": ["mana-shard", 1]},
+    {"tier": 78, "silver": ["tower-gear-piece", 1], "gold": ["gold", 75], "diamond": ["card-piece", 120]},
+    {"tier": 79, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["gold", 100]},
+    {"tier": 80, "silver": ["familiar-chest", 1], "gold": ["gold", 100], "diamond": ["ethereal-shimmer", 1]},
+    {"tier": 81, "silver": ["gold", 75], "gold": ["card-piece", 100], "diamond": ["card-piece", 120]},
+    {"tier": 82, "silver": ["card-piece", 100], "gold": ["card-shard", 6], "diamond": ["card-shard", 8]},
+    {"tier": 83, "silver": ["card-shard", 5], "gold": ["ruby-piece", 5], "diamond": ["power-up-piece", 1]},
+    {"tier": 84, "silver": ["mana-shard", 1], "gold": ["tower-gear-piece", 3], "diamond": ["ruby-piece", 5]},
+    {"tier": 85, "silver": ["ruby-piece", 5], "gold": ["card-piece", 100], "diamond": ["apex-chest", 1]},
+    {"tier": 86, "silver": ["card-piece", 100], "gold": ["mana-shard", 1], "diamond": ["tower-gear-piece", 5]},
+    {"tier": 87, "silver": ["tower-gear-piece", 2], "gold": ["gold", 75], "diamond": ["card-piece", 120]},
+    {"tier": 88, "silver": ["gold", 75], "gold": ["arcane-chest", 1], "diamond": ["gold", 100]},
+    {"tier": 89, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["card-piece", 120]},
+    {"tier": 90, "silver": ["power-up-piece", 1], "gold": ["power-up-piece", 1], "diamond": ["power-up-piece", 1]},
+    {"tier": 91, "silver": ["gold", 75], "gold": ["gold", 75], "diamond": ["card-shard", 8]},
+    {"tier": 92, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["ruby-piece", 5]},
+    {"tier": 93, "silver": ["card-shard", 5], "gold": ["card-shard", 6], "diamond": ["emergent-chest", 1]},
+    {"tier": 94, "silver": ["ruby-piece", 5], "gold": ["ruby-piece", 5], "diamond": ["tower-gear-piece", 5]},
+    {"tier": 95, "silver": ["dungeon-key", 1], "gold": ["dungeon-key", 1], "diamond": ["dungeon-key", 1]},
+    {"tier": 96, "silver": ["tower-gear-piece", 2], "gold": ["tower-gear-piece", 3], "diamond": ["mana-shard", 1]},
+    {"tier": 97, "silver": ["card-piece", 100], "gold": ["card-piece", 100], "diamond": ["card-piece", 120]},
+    {"tier": 98, "silver": ["gold", 75], "gold": ["gold", 100], "diamond": ["gold", 100]},
+    {"tier": 99, "silver": ["card-piece", 100], "gold": ["card-piece", 150], "diamond": ["card-piece", 120]},
+    {"tier": 100, "silver": ["arcane-chest", 1], "gold": ["relic-chest", 1], "diamond": ["ethereal-chest", 1]}
+  ]
 }

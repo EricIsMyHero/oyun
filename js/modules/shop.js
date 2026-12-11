@@ -17,7 +17,7 @@ const RUBY_PACKS = {
   3205: { weekend: 45, first: 125, subscription: 80 },
 };
 let shopSubscriber = false;
-let ownedManaPass = 'free';
+let ownedManaPass = 'silver';
 const purchasedRubyPacks = new Set();
 
 /* Player wallet state */
@@ -140,7 +140,8 @@ function restoreShopState() {
       if (Number.isSafeInteger(value) && value >= 0) wallet[key] = value;
     }
     shopSubscriber = saved.subscriber === true;
-    ownedManaPass = ['pass', 'plus'].includes(saved.pass) ? saved.pass : 'free';
+    const migratedPass = { pass: 'gold', plus: 'diamond' }[saved.pass] ?? saved.pass;
+    ownedManaPass = ['gold', 'diamond'].includes(migratedPass) ? migratedPass : 'silver';
     purchasedRubyPacks.clear();
     for (const amount of Array.isArray(saved.rubyPacks) ? saved.rubyPacks : []) {
       if (Object.hasOwn(RUBY_PACKS, amount)) purchasedRubyPacks.add(Number(amount));

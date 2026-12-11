@@ -4,38 +4,14 @@
 ═══════════════════════════════════════════════════════ */
 
 let mpInitialized = false;
-let currentPass   = 'free';
+let currentPass   = 'silver';
 let playerPoints  = 0;
 let MP_DATA       = null;
 
 const MP_PER_TIER = 500;
-const MP_PLANS = {
-  pass: { name: 'Mana Pass', cents: 599 },
-  plus: { name: 'Mana Pass Plus', cents: 1199 },
-};
-
 function ownsManaPass(plan) {
-  return ownedManaPass === 'plus' || ownedManaPass === plan;
+  return plan === 'silver' || ownedManaPass === plan;
 }
-
-const ICONS = {
-  'Gold':             '🪙',
-  'Card Piece':       '🃏',
-  'kart parçası':     '🃏',
-  'Ruby Piece':       '🔴',
-  'Card Shard':       '✨',
-  'Tower Gear Piece': '⚙️',
-  'Dungeon Key':      '🗝️',
-  'Mana Shard':       '⚡',
-  'Power Up Piece':   '🔋',
-  'Mundane chest':    '📦',
-  'Familiar chest':   '🟢',
-  'Arcane chest':     '🔮',
-  'arcane sandıq':    '🔮',
-  'Relic chest':      '🔴',
-  'altın':            '🪙',
-};
-function ico(name) { return ICONS[name] || '🎁'; }
 
 /* ── Load data then init ── */
 async function initManaPass() {
@@ -43,10 +19,14 @@ async function initManaPass() {
   mpInitialized = true;
 
   try {
-    const res = await fetch('data/manapass.json');
+    const res = await fetch('data/manapass.json?v=3');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     MP_DATA = await res.json();
   } catch(e) {
     console.error('manapass.json yüklənmədi', e);
+    mpInitialized = false;
+    document.getElementById('manapass-section').textContent = 'Mana Pass yüklənmədi. Menyudan yenidən aç.';
+
     return;
   }
 
@@ -66,11 +46,10 @@ function buildUI() {
       <h2 class="mp-hero__title">Mana Pass</h2>
       <p class="mp-hero__sub">Hər oyun, hər qələbə — daha çox Mana. 100 tier keç, ödüllərini topla.</p>
 
-      <div class="mp-pass-selector" id="mp-pass-selector">
-        <button type="button" class="mp-pass-btn" data-pass="free">Free</button>
-        ${Object.entries(MP_PLANS).map(([key, plan]) => `
+      <div class="mp-pass-selector" id="mp-pass-selector" role="group" aria-label="Mana Pass planları">
+        ${Object.entries(MP_DATA.plans).map(([key, plan]) => `
           <button type="button" class="mp-pass-btn mp-pass-btn--${key}" data-pass="${key}">${plan.name}
-            <span class="mp-pass-price" data-shop-usd="${plan.cents}">${shopDollarOffer(plan.cents)}</span>
+            <span class="mp-pass-price" ${plan.cents ? `data-shop-usd="${plan.cents}"` : ''}>${plan.cents ? shopDollarOffer(plan.cents) : 'Pulsuz'}</span>
           </button>
         `).join('')}
       </div>
@@ -125,39 +104,20 @@ function buildUI() {
       </div>
     </div>
 
-    <!-- Legend -->
-    <div class="mp-legend">
-      <div class="mp-legend-item mp-legend-free"><span></span> Free</div>
-      <div class="mp-legend-item mp-legend-pass" id="mp-legend-pass"><span></span> Mana Pass</div>
-      <div class="mp-legend-item mp-legend-plus" id="mp-legend-plus"><span></span> Plus</div>
-    </div>
-
-    <!-- Horizontal tier track -->
-    <div class="mp-track-outer" id="mp-track-outer">
-      <div class="mp-track-scroll" id="mp-track-scroll">
-        <!-- rows: tier label, free, pass, plus -->
-        <div class="mp-track-row-tier"  id="mp-row-tier"></div>
-        <div class="mp-track-row-free"  id="mp-row-free"></div>
-        <div class="mp-track-row-pass"  id="mp-row-pass"></div>
-        <div class="mp-track-row-plus"  id="mp-row-plus"></div>
-        <div class="mp-track-line"></div>
+    <div class="mp-legend" id="mp-plan-track-label"></div>
+    <div class="mp-track-outer" id="mp-track-outer" tabindex="0" role="region" aria-labelledby="mp-plan-track-label">
+      <div class="mp-track-scroll">
+        <div class="mp-track-row-tier" id="mp-row-tier"></div>
+        <div class="mp-track-row-rewards" id="mp-row-rewards"></div>
       </div>
     </div>
 
-    <!-- Bonus section -->
-    <div class="mp-bonus-section">
-      <div class="mp-bonus-header">
-        <h3 class="mp-bonus-title">⭐ Bonus Ödüllər</h3>
-        <p class="mp-bonus-sub">${MP_DATA.bonus.label} — 100. tier-dən sonra</p>
-      </div>
-      <div class="mp-bonus-cards" id="mp-bonus-cards"></div>
-    </div>
-
-    <!-- Totals -->
-    <div class="mp-totals-section">
-      <h3 class="mp-totals-title">Mövsüm Cəmi</h3>
+    <section class="mp-totals-section" aria-labelledby="mp-totals-title">
+      <h3 class="mp-totals-title" id="mp-totals-title">Mövsüm cəmi</h3>
       <div class="mp-totals-grid" id="mp-totals-grid"></div>
-    </div>
+      <h3 class="mp-totals-title mp-cosmetics-title" id="mp-cosmetics-title">Cosmetics</h3>
+      <div class="mp-totals-grid" id="mp-cosmetics" aria-labelledby="mp-cosmetics-title"></div>
+    </section>
   `;
 }
 
@@ -171,11 +131,12 @@ function bindEvents() {
     });
   });
   document.getElementById('mp-buy').addEventListener('click', () => {
-    const plan = MP_PLANS[currentPass];
-    if (!plan || ownsManaPass(currentPass)) return;
+    if (!canBuyManaPass(currentPass)) return;
+    const selection = currentPass;
+    const plan = MP_DATA.plans[selection];
     const confirmed = purchaseShopUSD(plan.name, plan.cents, {
       discount: true,
-      grant: () => { ownedManaPass = currentPass; },
+      grant: () => { ownedManaPass = selection; },
     });
     if (confirmed) rerender();
   });
@@ -184,7 +145,7 @@ function bindEvents() {
   /* Sim buttons */
   document.querySelectorAll('.mp-sim-btn[data-pts]').forEach(btn => {
     btn.addEventListener('click', () => {
-      playerPoints += parseInt(btn.dataset.pts);
+      playerPoints = Math.min(tierLimit() * MP_PER_TIER, playerPoints + Number(btn.dataset.pts));
       rerender();
       scrollToCurrentTier();
     });
@@ -193,7 +154,12 @@ function bindEvents() {
   document.getElementById('mp-reset-btn')?.addEventListener('click', () => {
     playerPoints = 0;
     rerender();
+    scrollToCurrentTier();
   });
+}
+
+function canBuyManaPass(plan) {
+  return MP_DATA.plans[plan].cents > MP_DATA.plans[ownedManaPass].cents;
 }
 
 function renderManaPassOffer() {
@@ -202,152 +168,115 @@ function renderManaPassOffer() {
     button.classList.toggle('active', selected);
     button.setAttribute('aria-pressed', String(selected));
   }
-  const plan = MP_PLANS[currentPass];
+  const plan = MP_DATA.plans[currentPass];
   const buy = document.getElementById('mp-buy');
   const status = document.getElementById('mp-purchase-status');
-  const owned = !!plan && ownsManaPass(currentPass);
-  buy.hidden = !plan || owned;
-  if (plan) buy.textContent = `${plan.name} al · ${shopDollarPrice(shopCheckoutCents(plan.cents, true))}`;
-  status.textContent = owned ? `${plan.name} aktivdir` : '';
+  buy.hidden = !canBuyManaPass(currentPass);
+  buy.textContent = buy.hidden ? '' : `${plan.name} al · ${shopDollarPrice(shopCheckoutCents(plan.cents, true))}`;
+  const active = MP_DATA.plans[ownedManaPass];
+  status.textContent = buy.hidden && plan.cents ? `${active.name} aktivdir` : '';
 }
 
-/* ── Current tier ── */
-function currentTier() { return Math.min(Math.floor(playerPoints / MP_PER_TIER), 100); }
-function ptsInTier()   { return playerPoints % MP_PER_TIER; }
+function tierLimit() {
+  return MP_DATA.tiers.at(-1).tier;
+}
 
-/* ── Render track ── */
+function currentTier() {
+  return Math.min(Math.floor(playerPoints / MP_PER_TIER), tierLimit());
+}
+
 function renderTrack() {
-  const rowTier = document.getElementById('mp-row-tier');
-  const rowFree = document.getElementById('mp-row-free');
-  const rowPass = document.getElementById('mp-row-pass');
-  const rowPlus = document.getElementById('mp-row-plus');
-  if (!rowTier) return;
-
   const tier = currentTier();
-  const tiers = MP_DATA.tiers; // 101 items: tier 0..100
+  const unlocked = ownsManaPass(currentPass);
+  const lastTier = tierLimit();
+  const nextTier = Math.min(tier + 1, lastTier);
+  let tierCells = '';
+  let rewardCells = '';
 
-  let htmlTier = '', htmlFree = '', htmlPass = '', htmlPlus = '';
-
-  tiers.forEach((t, i) => {
-    const claimed = i < tier;
-    const current = i === tier;
-    const milestone = (i + 1) % 10 === 0 && i < 100;
-    const isLast = i === 100;
-
-    const cls = [
-      'mp-cell',
-      claimed ? 'claimed' : '',
+  for (const level of MP_DATA.tiers) {
+    const number = level.tier;
+    const reached = number <= tier;
+    const current = number === nextTier && tier < lastTier;
+    const classes = [
+      number === lastTier ? 'final' : '',
+      number % 10 === 0 && number !== lastTier ? 'milestone' : '',
       current ? 'current' : '',
-      milestone ? 'milestone' : '',
-      isLast ? 'final' : '',
-    ].filter(Boolean).join(' ');
+    ].join(' ');
 
-    /* Tier number cell */
-    htmlTier += `<div class="${cls} mp-cell--tier" data-i="${i}">
-      ${isLast ? '<span class="mp-final-star">★</span>' : ''}
-      <span class="mp-tier-num">${i}</span>
-      ${claimed ? '<div class="mp-check">✓</div>' : ''}
-      ${current ? '<div class="mp-cur-arrow">▼</div>' : ''}
+    tierCells += `<div class="mp-cell mp-cell--tier ${classes} ${reached ? 'claimed' : ''}" data-i="${number}">
+      ${number === lastTier ? '<span class="mp-final-star" aria-hidden="true">★</span>' : ''}
+      <span class="mp-tier-num">${number}</span>
+      ${reached ? '<div class="mp-check" aria-hidden="true">✓</div>' : ''}
+      ${current ? '<div class="mp-cur-arrow" aria-hidden="true">▼</div>' : ''}
     </div>`;
 
-    /* Reward cell builder */
-    const cell = (r, trackCls, unlocked) => {
-      if (!r) return `<div class="${cls} ${trackCls} mp-cell--reward mp-cell--empty"></div>`;
-      return `<div class="${cls} ${trackCls} mp-cell--reward" title="${r.qty} ${r.item}">
-        ${claimed && unlocked ? '<div class="mp-check-sm">✓</div>' : ''}
-        <span class="mp-rwd-icon">${ico(r.item)}</span>
-        <span class="mp-rwd-qty">${r.qty}</span>
-        <span class="mp-rwd-lbl">${r.item}</span>
-      </div>`;
-    };
+    const [key, quantity] = level[currentPass];
+    const reward = MP_DATA.rewards[key];
+    const complete = reached && unlocked;
+    rewardCells += `<div class="mp-cell mp-cell--reward ${classes} ${complete ? 'claimed' : ''}"
+        title="${number} · ${quantity} ${modalEscape(reward.name)}">
+      ${complete ? '<div class="mp-check-sm" aria-hidden="true">✓</div>' : ''}
+      <span class="mp-rwd-icon" aria-hidden="true">${reward.icon}</span>
+      <span class="mp-rwd-qty">${quantity}</span>
+      <span class="mp-rwd-lbl">${modalEscape(reward.name)}</span>
+    </div>`;
+  }
 
-    htmlFree += cell(t.free, 'mp-cell--free', true);
-    htmlPass += cell(t.pass, 'mp-cell--pass', ownsManaPass('pass'));
-    htmlPlus += cell(t.plus, 'mp-cell--plus', ownsManaPass('plus'));
-  });
-
-  rowTier.innerHTML = htmlTier;
-  rowFree.innerHTML = htmlFree;
-  rowPass.innerHTML = htmlPass;
-  rowPlus.innerHTML = htmlPlus;
-
-  /* Show/hide pass & plus rows */
-  const passVisible = currentPass !== 'free';
-  const plusVisible = currentPass === 'plus';
-  document.getElementById('mp-row-pass').style.display = passVisible ? 'flex' : 'none';
-  document.getElementById('mp-row-plus').style.display = plusVisible ? 'flex' : 'none';
-  document.getElementById('mp-legend-pass').style.opacity = passVisible ? '1' : '0.3';
-  document.getElementById('mp-legend-plus').style.opacity = plusVisible ? '1' : '0.3';
+  const plan = MP_DATA.plans[currentPass];
+  document.getElementById('mp-plan-track-label').textContent = plan.name;
+  document.getElementById('mp-track-outer').dataset.plan = currentPass;
+  document.getElementById('mp-row-tier').innerHTML = tierCells;
+  document.getElementById('mp-row-rewards').innerHTML = rewardCells;
 }
 
-/* ── Render bonus ── */
-function renderBonus() {
-  const container = document.getElementById('mp-bonus-cards');
-  if (!container) return;
-  const b = MP_DATA.bonus;
-
-  const showPass = currentPass !== 'free';
-  const showPlus = currentPass === 'plus';
-
-  const rewardLine = (label, r1, r2) => r1 ? `
-    <div class="mp-bonus-row">
-      <span class="mp-bonus-track-label">${label}</span>
-      <span class="mp-bonus-rwd">${ico(r1.item)} ${r1.qty} ${r1.item}</span>
-      ${r2 ? `<span class="mp-bonus-sep">+</span><span class="mp-bonus-rwd">${ico(r2.item)} ${r2.qty} ${r2.item}</span>` : ''}
-    </div>` : '';
-
-  container.innerHTML = `
-    <div class="mp-bonus-card">
-      <div class="mp-bonus-icon">🎁</div>
-      <div class="mp-bonus-info">
-        <div class="mp-bonus-name">${b.label}</div>
-        ${rewardLine('Free', b.free, b.free2)}
-        ${showPass ? rewardLine('Pass', b.pass, b.pass2) : ''}
-        ${showPlus ? rewardLine('Plus', b.plus, b.plus2) : ''}
-      </div>
-    </div>
-  `;
-}
-
-/* ── Render totals ── */
-function renderTotals() {
-  const grid = document.getElementById('mp-totals-grid');
-  if (!grid) return;
-  const tier = currentTier();
-  if (tier === 0) { grid.innerHTML = `<p class="mp-totals-empty">Hələ heç bir tier tamamlanmayıb.</p>`; return; }
-
+function renderSeasonRewards() {
   const totals = {};
-  const passes = currentPass === 'free' ? ['free'] : currentPass === 'pass' ? ['free','pass'] : ['free','pass','plus'];
+  const cosmetics = [];
 
-  MP_DATA.tiers.slice(0, tier).forEach(t => {
-    passes.forEach(p => {
-      const r = t[p];
-      if (r && r.qty > 0) totals[r.item] = (totals[r.item]||0) + r.qty;
-    });
-  });
+  for (const level of MP_DATA.tiers) {
+    const [key, quantity] = level[currentPass];
+    const reward = MP_DATA.rewards[key];
+    if (reward.kind) {
+      cosmetics.push({ ...reward, tier: level.tier });
+    } else {
+      totals[key] = (totals[key] || 0) + quantity;
+    }
+  }
 
-  grid.innerHTML = Object.entries(totals).map(([item, qty]) => `
-    <div class="mp-total-card">
-      <span class="mp-total-icon">${ico(item)}</span>
-      <span class="mp-total-qty">${qty.toLocaleString()}</span>
-      <span class="mp-total-name">${item}</span>
-    </div>`).join('');
+  const totalCard = (name, icon, quantity) => `<div class="mp-total-card" data-qty="${quantity}">
+    <span class="mp-total-icon" aria-hidden="true">${icon}</span>
+    <span class="mp-total-qty">${quantity.toLocaleString()}</span>
+    <span class="mp-total-name">${modalEscape(name)}</span>
+  </div>`;
+  document.getElementById('mp-totals-grid').innerHTML = Object.entries(totals)
+    .map(([key, quantity]) => totalCard(MP_DATA.rewards[key].name, MP_DATA.rewards[key].icon, quantity))
+    .join('') + totalCard('Cosmetics', '◇', cosmetics.length);
+
+  document.getElementById('mp-cosmetics').innerHTML = cosmetics.length ? cosmetics.map(item => `
+    <div class="mp-total-card mp-cosmetic-card">
+      <span class="mp-total-icon" aria-hidden="true">${item.icon}</span>
+      <div>
+        <strong>${modalEscape(item.name)}</strong>
+        <p>${modalEscape(item.kind)} · Tier ${item.tier}</p>
+      </div>
+    </div>`).join('') : '<p class="mp-totals-empty">Silver planında kosmetik ödül yoxdur.</p>';
 }
 
 /* ── Progress bar ── */
 function updateProgress() {
   const t = currentTier();
-  const pts = ptsInTier();
-  const pct = t >= 100 ? 100 : (pts / MP_PER_TIER) * 100;
+  const pts = playerPoints % MP_PER_TIER;
+  const finished = t === tierLimit();
+  const pct = finished ? 100 : (pts / MP_PER_TIER) * 100;
 
   const tierEl  = document.getElementById('mp-tier-display');
   const fillEl  = document.getElementById('mp-prog-fill');
   const ptsEl   = document.getElementById('mp-pts-cur');
   const totalEl = document.getElementById('mp-total-pts');
 
-  if (tierEl)  tierEl.textContent  = t >= 100 ? '100 ✓' : t;
+  if (tierEl)  tierEl.textContent  = finished ? `${t} ✓` : t;
   if (fillEl)  { fillEl.style.width = pct + '%'; fillEl.classList.add('flash'); setTimeout(()=>fillEl.classList.remove('flash'),500); }
-  if (ptsEl)   ptsEl.textContent   = t >= 100 ? '—' : pts;
+  if (ptsEl)   ptsEl.textContent   = finished ? '—' : pts;
   if (totalEl) totalEl.textContent = playerPoints.toLocaleString();
 }
 
@@ -356,18 +285,18 @@ function scrollToCurrentTier() {
   const t = currentTier();
   const outer = document.getElementById('mp-track-outer');
   if (!outer) return;
-  // Each cell is 88px wide; scroll so current is near center
-  const cellW = 88;
-  const target = t * cellW - outer.clientWidth / 2 + cellW / 2;
-  outer.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+  const cell = outer.querySelector(`[data-i="${Math.max(1, t)}"]`);
+  if (!cell) return;
+  const left = cell.offsetLeft + (cell.offsetWidth - outer.clientWidth) / 2;
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  outer.scrollTo({ left: Math.max(0, left), behavior });
 }
 
 function rerender() {
   renderManaPassOffer();
   updateProgress();
   renderTrack();
-  renderBonus();
-  renderTotals();
+  renderSeasonRewards();
 }
 
 window.initManaPass = initManaPass;
