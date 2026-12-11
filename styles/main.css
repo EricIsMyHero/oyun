@@ -3156,6 +3156,8 @@ body {
   padding: 7px 14px; border-radius: 3px; cursor: pointer; transition: all .18s;
 }
 .mp-sim-btn:hover { background: rgba(167,139,250,.1); border-color: rgba(167,139,250,.4); color: #c4b5fd; }
+.mp-sim-btn--max { border-color: rgba(232,201,90,.45); color: var(--gold); }
+.mp-sim-btn--max:hover { background: rgba(232,201,90,.1); border-color: var(--gold); color: var(--gold); }
 .mp-sim-btn--reset { border-color: rgba(248,113,113,.3); color: var(--relic); }
 .mp-sim-btn--reset:hover { background: rgba(248,113,113,.08); border-color: var(--relic); }
 
@@ -3198,6 +3200,18 @@ body {
 .mp-track-row-rewards {
   display: flex;
   flex-direction: row;
+}
+.mp-track-row-label {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  flex: 0 0 64px;
+  display: grid;
+  place-items: center;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--mp-track-accent, var(--muted));
+  font: .58rem var(--font-head);
 }
 
 /* ── Cell ── */
@@ -3264,9 +3278,9 @@ body {
   height: 90px;
   cursor: default;
 }
-#mp-track-outer[data-plan="silver"] { --mp-track-accent: #aeb9c6; }
-#mp-track-outer[data-plan="gold"] { --mp-track-accent: var(--gold); }
-#mp-track-outer[data-plan="diamond"] { --mp-track-accent: #9bd8ff; }
+.mp-track-row-rewards[data-plan="silver"] { --mp-track-accent: #aeb9c6; }
+.mp-track-row-rewards[data-plan="gold"] { --mp-track-accent: var(--gold); }
+.mp-track-row-rewards[data-plan="diamond"] { --mp-track-accent: #9bd8ff; }
 .mp-cell--reward { border-left-color: color-mix(in srgb, var(--mp-track-accent) 27%, transparent); }
 .mp-cell--reward:hover { background: rgba(255,255,255,.04); }
 .mp-cell--reward.claimed { background: color-mix(in srgb, var(--mp-track-accent) 10%, var(--surface)); }
