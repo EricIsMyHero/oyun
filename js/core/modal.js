@@ -232,7 +232,7 @@ function applyModalRarity(rarity, name) {
   modal.style.setProperty('--modal-color', color);
   box.style.setProperty('--modal-color', color);
   const rarityLabel = aliases[requested] ? requested : safeKey;
-  box.dataset.rarity = rarityLabel;
+  box.dataset.rarity = safeKey;
   // Screen readers retain the rarity information without a visible badge.
   (box.closest('.modal-frame') || box).setAttribute('aria-label', `${name || 'Card'} · ${rarityLabel}`);
   document.getElementById('modal-img-rarity').style.background = color;
