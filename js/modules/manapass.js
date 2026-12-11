@@ -9,6 +9,14 @@ let playerPoints  = 0;
 let MP_DATA       = null;
 
 const MP_PER_TIER = 500;
+const MP_PLANS = {
+  pass: { name: 'Mana Pass', cents: 599 },
+  plus: { name: 'Mana Pass Plus', cents: 1199 },
+};
+
+function ownsManaPass(plan) {
+  return ownedManaPass === 'plus' || ownedManaPass === plan;
+}
 
 const ICONS = {
   'Gold':             '🪙',
@@ -42,6 +50,7 @@ async function initManaPass() {
     return;
   }
 
+  currentPass = ownedManaPass;
   buildUI();
   bindEvents();
   rerender();
@@ -58,9 +67,16 @@ function buildUI() {
       <p class="mp-hero__sub">Hər oyun, hər qələbə — daha çox Mana. 100 tier keç, ödüllərini topla.</p>
 
       <div class="mp-pass-selector" id="mp-pass-selector">
-        <button class="mp-pass-btn active" data-pass="free">Free</button>
-        <button class="mp-pass-btn" data-pass="pass">Mana Pass <span class="mp-pass-price">$5.99</span></button>
-        <button class="mp-pass-btn mp-pass-btn--plus" data-pass="plus">Mana Pass Plus <span class="mp-pass-price">$11.99</span></button>
+        <button type="button" class="mp-pass-btn" data-pass="free">Free</button>
+        ${Object.entries(MP_PLANS).map(([key, plan]) => `
+          <button type="button" class="mp-pass-btn mp-pass-btn--${key}" data-pass="${key}">${plan.name}
+            <span class="mp-pass-price" data-shop-usd="${plan.cents}">${shopDollarOffer(plan.cents)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="mp-purchase">
+        <button type="button" class="btn-secondary" id="mp-buy" hidden></button>
+        <span id="mp-purchase-status" role="status"></span>
       </div>
 
       <div class="mp-info-bar">
@@ -150,12 +166,20 @@ function bindEvents() {
   /* Pass selector */
   document.querySelectorAll('.mp-pass-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.mp-pass-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
       currentPass = btn.dataset.pass;
       rerender();
     });
   });
+  document.getElementById('mp-buy').addEventListener('click', () => {
+    const plan = MP_PLANS[currentPass];
+    if (!plan || ownsManaPass(currentPass)) return;
+    const confirmed = purchaseShopUSD(plan.name, plan.cents, {
+      discount: true,
+      grant: () => { ownedManaPass = currentPass; },
+    });
+    if (confirmed) rerender();
+  });
+  document.addEventListener('shop-offers-updated', rerender);
 
   /* Sim buttons */
   document.querySelectorAll('.mp-sim-btn[data-pts]').forEach(btn => {
@@ -170,6 +194,21 @@ function bindEvents() {
     playerPoints = 0;
     rerender();
   });
+}
+
+function renderManaPassOffer() {
+  for (const button of document.querySelectorAll('#mp-pass-selector [data-pass]')) {
+    const selected = button.dataset.pass === currentPass;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  }
+  const plan = MP_PLANS[currentPass];
+  const buy = document.getElementById('mp-buy');
+  const status = document.getElementById('mp-purchase-status');
+  const owned = !!plan && ownsManaPass(currentPass);
+  buy.hidden = !plan || owned;
+  if (plan) buy.textContent = `${plan.name} al · ${shopDollarPrice(shopCheckoutCents(plan.cents, true))}`;
+  status.textContent = owned ? `${plan.name} aktivdir` : '';
 }
 
 /* ── Current tier ── */
@@ -212,19 +251,19 @@ function renderTrack() {
     </div>`;
 
     /* Reward cell builder */
-    const cell = (r, trackCls) => {
+    const cell = (r, trackCls, unlocked) => {
       if (!r) return `<div class="${cls} ${trackCls} mp-cell--reward mp-cell--empty"></div>`;
       return `<div class="${cls} ${trackCls} mp-cell--reward" title="${r.qty} ${r.item}">
-        ${claimed ? '<div class="mp-check-sm">✓</div>' : ''}
+        ${claimed && unlocked ? '<div class="mp-check-sm">✓</div>' : ''}
         <span class="mp-rwd-icon">${ico(r.item)}</span>
         <span class="mp-rwd-qty">${r.qty}</span>
         <span class="mp-rwd-lbl">${r.item}</span>
       </div>`;
     };
 
-    htmlFree += cell(t.free, 'mp-cell--free');
-    htmlPass += cell(t.pass, 'mp-cell--pass');
-    htmlPlus += cell(t.plus, 'mp-cell--plus');
+    htmlFree += cell(t.free, 'mp-cell--free', true);
+    htmlPass += cell(t.pass, 'mp-cell--pass', ownsManaPass('pass'));
+    htmlPlus += cell(t.plus, 'mp-cell--plus', ownsManaPass('plus'));
   });
 
   rowTier.innerHTML = htmlTier;
@@ -324,6 +363,7 @@ function scrollToCurrentTier() {
 }
 
 function rerender() {
+  renderManaPassOffer();
   updateProgress();
   renderTrack();
   renderBonus();

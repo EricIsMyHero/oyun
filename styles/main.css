@@ -2017,6 +2017,24 @@ body {
 /* ── Shop Panels ── */
 .shop-panel { display: none; animation: fade-up 0.4s ease both; }
 .shop-panel.active { display: block; }
+.shop-subscription-card {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 36px);
+  background: var(--surface);
+  border: 1px solid var(--border-glow);
+  border-top-color: var(--gold);
+  border-radius: 6px;
+}
+.shop-subscription-card h3 { font-family: var(--font-head); color: var(--gold); margin-bottom: 12px; }
+.shop-subscription-card ul { padding-left: 1.2em; margin-bottom: 14px; }
+.shop-subscription-card li { margin-bottom: 5px; }
+.shop-subscription-card p { color: var(--muted); font-size: .92rem; }
+.shop-subscription-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.shop-subscription-actions .shop-buy-btn { width: auto; }
+#shop-subscribe:disabled { cursor: default; opacity: .75; }
+.shop-subscriber-bonus { color: var(--gold); }
+[data-shop-usd] s { opacity: .75; font-size: .9em; margin-right: .25em; }
 .shop-panel-desc {
   font-family: var(--font-body);
   font-size: 1rem;
@@ -2537,7 +2555,8 @@ body {
   pointer-events: none;
   transition: all 0.3s ease;
   z-index: 9999;
-  white-space: nowrap;
+  width: max-content;
+  max-width: calc(100% - 24px);
 }
 .shop-toast.show {
   opacity: 1;
@@ -2688,10 +2707,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
   margin-top: auto;
 }
+.chest-payment-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.chest-payment-actions .chest-open-btn { padding: 9px 10px; letter-spacing: .06em; }
+.chest-result-bonus { color: var(--gold); margin: 8px 0; }
 .chest-prices {
   display: flex;
   flex-direction: column;
@@ -3035,6 +3059,9 @@ body {
 .mp-pass-btn.active { background: rgba(167,139,250,.15); color: #c4b5fd; }
 .mp-pass-btn--plus.active { background: rgba(232,201,90,.1); color: var(--gold); }
 .mp-pass-price { font-size: .54rem; opacity: .7; letter-spacing: .04em; }
+.mp-purchase { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 18px; }
+.mp-purchase:has(button[hidden]):has(span:empty) { display: none; }
+.mp-purchase .btn-secondary { padding: 10px 16px; }
 
 /* ── Info bar ── */
 .mp-info-bar {

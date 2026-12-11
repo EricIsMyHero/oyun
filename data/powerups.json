@@ -5,10 +5,10 @@
     "icon": "fa-solid fa-screwdriver-wrench",
     "capacity": "0,3",
     "levels": [
-      "Hər 12 saniyədə bir rəqib karta 15 Hasar verər (Qalxana ekstra +100% Hasar verər)",
-      "Hər 10 saniyədə bir rəqib karta 15 Hasar verər (Qalxana ekstra +110% Hasar verər)",
-      "Hər 8 saniyədə bir rəqib karta 15 Hasar verər (Qalxana ekstra +120% Hasar verər)",
-      "Hər 8 saniyədə bir rəqib karta 15 Hasar verər (Qalxana ekstra +120% Hasar verər), əgər hasar verilən kartın qalxanı qırılarsa bir sonraki \"Drill\" hasarı +20% artar"
+      "Hər 12.00s-də bir rəqib karta 15 Hasar verər (Qalxana ekstra +40% Hasar verər)",
+      "Hər 11.00s-də bir rəqib karta 15 Hasar verər (Qalxana ekstra +60% Hasar verər)",
+      "Hər 10.00s-də bir rəqib karta 15 Hasar verər (Qalxana ekstra +80% Hasar verər)",
+      "Hər 10.00s-də bir rəqib karta 15 Hasar verər (Qalxana ekstra +80% Hasar verər), əgər hasar verilən kartın qalxanı qırılarsa bir sonraki \"Drill\" hasarı +40% artar"
     ]
   },
   {
@@ -17,10 +17,10 @@
     "icon": "fa-solid fa-bullseye",
     "capacity": "0,3",
     "levels": [
-      "Bütün kartlar ekstra +3% Kritik Şansı və +0.1 Kritik Hasar qazanar",
-      "Bütün kartlar ekstra +4% Kritik Şansı və +0.2 Kritik Hasar qazanar",
-      "Bütün kartlar ekstra +5% Kritik Şansı və +0.3 Kritik Hasar qazanar",
-      "Bütün kartlar ekstra +5% Kritik Şansı və +0.3 Kritik Hasar qazanar, kritik vuruş etdikdə kartlar 5% can yeniləyər"
+      "Bütün kartlar ekstra +3% Kritik Şansı və +0.1x Kritik Hasar qazanar",
+      "Bütün kartlar ekstra +4% Kritik Şansı və +0.175x Kritik Hasar qazanar",
+      "Bütün kartlar ekstra +5% Kritik Şansı və +0.25x Kritik Hasar qazanar",
+      "Bütün kartlar ekstra +5% Kritik Şansı və +0.25x Kritik Hasar qazanar, kritik vuruş etdikdə kartlar 5% can yeniləyər"
     ]
   },
   {
@@ -29,10 +29,10 @@
     "icon": "fa-solid fa-satellite",
     "capacity": "0,3",
     "levels": [
-      "Hər 25 saniyədə bir rəqib karta 28 Hasar verər və 1,5 saniyəlik sərsəmlətər",
-      "Hər 23 saniyədə bir rəqib karta 28 Hasar verər və 2 saniyəlik sərsəmlətər",
-      "Hər 21 saniyədə bir rəqib karta 28 Hasar verər və 2,5 saniyəlik sərsəmlətər",
-      "Hər 21 saniyədə bir rəqib karta 28 Hasar verər və 2,5 saniyəlik sərsəmlətər, sərsəmlənən kart 2,5 saniyəlik+20% daha çox hasar alar"
+      "Hər 25.00s-də bir rəqib karta 25 Hasar verər və 1.25s-lik sərsəmlətər",
+      "Hər 23.00s-də bir rəqib karta 25 Hasar verər və 1.50s-lik sərsəmlətər",
+      "Hər 21.00s-də bir rəqib karta 25 Hasar verər və 1.75s-lik sərsəmlətər",
+      "Hər 21.00s-də bir rəqib karta 25 Hasar verər və 1.75s-lik sərsəmlətər, sərsəmlənən kart 1.75s-lik +30% daha çox hasar alar"
     ]
   },
   {
@@ -41,10 +41,10 @@
     "icon": "fa-solid fa-water",
     "capacity": "0,3",
     "levels": [
-      "Hər 48 saniyədə 10 saniyəlik Tsunami gələrək rəqib kartların hızını 15% Yavaşladar",
-      "Hər 45 saniyədə 10 saniyəlik Tsunami gələrək rəqib kartların hızını 20% Yavaşladar",
-      "Hər 42 saniyədə 10 saniyəlik Tsunami gələrək rəqib kartların hızını 25% Yavaşladar",
-      "Hər 42 saniyədə 10 saniyəlik Tsunami gələrək rəqib kartların hızını 25% Yavaşladar və dost kartlara +15% Hız verər"
+      "Hər 48.00s-də 10.00s-lik Tsunami gələrək rəqib kartların hızını 15% Yavaşladar",
+      "Hər 45.00s-də 10.00s-lik Tsunami gələrək rəqib kartların hızını 20% Yavaşladar",
+      "Hər 42.00s-də 10.00s-lik Tsunami gələrək rəqib kartların hızını 25% Yavaşladar",
+      "Hər 42.00s-də 10.00s-lik Tsunami gələrək rəqib kartların hızını 25% Yavaşladar və dost kartlara +15% Hız verər"
     ]
   },
   {
@@ -53,10 +53,10 @@
     "icon": "fa-solid fa-bolt",
     "capacity": "0,3",
     "levels": [
-      "Kartlar hər 17 saniyədə 5 saniyəlik +10% Hız qazanar",
-      "Kartlar hər 15 saniyədə 5 saniyəlik +15% Hız qazanar",
-      "Kartlar hər 13 saniyədə 5 saniyəlik +20% Hız qazanar",
-      "Kartlar hər 13 saniyədə 5 saniyəlik +20% Hız qazanar, bu etki hər 0,5 saniyədə +2% artar"
+      "Kartlar hər 17.00s-də 4.00s-lik +10% Hız qazanar",
+      "Kartlar hər 15.00s-də 4.00s-lik +15% Hız qazanar",
+      "Kartlar hər 13.00s-də 4.00s-lik +20% Hız qazanar",
+      "Kartlar hər 13.00s-də 4.00s-lik +20% Hız qazanar, bu etki hər 0.25s-də +1% artar"
     ]
   },
   {
@@ -65,10 +65,10 @@
     "icon": "fa-solid fa-eye",
     "capacity": "0,3",
     "levels": [
-      "Qala silahının mənzili +6% artar",
-      "Qala silahının mənzili +9% artar",
-      "Qala silahının mənzili +12% artar",
-      "Qala silahının menzili +12% artar, bu etki hər 45 saniyədə +3% artar (Max: 18%)"
+      "Qala silahının menzili +6% artar",
+      "Qala silahının menzili +9% artar",
+      "Qala silahının menzili +12% artar",
+      "Qala silahının menzili +12% artar, bu etki hər 30.00s-də +3% artar (Max: 18%)"
     ]
   },
   {
@@ -89,10 +89,10 @@
     "icon": "fa-solid fa-ghost",
     "capacity": "0,4",
     "levels": [
-      "Ölən kartın 3x3 yanındakı kartlar 5 saniyəlik +10% Hasar bonusu qazanar (Toplu kartlar +3% hasar bonusu verər)",
-      "Ölən kartın 3x3 yanındakı kartlar 7 saniyəlik +10% Hasar bonusu qazanar (Toplu kartlar +3% hasar bonusu verər)",
-      "Ölən kartın 3x3 yanındakı kartlar 9 saniyəlik +10% Hasar bonusu qazanar (Toplu kartlar +3% hasar bonusu verər)",
-      "Ölən kartın 3x3 yanındakı kartlar 9 saniyəlik +10% Hasar bonusu qazanar (Toplu kartlar +3% hasar bonusu verər), hasar bonusu hər saniyə +5% artar"
+      "Ölən kartın yanındakı kartlar 6.00s-lik +15% Hasar bonusu qazanar (Toplu kartlar +3% hasar bonusu verər)",
+      "Ölən kartın yanındakı kartlar 7.00s-lik +15% Hasar bonusu qazanar (Toplu kartlar +3% hasar bonusu verər)",
+      "Ölən kartın yanındakı kartlar 8.00s-lik +15% Hasar bonusu qazanar (Toplu kartlar +3% hasar bonusu verər)",
+      "Ölən kartın yanındakı kartlar 9.00s-lik +15% Hasar bonusu qazanar (Toplu kartlar +3% hasar bonusu verər), bu bonusla rəqib kart öldürdükdə bonusun müddəti +2.00s artar və +5% hasar azaltma qazanarlar"
     ]
   },
   {
@@ -120,27 +120,27 @@
     ]
   },
   {
-    "id": 28,
+    "id": 11,
     "name": "Phantom Reflexes",
     "icon": "fa-solid fa-running",
     "capacity": "0,4",
     "levels": [
-      "Qaçınma şansını +3% artırar və hər qaçındıqda 2 saniyəlik +15% Saldırı Hızı qazanar",
-      "Qaçınma şansını +4% artırar və hər qaçındıqda 2,5 saniyəlik +15% Saldırı Hızı qazanar",
-      "Qaçınma şansını +5% artırar və hər qaçındıqda 3 saniyəlik +15% Saldırı Hızı qazanar",
-      "Qaçınma şansını +5% artırar və hər qaçındıqda 3 saniyəlik +15% Saldırı Hızı qazanar, bu etki ətrafındakı dost kartlara keçər"
+      "Kaçınma şansını +3% artırar və hər kaçındıqda 2.00s-lik +15% Saldırı Hızı qazanar",
+      "Kaçınma şansını +4% artırar və hər kaçındıqda 2.50s-lik +15% Saldırı Hızı qazanar",
+      "Kaçınma şansını +5% artırar və hər kaçındıqda 3.00s-lik +15% Saldırı Hızı qazanar",
+      "Kaçınma şansını +5% artırar və hər kaçındıqda 3.00s-lik +15% Saldırı Hızı qazanar, bu etki ətrafındakı dost kartlara keçər"
     ]
   },
   {
-    "id": 29,
-    "name": "Ice Shot",
+    "id": 12,
+    "name": "Ice shot",
     "icon": "fa-solid fa-snowflake",
     "capacity": "0,4",
     "levels": [
-      "Mənzilli kartlar 10% şansla qarşısındakı rəqib kartı 1 saniyəlik dondurar",
-      "Mənzilli kartlar 12% şansla qarşısındakı rəqib kartı 1,5 saniyəlik dondurar",
-      "Mənzilli kartlar 14% şansla qarşısındakı rəqib kartı 2 saniyəlik dondurar",
-      "Mənzilli kartlar 14% şansla qarşısındakı rəqib kartı 2 saniyəlik dondurar, dondurulan kart ölərsə ətrafındakı rəqib kartlarıda dondurar"
+      "Menzilli kartlar 10% şansla qarşısındakı rəqib kartı 1.00s-lik dondurar",
+      "Menzilli kartlar 12% şansla qarşısındakı rəqib kartı 1.50s-lik dondurar",
+      "Menzilli kartlar 14% şansla qarşısındakı rəqib kartı 2.00s-lik dondurar",
+      "Menzilli kartlar 14% şansla qarşısındakı rəqib kartı 2.00s-lik dondurar, dondurulan kart ölərsə ətrafındakı rəqib kartlarıda dondurar"
     ]
   },
   {
@@ -149,10 +149,10 @@
     "icon": "fa-solid fa-arrow-up-trending-smart",
     "capacity": "0,5",
     "levels": [
-      "Bütün kartlar ilk 22 saniyə +10% Hız, +10% Hasar bonusu qazanar",
-      "Bütün kartlar ilk 27 saniyə +10% Hız, +10% Hasar bonusu qazanar",
-      "Bütün kartlar ilk 32 saniyə +10% Hız, +10% Hasar bonusu qazanar",
-      "Bütün kartlar ilk 32 saniyə +10% Hız, +10% Hasar bonusu qazanar, bu bonuslar hər saniyə +1% artar"
+      "Bütün kartlar ilk 22.00s +10% Hız, +10% Hasar bonusu qazanar",
+      "Bütün kartlar ilk 27.00s +10% Hız, +10% Hasar bonusu qazanar",
+      "Bütün kartlar ilk 32.00s +10% Hız, +10% Hasar bonusu qazanar",
+      "Bütün kartlar ilk 32.00s +10% Hız, +10% Hasar bonusu qazanar, qalan son 24.00s-də isə hər saniyə canlarının 0,75%-i qədər hasar və hız bonusu qazanarlar"
     ]
   },
   {
@@ -161,10 +161,10 @@
     "icon": "fa-solid fa-wave-square",
     "capacity": "0,5",
     "levels": [
-      "Dost kartlar hər 1 saniyədə yaxındakı rəqib kartlara 2 hasar verər",
-      "Dost kartlar hər 0,75 saniyədə yaxındakı rəqib kartlara 2 hasar verər",
-      "Dost kartlar hər 0,50 saniyədə yaxındakı rəqib kartlara 2 hasar verər",
-      "Dost kartlar hər 0,50 saniyədə yaxındakı rəqib kartlara 2 hasar verər, bu hasar kritik ola bilər və 3 qat hasar verər"
+      "Dost kartlar hər 1.00s-də 3x3 yaxındakı rəqib kartlara 2 hasar verər",
+      "Dost kartlar hər 0.75s-də yaxındakı rəqib kartlara 2 hasar verər",
+      "Dost kartlar hər 0.50s-də yaxındakı rəqib kartlara 2 hasar verər",
+      "Dost kartlar hər 0.50s-də yaxındakı rəqib kartlara 2 hasar verər, bu hasar kritik ola bilər və 3 qat hasar verər"
     ]
   },
   {
@@ -173,22 +173,22 @@
     "icon": "fa-solid fa-droplet",
     "capacity": "0,5",
     "levels": [
-      "Bir dost kart öldükdə yaxınındakı kartlar +6% Can yeniləyər (Toplu kartlar +1% Can yeniləyər)",
-      "Bir dost kart öldükdə yaxınındakı kartlar +8% Can yeniləyər (Toplu kartlar +1% Can yeniləyər)",
-      "Bir dost kart öldükdə yaxınındakı kartlar +10% Can yeniləyər (Toplu kartlar +1% Can yeniləyər)",
-      "Bir dost kart öldükdə yaxınındakı kartlar +10% Can yeniləyər (Toplu kartlar +1% Can yeniləyər), dost kartların canı 90%-in üstündədirsə eyni zamanda 5% qalxan yeniləyər"
+      "Bir Kart öldükdə 3x3 yaxınındakı kartlar +6% Can yeniləyər (Toplu kartlar +1% Can yeniləyər)",
+      "Bir Kart öldükdə 3x3 yaxınındakı kartlar +8% Can yeniləyər (Toplu kartlar +1% Can yeniləyər)",
+      "Bir Kart öldükdə 3x3 yaxınındakı kartlar +10% Can yeniləyər (Toplu kartlar +1% Can yeniləyər)",
+      "Bir Kart öldükdə 3x3 yaxınındakı kartlar +10% Can yeniləyər (Toplu kartlar +1% Can yeniləyər), dost kartların canı 90%-in üstündədirsə eyni zamanda 5% qalxan yeniləyər"
     ]
   },
   {
     "id": 16,
-    "name": "Last Chance",
+    "name": "Last chance",
     "icon": "fa-solid fa-skull-crossbones",
     "capacity": "0,5",
     "levels": [
-      "Dost kart öldükdə 6% şansla qarşısındakı rəqibidə öldürər",
-      "Dost kart öldükdə 7% şansla qarşısındakı rəqibidə öldürər",
-      "Dost kart öldükdə 8% şansla qarşısındakı rəqibidə öldürər",
-      "Dost kart öldükdə 8% şansla qarşısındakı rəqibidə öldürər, rəqib kart öldükdə 2 mana verər"
+      "Kartlar öldükdə 6% şansla qarşısındakı rəqibidə öldürər",
+      "Kartlar öldükdə 7% şansla qarşısındakı rəqibidə öldürər",
+      "Kartlar öldükdə 8% şansla qarşısındakı rəqibidə öldürər",
+      "Kartlar öldükdə 8% şansla qarşısındakı rəqibidə öldürər, rəqib kart öldükdə 2 mana verər"
     ]
   },
   {
@@ -200,7 +200,7 @@
       "Bütün dost kartların canı ən çox canı olan kartın canının 8%-i qədər artar",
       "Bütün dost kartların canı ən çox canı olan kartın canının 9%-i qədər artar",
       "Bütün dost kartların canı ən çox canı olan kartın canının 10%-i qədər artar",
-      "Bütün dost kartların canı ən çox canı olan kartın canının 10%-i qədər artar, qazanılan can 25-in üstündədirsə ekstra +5% Hasar bonusu qazanarlar"
+      "Bütün dost kartların canı ən çox canı olan kartın canının 10%-i qədər artar, qazanılan can 25-in üstündədirsə ekstra +10% Hasar bonusu qazanarlar"
     ]
   },
   {
@@ -209,10 +209,10 @@
     "icon": "fa-solid fa-dumbbell",
     "capacity": "0,6",
     "levels": [
-      "Bütün dost kartlar +6% Saldırı Hızı qazanar",
-      "Bütün dost kartlar +7% Saldırı Hızı qazanar",
-      "Bütün dost kartlar +8% Saldırı Hızı qazanar",
-      "Bütün dost kartlar +8% Saldırı Hızı qazanar, dost kartlar yerində durduqda hər 0,2 saniyədə 7 saniyəlik 1% Saldırı Hızı qazanar (Max:20%)"
+      "Bütün kartlar +6% Saldırı Hızı qazanar",
+      "Bütün kartlar +7% Saldırı Hızı qazanar",
+      "Bütün kartlar +8% Saldırı Hızı qazanar",
+      "Bütün kartlar +8% Saldırı Hızı qazanar, dost kartlar yerində durduqda hər 0.20s-də 7.00s-lik 1% Saldırı Hızı qazanar (Max:20%)"
     ]
   },
   {
@@ -221,10 +221,10 @@
     "icon": "fa-solid fa-gem",
     "capacity": "0,6",
     "levels": [
-      "Hər 72 saniyədə ən çox manalı dost kart tək səfərlik pulsuz olar",
-      "Hər 66 saniyədə ən çox manalı dost kart tək səfərlik pulsuz olar",
-      "Hər 60 saniyədə ən çox manalı dost kart tək səfərlik pulsuz olar",
-      "Hər 60 saniyədə ən çox manalı dost kart tək səfərlik pulsuz olar, kartı 3 saniyə ərzində oynadıqda mövcud manasının 20%-ni geri verər"
+      "Hər 72.00s-də ən çox manalı kart tək səfərlik pulsuz olar",
+      "Hər 66.00s-də ən çox manalı kart tək səfərlik pulsuz olar",
+      "Hər 60.00s-də ən çox manalı kart tək səfərlik pulsuz olar",
+      "Hər 60.00s-də ən çox manalı dost kart tək səfərlik pulsuz olar, kartı 3.00s ərzində oynadıqda mövcud manasının 20%-ni geri verər"
     ]
   },
   {
@@ -233,10 +233,10 @@
     "icon": "fa-solid fa-wand-magic-sparkles",
     "capacity": "0,6",
     "levels": [
-      "Hər 50 saniyədə təsadüfi bir dost kartın özəlliyinin etkisi +50% artar",
-      "Hər 5 saniyədə təsadüfi bir dost kartın özəlliyinin etkisi +75% artar",
-      "Hər 40 saniyədə təsadüfi bir dost kartın özəlliyinin etkisi +100% artar",
-      "Hər 40 saniyədə təsadüfi bir dost kartın özəlliyinin etkisi +100% artar, bu etki eyni zamanda bütün rəqib kartları 1 saniyəlik susturar"
+      "Hər 50.00s-də təsadüfi bir dost kartın özəlliyinin etkisi +50% artar",
+      "Hər 5.00s-də təsadüfi bir dost kartın özəlliyinin etkisi +75% artar",
+      "Hər 40.00s-də təsadüfi bir dost kartın özəlliyinin etkisi +100% artar",
+      "Hər 40.00s-də təsadüfi bir dost kartın özəlliyinin etkisi +100% artar, bu etki eyni zamanda bütün rəqib kartları 2.00s-lik susturar"
     ]
   },
   {
@@ -245,22 +245,22 @@
     "icon": "fa-solid fa-shield-halved",
     "capacity": "0,6",
     "levels": [
-      "Qala hər 70 saniyədə +20 Can yeniləyər",
-      "Qala hər 60 saniyədə +20 Can yeniləyər",
-      "Qala hər 50 saniyədə +20 Can yeniləyər",
-      "Qala hər 50 saniyədə +20 Can yeniləyər, qalanın canı doludursa ekstra +10 Maksimum Can qazanar (Max:100)"
+      "Qala hər 70.00s-də +20 Can yeniləyər",
+      "Qala hər 60.00s-də +20 Can yeniləyər",
+      "Qala hər 50.00s-də +20 Can yeniləyər",
+      "Qala hər 50.00s-də +20 Can yeniləyər, qalanın canı doludursa ekstra +10 can qazanar (Max:100)"
     ]
   },
   {
-    "id": 30,
-    "name": "Mystic Hit",
+    "id": 22,
+    "name": "Mysthic Hit",
     "icon": "fa-solid fa-hand-fist",
     "capacity": "0,6",
     "levels": [
-      "Dost kartların ilk vuruşu hər zaman rəqib kartı 1 saniyəlik susturar",
-      "Dost kartların ilk vuruşu hər zaman rəqib kartı 1,25 saniyəlik susturar",
-      "Dost kartların ilk vuruşu hər zaman rəqib kartı 1,5 saniyəlik susturar",
-      "Dost kartların ilk vuruşu hər zaman rəqib kartı 1,5 saniyəlik susturar, susturulan rəqib kart eyni zamanda 1,5 saniyəlik lənətlənər"
+      "Dost kartların ilk vuruşu hər zaman rəqib kartı 1.75s-lik susturar",
+      "Dost kartların ilk vuruşu hər zaman rəqib kartı 2.25s-lik susturar",
+      "Dost kartların ilk vuruşu hər zaman rəqib kartı 2.75s-lik susturar",
+      "Dost kartların ilk vuruşu hər zaman rəqib kartı 1.50s-lik susturar, susturulan rəqib kart eyni zamanda 1.50s-lik lənətlənər"
     ]
   },
   {
@@ -269,10 +269,10 @@
     "icon": "fa-solid fa-skull",
     "capacity": "0,7",
     "levels": [
-      "Hər 180 saniyədə qalanın qarşısından bir canavar çıxaraq bütün dost kartlara +100% Hasar bonusu verər, Bu bonus hər vuruşda -50% azalar. Canavarın 60 canı və 20 saniyəlik ömrü var, ya rəqib kartlar öldürərsə yada özü ölərsə bütün rəqib kartlara 5 saniyəlik +200% Hasar bonusu verər.",
-      "Hər 160 saniyədə qalanın qarşısından bir canavar çıxaraq bütün dost kartlara +150% Hasar bonusu verər, Bu bonus hər vuruşda -50% azalar. Canavarın 75 canı və 25 saniyəlik ömrü var, ya rəqib kartlar öldürərsə yada özü ölərsə bütün rəqib kartlara 5 saniyəlik +300% Hasar bonusu verər.",
-      "Hər 150 saniyədə qalanın qarşısından bir canavar çıxaraq bütün dost kartlara +200% Hasar bonusu verər, Bu bonus hər vuruşda -50% azalar. Canavarın 90 canı və 30 saniyəlik ömrü var, ya rəqib kartlar öldürərsə yada özü ölərsə bütün rəqib kartlara 5 saniyəlik +400% Hasar bonusu verər.",
-      "Hər 150 saniyədə qalanın qarşısından bir canavar çıxaraq bütün dost kartlara +200% Hasar bonusu verər, Bu bonus hər vuruşda -50% azalar. Canavarın 90 canı və 30 saniyəlik ömrü var, ya rəqib kartlar öldürərsə yada özü ölərsə bütün rəqib kartlara 5 saniyəlik +400% Hasar bonusu verər, əgər dost kartlar bu bonus ərzində rəqib kart öldürərsə hər bir rəqib kart üçün cooldown 3 saniyə azalar, rəqiblər dost kart öldürərsə 2 saniyə artar. (Max: 15/20 saniyə)"
+      "Hər 180.00s-də qalanın qarşısından bir canavar çıxaraq bütün dost kartlara +100% Hasar bonusu verər, Bu bonus hər vuruşda -50% azalar. Canavarın 60 canı və 20.00s-lik ömrü var, ya rəqib kartlar öldürərsə yada özü ölərsə bütün rəqib kartlara 5.00s-lik +200% Hasar bonusu verər.",
+      "Hər 160.00s-də qalanın qarşısından bir canavar çıxaraq bütün dost kartlara +150% Hasar bonusu verər, Bu bonus hər vuruşda -50% azalar. Canavarın 75 canı və 25.00s-lik ömrü var, ya rəqib kartlar öldürərsə yada özü ölərsə bütün rəqib kartlara 5.00s-lik +300% Hasar bonusu verər.",
+      "Hər 150.00s-də qalanın qarşısından bir canavar çıxaraq bütün dost kartlara +200% Hasar bonusu verər, Bu bonus hər vuruşda -50% azalar. Canavarın 90 canı və 30.00s-lik ömrü var, ya rəqib kartlar öldürərsə yada özü ölərsə bütün rəqib kartlara 5.00s-lik +400% Hasar bonusu verər.",
+      "Hər 150.00s-də qalanın qarşısından bir canavar çıxaraq bütün dost kartlara +200% Hasar bonusu verər, Bu bonus hər vuruşda -50% azalar. Canavarın 90 canı və 30.00s-lik ömrü var, ya rəqib kartlar öldürərsə yada özü ölərsə bütün rəqib kartlara 5.00s-lik +400% Hasar bonusu verər, əgər dost kartlar bu bonus ərzində rəqib kart öldürərsə hər bir rəqib kart üçün cooldown 3.00s azalar, rəqiblər dost kart öldürərsə 2.00s artar. (Max: 15.00s/20.00s)"
     ]
   },
   {
@@ -284,7 +284,7 @@
       "Bütün dost kartlar -6% daha az hasar alar",
       "Bütün dost kartlar -8% daha az hasar alar",
       "Bütün dost kartlar -10% daha az hasar alar",
-      "Bütün dost kartlar -10% daha az hasar alar, alınan hasarı 2% şansla cana dönüşdürər"
+      "Bütün dost kartlar -10% daha az hasar alar, alınan hasarı 2% şansla cana dönüşdürərlər"
     ]
   },
   {
@@ -317,10 +317,10 @@
     "icon": "fa-solid fa-crown",
     "capacity": "0,7",
     "levels": [
-      "Hər 40 saniyədə ən güclü kart +40% M.Can və +15% Hasar bonusu qazanar",
-      "Hər 37 saniyədə ən güclü kart +45% M.Can və +20% Hasar bonusu qazanar",
-      "Hər 34 saniyədə ən güclü kart +50% M.Can və +25% Hasar bonusu qazanar",
-      "Hər 34 saniyədə ən güclü kart +50% M.Can və +25% Hasar bonusu qazanar, bu kart öldükdə bu bonuslar ən yaxın dost karta 5 saniyəlik keçər"
+      "Hər 40.00s-də ən güclü kart +40% M.Can və +15% Hasar bonusu qazanar",
+      "Hər 37.00s-də ən güclü kart +45% M.Can və +20% Hasar bonusu qazanar",
+      "Hər 34.00s-də ən güclü kart +50% M.Can və +25% Hasar bonusu qazanar",
+      "Hər 34.00s-də ən güclü kart +50% M.Can və +25% Hasar bonusu qazanar, bu kart öldükdə bu bonuslar ən yaxın dost karta 8.00s-lik keçər"
     ]
   },
   {
@@ -332,7 +332,7 @@
       "Mana yeniləmə hızı 2% artar",
       "Mana yeniləmə hızı 4% artar",
       "Mana yeniləmə hızı 6% artar",
-      "Mana yeniləmə hızı 6% artar, mana limitini +1 artırar"
+      "Mana yeniləmə hızı 6% artar, mana limitini +2 artırar"
     ]
   },
   {
@@ -341,10 +341,10 @@
     "icon": "fa-solid fa-heart-pulse",
     "capacity": "0,7",
     "levels": [
-      "Kartlar öldükdə 1 saniyə daha yaşayar",
-      "Kartlar öldükdə 1,5 saniyə daha yaşayar",
-      "Kartlar öldükdə 2 saniyə daha yaşayar",
-      "Kartlar öldükdə 2 saniyə daha yaşayar, +10% Saldırı Hızı qazanarlar"
+      "Dost kartlar öldükdə 2.00s daha çox yaşayar",
+      "Dost kartlar öldükdə 3.00s daha çox yaşayar",
+      "Dost kartlar öldükdə 4.00s daha çox yaşayar",
+      "Dost kartlar öldükdə 4.00s daha çox yaşayar, bu müddətdə +15% Saldırı hızı qazanarlar"
     ]
   },
   {
@@ -353,10 +353,10 @@
     "icon": "fa-solid fa-hat-cowboy",
     "capacity": "0,7",
     "levels": [
-      "Hər 45 saniyədə ən zəif kart 12 saniyəlik ölümsüz olar və +150% Hasar bonusu və +10% Hız qazanar və yox olar",
-      "Hər 42 saniyədə ən zəif kart 12 saniyəlik ölümsüz olar və +175% Hasar bonusu və +10% Hız qazanar və yox olar",
-      "Hər 39 saniyədə ən zəif kart 12 saniyəlik ölümsüz olar və +200% Hasar bonusu və +10% Hız qazanar və yox olar",
-      "Hər 39 saniyədə ən zəif kart 12 saniyəlik ölümsüz olar və +200% Hasar bonusu və +10% Hız qazanar və yox olar, əgər bir rəqib kart öldürərsə +1 saniyə daha çox yaşayar (Max: 3 saniyə)"
+      "Hər 40.00s-də ən zəif kart 8.00s-lik ölümsüz olar və +150% Hasar bonusu və +10% Hız qazanar və yox olar",
+      "Hər 40.00s-də ən zəif kart 9.00s-lik ölümsüz olar və +175% Hasar bonusu və +10% Hız qazanar və yox olar",
+      "Hər 40.00s-də ən zəif kart 10.00s-lik ölümsüz olar və +200% Hasar bonusu və +10% Hız qazanar və yox olar",
+      "Hər 40.00s-də ən zəif kart 8.00s-lik ölümsüz olar və +200% Hasar bonusu və +10% Hız qazanar və yox olar, əgər bir rəqib kart öldürərsə +2.00s daha çox yaşayar (Max: 10.00s)"
     ]
   }
 ]

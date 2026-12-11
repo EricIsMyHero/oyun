@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles/main.css?v=2">
+  <link rel="stylesheet" href="styles/main.css?v=3">
   <link rel="stylesheet" href="styles/card-modal.css?v=3">
   <link rel="stylesheet" href="styles/battle.css">
   <link rel="stylesheet" href="styles/survival.css">
@@ -529,6 +529,7 @@
         <button class="shop-tab" data-shop-tab="cosmetics">✨ Cosmetics</button>
         <button class="shop-tab" data-shop-tab="bundles">🔥 Bundles</button>
         <button class="shop-tab shop-tab--chests" data-shop-tab="chests">🗝️ Sandıqlar</button>
+        <button class="shop-tab" data-shop-tab="subscription">Abunəlik</button>
       </div>
 
       <!-- === CURRENCY TAB === -->
@@ -560,8 +561,9 @@
             <div class="currency-amount">20 Rubies</div>
             <div class="currency-bonus">+2 Weekend Bonus</div>
             <div class="currency-bonus">+10 First Purchase Bonus</div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="20" hidden></div>
             <div class="currency-price">$0.99</div>
-            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="handlePurchase('20 Rubies', '$0.99')">Buy</button>
+            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="buyRubyPack(20, '$0.99')">Buy</button>
           </div>
           <div class="currency-card">
             <div class="currency-card__glow" style="--clr:#f87171"></div>
@@ -570,8 +572,9 @@
             <div class="currency-amount">105 Rubies</div>
             <div class="currency-bonus">+5 Weekend Bonus</div>
             <div class="currency-bonus">+15 First Purchase Bonus</div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="105" hidden></div>
             <div class="currency-price">$4.99</div>
-            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="handlePurchase('105 Rubies', '$4.99')">Buy</button>
+            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="buyRubyPack(105, '$4.99')">Buy</button>
           </div>
           <div class="currency-card">
             <div class="currency-card__glow" style="--clr:#f87171"></div>
@@ -580,8 +583,9 @@
             <div class="currency-amount">235 Rubies</div>
             <div class="currency-bonus">+10 Weekend Bonus</div>
             <div class="currency-bonus">+25 First Purchase Bonus</div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="235" hidden></div>
             <div class="currency-price">$9.99</div>
-            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="handlePurchase('235 Rubies', '$9.99')">Buy</button>
+            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="buyRubyPack(235, '$9.99')">Buy</button>
           </div>
           <div class="currency-card currency-card--popular">
             <div class="currency-card__glow" style="--clr:#7b9cff"></div>
@@ -591,8 +595,9 @@
             <div class="currency-amount">530 Rubies</div>
             <div class="currency-bonus">+20 Weekend Bonus</div>
             <div class="currency-bonus">+50 First Purchase Bonus</div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="530" hidden></div>
             <div class="currency-price">$19.99</div>
-            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="handlePurchase('530 Rubies', '$19.99')">Buy</button>
+            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="buyRubyPack(530, '$19.99')">Buy</button>
           </div>
           <div class="currency-card">
             <div class="currency-card__glow" style="--clr:#f87171"></div>
@@ -601,8 +606,9 @@
             <div class="currency-amount">1,185 Rubies</div>
             <div class="currency-bonus">+35 Weekend Bonus</div>
             <div class="currency-bonus">+75 First Purchase Bonus</div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="1185" hidden></div>
             <div class="currency-price">$39.99</div>
-            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="handlePurchase('1,185 Rubies', '$39.99')">Buy</button>
+            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="buyRubyPack(1185, '$39.99')">Buy</button>
           </div>
           <div class="currency-card currency-card--best">
             <div class="currency-card__glow" style="--clr:#f472b6"></div>
@@ -612,8 +618,9 @@
             <div class="currency-amount">3,205 Rubies</div>
             <div class="currency-bonus">+45 Weekend Bonus</div>
             <div class="currency-bonus">+125 First Purchase Bonus · Exclusive Avatar</div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="3205" hidden></div>
             <div class="currency-price">$99.99</div>
-            <button class="shop-buy-btn shop-buy-btn--premium" onclick="handlePurchase('3,205 Rubies + Avatar', '$99.99')">Buy</button>
+            <button class="shop-buy-btn shop-buy-btn--premium" onclick="buyRubyPack(3205, '$99.99')">Buy</button>
           </div>
         </div>
       </div>
@@ -873,7 +880,7 @@
             </div>
             <div class="bundle-pricing">
               <span class="bundle-original">$7.99</span>
-              <span class="bundle-sale">$3.99</span>
+              <span class="bundle-sale" data-shop-usd="399">$3.99</span>
               <span class="bundle-save">Save 50%</span>
             </div>
             <button class="shop-buy-btn shop-buy-btn--bundle" onclick="handlePurchase('Starter\'s Arsenal Bundle', '$3.99')">Buy Bundle</button>
@@ -892,7 +899,7 @@
             </div>
             <div class="bundle-pricing">
               <span class="bundle-original">$19.99</span>
-              <span class="bundle-sale">$11.99</span>
+              <span class="bundle-sale" data-shop-usd="1199">$11.99</span>
               <span class="bundle-save">Save 40%</span>
             </div>
             <button class="shop-buy-btn shop-buy-btn--bundle" onclick="handlePurchase('Warlord\'s Compact Bundle', '$11.99')">Buy Bundle</button>
@@ -913,7 +920,7 @@
             </div>
             <div class="bundle-pricing">
               <span class="bundle-original">$79.99</span>
-              <span class="bundle-sale">$49.99</span>
+              <span class="bundle-sale" data-shop-usd="4999">$49.99</span>
               <span class="bundle-save">Save 37%</span>
             </div>
             <button class="shop-buy-btn shop-buy-btn--premium" onclick="handlePurchase('Eternal Conqueror Bundle', '$49.99')">Buy Bundle</button>
@@ -921,6 +928,21 @@
         </div>
       </div>
 
+      <div class="shop-panel" id="shop-subscription">
+        <article class="shop-subscription-card" aria-labelledby="shop-subscription-title">
+          <h3 id="shop-subscription-title">Abunəlik</h3>
+          <ul>
+            <li>Ruby paketlərində paketə görə +1–80 Ruby</li>
+            <li>Digər ödənişli alışlarda +1 Ruby</li>
+            <li>Sandıqlara, Mana Pass-a və paketlərə USD ilə alışda 5% endirim</li>
+          </ul>
+          <p>Alış simulyasiyasıdır. Real ödəniş tutulmur.</p>
+          <div class="shop-subscription-actions">
+            <button type="button" class="shop-buy-btn shop-buy-btn--premium" id="shop-subscribe">Abunə ol · $4.99</button>
+            <button type="button" class="shop-buy-btn" id="shop-pass-link">Mana Pass-a bax</button>
+          </div>
+        </article>
+      </div>
     </div><!-- /.section-wrap -->
 
       <!-- === CHESTS TAB === -->
@@ -941,15 +963,15 @@
               <div class="chest-result-chest-name" id="chest-result-chest-name">Mundane Chest</div>
               <h3 class="chest-result-title">Sandıq Açıldı!</h3>
               <div class="chest-result-rewards" id="chest-result-rewards"></div>
-              <button class="chest-open-again-btn" id="chest-open-again-btn">Yenidən Aç</button>
+              <p class="chest-result-bonus" id="chest-result-bonus" hidden></p>
+              <button type="button" class="chest-open-again-btn" id="chest-open-again-btn">Yenidən Aç</button>
             </div>
           </div>
         </div>
       </div>
 
-    <!-- Purchase Toast -->
-    <div class="shop-toast" id="shop-toast"></div>
   </section>
+  <div class="shop-toast" id="shop-toast" role="status"></div>
 
   <!-- ══════════════════════════════════════════════════════
        MANA PASS SECTION — JS tərəfindən doldurulur
@@ -1023,10 +1045,10 @@
 <script src="js/modules/spells.js?v=6"></script>
 <script src="js/modules/info.js?v=44"></script>
 <script src="js/modules/towerguns.js?v=2"></script>
-<script src="js/modules/powerups.js"></script>
-<script src="js/modules/shop.js"></script>
-<script src="js/modules/chests.js"></script>
-<script src="js/modules/manapass.js"></script>
+<script src="js/modules/powerups.js?v=2"></script>
+<script src="js/modules/shop.js?v=2"></script>
+<script src="js/modules/chests.js?v=2"></script>
+<script src="js/modules/manapass.js?v=2"></script>
 <script src="js/modules/trophyroad.js"></script>
 
 </body>

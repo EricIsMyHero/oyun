@@ -15,7 +15,8 @@ async function initPowerUps() {
   if (powerUpsData) return;
 
   try {
-    const res = await fetch('data/powerups.json');
+    const res = await fetch('data/powerups.json?v=2');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     powerUpsData = await res.json();
   } catch (e) {
     console.error('Power Up load error:', e);
@@ -34,7 +35,7 @@ function renderPowerUpsTable(data) {
 
   const rows = data.map(pu => {
     const cells = pu.levels.map((txt, i) =>
-      `<td><span class="pu-level-tag">Lv.${i + 1}</span><span class="pu-cell-text">${txt}</span></td>`
+      `<td><span class="pu-level-tag">Lv.${i + 1}</span><span class="pu-cell-text">${modalEscape(txt)}</span></td>`
     ).join('');
 
     return `
@@ -42,7 +43,7 @@ function renderPowerUpsTable(data) {
         <td class="pu-num">${pu.id}</td>
         <td class="pu-name">
           <span class="pu-name-icon"><i class="${pu.icon || 'fa-solid fa-bolt'}"></i></span>
-          <span>${pu.name}</span>
+          <span>${modalEscape(pu.name)}</span>
         </td>
         ${cells}
         <td class="pu-capacity">${pu.capacity}</td>
@@ -55,14 +56,14 @@ function renderPowerUpsTable(data) {
       <div class="pu-card-head">
         <span class="pu-card-num">№${pu.id}</span>
         <span class="pu-name-icon"><i class="${pu.icon || 'fa-solid fa-bolt'}"></i></span>
-        <span class="pu-card-name">${pu.name}</span>
+        <span class="pu-card-name">${modalEscape(pu.name)}</span>
         <span class="pu-card-capacity">Tutum: ${pu.capacity}</span>
       </div>
       <div class="pu-card-levels">
         ${pu.levels.map((txt, i) => `
           <div class="pu-card-level">
             <span class="pu-level-tag">${LEVEL_LABELS[i]}</span>
-            <p>${txt}</p>
+            <p>${modalEscape(txt)}</p>
           </div>`).join('')}
       </div>
     </div>`).join('');

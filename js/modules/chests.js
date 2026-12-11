@@ -42,15 +42,15 @@ const CHEST_DEFS = [
     icon: '📦',
     rarity: 'mundane',
     priceRuby: 10,
-    priceUSD: '$0.39',
-    priceUSDReal: '$0.45',
+    priceUSD: '$0.44',
+    priceUSDReal: '$0.50',
     desc: 'Başlanğıc səviyyəsi. Əsas resurslara sahib ol.',
     rewards: {
-      gold:          [25,   125],
-      cardPiece:     [50,   250],
-      rubyPiece:     [1,    5  ],
-      towerGearPiece:[4,    6  ],
-      cardShard:     [0,    10 ],
+      gold:          [75, 250],
+      cardPiece:     [150, 500],
+      rubyPiece:     [1, 5],
+      towerGearPiece:[4, 6],
+      cardShard:     [0, 10],
       dungeonKey:    null,
       goldCard:      null,
       pieceCard:     null,
@@ -62,15 +62,15 @@ const CHEST_DEFS = [
     icon: '🟢',
     rarity: 'familiar',
     priceRuby: 25,
-    priceUSD: '$1.07',
-    priceUSDReal: '$1.13',
+    priceUSD: '$1.18',
+    priceUSDReal: '$1.24',
     desc: 'Tanış resurslara daha güclü giriş.',
     rewards: {
-      gold:          [125,  250],
-      cardPiece:     [250,  500],
-      rubyPiece:     [3,    7  ],
-      towerGearPiece:[6,    8  ],
-      cardShard:     [0,    15 ],
+      gold:          [125, 375],
+      cardPiece:     [250, 750],
+      rubyPiece:     [3, 7],
+      towerGearPiece:[6, 8],
+      cardShard:     [0, 15],
       dungeonKey:    null,
       goldCard:      null,
       pieceCard:     null,
@@ -82,16 +82,16 @@ const CHEST_DEFS = [
     icon: '🔮',
     rarity: 'arcane',
     priceRuby: 50,
-    priceUSD: '$2.10',
-    priceUSDReal: '$2.16',
+    priceUSD: '$2.32',
+    priceUSDReal: '$2.38',
     desc: 'Sehrli aura. Zindana açar ehtimalı başlayır.',
     rewards: {
-      gold:          [250,  375],
-      cardPiece:     [500,  750],
-      rubyPiece:     [5,    10 ],
-      towerGearPiece:[8,    10 ],
-      cardShard:     [5,    20 ],
-      dungeonKey:    [0,    1  ],
+      gold:          [250, 500],
+      cardPiece:     [500, 1000],
+      rubyPiece:     [5, 10],
+      towerGearPiece:[8, 10],
+      cardShard:     [5, 20],
+      dungeonKey:    [0, 1],
       goldCard:      null,
       pieceCard:     null,
     }
@@ -102,16 +102,16 @@ const CHEST_DEFS = [
     icon: '🔴',
     rarity: 'relic',
     priceRuby: 75,
-    priceUSD: '$3.18',
-    priceUSDReal: '$3.24',
+    priceUSD: '$3.50',
+    priceUSDReal: '$3.56',
     desc: 'Qədim əşyalar. Daha çox açar, daha çox güc.',
     rewards: {
-      gold:          [375,  625],
-      cardPiece:     [750,  1250],
-      rubyPiece:     [10,   15 ],
-      towerGearPiece:[10,   12 ],
-      cardShard:     [5,    25 ],
-      dungeonKey:    [0,    2  ],
+      gold:          [375, 750],
+      cardPiece:     [750, 1500],
+      rubyPiece:     [10, 15],
+      towerGearPiece:[10, 12],
+      cardShard:     [5, 25],
+      dungeonKey:    [0, 2],
       goldCard:      null,
       pieceCard:     null,
     }
@@ -122,18 +122,18 @@ const CHEST_DEFS = [
     icon: '🟠',
     rarity: 'ascendant',
     priceRuby: 150,
-    priceUSD: '$5.71',
-    priceUSDReal: '$5.77',
+    priceUSD: '$6.31',
+    priceUSDReal: '$6.37',
     desc: 'Yüksək dərəcə. Qızıl kart və parça kart şansı!',
     rewards: {
-      gold:          [625,  875],
-      cardPiece:     [1250, 1750],
-      rubyPiece:     [15,   25 ],
-      towerGearPiece:[12,   14 ],
-      cardShard:     [10,   30 ],
-      dungeonKey:    [0,    3  ],
-      goldCard:      [0,    1  ],
-      pieceCard:     [0,    1  ],
+      gold:          [625, 1000],
+      cardPiece:     [1250, 2000],
+      rubyPiece:     [15, 25],
+      towerGearPiece:[12, 14],
+      cardShard:     [10, 30],
+      dungeonKey:    [0, 3],
+      goldCard:      [0, 1],
+      pieceCard:     [0, 1],
     }
   },
   {
@@ -142,18 +142,18 @@ const CHEST_DEFS = [
     icon: '⚡',
     rarity: 'apex',
     priceRuby: 225,
-    priceUSD: '$8.59',
-    priceUSDReal: '$8.65',
+    priceUSD: '$9.49',
+    priceUSDReal: '$9.55',
     desc: 'Zirvə gücü. Elite mükafatlar.',
     rewards: {
-      gold:          [875,  1250],
-      cardPiece:     [1750, 2500],
-      rubyPiece:     [25,   50 ],
-      towerGearPiece:[14,   16 ],
-      cardShard:     [10,   35 ],
-      dungeonKey:    [1,    3  ],
-      goldCard:      [0,    1  ],
-      pieceCard:     [0,    1  ],
+      gold:          [875, 1375],
+      cardPiece:     [1750, 2750],
+      rubyPiece:     [25, 50],
+      towerGearPiece:[14, 16],
+      cardShard:     [10, 35],
+      dungeonKey:    [1, 3],
+      goldCard:      [0, 1],
+      pieceCard:     [0, 1],
     }
   },
   {
@@ -162,18 +162,18 @@ const CHEST_DEFS = [
     icon: '🌱',
     rarity: 'emergent',
     priceRuby: 300,
-    priceUSD: '$10.20',
-    priceUSDReal: '$10.26',
+    priceUSD: '$11.26',
+    priceUSDReal: '$11.32',
     desc: 'İstifadə etdikcə güclənən enerjinin sandığı.',
     rewards: {
-      gold:          [1250, 1625],
-      cardPiece:     [2500, 3250],
-      rubyPiece:     [50,   75 ],
-      towerGearPiece:[16,   18 ],
-      cardShard:     [20,   40 ],
-      dungeonKey:    [1,    4  ],
-      goldCard:      [0,    1  ],
-      pieceCard:     [0,    1  ],
+      gold:          [1000, 1750],
+      cardPiece:     [2000, 3500],
+      rubyPiece:     [50, 75],
+      towerGearPiece:[16, 18],
+      cardShard:     [20, 40],
+      dungeonKey:    [1, 4],
+      goldCard:      [0, 1],
+      pieceCard:     [0, 1],
     }
   },
   {
@@ -182,18 +182,18 @@ const CHEST_DEFS = [
     icon: '👻',
     rarity: 'ethereal',
     priceRuby: 375,
-    priceUSD: '$12.76',
-    priceUSDReal: '$12.82',
+    priceUSD: '$14.09',
+    priceUSDReal: '$14.15',
     desc: 'Saf enerjinin mükafatı. Ən yüksək tier.',
     rewards: {
-      gold:          [1625, 2000],
-      cardPiece:     [3250, 4000],
-      rubyPiece:     [75,   100],
-      towerGearPiece:[18,   20 ],
-      cardShard:     [20,   50 ],
-      dungeonKey:    [1,    5  ],
-      goldCard:      [1,    2  ],
-      pieceCard:     [1,    2  ],
+      gold:          [1250, 2250],
+      cardPiece:     [2500, 4500],
+      rubyPiece:     [75, 100],
+      towerGearPiece:[18, 20],
+      cardShard:     [20, 50],
+      dungeonKey:    [1, 5],
+      goldCard:      [1, 2],
+      pieceCard:     [1, 2],
     }
   },
   {
@@ -202,16 +202,16 @@ const CHEST_DEFS = [
     icon: '🍀',
     rarity: 'ascendant',
     priceRuby: 30,
-    priceUSD: '$1.30',
-    priceUSDReal: '$1.35',
+    priceUSD: '$1.43',
+    priceUSDReal: '$1.48',
     desc: 'Sürpriz sandıq. Geniş aralıq, tam şanslı!',
     rewards: {
-      gold:          [100,  500],
-      cardPiece:     [200,  1000],
-      rubyPiece:     [0,    20 ],
-      towerGearPiece:[0,    8  ],
-      cardShard:     [0,    10 ],
-      dungeonKey:    [0,    3  ],
+      gold:          [100, 500],
+      cardPiece:     [200, 1000],
+      rubyPiece:     [0, 20],
+      towerGearPiece:[0, 8],
+      cardShard:     [0, 10],
+      dungeonKey:    [0, 3],
       goldCard:      null,
       pieceCard:     null,
     }
@@ -222,16 +222,16 @@ const CHEST_DEFS = [
     icon: '🌠',
     rarity: 'apex',
     priceRuby: 80,
-    priceUSD: '$3.41',
-    priceUSDReal: '$3.46',
+    priceUSD: '$3.75',
+    priceUSDReal: '$3.80',
     desc: 'Böyük şans sandığı. Kəskin mükafat potensialı.',
     rewards: {
-      gold:          [100,  1250],
-      cardPiece:     [200,  2500],
-      rubyPiece:     [0,    50 ],
-      towerGearPiece:[0,    20 ],
-      cardShard:     [0,    25 ],
-      dungeonKey:    [0,    5  ],
+      gold:          [100, 1250],
+      cardPiece:     [200, 2500],
+      rubyPiece:     [0, 50],
+      towerGearPiece:[0, 20],
+      cardShard:     [0, 25],
+      dungeonKey:    [0, 5],
       goldCard:      null,
       pieceCard:     null,
     }
@@ -242,14 +242,14 @@ const CHEST_DEFS = [
     icon: '💎',
     rarity: 'relic',
     priceRuby: 50,
-    priceUSD: '$2.20',
-    priceUSDReal: '$2.25',
+    priceUSD: '$2.43',
+    priceUSDReal: '$2.48',
     desc: 'Ruby parçaları üçün xüsusi sandıq. Min. 10 parça!',
     rewards: {
-      gold:          [25,   50 ],
-      cardPiece:     [50,   100],
-      rubyPiece:     [0,    1000],
-      towerGearPiece:[2,    4  ],
+      gold:          [25, 50],
+      cardPiece:     [50, 100],
+      rubyPiece:     [0, 1000],
+      towerGearPiece:[2, 4],
       cardShard:     null,
       dungeonKey:    null,
       goldCard:      null,
@@ -262,13 +262,13 @@ const CHEST_DEFS = [
     icon: '🧩',
     rarity: 'familiar',
     priceRuby: 25,
-    priceUSD: '$1.08',
-    priceUSDReal: '$1.13',
+    priceUSD: '$1.19',
+    priceUSDReal: '$1.24',
     desc: 'Yalnız kart parçası verir. Dəstə qurmaq üçün ideal.',
     rewards: {
       gold:          null,
-      cardPiece:     [500,  1000],
-      rubyPiece:     [25,   50 ],
+      cardPiece:     [500, 1000],
+      rubyPiece:     [25, 50],
       towerGearPiece:null,
       cardShard:     null,
       dungeonKey:    null,
@@ -330,19 +330,21 @@ function initChests() {
       <div class="chest-footer">
         <div class="chest-prices">
           <span class="chest-price-ruby">💎 ${c.priceRuby}</span>
-          <span class="chest-price-usd">${c.priceUSD}</span>
+          <span class="chest-price-usd" data-shop-usd="${shopDollarCents(c.priceUSD)}">${shopDollarOffer(shopDollarCents(c.priceUSD))}</span>
         </div>
-        <button class="chest-open-btn" data-chest-id="${c.id}">Aç</button>
+        <div class="chest-payment-actions">
+          <button type="button" class="chest-open-btn" data-chest-payment="ruby" aria-label="${c.name} · Ruby ilə aç">Ruby ilə aç</button>
+          <button type="button" class="chest-open-btn" data-chest-payment="usd" aria-label="${c.name} · USD ilə al">USD ilə al</button>
+        </div>
       </div>
     </div>
   `).join('');
 
   /* Open button listeners */
-  grid.querySelectorAll('.chest-open-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openChest(btn.dataset.chestId);
-    });
+  grid.addEventListener('click', event => {
+    const button = event.target.closest('[data-chest-payment]');
+    if (!button) return;
+    openChest(button.closest('[data-chest-id]').dataset.chestId, button.dataset.chestPayment);
   });
 
   /* Close result overlay */
@@ -353,34 +355,37 @@ function initChests() {
 
   /* Open again */
   document.getElementById('chest-open-again-btn').addEventListener('click', () => {
-    const id = document.getElementById('chest-result-overlay').dataset.lastChest;
-    if (id) openChest(id, true);
+    const { lastChest, lastPayment } = document.getElementById('chest-result-overlay').dataset;
+    if (lastChest) openChest(lastChest, lastPayment, true);
   });
 }
 
-function openChest(chestId, repeat = false) {
+function openChest(chestId, payment = 'ruby', repeat = false) {
   const chest = CHEST_DEFS.find(c => c.id === chestId);
   if (!chest) return;
 
-  /* Deduct ruby cost from wallet */
-  if (wallet.ruby < chest.priceRuby) {
-    showToast(`❌ Ruby kifayət deyil! ${chest.priceRuby} Ruby lazımdır.`, false);
-    return;
-  }
-  wallet.ruby -= chest.priceRuby;
-  updateWalletUI();
-
-  /* Roll rewards */
-  const rewards = rollChest(chest);
-
-  /* Apply ALL rewards to wallet */
-  for (const [key, val] of Object.entries(rewards)) {
-    const meta = REWARD_META[key];
-    if (meta && meta.walletKey && wallet[meta.walletKey] !== undefined) {
-      wallet[meta.walletKey] += val;
+  const bonus = shopRubyBonus();
+  let rewards;
+  function grantRewards() {
+    rewards = rollChest(chest);
+    for (const [key, value] of Object.entries(rewards)) {
+      wallet[REWARD_META[key].walletKey] += value;
     }
   }
-  updateWalletUI();
+  if (payment === 'usd') {
+    const paid = purchaseShopUSD(chest.name + ' Sandığı', shopDollarCents(chest.priceUSD), {
+      discount: true, bonus, grant: grantRewards,
+    });
+    if (!paid) return;
+  } else {
+    if (wallet.ruby < chest.priceRuby) {
+      showShopToast(`Ruby kifayət deyil! ${chest.priceRuby} Ruby lazımdır.`, false);
+      return;
+    }
+    wallet.ruby -= chest.priceRuby;
+    grantRewards();
+    finishShopPurchase(bonus);
+  }
 
   /* Build result HTML */
   const rewardRows = Object.entries(rewards).map(([key, val]) => {
@@ -402,9 +407,15 @@ function openChest(chestId, repeat = false) {
   /* Show overlay */
   const overlay = document.getElementById('chest-result-overlay');
   overlay.dataset.lastChest = chestId;
+  overlay.dataset.lastPayment = payment;
   document.getElementById('chest-result-icon').textContent = chest.icon;
   document.getElementById('chest-result-chest-name').textContent = chest.name + ' Sandığı';
   document.getElementById('chest-result-rewards').innerHTML = rewardRows || '<p style="color:var(--muted);font-style:italic">Bu dəfə heç nə çıxmadı...</p>';
+  const bonusLabel = document.getElementById('chest-result-bonus');
+  bonusLabel.textContent = bonus ? `Abunəlik bonusu · +${bonus} Ruby` : '';
+  bonusLabel.hidden = !bonus;
+  const cost = payment === 'usd' ? shopDollarPrice(shopCheckoutCents(shopDollarCents(chest.priceUSD), true)) : `${chest.priceRuby} Ruby`;
+  document.getElementById('chest-open-again-btn').textContent = `Yenidən aç · ${cost}`;
 
   /* Animate open */
   const box = document.getElementById('chest-result-box');
@@ -427,16 +438,6 @@ function openChest(chestId, repeat = false) {
 
 function closeChestResult() {
   document.getElementById('chest-result-overlay').classList.remove('active');
-}
-
-function showToast(msg, success) {
-  const toast = document.getElementById('shop-toast');
-  if (!toast) return;
-  clearTimeout(toast._timer);
-  toast.classList.remove('show', 'success', 'error');
-  toast.innerHTML = msg;
-  toast.classList.add('show', success ? 'success' : 'error');
-  toast._timer = setTimeout(() => toast.classList.remove('show'), 3500);
 }
 
 window.initChests = initChests;

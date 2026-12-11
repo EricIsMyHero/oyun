@@ -5,6 +5,21 @@
 
 let shopInitialized = false;
 
+const SHOP_SAVE_KEY = 'clash-a-mana-shop-v1';
+const SHOP_SUBSCRIPTION = { cents: 499, discountPercent: 5, purchaseRuby: 1 };
+// Subscription bonuses are the whole-Ruby values of Chests!V10:V15.
+const RUBY_PACKS = {
+  20: { weekend: 2, first: 10, subscription: 1 },
+  105: { weekend: 5, first: 15, subscription: 5 },
+  235: { weekend: 10, first: 25, subscription: 9 },
+  530: { weekend: 20, first: 50, subscription: 19 },
+  1185: { weekend: 35, first: 75, subscription: 36 },
+  3205: { weekend: 45, first: 125, subscription: 80 },
+};
+let shopSubscriber = false;
+let ownedManaPass = 'free';
+const purchasedRubyPacks = new Set();
+
 /* Player wallet state */
 const wallet = {
   gold:       5000,
@@ -70,7 +85,10 @@ function initShop() {
     });
   }
 
+  document.getElementById('shop-subscribe').addEventListener('click', buyShopSubscription);
+  document.getElementById('shop-pass-link').addEventListener('click', () => switchSection('manapass'));
   updateWalletUI();
+  updateShopOffers();
 }
 
 /* Update wallet display */
@@ -81,72 +99,155 @@ function updateWalletUI() {
   }
 }
 
-/* Purchase handler — called from inline onclick in HTML */
-function handlePurchase(itemName, price) {
-  const toast = document.getElementById('shop-toast');
-  if (!toast) return;
+function shopDollarCents(price) {
+  return Math.round(Number(price.slice(1)) * 100);
+}
 
-  /* Clear previous */
-  clearTimeout(toast._timer);
-  toast.classList.remove('show', 'success', 'error');
+function shopDollarPrice(cents) {
+  return '$' + (cents / 100).toFixed(2);
+}
 
-  /* Simulate purchase result */
-  const isFree = price === 'free';
-  const isReal = price.startsWith('$');
+function shopCheckoutCents(cents, discountEligible) {
+  if (!shopSubscriber || !discountEligible) return cents;
+  return Math.round(cents * (100 - SHOP_SUBSCRIPTION.discountPercent) / 100);
+}
 
-  let msg, success;
+function shopDollarOffer(cents) {
+  const total = shopCheckoutCents(cents, true);
+  const regularPrice = shopDollarPrice(cents);
+  return total === cents ? regularPrice : `<s>${regularPrice}</s> ${shopDollarPrice(total)}`;
+}
 
-  if (isFree) {
-    wallet.gold += 1000;
-    updateWalletUI();
-    msg = `✅ 1,000 Gold cüzdana əlavə edildi!`;
-    success = true;
-  } else if (isReal) {
-    msg = `🔒 Ödəniş səhifəsinə yönləndirilir: <strong>${itemName}</strong> (${price})…`;
-    success = true;
-  } else if (price.includes('Gold')) {
-    const cost = parseInt(price.replace(/\D/g,''));
-    if (wallet.gold >= cost) {
-      wallet.gold -= cost;
-      updateWalletUI();
-      msg = `✅ <strong>${itemName}</strong> alındı (${price})!`;
-      success = true;
-    } else {
-      msg = `❌ Gold kifayət deyil! ${price} lazımdır.`;
-      success = false;
+function updateShopOffers() {
+  document.querySelectorAll('[data-shop-usd]').forEach(el => {
+    el.innerHTML = shopDollarOffer(Number(el.dataset.shopUsd));
+  });
+  const button = document.getElementById('shop-subscribe');
+  button.disabled = shopSubscriber;
+  button.textContent = shopSubscriber ? 'Abunəlik aktivdir' : `Abunə ol · ${shopDollarPrice(SHOP_SUBSCRIPTION.cents)}`;
+  document.querySelectorAll('[data-ruby-subscription]').forEach(el => {
+    el.hidden = !shopSubscriber;
+    el.textContent = `+${RUBY_PACKS[el.dataset.rubySubscription].subscription} Ruby · Abunəlik`;
+  });
+}
+
+function restoreShopState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SHOP_SAVE_KEY));
+    if (!saved) return;
+    for (const key of Object.keys(wallet)) {
+      const value = saved.wallet?.[key];
+      if (Number.isSafeInteger(value) && value >= 0) wallet[key] = value;
     }
-  } else if (price.includes('Ruby') || price.includes('Gems')) {
-    const cost = parseInt(price.replace(/\D/g,''));
-    if (wallet.ruby >= cost) {
-      wallet.ruby -= cost;
-      updateWalletUI();
-      msg = `✅ <strong>${itemName}</strong> alındı (${price})!`;
-      success = true;
-    } else {
-      msg = `❌ Ruby kifayət deyil! ${price} lazımdır.`;
-      success = false;
+    shopSubscriber = saved.subscriber === true;
+    ownedManaPass = ['pass', 'plus'].includes(saved.pass) ? saved.pass : 'free';
+    purchasedRubyPacks.clear();
+    for (const amount of Array.isArray(saved.rubyPacks) ? saved.rubyPacks : []) {
+      if (Object.hasOwn(RUBY_PACKS, amount)) purchasedRubyPacks.add(Number(amount));
     }
-  } else if (price.includes('Shard')) {
-    const cost = parseInt(price.replace(/\D/g,''));
-    if (wallet.mana >= cost) {
-      wallet.mana -= cost;
-      updateWalletUI();
-      msg = `✅ <strong>${itemName}</strong> alındı (${price})!`;
-      success = true;
-    } else {
-      msg = `❌ Mana Shard kifayət deyil! ${price} lazımdır.`;
-      success = false;
-    }
-  } else {
-    msg = `✅ <strong>${itemName}</strong> alındı!`;
-    success = true;
+  } catch {
+    // The shop can still be used when browser storage is unavailable.
   }
+}
 
-  toast.innerHTML = msg;
+function shopRubyBonus() {
+  return shopSubscriber ? SHOP_SUBSCRIPTION.purchaseRuby : 0;
+}
+
+function finishShopPurchase(bonus = 0) {
+  wallet.ruby += bonus;
+  try {
+    localStorage.setItem(SHOP_SAVE_KEY, JSON.stringify({
+      wallet, subscriber: shopSubscriber, pass: ownedManaPass, rubyPacks: [...purchasedRubyPacks],
+    }));
+  } catch {
+    // Keep the current session usable when browser storage is unavailable.
+  }
+  updateWalletUI();
+}
+
+function showShopToast(message, success) {
+  const toast = document.getElementById('shop-toast');
+  clearTimeout(toast._timer);
+  toast.textContent = message;
+  toast.classList.remove('success', 'error');
   toast.classList.add('show', success ? 'success' : 'error');
   toast._timer = setTimeout(() => toast.classList.remove('show'), 3500);
 }
 
-/* Expose globally so inline onclick works */
+function purchaseShopUSD(item, cents, { discount = false, bonus = shopRubyBonus(), grant } = {}) {
+  const total = shopDollarPrice(shopCheckoutCents(cents, discount));
+  if (!window.confirm(`Sınaq alışı: ${item} · ${total}. Real ödəniş tutulmur. Davam edilsin?`)) return false;
+  grant?.();
+  finishShopPurchase(bonus);
+  const bonusLabel = bonus ? ` · +${bonus} Ruby abunəlik bonusu` : '';
+  showShopToast(`${item} · ${total} · Sınaq alışı tamamlandı${bonusLabel}`, true);
+  return true;
+}
+
+function buyShopSubscription() {
+  if (shopSubscriber) return;
+  const activated = purchaseShopUSD('Abunəlik', SHOP_SUBSCRIPTION.cents, {
+    bonus: 0,
+    grant: () => { shopSubscriber = true; },
+  });
+  if (activated) {
+    updateShopOffers();
+    document.dispatchEvent(new Event('shop-offers-updated'));
+  }
+}
+
+function buyRubyPack(amount, price) {
+  const pack = RUBY_PACKS[amount];
+  if (!pack) return;
+  const day = new Date().getDay();
+  const weekend = day === 0 || day === 6 ? pack.weekend : 0;
+  const first = purchasedRubyPacks.has(amount) ? 0 : pack.first;
+  purchaseShopUSD(`${amount.toLocaleString()} Ruby`, shopDollarCents(price), {
+    bonus: shopSubscriber ? pack.subscription : 0,
+    grant() {
+      wallet.ruby += amount + weekend + first;
+      purchasedRubyPacks.add(amount);
+    },
+  });
+}
+
+/* Purchase handler for the existing shop items. */
+function handlePurchase(itemName, price) {
+  if (price === 'free') {
+    wallet.gold += 1000;
+    finishShopPurchase();
+    showShopToast('1,000 Gold cüzdana əlavə edildi!', true);
+    return;
+  }
+  if (price.startsWith('$')) {
+    purchaseShopUSD(itemName, shopDollarCents(price), { discount: true });
+    return;
+  }
+
+  const [currency] = price.slice(price.indexOf(' ') + 1).split(' ');
+  const key = { Gold: 'gold', Ruby: 'ruby', Gems: 'ruby', Mana: 'mana' }[currency];
+  const cost = Number.parseInt(price, 10);
+  if (!key || !Number.isInteger(cost) || cost <= 0) return;
+  if (wallet[key] < cost) {
+    showShopToast(`${currency} kifayət deyil! ${price} lazımdır.`, false);
+    return;
+  }
+
+  wallet[key] -= cost;
+  const bonus = shopRubyBonus();
+  finishShopPurchase(bonus);
+  showShopToast(`${itemName} alındı (${price})${bonus ? ` · +${bonus} Ruby` : ''}`, true);
+}
+
+restoreShopState();
+window.addEventListener('storage', event => {
+  if (event.key !== SHOP_SAVE_KEY) return;
+  restoreShopState();
+  updateWalletUI();
+  updateShopOffers();
+  document.dispatchEvent(new Event('shop-offers-updated'));
+});
+
 window.handlePurchase = handlePurchase;
 window.initShop = initShop;
