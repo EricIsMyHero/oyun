@@ -15,7 +15,7 @@ async function initSpells() {
       '<div class="no-results">Loading arcane archive…</div>';
 
     try {
-      const res = await fetch('data/spells.json');
+      const res = await fetch('data/spells.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       allSpells = await res.json();
     } catch (e) {
@@ -139,14 +139,6 @@ function renderSpellModal(spell, activeFormIndex) {
   const energy = stats.energy;
   const charge = stats.charge;
 
-  const rarColorMap = {
-    legendary: 'var(--apex)',
-    epic:      'var(--arcane)',
-    rare:      'var(--familiar)',
-    common:    'var(--mundane)',
-  };
-  const rarColor = rarColorMap[rarity] || '#7b9cff';
-
   const treat = spell.treat && spell.treat !== '-' ? spell.treat : null;
   const story = spell.story && spell.story !== '-' ? spell.story : null;
 
@@ -247,7 +239,7 @@ function createSpellEl(spell, idx) {
     </div>
     <div class="spell-top">
       <div>
-        <div class="spell-rarity-tag spell-rarity-${rarity}">
+        <div class="spell-rarity-tag">
           ${spell.rarity || ''} · ${spell.type || ''}
         </div>
         <div class="spell-name">${spell.name || 'Unknown'} ${multiBadge}</div>
@@ -274,16 +266,6 @@ function createSpellEl(spell, idx) {
     ph.style.display  = 'flex';
     ph.innerHTML = modalIcon(spell.type?.toLowerCase() === 'building' ? 'shield' : 'ability');
     document.getElementById('modal-artwork-open').hidden = true;
-
-    const rarColorMap = {
-      legendary: 'var(--apex)',
-      epic:      'var(--arcane)',
-      rare:      'var(--familiar)',
-      common:    'var(--mundane)',
-    };
-    const rarColor = rarColorMap[rarity] || '#7b9cff';
-    document.getElementById('modal-img-rarity').style.background =
-      `linear-gradient(90deg, ${rarColor}, transparent)`;
 
     const activeFormIndex = spell.isMulti && spell.forms && spell.forms.length ? -1 : null;
     renderSpellModal(spell, activeFormIndex);

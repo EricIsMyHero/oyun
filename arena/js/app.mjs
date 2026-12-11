@@ -11,7 +11,8 @@ import { resolveDeckCard } from './ascension.mjs';
 
 const $ = id => document.getElementById(id);
 const STORAGE_KEY = 'clash-a-mana.arena.deck.v1';
-const RARITY_COLORS = {mundane:'#8da093',familiar:'#6eaa8e',arcane:'#6ba4bd',relic:'#a189c2',ascendant:'#bd9565',apex:'#d18a74',emergent:'#b2aa68',ethereal:'#8bbac1',common:'#8da093',rare:'#6ba4bd',epic:'#a189c2',legendary:'#bd9565'};
+const SPELL_RARITY_COLORS = {common:'#9ca3af',epic:'#a78bfa',mystic:'#f87171',legendary:'#facc15'};
+const RARITY_COLORS = {mundane:'#8da093',familiar:'#6eaa8e',arcane:'#6ba4bd',relic:'#a189c2',ascendant:'#bd9565',apex:'#d18a74',emergent:'#b2aa68',ethereal:'#8bbac1',...SPELL_RARITY_COLORS};
 const STAT_LABELS = {health:'Health',shield:'Shield',damage:'Damage',sps:'DPS',attackSpeed:'Attack Speed',delay:'Delay',mana:'Mana',number:'Count',range:'Range',speed:'Speed',criticDamage:'Critical Damage',criticalChance:'Critical Chance',lifesteal:'Lifesteal',lifestealChance:'Lifesteal Chance',dodge:'Dodge Chance',vision:'Vision',healBonus:'Healing Bonus',healrecovery:'Rejuvenation',shieldrecovery:'Fortification',damageminimiser:'Damage Reduction',criticdamageminimiser:'Critical Resistance',flexibility:'Flexibility',shieldtakendamage:'Shield Depletion',life:'Life'};
 const STAT_ORDER = ['health','shield','damage','sps','attackSpeed','delay','mana','number','range','speed','criticDamage','criticalChance','lifesteal','lifestealChance','dodge','vision','healBonus','healrecovery','shieldrecovery','damageminimiser','criticdamageminimiser','flexibility','shieldtakendamage','life'];
 const state = {catalog:null,renderer:null,engine:null,deck:[],spellDeck:[],formChoices:{},tab:'troops',selection:null,pointer:null,drag:null,pauseReasons:new Set(),selectedUnitId:null,toastTimer:0,frame:0,lastFrame:0,lastHUD:0,handSignature:'',spellSignature:'',resultShown:false,seed:Date.now()>>>0,inspectorDefinition:null};
@@ -136,8 +137,9 @@ function libraryRoles(def) {
   return [...new Set(choices.map(c=>c.class||c.raw?.class||c.raw?.type).filter(x=>typeof x==='string'))];
 }
 function populateFilters() {
-  const entries=state.tab==='troops'?state.catalog.cards:state.catalog.spells;
-  const rarities=[...new Set(entries.map(c=>String(c.rarity||c.raw?.rarity||'').toLowerCase()).filter(Boolean))];
+  const isSpell=state.tab==='spells';
+  const entries=isSpell?state.catalog.spells:state.catalog.cards;
+  const rarities=isSpell?Object.keys(SPELL_RARITY_COLORS):[...new Set(entries.map(c=>String(c.rarity||c.raw?.rarity||'').toLowerCase()).filter(Boolean))];
   $('rarity-filter').innerHTML='<option value="all">All rarities</option>'+rarities.map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(label(x))}</option>`).join('');
   const classes=[...new Set(entries.flatMap(libraryRoles))].sort();
   $('class-filter').innerHTML='<option value="all">All roles</option>'+classes.map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join('');
@@ -160,7 +162,7 @@ function renderCatalog() {
   $('catalog-summary').textContent=`${shown.length} ${isSpell?'spells':'units'} · ${entries.filter(c=>c.ready).length} battle-ready`;
   $('catalog-grid').innerHTML=shown.length?shown.map(entry=>{const def=isSpell?entry:deckCard(entry.id);
     const roleChoices=entry.typeVariants?.length&&!def.ethereal?entry.typeVariants:[def];
-    const selected=(isSpell?state.spellDeck:state.deck).includes(def.id),roleText=isSpell?`${label(def.kind||def.spellkind||def.raw?.type)} · ${def.charge} charge`:[...new Set(roleChoices.map(c=>[c.class||c.raw?.class,c.subclass||c.raw?.subclass].filter(Boolean).join(' / ')))].join(' · ');
+    const selected=(isSpell?state.spellDeck:state.deck).includes(def.id),roleText=isSpell?`${label(def.rarity)} · ${label(def.kind||def.spellkind||def.raw?.type)} · ${def.charge} charge`:[...new Set(roleChoices.map(c=>[c.class||c.raw?.class,c.subclass||c.raw?.subclass].filter(Boolean).join(' / ')))].join(' · ');
     const reason=def.reasons?.[0]||'Required battle information is missing.';
     return `<article class="library-card ${def.ready?'':'locked'} ${selected?'selected':''} ${isSpell?'spell-card':''}" style="--rarity:${rarityColor(def)}"><button type="button" class="card-pick" data-add-${isSpell?'spell':'card'}="${escapeHTML(def.id)}" aria-label="${def.ready?(selected?'Remove':'Add'):'Inspect locked'} ${escapeHTML(def.name)}" aria-pressed="${selected}"><div class="catalog-art">${imageMarkup(def)}</div><div class="card-tile-body"><strong>${escapeHTML(def.name)}</strong><span class="card-role">${escapeHTML(roleText||label(def.rarity))}</span><div class="card-footer"><span>${escapeHTML(def.ready?(def.choiceRequired&&!def.ethereal?'CHOOSE FORM':`${def.ethereal?`FORM ${def.ethereal.formNumber} · `:''}${selected?'IN YOUR DECK':'BATTLE-READY'}`):reason)}</span><span class="card-cost ${isSpell?'spell-cost':''}">${isSpell?`${def.energy} E`:`${def.stats.mana} M`}</span></div></div>${selected?'<span class="card-selected-mark"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg></span>':!def.ready?'<span class="card-locked-mark"><i class="small-lock" aria-hidden="true"></i> NEEDS DATA</span>':''}</button><button type="button" class="card-info" data-inspect-${isSpell?'spell':'card'}="${escapeHTML(def.id)}" aria-label="Inspect ${escapeHTML(def.name)}">i</button></article>`;
   }).join(''):'<div class="empty-catalog"><strong>No entries found.</strong>Try another search or clear a filter.</div>';

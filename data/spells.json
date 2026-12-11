@@ -17,7 +17,7 @@
   {
     "name": "Spirit Of The Wild",
     "type": "Normal",
-    "rarity": "Legendary",
+    "rarity": "Mystic",
     "treat": "10 saniyəlik olduğu yerdəki kartların Can Yeniləmə, Can Çalma, Kritik Şansı və Qalxan yeniləmə etkilərini 100% azaldar",
     "story": "-",
     "stats": {
@@ -398,7 +398,7 @@
   {
     "name": "Obsidian Fortress",
     "type": "Building",
-    "rarity": "Legendary",
+    "rarity": "Mystic",
     "treat": "Yaxınındakı kartlar büyülərdən 50% daha az hasar alar.",
     "story": "-",
     "stats": {
@@ -414,7 +414,7 @@
   },
   {
     "name": "Mana Surge",
-    "rarity": "common",
+    "rarity": "Common",
     "type": "normal",
     "treat": "Channels raw mana into a devastating forward blast that damages all units in its path.",
     "stats": {
@@ -427,7 +427,7 @@
   },
   {
     "name": "Arcane Shield",
-    "rarity": "rare",
+    "rarity": "Epic",
     "type": "building",
     "treat": "Summons a crystalline barrier that absorbs damage for friendly units behind it.",
     "stats": {
@@ -440,7 +440,7 @@
   },
   {
     "name": "Void Rift",
-    "rarity": "epic",
+    "rarity": "Epic",
     "type": "normal",
     "treat": "Tears a hole in reality, pulling all nearby enemies toward the epicentre before detonating.",
     "stats": {
@@ -453,7 +453,7 @@
   },
   {
     "name": "Stagnantia's Wrath",
-    "rarity": "legendary",
+    "rarity": "Legendary",
     "type": "normal",
     "treat": "The full weight of a bored civilisation, channelled into one catastrophic strike.",
     "stats": {

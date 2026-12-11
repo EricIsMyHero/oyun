@@ -220,7 +220,7 @@ function renderModalIdentity(card, fallback = {}) {
 
 /* Every render sets the skin, including form changes and the dual picker. */
 function applyModalRarity(rarity, name) {
-  const aliases = { common:'mundane', rare:'familiar', epic:'arcane', legendary:'apex' };
+  const aliases = { common:'mundane', epic:'arcane', mystic:'relic', legendary:'apex' };
   const requested = String(rarity || 'mundane').toLowerCase();
   const key = aliases[requested] || requested;
   const allowed = ['mundane','familiar','arcane','relic','ascendant','apex','emergent','ethereal'];
@@ -231,9 +231,10 @@ function applyModalRarity(rarity, name) {
   const color = getComputedStyle(document.documentElement).getPropertyValue(`--${safeKey}`).trim() || '#9ca3af';
   modal.style.setProperty('--modal-color', color);
   box.style.setProperty('--modal-color', color);
-  box.dataset.rarity = safeKey;
+  const rarityLabel = aliases[requested] ? requested : safeKey;
+  box.dataset.rarity = rarityLabel;
   // Screen readers retain the rarity information without a visible badge.
-  (box.closest('.modal-frame') || box).setAttribute('aria-label', `${name || 'Card'} · ${safeKey}`);
+  (box.closest('.modal-frame') || box).setAttribute('aria-label', `${name || 'Card'} · ${rarityLabel}`);
   document.getElementById('modal-img-rarity').style.background = color;
 }
 

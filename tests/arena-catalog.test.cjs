@@ -25,6 +25,16 @@ test('arena catalog retains all source cards and spells without mutating their d
   assert.ok(catalog.cards.filter(c=>c.ready).length>=8,'enough fully authored cards for a legal deck');
 });
 
+test('spell catalog exposes the four rarity tiers and only the specified Legendary spells',async()=>{
+  const {buildCatalog}=await catalogModule();
+  const {spells}=buildCatalog([],rawSpells);
+  assert.deepEqual([...new Set(spells.map(spell=>spell.rarity))].sort(),['Common','Epic','Legendary','Mystic']);
+  const namesIn=rarity=>spells.filter(spell=>spell.rarity===rarity).map(spell=>spell.name).sort();
+  assert.deepEqual(namesIn('Legendary'),['Dark Orb','Dragon Nest','Giga Bomb',"Stagnantia's Wrath"]);
+  assert.deepEqual(namesIn('Mystic'),['Obsidian Fortress','Spirit Of The Wild']);
+  assert.ok(namesIn('Epic').includes('Arcane Shield'));
+});
+
 test('numeric combat data keeps source scale, seconds, Count and successive hits separate',async()=>{
   const {buildCatalog}=await catalogModule();
   const {byId}=buildCatalog(rawCards,rawSpells);

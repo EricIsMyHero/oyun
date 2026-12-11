@@ -1608,11 +1608,25 @@ body {
   animation: card-appear 0.4s ease both;
 }
 
-.spell-item::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; }
-.spell-legendary::before { background: linear-gradient(90deg, var(--apex), var(--ascendant)); }
-.spell-epic::before       { background: linear-gradient(90deg, var(--arcane), var(--ethereal)); }
-.spell-common::before     { background: linear-gradient(90deg, var(--mundane), var(--familiar)); }
-.spell-rare::before       { background: linear-gradient(90deg, var(--familiar), var(--arcane)); }
+.spell-common, .spell-filter[data-filter="common"] { --spell-rarity-color: var(--mundane); }
+.spell-epic, .spell-filter[data-filter="epic"] { --spell-rarity-color: var(--arcane); }
+.spell-mystic, .spell-filter[data-filter="mystic"] { --spell-rarity-color: var(--relic); }
+.spell-legendary, .spell-filter[data-filter="legendary"] { --spell-rarity-color: var(--apex); }
+
+.spell-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--spell-rarity-color, var(--mundane));
+}
+.spell-filter[data-filter]:not([data-filter="all"]).active {
+  color: var(--spell-rarity-color);
+  border-color: var(--spell-rarity-color);
+  background: color-mix(in srgb, var(--spell-rarity-color) 8%, transparent);
+}
 
 .spell-item:hover { transform: translateY(-4px); border-color: var(--border-glow); }
 
@@ -1717,11 +1731,7 @@ body {
   border-radius: 20px;
 }
 
-.spell-rarity-tag { font-family: var(--font-head); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px; }
-.spell-rarity-legendary { color: var(--apex); }
-.spell-rarity-epic      { color: var(--arcane); }
-.spell-rarity-common    { color: var(--mundane); }
-.spell-rarity-rare      { color: var(--familiar); }
+.spell-rarity-tag { font-family: var(--font-head); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px; color: var(--spell-rarity-color, var(--mundane)); }
 
 .spell-treat { font-size: 0.95rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
 
