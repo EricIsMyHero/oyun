@@ -1819,9 +1819,9 @@ body {
 ═══════════════════════════════════════════════════════ */
 #info-section { display: none; }
 
-.codex-layout { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: start; }
+.codex-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
 
-.codex-nav { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 2px; }
+.codex-nav { position: sticky; top: 100px; display: flex; flex-direction: column; gap: 2px; max-height: calc(100vh - 116px); overflow: auto; }
 
 .codex-nav-btn {
   font-family: var(--font-head);
@@ -1854,6 +1854,15 @@ body {
 .codex-list-item { padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; }
 .codex-list-item strong { font-family: var(--font-head); font-size: 0.85rem; color: var(--accent); display: block; margin-bottom: 6px; letter-spacing: 0.05em; }
 .codex-list-item span { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+.codex-table-panel { margin-top: 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
+.codex-table-panel > summary { padding: 12px; cursor: pointer; color: var(--text); }
+.codex-table-scroll { overflow-x: auto; }
+.codex-table-panel table { width: 100%; border-collapse: collapse; font-size: .9rem; text-align: left; }
+.codex-table-panel :is(th, td) { padding: 8px 12px; border-top: 1px solid var(--border); }
+.codex-table-panel th { color: var(--accent); font-weight: 600; }
+.codex-table-panel td { color: var(--text); font-variant-numeric: tabular-nums; }
+.codex-table-panel :is(summary, .codex-table-scroll):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 .groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 20px; }
 
@@ -1890,8 +1899,8 @@ body {
   .modal-box { grid-template-columns: 1fr; }
   .modal-img-col { min-height: 220px; }
   .modal-img-gradient { display: none; }
-  .codex-layout { grid-template-columns: 1fr; }
-  .codex-nav { position: static; flex-direction: row; flex-wrap: wrap; }
+  .codex-layout { grid-template-columns: minmax(0, 1fr); }
+  .codex-nav { position: static; flex-direction: row; flex-wrap: wrap; max-height: none; overflow: visible; }
   .section-wrap { padding: 60px 20px; }
   #site-nav { padding: 0 20px; }
 }

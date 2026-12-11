@@ -74,4 +74,8 @@ function renderTowerGuns() {
         ${stats ? `<div class="tg-stats">${stats}</div>` : ''}
       </article>`;
   }).join('');
+
+  allTowerGuns.forEach((gun, index) => {
+    if (gun.levels) grid.children[index].appendChild(buildCodexTable(gun.levels));
+  });
 }

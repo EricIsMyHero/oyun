@@ -65,6 +65,9 @@ async function initInfo() {
       <p class="codex-para">${sec.content}</p>
       ${listHTML ? `<ul class="codex-list">${listHTML}</ul>` : ''}
     `;
+    for (const table of sec.tables || []) {
+      div.appendChild(buildCodexTable(table));
+    }
     content.appendChild(div);
   });
 
@@ -92,6 +95,41 @@ async function initInfo() {
     </div>
   `;
   content.appendChild(grpDiv);
+}
+
+function buildCodexTable({ title, columns, rows }) {
+  const details = document.createElement('details');
+  details.className = 'codex-table-panel';
+  const summary = document.createElement('summary');
+  summary.textContent = title;
+  const scroll = document.createElement('div');
+  scroll.className = 'codex-table-scroll';
+  scroll.tabIndex = 0;
+  scroll.setAttribute('role', 'region');
+  scroll.setAttribute('aria-label', title);
+
+  const table = document.createElement('table');
+  const header = table.createTHead().insertRow();
+  for (const label of columns) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.textContent = label;
+    header.appendChild(cell);
+  }
+  const body = table.createTBody();
+  for (const row of rows) {
+    const line = body.insertRow();
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = row[0];
+    line.appendChild(heading);
+    for (const value of row.slice(1)) {
+      line.insertCell().textContent = value ?? '—';
+    }
+  }
+  scroll.appendChild(table);
+  details.append(summary, scroll);
+  return details;
 }
 
 /* ── Switch visible codex entry ── */

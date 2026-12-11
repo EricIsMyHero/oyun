@@ -149,6 +149,248 @@
         "Support - Ally buffs, healing, protection, resources, vision or utility-focused disruption.",
         "Specialist - Distinct deployment, summoning, copying, transformation or expendable-unit mechanics."
       ]
+    },
+    {
+      "heading": "Progression",
+      "content": "Account levels, rewards and upgrade costs from the progression tables.",
+      "tables": [
+        {
+          "title": "Account level rewards",
+          "columns": ["Level", "XP", "Card Shards", "Chest"],
+          "rows": [
+            [1, 300, 10, "Mundane"],
+            [2, 600, 10, "Mundane"],
+            [3, 900, 10, "Mundane"],
+            [4, 1200, 10, "Mundane"],
+            [5, 1500, 10, "Ruby Chest"],
+            [6, 2000, 15, "Mundane"],
+            [7, 2500, 15, "Mundane"],
+            [8, 3000, 15, "Familiar"],
+            [9, 3500, 15, "Familiar"],
+            [10, 4000, 15, "Piece Chest"],
+            [11, 4750, 20, "Familiar"],
+            [12, 5500, 20, "Familiar"],
+            [13, 6250, 20, "Familiar"],
+            [14, 7000, 20, "Familiar"],
+            [15, 7750, 20, "Lucky Chest 1"],
+            [16, 8750, 25, "Familiar"],
+            [17, 9750, 25, "Familiar"],
+            [18, 10750, 25, "Arcane"],
+            [19, 11750, 25, "Arcane"],
+            [20, 12750, 25, "Lucky Chest 2"],
+            [21, 14000, 30, "Arcane"],
+            [22, 15250, 30, "Arcane"],
+            [23, 16500, 30, "Arcane"],
+            [24, 17750, 30, "Arcane"],
+            [25, 19000, 30, "Ruby Chest"],
+            [26, 20500, 40, "Arcane"],
+            [27, 22000, 40, "Arcane"],
+            [28, 23500, 40, "Relic"],
+            [29, 25000, 40, "Relic"],
+            [30, 26500, 40, "Lucky Chest 1"],
+            [31, 28250, 50, "Relic"],
+            [32, 30000, 50, "Relic"],
+            [33, 31750, 50, "Relic"],
+            [34, 33500, 50, "Relic"],
+            [35, 35250, 50, "Ruby Chest"],
+            [36, 37250, 60, "Ascendant"],
+            [37, 39250, 60, "Ascendant"],
+            [38, 41250, 60, "Ascendant"],
+            [39, 43250, 60, "Ascendant"],
+            [40, 45250, 60, "Lucky Chest 2"],
+            [41, 47500, 70, "Ascendant"],
+            [42, 49750, 70, "Ascendant"],
+            [43, 52000, 70, "Ascendant"],
+            [44, 54250, 70, "Ascendant"],
+            [45, 56500, 70, "Lucky Chest 1"],
+            [46, 59000, 90, "Apex"],
+            [47, 61500, 90, "Apex"],
+            [48, 64000, 90, "Apex"],
+            [49, 66500, 90, "Apex"],
+            [50, 69000, 90, "Piece Chest"],
+            [51, 72000, 120, "Emergent"],
+            [52, 75000, 120, "Emergent"],
+            [53, 78000, 120, "Emergent"],
+            [54, 81000, 120, "Emergent"],
+            [55, 84000, 120, "Ruby Chest"],
+            [56, 87500, 150, "Ethereal"],
+            [57, 91000, 150, "Ethereal"],
+            [58, 94500, 150, "Ethereal"],
+            [59, 98000, 150, "Ethereal"],
+            [60, 101500, 150, "Lucky Chest 1"]
+          ]
+        },
+        {
+          "title": "XP from card upgrades",
+          "columns": ["Rarity", "Level 1", "Level 2", "Level 3", "Total per card"],
+          "rows": [
+            ["Mundane", 20, 28, 32, 80],
+            ["Familiar", 30, 42, 48, 120],
+            ["Arcane", 60, 84, 96, 240],
+            ["Relic", 90, 126, 144, 360],
+            ["Ascendant", 120, 168, 192, 480],
+            ["Apex", 160, 224, 256, 640],
+            ["Emergent", 215, 301, 344, 860],
+            ["Ethereal", 265, 371, 424, 1060]
+          ]
+        },
+        {
+          "title": "Card Piece costs",
+          "columns": ["Level", "Mundane", "Familiar", "Arcane", "Relic", "Ascendant", "Emergent", "Ethereal"],
+          "rows": [
+            [1, 75, 100, 150, 200, 275, 425, 500],
+            [2, 150, 200, 300, 400, 550, 850, 1000],
+            [3, 225, 300, 450, 600, 825, 1275, 1500],
+            [4, 300, 400, 600, 800, 1100, 1700, 2000]
+          ]
+        },
+        {
+          "title": "Spell Piece costs",
+          "columns": ["Level", "Common", "Epic"],
+          "rows": [
+            [1, 15, 25],
+            [2, 30, 50],
+            [3, 45, 75],
+            [4, 60, 100]
+          ]
+        },
+        {
+          "title": "Card Shards by rarity",
+          "columns": ["Rarity", "Card Shards"],
+          "rows": [
+            ["Mundane", 10],
+            ["Familiar", 15],
+            ["Arcane", 20],
+            ["Relic", 25],
+            ["Ascendant", 30],
+            ["Apex", 35],
+            ["Emergent", 40],
+            ["Ethereal", 50]
+          ]
+        },
+        {
+          "title": "Mana Pass points by matches played",
+          "columns": ["Matches played", "Mana Points"],
+          "rows": [["3–5", 150], ["6–7", 175], ["8–9", 200], ["10+", 225]]
+        }
+      ]
+    },
+    {
+      "heading": "Citadel Progression",
+      "content": "Citadel health and account requirements by level for the progression system.",
+      "tables": [
+        {
+          "title": "Citadel levels",
+          "columns": ["Citadel level", "Health", "Required account level"],
+          "rows": [
+            [1, 500, 0],
+            [2, 625, 2],
+            [3, 750, 4],
+            [4, 875, 6],
+            [5, 1000, 8],
+            [6, 1125, 10],
+            [7, 1250, 12],
+            [8, 1375, 14],
+            [9, 1500, 16],
+            [10, 1625, 18],
+            [11, 1750, 20],
+            ["Elit 1", 2000, 25],
+            ["Elit 2", 2250, 30],
+            ["Elit 3", 2500, 35],
+            ["Elit 4", 2750, 40],
+            ["Elit 5", 3000, 45]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Dungeons",
+      "content": "Each dungeon has 15 standard rounds and 10 optional timed rounds with no life limit.",
+      "list": ["Entry - Spend 1 Dungeon Key to enter. After exhausting your lives, wait 24 hours before spending a new key to restart from round 1.", "First dungeon - The first three rounds of Sıradanlar Zindanı are against bots.", "Trophies - Dungeon matches do not award or deduct trophies."],
+      "tables": [
+        {
+          "title": "Dungeon lives and rewards per round",
+          "columns": ["Dungeon", "Starting lives", "Price in Rubies", "Extra lives", "Standard Card Pieces", "Standard Gold", "Extra Card Pieces", "Extra Gold", "Extra rounds time limit (h)"],
+          "rows": [
+            ["Sıradanlar Zindanı", 5, 4, 2, 50, 25, 20, 10, 36],
+            ["Büyükler Zindanı", 5, 7, 2, 100, 50, 40, 20, 30],
+            ["Ustalar Zindanı", 4, 10, 2, 200, 100, 80, 40, 24],
+            ["Büyük Ustalar Zindanı", 3, 15, 2, 400, 200, 160, 80, 18],
+            ["Sonsuzlar Zindanı", 2, 20, 2, 600, 300, 240, 120, 12]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Level Packs",
+      "content": "Pack prices and contents by account level.",
+      "tables": [
+        {
+          "title": "Level Pack contents",
+          "columns": ["Level", "USD", "AZN", "Gold", "Card Pieces", "Ruby Pieces", "Tower Gear Pieces", "Card Shards", "Dungeon Keys", "Gold Cards", "Piece Cards"],
+          "rows": [
+            [5, 3.99, 6.5835, 500, 1000, 5, 10, 15, 1, null, null],
+            [10, 5.99, 9.8835, 1000, 2000, 10, 12, 20, 1, null, null],
+            [15, 7.99, 13.1835, 1500, 3000, 15, 14, 25, 2, null, null],
+            [20, 9.99, 16.4835, 2000, 4000, 20, 16, 30, 2, null, null],
+            [25, 11.99, 19.7835, 2500, 5000, 25, 18, 35, 3, null, null],
+            [30, 14.99, 24.7335, 3000, 6000, 30, 20, 40, 3, 1, 1],
+            [35, 17.99, 29.6835, 3500, 7000, 35, 22, 45, 4, 1, 1],
+            [40, 20.99, 34.6335, 4000, 8000, 40, 24, 50, 4, 2, 2],
+            [45, 23.99, 39.5835, 4500, 9000, 45, 26, 55, 5, 2, 2],
+            [50, 26.99, 44.5335, 5000, 10000, 50, 28, 60, 5, 3, 3]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Trophy Road Expansion",
+      "content": "Planned Trophy Road milestones occur every 50 trophies. Reward amounts and types are specified in the current track through 3,000 trophies.",
+      "tables": [
+        {
+          "title": "Planned arena milestones",
+          "columns": ["Arena", "First milestone", "Last milestone"],
+          "rows": [
+            ["Arena 11", 3050, 3300],
+            ["Arena 12", 3350, 3600],
+            ["Arena 13", 3650, 3900],
+            ["Arena 14", 3950, 4200],
+            ["Arena 15", 4250, 4500],
+            ["Arena 16", 4550, 4800],
+            ["Arena 17", 4850, 5100],
+            ["Arena 18", 5150, 5400],
+            ["Arena 19", 5450, 5700],
+            ["Arena 20", 5750, 6000],
+            ["Arena 21", 6050, 6300],
+            ["Arena 22", 6350, 6600],
+            ["Arena 23", 6650, 6900],
+            ["Arena 24", 6950, 7200],
+            ["Arena 25", 7250, 7500]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Catalog Roadmap",
+      "content": "Long-term catalog targets by rarity.",
+      "tables": [
+        {
+          "title": "Catalog targets",
+          "columns": ["Rarity", "Target"],
+          "rows": [
+            ["Mundane", 65],
+            ["Familiar", 55],
+            ["Arcane", 50],
+            ["Relic", 40],
+            ["Ascendant", 30],
+            ["Apex", 25],
+            ["Emergent", 20],
+            ["Ethereal", 15],
+            ["All cards", 300],
+            ["Tower Guns", 50]
+          ]
+        }
+      ]
     }
   ]
 }

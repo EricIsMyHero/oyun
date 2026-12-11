@@ -98,7 +98,7 @@ clash-a-mana/
 │
 ├── data/
 │   ├── spells.json         ← All spell cards
-│   ├── towerguns.json      ← All tower guns (empty list until filled in)
+│   ├── towerguns.json      ← Tower gun catalog and level tables
 │   ├── info.json           ← Codex sections (rules, mechanics)
 │   └── groups.json         ← Faction / group definitions
 │
@@ -132,6 +132,10 @@ line inside the other `<ul class="nav-menu">` in `index.html`. Nothing else has 
 ## Tower Gun JSON Format
 
 `data/towerguns.json` is a list. Any key inside `stats` is shown as a stat row.
+The `levels` object supplies a collapsible reference table with `title`, `columns`
+and `rows`. A `null` cell marks an unspecified value. The `Qala Silahı` worksheet
+provides the ten weapon entries and their level tables. Open **Archive → Tower
+Guns** to view them.
 
 ```json
 [
@@ -148,6 +152,12 @@ line inside the other `<ul class="nav-menu">` in `index.html`. Nothing else has 
   }
 ]
 ```
+
+## Progression Reference
+
+Open **Archive → Codex** for the account, citadel and dungeon schedules, level
+packs, and planned Trophy Road and catalog targets. These tables describe
+progression data from the workbook. The Arena uses its existing match rules.
 
 ## Image Path Convention
 
