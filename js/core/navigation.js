@@ -74,7 +74,7 @@ document.getElementById('nav-logo').addEventListener('click', () => {
 });
 
 /* ── Sticky nav buttons ── */
-document.querySelectorAll('.nav-btn').forEach(btn => {
+document.querySelectorAll('.nav-btn[data-section]').forEach(btn => {
   btn.addEventListener('click', () => switchSection(btn.dataset.section));
 });
 
