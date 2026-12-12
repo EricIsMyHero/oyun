@@ -145,7 +145,7 @@
       "title": "Levels 1–11",
       "columns": ["Level", "Required cards", "Damage", "Attack interval (s)", "Range (tiles)", "Area size (tiles)"],
       "rows": [
-        [1, null, 100, null, 7.5, 2],
+        [1, null, 100, 5, 7.5, 2],
         [2, 2, 108, 5, 7.6, 2.05],
         [3, 4, 116, 5, 7.7, 2.1],
         [4, 6, 124, 5, 7.8, 2.15],
