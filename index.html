@@ -534,7 +534,7 @@
 
       <!-- === CURRENCY TAB === -->
       <div class="shop-panel active" id="shop-currency">
-        <p class="shop-panel-desc">Convert real currency into in-game resources. Gems are the premium currency — use them to unlock powerful cards, exclusive cosmetics, and special events.</p>
+        <p class="shop-panel-desc">Use Rubies for cards, cosmetics, and special events. Weekend, first purchase, and subscriber bonuses can be combined when eligible.</p>
         <div class="currency-grid">
           <div class="currency-card">
             <div class="currency-card__glow" style="--clr:#e8c95a"></div>
@@ -554,73 +554,73 @@
             <div class="currency-price">1000 Gold</div>
             <button class="shop-buy-btn" onclick="handlePurchase('10 Mana Shards', '1000 Gold')">Buy</button>
           </div>
-          <div class="currency-card">
+          <div class="currency-card" data-ruby-pack="20">
             <div class="currency-card__glow" style="--clr:#a78bfa"></div>
             <div class="currency-icon">♦️</div>
             <div class="currency-name">Ruby Pouch</div>
-            <div class="currency-amount">20 Rubies</div>
-            <div class="currency-bonus">+2 Weekend Bonus</div>
-            <div class="currency-bonus">+10 First Purchase Bonus</div>
-            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="20" hidden></div>
-            <div class="currency-price">$0.99</div>
-            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="buyRubyPack(20, '$0.99')">Buy</button>
+            <div class="currency-amount"></div>
+            <div class="currency-bonus" data-ruby-weekend></div>
+            <div class="currency-bonus" data-ruby-first></div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription></div>
+            <div class="currency-price"></div>
+            <button type="button" class="shop-buy-btn shop-buy-btn--rubypiece">Buy</button>
           </div>
-          <div class="currency-card">
+          <div class="currency-card" data-ruby-pack="105">
             <div class="currency-card__glow" style="--clr:#f87171"></div>
             <div class="currency-icon">♦️♦️</div>
             <div class="currency-name">Ruby Satchel</div>
-            <div class="currency-amount">105 Rubies</div>
-            <div class="currency-bonus">+5 Weekend Bonus</div>
-            <div class="currency-bonus">+15 First Purchase Bonus</div>
-            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="105" hidden></div>
-            <div class="currency-price">$4.99</div>
-            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="buyRubyPack(105, '$4.99')">Buy</button>
+            <div class="currency-amount"></div>
+            <div class="currency-bonus" data-ruby-weekend></div>
+            <div class="currency-bonus" data-ruby-first></div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription></div>
+            <div class="currency-price"></div>
+            <button type="button" class="shop-buy-btn shop-buy-btn--rubypiece">Buy</button>
           </div>
-          <div class="currency-card">
+          <div class="currency-card" data-ruby-pack="235">
             <div class="currency-card__glow" style="--clr:#f87171"></div>
             <div class="currency-icon">♦️♦️♦️</div>
             <div class="currency-name">Ruby Hoard 1</div>
-            <div class="currency-amount">235 Rubies</div>
-            <div class="currency-bonus">+10 Weekend Bonus</div>
-            <div class="currency-bonus">+25 First Purchase Bonus</div>
-            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="235" hidden></div>
-            <div class="currency-price">$9.99</div>
-            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="buyRubyPack(235, '$9.99')">Buy</button>
+            <div class="currency-amount"></div>
+            <div class="currency-bonus" data-ruby-weekend></div>
+            <div class="currency-bonus" data-ruby-first></div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription></div>
+            <div class="currency-price"></div>
+            <button type="button" class="shop-buy-btn shop-buy-btn--rubypiece">Buy</button>
           </div>
-          <div class="currency-card currency-card--popular">
+          <div class="currency-card currency-card--popular" data-ruby-pack="530">
             <div class="currency-card__glow" style="--clr:#7b9cff"></div>
             <div class="currency-badge">Most Popular</div>
             <div class="currency-icon">♦️🌟♦️</div>
             <div class="currency-name">Ruby Hoard 2</div>
-            <div class="currency-amount">530 Rubies</div>
-            <div class="currency-bonus">+20 Weekend Bonus</div>
-            <div class="currency-bonus">+50 First Purchase Bonus</div>
-            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="530" hidden></div>
-            <div class="currency-price">$19.99</div>
-            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="buyRubyPack(530, '$19.99')">Buy</button>
+            <div class="currency-amount"></div>
+            <div class="currency-bonus" data-ruby-weekend></div>
+            <div class="currency-bonus" data-ruby-first></div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription></div>
+            <div class="currency-price"></div>
+            <button type="button" class="shop-buy-btn shop-buy-btn--rubypiece">Buy</button>
           </div>
-          <div class="currency-card">
+          <div class="currency-card" data-ruby-pack="1185">
             <div class="currency-card__glow" style="--clr:#f87171"></div>
             <div class="currency-icon">🌟♦️🌟</div>
             <div class="currency-name">Ruby Hoard 3</div>
-            <div class="currency-amount">1,185 Rubies</div>
-            <div class="currency-bonus">+35 Weekend Bonus</div>
-            <div class="currency-bonus">+75 First Purchase Bonus</div>
-            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="1185" hidden></div>
-            <div class="currency-price">$39.99</div>
-            <button class="shop-buy-btn shop-buy-btn--rubypiece" onclick="buyRubyPack(1185, '$39.99')">Buy</button>
+            <div class="currency-amount"></div>
+            <div class="currency-bonus" data-ruby-weekend></div>
+            <div class="currency-bonus" data-ruby-first></div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription></div>
+            <div class="currency-price"></div>
+            <button type="button" class="shop-buy-btn shop-buy-btn--rubypiece">Buy</button>
           </div>
-          <div class="currency-card currency-card--best">
+          <div class="currency-card currency-card--best" data-ruby-pack="3205">
             <div class="currency-card__glow" style="--clr:#f472b6"></div>
             <div class="currency-badge currency-badge--best">Best Value</div>
             <div class="currency-icon">👑</div>
             <div class="currency-name">Arcane Vault</div>
-            <div class="currency-amount">3,205 Rubies</div>
-            <div class="currency-bonus">+45 Weekend Bonus</div>
-            <div class="currency-bonus">+125 First Purchase Bonus · Exclusive Avatar</div>
-            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription="3205" hidden></div>
-            <div class="currency-price">$99.99</div>
-            <button class="shop-buy-btn shop-buy-btn--premium" onclick="buyRubyPack(3205, '$99.99')">Buy</button>
+            <div class="currency-amount"></div>
+            <div class="currency-bonus" data-ruby-weekend></div>
+            <div class="currency-bonus"><span data-ruby-first></span> · Exclusive Avatar</div>
+            <div class="currency-bonus shop-subscriber-bonus" data-ruby-subscription></div>
+            <div class="currency-price"></div>
+            <button type="button" class="shop-buy-btn shop-buy-btn--premium">Buy</button>
           </div>
         </div>
       </div>
@@ -1046,7 +1046,7 @@
 <script src="js/modules/info.js?v=44"></script>
 <script src="js/modules/towerguns.js?v=3"></script>
 <script src="js/modules/powerups.js?v=2"></script>
-<script src="js/modules/shop.js?v=3"></script>
+<script src="js/modules/shop.js?v=4"></script>
 <script src="js/modules/chests.js?v=2"></script>
 <script src="js/modules/manapass.js?v=5"></script>
 <script src="js/modules/trophyroad.js"></script>

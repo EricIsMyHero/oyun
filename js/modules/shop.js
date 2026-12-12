@@ -7,14 +7,13 @@ let shopInitialized = false;
 
 const SHOP_SAVE_KEY = 'clash-a-mana-shop-v1';
 const SHOP_SUBSCRIPTION = { cents: 499, discountPercent: 5, purchaseRuby: 1 };
-// Subscription bonuses are the whole-Ruby values of Chests!V10:V15.
 const RUBY_PACKS = {
-  20: { weekend: 2, first: 10, subscription: 1 },
-  105: { weekend: 5, first: 15, subscription: 5 },
-  235: { weekend: 10, first: 25, subscription: 9 },
-  530: { weekend: 20, first: 50, subscription: 19 },
-  1185: { weekend: 35, first: 75, subscription: 36 },
-  3205: { weekend: 45, first: 125, subscription: 80 },
+  20:   { cents: 99,   weekend: 2,  first: 4,   subscription: 1 },
+  105:  { cents: 499,  weekend: 9,  first: 19,  subscription: 5 },
+  235:  { cents: 999,  weekend: 19, first: 38,  subscription: 9 },
+  530:  { cents: 1999, weekend: 32, first: 64,  subscription: 19 },
+  1185: { cents: 3999, weekend: 47, first: 118, subscription: 36 },
+  3205: { cents: 9999, weekend: 64, first: 256, subscription: 80 },
 };
 let shopSubscriber = false;
 let ownedManaPass = 'silver';
@@ -87,6 +86,16 @@ function initShop() {
 
   document.getElementById('shop-subscribe').addEventListener('click', buyShopSubscription);
   document.getElementById('shop-pass-link').addEventListener('click', () => switchSection('manapass'));
+  document.querySelectorAll('[data-ruby-pack]').forEach(card => {
+    const amount = Number(card.dataset.rubyPack);
+    const pack = RUBY_PACKS[amount];
+    card.querySelector('.currency-amount').textContent = `${amount.toLocaleString()} Rubies`;
+    card.querySelector('[data-ruby-weekend]').textContent = `+${pack.weekend} Weekend Bonus`;
+    card.querySelector('[data-ruby-first]').textContent = `+${pack.first} First Purchase Bonus`;
+    card.querySelector('[data-ruby-subscription]').textContent = `+${pack.subscription} Subscriber Bonus`;
+    card.querySelector('.currency-price').textContent = shopDollarPrice(pack.cents);
+    card.querySelector('.shop-buy-btn').addEventListener('click', () => buyRubyPack(amount));
+  });
   updateWalletUI();
   updateShopOffers();
 }
@@ -125,10 +134,6 @@ function updateShopOffers() {
   const button = document.getElementById('shop-subscribe');
   button.disabled = shopSubscriber;
   button.textContent = shopSubscriber ? 'Abunəlik aktivdir' : `Abunə ol · ${shopDollarPrice(SHOP_SUBSCRIPTION.cents)}`;
-  document.querySelectorAll('[data-ruby-subscription]').forEach(el => {
-    el.hidden = !shopSubscriber;
-    el.textContent = `+${RUBY_PACKS[el.dataset.rubySubscription].subscription} Ruby · Abunəlik`;
-  });
 }
 
 function restoreShopState() {
@@ -198,13 +203,13 @@ function buyShopSubscription() {
   }
 }
 
-function buyRubyPack(amount, price) {
+function buyRubyPack(amount) {
   const pack = RUBY_PACKS[amount];
   if (!pack) return;
   const day = new Date().getDay();
   const weekend = day === 0 || day === 6 ? pack.weekend : 0;
   const first = purchasedRubyPacks.has(amount) ? 0 : pack.first;
-  purchaseShopUSD(`${amount.toLocaleString()} Ruby`, shopDollarCents(price), {
+  purchaseShopUSD(`${amount.toLocaleString()} Ruby`, pack.cents, {
     bonus: shopSubscriber ? pack.subscription : 0,
     grant() {
       wallet.ruby += amount + weekend + first;
