@@ -100,6 +100,8 @@ const FIELDS=Object.freeze({
   'nightfall-curse':{label:'Nightfall Curse',color:'#c3a0f7',icon:'curse',texture:'runes'},
   suppression:{label:'Spirit of the Wild',color:'#8bdfdc',icon:'lock',texture:'runes'},
   'void-rift':{label:'Void Rift',color:'#c7a0ff',icon:'wind',texture:'runes'},
+  'black-hole':{label:'Black Hole',color:'#ad7bdf',icon:'wind',texture:'runes'},
+  'moon-shade':{label:'Shadow',color:'#807bb2',icon:'moon',texture:'mist'},
   'stagnantias-wrath':{label:"Stagnantia's Wrath",color:'#ffe092',icon:'curse',texture:'runes'},
   'poison-cloud':{label:'Poison',color:'#b4de70',icon:'poison',texture:'poison'},
   'blinding-mist':{label:'Blinding Mist',color:'#c3d4ec',icon:'eye',texture:'mist'},

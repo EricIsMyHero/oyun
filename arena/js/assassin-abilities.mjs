@@ -4,7 +4,7 @@ import { hasStatus } from './statuses.mjs';
 import { visibilitySources } from './vision.mjs';
 
 const EPS = 1e-7;
-const targetOrder = (ctx, u, radius, compare, sources = visibilitySources(ctx.state,u.side)) => ctx.near(u, radius, target =>
+export const targetOrder = (ctx, u, radius, compare, sources = visibilitySources(ctx.state,u.side)) => ctx.near(u, radius, target =>
   !target.isBuilding && !target.healthless && ctx._legalTarget(u,target,sources)
 ).sort((a, b) => compare(a, b) || a.id.localeCompare(b.id));
 
@@ -14,7 +14,7 @@ function backlineTarget(ctx, u, radius, sources) {
   return targetOrder(ctx,u,radius,compare,sources)[0];
 }
 
-function blink(ctx, u, destination, onLandingSide = () => true) {
+export function landingPoint(ctx, u, destination, onLandingSide = () => true) {
   const road = ctx.closestRoute(destination);
   const clear = point => onLandingSide(point) && ctx.isWalkable(point) &&
     !ctx.castles.concat(ctx.units).some(other => other !== u && other.alive &&
@@ -27,9 +27,13 @@ function blink(ctx, u, destination, onLandingSide = () => true) {
       candidates.push({x:road.x + Math.cos(angle) * offset,y:road.y + Math.sin(angle) * offset});
     }
   }
-  const landing = candidates.find(clear);
+  return candidates.find(clear);
+}
+
+export function blink(ctx, u, destination, onLandingSide, effect='portal') {
+  const landing = landingPoint(ctx,u,destination,onLandingSide);
   if (!landing) return false;
-  ctx.fx('portal',u.x,u.y,{side:u.side,color:'#c7a6ff',duration:.5});
+  if(effect==='portal')ctx.fx(effect,u.x,u.y,{side:u.side,color:'#c7a6ff',duration:.5});
   u.x = landing.x;
   u.y = landing.y;
   u.lane = ctx.closestRoute(u).lane;
@@ -38,7 +42,7 @@ function blink(ctx, u, destination, onLandingSide = () => true) {
   delete u.memory.navigation;
   delete u.memory.leavingCourtyard;
   ctx._resetWaypoint(u);
-  ctx.fx('portal',u.x,u.y,{side:u.side,color:'#c7a6ff',duration:.65});
+  ctx.fx(effect,u.x,u.y,{side:u.side,color:'#c7a6ff',duration:.65});
   return true;
 }
 

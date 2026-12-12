@@ -77,5 +77,5 @@ test('Ironjaw earns no stacks from prevented damage or while silenced, and a Thi
 
 test('Deadscope and Naar reference DPS rounds base damage per attack cycle',async()=>{
  const{catalog}=await fixture();for(const[id,damage,interval,dps]of[['deadscope',125,5.25,24],['naar',96,3.75,26]]){const c=catalog.byId.get(id);close(c.stats.sps,dps);close(c.attack.damage,damage);close(c.attack.interval,interval);close(Math.round(damage/interval),dps);}
- assert.equal(catalog.cards.length,181);assert.equal(catalog.forms.length,247);assert.equal(catalog.cards.filter(c=>c.ready).length,143);
+ assert.equal(catalog.cards.length,186);assert.equal(catalog.forms.length,253);assert.equal(catalog.cards.filter(c=>c.ready).length,148);
 });

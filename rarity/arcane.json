@@ -2095,5 +2095,70 @@
       "killDuration": 1.5
     },
     "story": "The Rift Stalkers survived the Great Collapse, when tears in space and time opened across Stagnantia. Distance no longer binds them. They fold the arena around themselves and strike when an enemy is most vulnerable. Every successful hunt accelerates the unstable energy in their bodies."
+  },
+  {
+    "id": "void-executioner",
+    "name": "Void Executioner",
+    "type": [
+      "Entity"
+    ],
+    "rarity": "Arcane",
+    "group": "keepers-of-the-fractured-rift",
+    "class": "Assassin",
+    "subclass": "Executioner",
+    "abilityName": "Event Horizon",
+    "stats": {
+      "health": "245",
+      "shield": "0",
+      "damage": "32",
+      "sps": "20",
+      "attackSpeed": "1.60s",
+      "delay": "-",
+      "mana": "10",
+      "number": "1"
+    },
+    "additionalStats": {
+      "range": "1250",
+      "speed": "1350",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "lifesteal": "0%",
+      "damageminimiser": "0%",
+      "dodge": "0%",
+      "vision": "8000",
+      "healBonus": "0%",
+      "healrecovery": "0",
+      "shieldrecovery": "0",
+      "criticdamageminimiser": "0%",
+      "flexibility": "0%",
+      "shieldtakendamage": "70%",
+      "life": "-"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "weight": "light",
+      "targets": "ground",
+      "attackDistance": 1250,
+      "attackDistanceMatchesRange": true,
+      "attackAngle": null,
+      "impactSize": null,
+      "projectileEndEffect": "none",
+      "movementType": "ground",
+      "groundEffectImmune": false
+    },
+    "trait": "Yerləşdirildikdə 2.50 karo radiuslu 1.00s qara dəlik yaradır. Yüngül və çox yüngül yer vahidlərini mərkəzə çəkir. Vuruşları hədəfin cari canının 15%-i qədər əlavə hasar verir. Rəqib vahidini öldürdükdə təmizlənir və 2.00s toxunulmaz olur.",
+    "mechanicStats": {
+      "pullRadius": 2.5,
+      "pullDuration": 1,
+      "healthDamageFraction": 0.15,
+      "invulnerability": 2
+    },
+    "story": "The Keepers send their executioner when a fortress has become the center of an enemy line. At the edge of a fracture, even the heaviest armor buckles under its own weight.",
+    "localizedName": "Boşluq Cəlladı"
   }
 ]

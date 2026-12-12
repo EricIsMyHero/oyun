@@ -4,6 +4,8 @@ import { RULES } from './rules.mjs';
 const EPS=1e-7;
 const present=u=>u.alive&&!u.isBuilding&&!u.banished&&!u.engulfedBy&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto;
 export const groundAffected=u=>u.def?.combat?.movementType==='ground'&&!u.def.combat.groundEffectImmune;
+export const isArenaNight=time=>(time+EPS)%90>=60;
+export const inArenaShadow=(map,point)=>(map.shadowZones||[]).some(zone=>distance(zone,point)<=zone.radius+EPS);
 export function waterContains(map,point) {
   return map.theme==='waterfall'&&map.river.slice(1).some((b,i)=>projectSegment(point,map.river[i],b).distance<=map.waterWidth/2+EPS);
 }

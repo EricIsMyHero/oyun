@@ -10,7 +10,7 @@ const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'h
   for(const viewport of [{width:1440,height:1000},{width:390,height:844}]){
    const page=await browser.newPage({viewport});page.on('pageerror',e=>errors.push(e.message));
    await page.route('**/*',r=>{const url=new URL(r.request().url());if(url.hostname.endsWith('.r2.dev'))return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300"><rect width="200" height="300" fill="#254c4c"/></svg>'});if(url.hostname.includes('fonts.'))return r.abort();return r.continue();});
-   await page.goto(process.env.ARENA_ENVIRONMENTS_URL||`http://127.0.0.1:${server.address().port}${prefix}arena/`,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.arenaApp?.catalog?.cards?.length===181);
+   await page.goto(process.env.ARENA_ENVIRONMENTS_URL||`http://127.0.0.1:${server.address().port}${prefix}arena/`,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.arenaApp?.catalog?.cards?.length===186);
    await page.waitForFunction(()=>[...arenaApp.renderer.images].filter(([url])=>url.includes('/assets/')).length>=5&&[...arenaApp.renderer.images].filter(([url])=>url.includes('/assets/')).every(([,image])=>image.loaded));
    for(const id of ['waterfall','lava','verdant']){await page.locator(`[data-preview-arena="${id}"]`).click();assert.equal(await page.locator(`[data-preview-arena="${id}"]`).getAttribute('aria-pressed'),'true');assert.equal(await page.evaluate(()=>arenaApp.renderer.map.id),id);}
    await page.locator('#quick-build').click();

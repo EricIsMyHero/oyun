@@ -40,8 +40,8 @@ test('arena catalog preserves every source definition and exposes honest data lo
   const [{buildCatalog,imageFor,formatStat},{ABILITIES}]=await modules;
   const before=JSON.stringify([rawCards,rawSpells]);
   const c=buildCatalog(rawCards,rawSpells);
-  assert.equal(c.cards.length,181);assert.equal(c.forms.length,247);assert.equal(c.spells.length,26);
-  assert.equal(c.cards.filter(x=>x.ready).length,143);assert.equal(c.spells.filter(x=>x.ready).length,19);
+  assert.equal(c.cards.length,186);assert.equal(c.forms.length,253);assert.equal(c.spells.length,26);
+  assert.equal(c.cards.filter(x=>x.ready).length,148);assert.equal(c.spells.filter(x=>x.ready).length,19);
   assert.equal(JSON.stringify([rawCards,rawSpells]),before);
   for(const card of c.cards){assert.equal(card.raw,rawCards.find(x=>x.id===card.id));assert.equal(card.ready,card.reasons.length===0);if(card.ready){assert.ok(card.combat.attackDistance>0);if(card.combat.attackType!=='none'&&!ABILITIES[card.id]?.noBasicAttack)assert.ok(card.attack.interval>0);}}
   assert.equal(c.byId.get('fen').ready,true);assert.equal(c.byId.get('nightprowler').ready,true);assert.equal(c.byId.get('nortex').ready,true);
@@ -222,7 +222,7 @@ test('every enabled native card and reachable form has a behavioral test',async(
     if(card.choiceRequired){card.typeVariants.filter(form=>form.ready).forEach(verify);return;}
     assert.ok(ABILITIES[card.id],card.id);
     // Apex and the backline assassins have dedicated engine suites.
-    const separatelyTested=['stormblade','umbra','shadow-thief','venom-needle','rift-stalker','blood-moth'];
+    const separatelyTested=['stormblade','umbra','shadow-thief','venom-needle','rift-stalker','blood-moth','void-executioner','soul-harvester','blade-of-the-crimson-moon','chaos-shade','chaos-shade/shade-echo','crystal-venomancer'];
     assert.ok(cases[card.id]||['Apex','Emergent','Ethereal'].includes(card.rarity)||separatelyTested.includes(card.id),`${card.id} missing behavioral assertion`);
     card.forms.forEach(verify);if(card.ascended)verify(card.ascended);
   }

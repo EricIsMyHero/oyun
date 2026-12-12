@@ -1,7 +1,7 @@
 import { MAP, bindMap, courtyardFor, distance, projectSegment } from './map.mjs';
 import { RULES, clamp, num } from './rules.mjs';
 import { visibilitySources, isPointVisible, isEntityVisible } from './vision.mjs';
-import { groundAffected, waterContains } from './environment.mjs';
+import { groundAffected, isArenaNight, waterContains } from './environment.mjs';
 import { paintBiome, paintEnvironment } from './biomes.mjs';
 import { projectPoint, projectDirection, unprojectPoint, transformWorld, atlasView } from './projection.mjs';
 import { SCENES, STRUCTURES, LAVA_SURFACE, paintScene, paintStructure, paintPreviewBackdrop } from './scene-art.mjs';
@@ -931,7 +931,7 @@ export class ArenaRenderer {
     if(showLabel&&p.x>0&&p.y>0&&p.x<this.view.width&&p.y<this.view.height){
       const compact=this.view.width<600||this.camera.zoom<.8;
       const timer=Number.isFinite(v.remaining)?`${v.remaining.toFixed(1)}s`:'∞';
-      const label=`${compact?'':v.label+'  '}${timer}`,font=clamp(s*.34,9,11);
+      const label=field.kind==='moon-shade'?v.label:`${compact?'':v.label+'  '}${timer}`,font=clamp(s*.34,9,11);
       ctx.font=`600 ${font}px system-ui,sans-serif`;
       const width=ctx.measureText(label).width+27,x=clamp(p.x,width/2+4,this.view.width-width/2-4),y=clamp(p.y+(v.width+v.height)*s*.23+13,11,this.view.height-11);
       ctx.fillStyle='#0a1724e8';ctx.strokeStyle=v.color+'b3';ctx.lineWidth=.8;roundRect(ctx,x-width/2,y-9,width,18,5);ctx.fill();ctx.stroke();
@@ -1213,6 +1213,14 @@ export class ArenaRenderer {
     const pointVisible=p=>!state||isPointVisible(state,viewerSide,p,sources);
     const entityVisible=entity=>!state||isEntityVisible(state,viewerSide,entity,sources);
     paintEnvironment(this,ctx,state,this.view);
+    if(state?.teams?.[viewerSide]?.deck?.includes('blade-of-the-crimson-moon')){
+      if(isArenaNight(time)){
+        ctx.fillStyle='#2019413b';
+        ctx.fillRect(0,0,w,h);
+      }
+      for(const zone of this.map.shadowZones||[])this.groundField(ctx,{...zone,kind:'moon-shade',until:Infinity,
+        shape:{shape:'circle',radius:zone.radius}},time,pointVisible(zone));
+    }
     // Slow river glints and fireflies make an idle preview feel alive.
     for(let i=0;this.map.theme==='forest'&&!this.image(SCENES.verdant.url)&&i<12;i++) {
       const p=pathPoint(this.river,((time*.3+i*2.3)%pathLength(this.river))),q=this.screenAt(p);

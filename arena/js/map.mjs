@@ -17,6 +17,7 @@ export const MAP = Object.freeze({
     [{x:4,y:14},{x:6,y:20},{x:11,y:24},{x:21.5,y:24},{x:32,y:24},{x:37,y:20},{x:39,y:14}],
   ],
   nodes:[{id:'north',name:'Northwell',x:21.5,y:4},{id:'center',name:'Heartwell',x:21.5,y:14},{id:'south',name:'Southwell',x:21.5,y:24}],
+  shadowZones:[{x:12,y:4,radius:2},{x:31,y:4,radius:2},{x:12,y:24,radius:2},{x:31,y:24,radius:2}],
 });
 // Geometry belongs to a match. Keeping definitions immutable prevents one match
 // (or a replay/test) from changing another match's routes and camera bounds.
@@ -54,6 +55,7 @@ export const ARENAS=freezeTree({
     routes:[[{x:4,y:13-SWAMP_OFFSET},{x:20,y:13},{x:36,y:13+SWAMP_OFFSET}],
       [{x:4,y:13-SWAMP_OFFSET},{x:4,y:29-SWAMP_OFFSET,portal:'hollow'},{x:36,y:SWAMP_OFFSET-3,portal:'hollow'},{x:36,y:13+SWAMP_OFFSET}]],
     nodes:[{id:'fen',name:'Rootwell',x:20,y:13}],
+    shadowZones:[{x:11,y:10.5,radius:2.3},{x:29,y:15.5,radius:2.3}],
     portals:[{id:'south-hollow',x:4,y:29-SWAMP_OFFSET,pair:'north-hollow'},{id:'north-hollow',x:36,y:SWAMP_OFFSET-3,pair:'south-hollow'}],
   },
   prison:{

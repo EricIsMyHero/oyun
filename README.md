@@ -27,7 +27,7 @@ node --test tests/*.test.cjs
 Open [arena/index.html](arena/index.html) through the same HTTP server as the
 Codex to play the separate arena against a bot across five randomly chosen battlegrounds. Build an eight-card
 deck with a four-card hand and a cycling spell loadout of at most five Charge.
-The Codex contains 181 root cards. The 138 original cards and five backline
+The Codex contains 186 root cards. The 138 original cards and ten
 assassins are battle-ready. The 38 workbook additions show Arena lock reasons
 until their combat profiles and native abilities are complete.
 Ethereal forms are chosen before battle; Emergent deployment
@@ -244,7 +244,7 @@ are preserved.
 ## Survival Arena
 
 Serve the repository over HTTP, open **Game → Survival**, and pick a character.
-The picker loads all **181 Codex cards** from the eight `rarity/*.json` files,
+The picker loads all **186 Codex cards** from the eight `rarity/*.json` files,
 with search and rarity filters. Failed files can be retried without losing the
 available roster. Multi-form cards start in their first form. Except for the
 explicit loadouts below, Range ≤1500 selects melee (axe / Dumpsy orbits);
@@ -364,7 +364,7 @@ and individual passive ratings](docs/card-power.md). Export scores with
 The nine Book1 additions and JSON preservation policy are documented in
 [the Book1 import record](docs/card-imports/book1.md).
 
-All 247 definitions have reviewed class/subclass labels using seven primary
+All 253 definitions have reviewed class/subclass labels using seven primary
 classes. The [role audit and subclass glossary](docs/card-roles.md) records every
 assignment and correction. Class filters include either selectable Ethereal form.
 

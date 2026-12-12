@@ -1,7 +1,7 @@
 {
   "baseCommit": "196afcbc247922d94e960fb762f967e94991b2e7",
-  "reviewed": 247,
-  "changed": 163,
+  "reviewed": 253,
+  "changed": 169,
   "records": [
     {
       "key": "azrith",
@@ -3417,6 +3417,90 @@
       },
       "changed": true,
       "reason": "A decoy copy that draws aggression and releases a disabling burst."
+    },
+    {
+      "key": "void-executioner",
+      "name": "Void Executioner",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Executioner"
+      },
+      "changed": true,
+      "reason": "Executioner classification follows the authored kill, ambush or target-elimination mechanics."
+    },
+    {
+      "key": "soul-harvester",
+      "name": "Soul Harvester",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Pursuer"
+      },
+      "changed": true,
+      "reason": "Pursuer classification follows the authored kill, ambush or target-elimination mechanics."
+    },
+    {
+      "key": "blade-of-the-crimson-moon",
+      "name": "Blade of the Crimson Moon",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Executioner"
+      },
+      "changed": true,
+      "reason": "Executioner classification follows the authored kill, ambush or target-elimination mechanics."
+    },
+    {
+      "key": "chaos-shade",
+      "name": "Chaos Shade",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Phantom"
+      },
+      "changed": true,
+      "reason": "Phantom classification follows the authored kill, ambush or target-elimination mechanics."
+    },
+    {
+      "key": "crystal-venomancer",
+      "name": "Crystal Venomancer",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Ambusher"
+      },
+      "changed": true,
+      "reason": "Ambusher classification follows the authored kill, ambush or target-elimination mechanics."
+    },
+    {
+      "key": "chaos-shade/forms/0",
+      "name": "Shade Echo",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Phantom"
+      },
+      "changed": true,
+      "reason": "Phantom classification follows the authored kill, ambush or target-elimination mechanics."
     }
   ]
 }

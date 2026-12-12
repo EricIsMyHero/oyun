@@ -8,6 +8,7 @@ import { isEntityVisible, isPointVisible } from './vision.mjs';
 import { CAMERA } from './camera.mjs';
 import { statusMagnitude, effectDefinition } from './statuses.mjs';
 import { resolveDeckCard } from './ascension.mjs';
+import { isArenaNight } from './environment.mjs';
 
 const $ = id => document.getElementById(id);
 const STORAGE_KEY = 'clash-a-mana.arena.deck.v1';
@@ -501,9 +502,11 @@ function updateHUD(force=false) {
   $('match-seed').textContent=state.engine.map.name.toUpperCase();
   const arena=s.arena,left=Math.max(0,Math.ceil((arena.nextPhaseAt||0)-s.time-1e-7));
   const condition=$('arena-condition');
-  condition.hidden=arena.id==='verdant';
-  condition.dataset.active=String(arena.surge||arena.lavaActive||arena.gatePhase===1);
-  condition.textContent=arena.id==='waterfall'?`WATER · ${arena.surge?'33':'15'}% MOVEMENT SLOW · ${arena.surge?'SURGE ENDS':'SURGE IN'} ${left}s`:arena.id==='lava'?`LAVA ${arena.lavaActive?'ACTIVE · ENDS':'IN'} ${left}s · GROUND CARDS ONLY`:arena.id==='swamp'?'HOLLOW PORTALS · TOUCH A STUMP TO TRAVEL':arena.id==='prison'?`CENTER ${arena.gatePhase===1?'SEALED':'OPEN'} · GATES SWITCH IN ${left}s`:'';
+  const hasMoonBlade=s.teams[0].deck.includes('blade-of-the-crimson-moon'),night=hasMoonBlade&&isArenaNight(s.time);
+  condition.hidden=arena.id==='verdant'&&!hasMoonBlade;
+  condition.dataset.active=String(arena.surge||arena.lavaActive||arena.gatePhase===1||night);
+  const terrain=arena.id==='waterfall'?`WATER · ${arena.surge?'33':'15'}% MOVEMENT SLOW · ${arena.surge?'SURGE ENDS':'SURGE IN'} ${left}s`:arena.id==='lava'?`LAVA ${arena.lavaActive?'ACTIVE · ENDS':'IN'} ${left}s · GROUND CARDS ONLY`:arena.id==='swamp'?'HOLLOW PORTALS · TOUCH A STUMP TO TRAVEL':arena.id==='prison'?`CENTER ${arena.gatePhase===1?'SEALED':'OPEN'} · GATES SWITCH IN ${left}s`:'';
+  condition.textContent=[terrain,hasMoonBlade?(night?'NIGHT · CRIMSON MOON':'DAY · CRIMSON MOON'):''].filter(Boolean).join(' · ');
   condition.title=state.engine.map.description;
   const remaining=Math.max(0,Math.ceil(s.remaining||0));
   $('match-clock').textContent=`${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')}`;

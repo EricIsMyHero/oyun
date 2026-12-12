@@ -1268,5 +1268,141 @@
       "row": 22
     },
     "isEmergent": true
+  },
+  {
+    "id": "soul-harvester",
+    "name": "Soul Harvester",
+    "type": [
+      "Spirit"
+    ],
+    "rarity": "Emergent",
+    "group": "the-silent-brotherhood",
+    "class": "Assassin",
+    "subclass": "Pursuer",
+    "abilityName": "Harvest Chain",
+    "stats": {
+      "health": "180",
+      "shield": "0",
+      "damage": "24",
+      "sps": "19",
+      "attackSpeed": "1.25s",
+      "delay": "-",
+      "mana": "17",
+      "number": "1"
+    },
+    "additionalStats": {
+      "range": "1150",
+      "speed": "1500",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "lifesteal": "0%",
+      "damageminimiser": "0%",
+      "dodge": "0%",
+      "vision": "8000",
+      "healBonus": "0%",
+      "healrecovery": "0",
+      "shieldrecovery": "0",
+      "criticdamageminimiser": "0%",
+      "flexibility": "0%",
+      "shieldtakendamage": "70%",
+      "life": "-"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "weight": "light",
+      "targets": "ground",
+      "attackDistance": 1150,
+      "attackDistanceMatchesRange": true,
+      "attackAngle": null,
+      "impactSize": null,
+      "projectileEndEffect": "none",
+      "movementType": "ground",
+      "groundEffectImmune": false
+    },
+    "trait": "Hər öldürmə bu yerləşdirmədə daimi +10% hasar və +5% hücum sürəti verir. İlk limit 5 yükdür; hər yeni yerləşdirmədə 1 artır və maksimum 10 olur. Öldürdükdə 3.50 karo daxilində cari canı ən az olan görünən rəqib vahidinə sıçrayıb dərhal vuruş edir.",
+    "mechanicStats": {
+      "damagePerKill": 0.1,
+      "hastePerKill": 0.05,
+      "initialCap": 5,
+      "maxCap": 10,
+      "dashRange": 3.5
+    },
+    "story": "Deep beneath Stagnantia, the Brotherhood counts its dead by ringing a single bell. The Harvester listens for the gaps between those tolls and carries the missing voices into battle.",
+    "isEmergent": true,
+    "localizedName": "Ruh Oğrusu"
+  },
+  {
+    "id": "blade-of-the-crimson-moon",
+    "name": "Blade of the Crimson Moon",
+    "type": [
+      "Human"
+    ],
+    "rarity": "Emergent",
+    "group": "crimson-moon-cult",
+    "class": "Assassin",
+    "subclass": "Executioner",
+    "abilityName": "Crimson Sentence",
+    "stats": {
+      "health": "155",
+      "shield": "0",
+      "damage": "22",
+      "sps": "23",
+      "attackSpeed": "0.95s",
+      "delay": "-",
+      "mana": "8",
+      "number": "1"
+    },
+    "additionalStats": {
+      "range": "1250",
+      "speed": "1650",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "lifesteal": "0%",
+      "damageminimiser": "0%",
+      "dodge": "0%",
+      "vision": "8000",
+      "healBonus": "0%",
+      "healrecovery": "0",
+      "shieldrecovery": "0",
+      "criticdamageminimiser": "0%",
+      "flexibility": "0%",
+      "shieldtakendamage": "70%",
+      "life": "-"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "weight": "light",
+      "targets": "ground",
+      "attackDistance": 1250,
+      "attackDistanceMatchesRange": true,
+      "attackAngle": null,
+      "impactSize": null,
+      "projectileEndEffect": "none",
+      "movementType": "ground",
+      "groundEffectImmune": false
+    },
+    "trait": "Hər dördüncü hücumda 1.50× zərbə vurur və rəqib bu zərbədən yayına bilmir. Zərbədən sonra canı 25%-dən aşağı qalan rəqib vahidini edam edib 2 mana qaytarır. İdarəetmə effektləri zərbə seriyasını sıfırlayır. Gecə və ya kölgə sahəsində +30% hərəkət sürəti, hər yerləşdirmədə əlavə +2% sürət qazanır (maksimum +30%).",
+    "mechanicStats": {
+      "attackCount": 4,
+      "strikeMultiplier": 1.5,
+      "executeBelow": 0.25,
+      "manaRefund": 2,
+      "shadowSpeed": 0.3,
+      "speedPerDeployment": 0.02,
+      "maxDeploymentSpeed": 0.3
+    },
+    "story": "The Crimson Moon Cult entrusts its sword to one hunter at a time. Under the cult’s rites, the fourth blow is pronounced as a sentence, and the blade is drawn only after the first three have been counted.",
+    "isEmergent": true,
+    "localizedName": "Qırmızı Ayın Qılıncı"
   }
 ]

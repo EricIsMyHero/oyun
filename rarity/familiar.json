@@ -2146,5 +2146,71 @@
       "haste": 1
     },
     "story": "These winged assassins hunt high in the night sky and feed on the life force of their prey. They leave heavily armored ground fighters alone and prey on those who guard the skies or fight from a distance. Wounds only sharpen their thirst, driving them to strike faster."
+  },
+  {
+    "id": "crystal-venomancer",
+    "name": "Crystal Venomancer",
+    "type": [
+      "Human"
+    ],
+    "rarity": "Familiar",
+    "group": "emerald-mire-clan",
+    "class": "Assassin",
+    "subclass": "Ambusher",
+    "abilityName": "Crystal Cage",
+    "stats": {
+      "health": "120",
+      "shield": "0",
+      "damage": "24",
+      "sps": "22",
+      "attackSpeed": "1.10s",
+      "delay": "-",
+      "mana": "8",
+      "number": "1"
+    },
+    "additionalStats": {
+      "range": "1150",
+      "speed": "1500",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "lifesteal": "0%",
+      "damageminimiser": "0%",
+      "dodge": "0%",
+      "vision": "8000",
+      "healBonus": "0%",
+      "healrecovery": "0",
+      "shieldrecovery": "0",
+      "criticdamageminimiser": "0%",
+      "flexibility": "0%",
+      "shieldtakendamage": "70%",
+      "life": "-"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "weight": "light",
+      "targets": "ground",
+      "attackDistance": 1150,
+      "attackDistanceMatchesRange": true,
+      "attackAngle": null,
+      "impactSize": null,
+      "projectileEndEffect": "none",
+      "movementType": "ground",
+      "groundEffectImmune": false
+    },
+    "trait": "Hər yerləşdirmədə ilk uğurlu vahid zərbəsi qalxanı tam qırır və ya qalxan yoxdursa zirehi sındırır. Hədəf 1.50s hərəkətsiz qalır və +40% hasar alır. Hədəf öldükdə 2.00 karo radiusdakı rəqiblər 2.00s müddətinə 30% yavaşlayır.",
+    "mechanicStats": {
+      "cageDuration": 1.5,
+      "vulnerability": 0.4,
+      "shardRadius": 2,
+      "slowDuration": 2,
+      "slow": 0.3
+    },
+    "story": "Crystals grow from the poisonous pools of the Emerald Mire. The clan’s saboteurs learned to crack a shard against a shield and let the fragments grow into a cage before their quarry could escape.",
+    "localizedName": "Kristal Zəhərçi"
   }
 ]

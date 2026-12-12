@@ -445,7 +445,8 @@
     "color": "#5b4f85",
     "icon": "fa-mask",
     "members": [
-      "Shadow Thief"
+      "Shadow Thief",
+      "Soul Harvester"
     ]
   },
   {
@@ -454,7 +455,8 @@
     "color": "#198153",
     "icon": "fa-flask",
     "members": [
-      "Venom Needle"
+      "Venom Needle",
+      "Crystal Venomancer"
     ]
   },
   {
@@ -463,7 +465,8 @@
     "color": "#7350a1",
     "icon": "fa-hourglass-half",
     "members": [
-      "Rift Stalker"
+      "Rift Stalker",
+      "Void Executioner"
     ]
   },
   {
@@ -472,7 +475,8 @@
     "color": "#af4058",
     "icon": "fa-moon",
     "members": [
-      "Blood Moth"
+      "Blood Moth",
+      "Blade of the Crimson Moon"
     ]
   },
   {
@@ -481,7 +485,8 @@
     "color": "#387c9f",
     "icon": "fa-gem",
     "members": [
-      "Mirror Phantom"
+      "Mirror Phantom",
+      "Chaos Shade"
     ]
   }
 ]

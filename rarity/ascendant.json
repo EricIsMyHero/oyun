@@ -1295,5 +1295,134 @@
         "originalName": "*bolt and volt"
       }
     }
+  },
+  {
+    "id": "chaos-shade",
+    "name": "Chaos Shade",
+    "type": [
+      "Spirit"
+    ],
+    "rarity": "Ascendant",
+    "group": "conclave-of-illusions",
+    "class": "Assassin",
+    "subclass": "Phantom",
+    "abilityName": "Shattered Ambush",
+    "stats": {
+      "health": "180",
+      "shield": "0",
+      "damage": "22",
+      "sps": "20",
+      "attackSpeed": "1.10s",
+      "delay": "-",
+      "mana": "8",
+      "number": "1"
+    },
+    "additionalStats": {
+      "range": "1150",
+      "speed": "1550",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "lifesteal": "0%",
+      "damageminimiser": "0%",
+      "dodge": "0%",
+      "vision": "8000",
+      "healBonus": "0%",
+      "healrecovery": "0",
+      "shieldrecovery": "0",
+      "criticdamageminimiser": "0%",
+      "flexibility": "0%",
+      "shieldtakendamage": "70%",
+      "life": "-"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "weight": "light",
+      "targets": "ground",
+      "attackDistance": 1150,
+      "attackDistanceMatchesRange": true,
+      "attackAngle": null,
+      "impactSize": null,
+      "projectileEndEffect": "none",
+      "movementType": "ground",
+      "groundEffectImmune": false
+    },
+    "trait": "Yerləşdirildikdə rəqib yarısında görünən ən yüksək manalı 3 fərqli vahidə qədər seçir. Bədən bölünür və kölgələr əlçatan hədəflərin arxasında 4.00s sürətli vuruşlar edir. Sağ qalan kölgələr seçilmiş və hələ görünən ən çox cari canlı hədəfin yanında birləşir. Partlayış 2.50 karo radiusda 65 hasar verir.",
+    "mechanicStats": {
+      "maxShades": 3,
+      "duration": 4,
+      "shadeDamage": 12,
+      "shadeInterval": 0.55,
+      "blastDamage": 65,
+      "blastRadius": 2.5
+    },
+    "story": "In the Conclave’s initiation, a single mirror is cut into three pieces. Each piece shows the same traveler at a different moment, and only the last reflection to return casts a shadow.",
+    "isMulti": true,
+    "forms": [
+      {
+        "id": "shade-echo",
+        "name": "Shade Echo",
+        "type": [
+          "Spirit"
+        ],
+        "rarity": "Ascendant",
+        "group": "conclave-of-illusions",
+        "class": "Assassin",
+        "subclass": "Phantom",
+        "abilityName": "Fractured Strike",
+        "stats": {
+          "health": "60",
+          "shield": "0",
+          "damage": "12",
+          "sps": "22",
+          "attackSpeed": "0.55s",
+          "delay": "-",
+          "mana": "-",
+          "number": "1"
+        },
+        "additionalStats": {
+          "range": "1150",
+          "speed": "1550",
+          "criticalChance": "5%",
+          "criticDamage": "1.5x",
+          "lifestealChance": "0%",
+          "lifesteal": "0%",
+          "damageminimiser": "0%",
+          "dodge": "0%",
+          "vision": "8000",
+          "healBonus": "0%",
+          "healrecovery": "0",
+          "shieldrecovery": "0",
+          "criticdamageminimiser": "0%",
+          "flexibility": "0%",
+          "shieldtakendamage": "70%",
+          "life": "-"
+        },
+        "combatStats": {
+          "attackType": "melee",
+          "multiTarget": false,
+          "maxTargets": 1,
+          "attackShape": "single",
+          "attackWidth": 500,
+          "weight": "light",
+          "targets": "ground",
+          "attackDistance": 1150,
+          "attackDistanceMatchesRange": true,
+          "attackAngle": null,
+          "impactSize": null,
+          "projectileEndEffect": "none",
+          "movementType": "ground",
+          "groundEffectImmune": false
+        },
+        "trait": "Chaos Shade-in bölünməsindən yaranır. Təyin edilmiş hədəfə sürətli zərbələr endirir və bölünmə bitdikdə əsas bədənlə birləşir.",
+        "mechanicStats": {},
+        "story": "Each echo holds a fraction of the same reflection."
+      }
+    ],
+    "localizedName": "Xaos Kölgəsi"
   }
 ]

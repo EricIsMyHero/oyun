@@ -3,6 +3,7 @@ import { arenaFor, bindMap, portalJump, objectiveFor, routeLength, distance, pro
 import { gateBlocked, tickTopology, topologyWaypoint, gateTravelBlocked } from './topology.mjs';
 import { createEnvironment, tickEnvironment, terrainSlow } from './environment.mjs';
 import { ABILITIES, SPELL_RULES } from './abilities.mjs';
+import { tickAssassinField, crystalDeath } from './high-assassin-abilities.mjs';
 import { visibilitySources, isEntityVisible } from './vision.mjs';
 import { NEGATIVE_STATUSES as NEGATIVE, STATUS_INTERVALS, statusKind, statusParameters, statValue, statModifiers, statusMagnitude, effectDefinition, canApplyStatuses, canRemoveStatus, weaknessDurationMultiplier, bonusMultiplier } from './statuses.mjs';
 import { buildBotLoadout, createBotState, tickBot } from './bot.mjs';
@@ -534,7 +535,7 @@ export class ArenaEngine {
       this.units.push(u);made.push(u);
       const decay=this.ability(u)?.lifeDecay;
       if(decay)u.lifeDecay={...decay,next:this.time+decay.interval};
-      this._hook('spawn',u);
+      this._hook('spawn',u,options);
       this.fx('spawn',u.x,u.y,{side,duration:.6});
     }
     let slot=count;
@@ -733,6 +734,7 @@ export class ArenaEngine {
       this.statusMany(this.near(target,radius,u=>this.isEnemy(target,u)),'taunted',actual,0,target,{scheduled:true,area:true});
     }
     if(kind==='statReduction'||kind==='absoluteWeakness')this._capVitals(target);
+    this.ability(target)?.statusApplied?.(this,target,entry);
     return entry;
   }
   statusMany(targets,kind,duration,magnitude=0,source=null,extra={}){
@@ -743,10 +745,10 @@ export class ArenaEngine {
     }
     return entries;
   }
-  _removeNegativeBelow(target,remover){
+  _removeNegativeBelow(target,remover,all=false){
     const removed=new Set();
     target.statuses=target.statuses.filter(s=>{
-      if(canRemoveStatus(s.kind,remover)){removed.add(s.kind);return false;}return true;
+      if(all?NEGATIVE.has(s.kind):canRemoveStatus(s.kind,remover)){removed.add(s.kind);return false;}return true;
     });
     if(removed.has('parasite'))for(const id of [...(target.parasiteIds||[])]){const source=this.units.find(t=>t.id===id);if(source)this.endParasite(source);}
     if(removed.has('imprisonment')&&target.banished)this.returnBanished(target,false);
@@ -757,9 +759,9 @@ export class ArenaEngine {
     u.effectiveMaxHp=this.maxHealth(u);u.effectiveMaxShield=this.maxShield(u);u.hp=Math.min(u.hp,u.effectiveMaxHp);u.shield=Math.min(u.shield,u.effectiveMaxShield);
     const pool=this._pool(u);if(pool)for(const member of this.units.filter(t=>pool.members.includes(t.id))){member.effectiveMaxHp=u.effectiveMaxHp;member.effectiveMaxShield=pool.healthOnly?this.maxShield(member):u.effectiveMaxShield;}
   }
-  cleanse(target,{source=this.abilityContext?.source||null}={}){
+  cleanse(target,{source=this.abilityContext?.source||null,all=false}={}){
     if(!target?.alive||!canApplyStatuses(source,this.time))return false;
-    this._removeNegativeBelow(target,'cleanse');
+    this._removeNegativeBelow(target,'cleanse',all);
     this._capVitals(target);
     return true;
   }
@@ -912,7 +914,7 @@ export class ArenaEngine {
     const hit={damage:amount,kind:'attack',bypassShield:false,critical:false,secondary:false,...options};
     if(source&&!(options.fieldSide!=null?target.side!==options.fieldSide:this.isEnemy(source,target))&&!options.friendlyFire)return empty;
     if(hit.kind==='ability'&&!hit.accuracyChecked&&source&&this._abilityMiss(source,target)){this.fx('miss',target.x,target.y,{side:source.side});return empty;}
-    if(hit.kind==='attack'&&!hit.secondary&&this.random()<clamp(this.statValue(target,'dodge'),0,70)/100){this.fx('miss',target.x,target.y,{side:target.side});return empty;}
+    if(hit.kind==='attack'&&!hit.secondary&&!hit.undodgeable&&this.random()<clamp(this.statValue(target,'dodge'),0,70)/100){this.fx('miss',target.x,target.y,{side:target.side});return empty;}
     this.damageDepth++;
     if(source&&(this.ability(source)?.cannotCrit||has(source,'suppression',this.time)))hit.critical=false;
     if(source&&hit.kind==='attack'&&hit.critical&&this.ability(source)?.criticalPiercesShield&&!has(source,'silence',this.time))hit.bypassShield=true;
@@ -922,7 +924,7 @@ export class ArenaEngine {
       const multiplier=Math.max(1,hit.criticalMultiplier??this.statValue(source,'criticDamage',1.5));
       hit.damage*=1+(multiplier-1)*(1-clamp(this.statValue(target,'criticdamageminimiser'),0,90)/100);
     }
-    let reduction=clamp(this.statValue(target,'damageminimiser')/100,0,.9);
+    const reduction=hit.breakArmor?0:clamp(this.statValue(target,'damageminimiser')/100,0,.9);
     let fearless=0;
     for(const buff of active(target,'fearless',this.time)){
       const radius=num(buff.radius,this.statValue(target,'range')/1000);
@@ -940,7 +942,8 @@ export class ArenaEngine {
     if(!Number.isFinite(hit.damage)||hit.damage<=0){this.damageDepth--;return empty;}
     const beforeHp=target.hp,beforeShield=target.shield;
     let healthPart=hit.damage;
-    if(target.shield>0&&!hit.bypassShield){
+    if(hit.shatterShield)target.shield=0;
+    else if(target.shield>0&&!hit.bypassShield){
       const fraction=clamp(this.statValue(target,'shieldtakendamage',70)/100,0,1),multiplier=Math.max(.01,hit.shieldMultiplier??1);
       const absorbedRaw=Math.min(hit.damage*fraction,target.shield/multiplier);
       target.shield=Math.max(0,target.shield-absorbedRaw*multiplier);healthPart-=absorbedRaw;
@@ -1221,7 +1224,8 @@ export class ArenaEngine {
     hit.damage*=this._burstBoost(u)?.damage||1;
     hit.burstBoosted=!!this._burstBoost(u);
     // Per-mode damage is authored independently of the base per-hit statistic.
-    const missed=this.random()<strongest(u,'misfortune',this.time);
+    this._hook('attackAttempt',u,target,hit);
+    const missed=!hit.undodgeable&&this.random()<strongest(u,'misfortune',this.time);
     if(!missed)this._hook('attack',u,target,hit);
     if(hit.targetId){const selected=this.units.find(t=>t.id===hit.targetId);if(this._legalTarget(u,selected)&&distance(u,selected)<=this._attackReach(u,profile)+selected.radius)target=selected;}
     hit.damage*=1+strongest(u,'damageBonus',this.time);
@@ -1453,8 +1457,7 @@ export class ArenaEngine {
     }
     this.fx('blastArea',center.x,center.y,{side:field.side,width:segment.width,height:segment.height,color:'#a9ebff',duration:.12});
   }
-  _tickVortex(field,targets,dt){
-    const finished=field.until<=this.time+EPS;
+  _pullFieldUnits(field,targets,dt){
     this._fieldStatus(field,targets.filter(u=>!u.isBuilding),'vortexPull',1);
     for(const u of targets){
       if(!u.statuses.some(s=>s.kind==='vortexPull'&&s.fieldId===field.id))continue;
@@ -1465,6 +1468,10 @@ export class ArenaEngine {
       u.x=p.x;u.y=p.y;
       this._resetWaypoint(u);
     }
+  }
+  _tickVortex(field,targets,dt){
+    const finished=field.until<=this.time+EPS;
+    this._pullFieldUnits(field,targets,dt);
     const castles=this.castles.filter(c=>c.alive&&c.side!==field.side&&this._inside(c,field,field.shape));
     if(field.left>0&&field.next<=this.time+EPS){
       for(const u of targets)this.damage(field.source,u,field.attack.damage,{kind:'spell'});
@@ -1502,6 +1509,7 @@ export class ArenaEngine {
   }
   _fields(dt=RULES.fixedStep){
     for(const field of this.state.fields){
+      if(tickAssassinField(this,field,dt))continue;
       if(field.kind==='laser'){this._sweepLaser(field);continue;}
       const targets=this.units.filter(u=>this._spellTarget(u)&&u.side!==field.side&&this._inside(u,field,field.shape));
       if(field.kind==='void-rift'){this._tickVortex(field,targets,dt);continue;}
@@ -1606,6 +1614,7 @@ export class ArenaEngine {
     while(this.deaths.length&&processed++<2048){
       const {u,killer,deathBlast}=this.deaths.shift();if(u.memory.deathResolved)continue;u.memory.deathResolved=true;
       if(u.isCastle){this.fx('explosion',u.x,u.y,{side:u.side,radius:2,duration:1.8});continue;}
+      crystalDeath(this,u);
       if(!u.isBuilding)for(const observer of [...this.units])if(observer.alive&&observer!==u&&this.ability(observer)?.unitDeath)this._hook('unitDeath',observer,u,killer);
       // Release is structural: Silence cannot leave survivors trapped forever.
       for(const captive of this.captivesOf(u))this.releaseEngulfed(captive);
