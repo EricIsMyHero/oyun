@@ -1,11 +1,29 @@
-/* Restore only role labels explicitly superseded by the user-requested audit.
-   Historical snapshots continue protecting every other field unchanged. */
+/* Restore explicitly superseded labels for checks against historical snapshots. */
 const audit=require('../data/card-role-audit.json');
 const records=new Map(audit.records.map(row=>[row.key,row]));
+const previousAbilityNames=require('./fixtures/pre-english-ability-names.json');
+function visitDefinitions(card,key,apply){
+ apply(card,key);
+ card.forms?.forEach((form,i)=>visitDefinitions(form,key+'/forms/'+i,apply));
+ for(const field of ['type1','type2','upgradedsecondForm'])if(card[field])visitDefinitions(card[field],key+'/'+field,apply);
+}
 function restoreHistoricalRoles(card,key=card.id){
  const out=structuredClone(card);
- function visit(c,path){const row=records.get(path);if(!row)throw Error('Missing audited role history: '+path);for(const field of['class','subclass']){if(Object.hasOwn(row.before,field))c[field]=row.before[field];else delete c[field];}for(let i=0;i<(c.forms||[]).length;i++)visit(c.forms[i],path+'/forms/'+i);for(const field of['type1','type2','upgradedsecondForm'])if(c[field])visit(c[field],path+'/'+field);}
- visit(out,key);return out;
+ visitDefinitions(out,key,(c,path)=>{
+  const row=records.get(path);if(!row)throw Error('Missing audited role history: '+path);
+  for(const field of ['class','subclass']){if(Object.hasOwn(row.before,field))c[field]=row.before[field];else delete c[field];}
+ });
+ return out;
+}
+function restoreHistoricalAbilityNames(card){
+ const out=structuredClone(card);
+ visitDefinitions(out,card.id,(c,key)=>{
+  if(!Object.hasOwn(previousAbilityNames,key))return;
+  const name=previousAbilityNames[key];
+  if(name===null)delete c.abilityName;
+  else c.abilityName=name;
+ });
+ return out;
 }
 // Keep import and role-audit snapshots anchored to their original balance.
 const preBalance={
@@ -43,4 +61,4 @@ function restorePreFaction(card){
  if(!Object.hasOwn(previousGroups,card.id))return card;
  return {...card,group:previousGroups[card.id]};
 }
-module.exports={restoreHistoricalRoles,restorePreBalance,restorePreFaction,rebalancedPower};
+module.exports={restoreHistoricalRoles,restoreHistoricalAbilityNames,restorePreBalance,restorePreFaction,rebalancedPower};

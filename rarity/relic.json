@@ -7,7 +7,7 @@
     ],
     "rarity": "Relic",
     "group": "constructs",
-    "abilityName": "",
+    "abilityName": "Smoldering Rounds",
     "stats": {
       "health": "190",
       "shield": "100",
@@ -70,7 +70,7 @@
     ],
     "rarity": "Relic",
     "group": "void-walkers",
-    "abilityName": "",
+    "abilityName": "Death's Tribute",
     "stats": {
       "health": "250",
       "shield": "60",
@@ -133,7 +133,7 @@
     ],
     "rarity": "Relic",
     "group": "botanical-gardens",
-    "abilityName": "",
+    "abilityName": "Butterfly Emergence",
     "isMulti": true,
     "stats": {
       "health": "120",
@@ -178,7 +178,7 @@
         ],
         "rarity": "Relic",
         "group": "botanical-gardens",
-        "abilityName": "",
+        "abilityName": "Vital Bloom",
         "stats": {
           "health": "30",
           "shield": "0",
@@ -379,7 +379,7 @@
     ],
     "rarity": "Relic",
     "group": "solar-order",
-    "abilityName": "",
+    "abilityName": "Shared Reserve",
     "stats": {
       "health": "120",
       "shield": "60",
@@ -442,7 +442,7 @@
     ],
     "rarity": "Relic",
     "group": "the-nether-flux",
-    "abilityName": "",
+    "abilityName": "Flame Trail",
     "stats": {
       "health": "740",
       "shield": "170",
@@ -513,7 +513,7 @@
     ],
     "rarity": "Relic",
     "group": "the-stellar-alliance",
-    "abilityName": "",
+    "abilityName": "Evasive Boomerang",
     "stats": {
       "health": "240",
       "shield": "0",
@@ -576,7 +576,7 @@
     ],
     "rarity": "Relic",
     "group": "the-extraterrestrials",
-    "abilityName": "",
+    "abilityName": "Dimensional Banishment",
     "stats": {
       "health": "135",
       "shield": "25",
@@ -709,7 +709,7 @@
     ],
     "rarity": "Relic",
     "group": "the-faceless",
-    "abilityName": "",
+    "abilityName": "Power Emulation",
     "stats": {
       "health": "160",
       "shield": "30",
@@ -773,7 +773,7 @@
     ],
     "rarity": "Relic",
     "group": "the-extraterrestrials",
-    "abilityName": "",
+    "abilityName": "Psychic Execution",
     "stats": {
       "health": "110",
       "shield": "210",
@@ -899,7 +899,7 @@
     ],
     "rarity": "Relic",
     "group": "the-street-brawlers",
-    "abilityName": "",
+    "abilityName": "Wounded Crescendo",
     "stats": {
       "health": "180",
       "shield": "45",
@@ -1260,7 +1260,7 @@
     ],
     "rarity": "Relic",
     "group": "solar-order",
-    "abilityName": "",
+    "abilityName": "Radiant Growth",
     "stats": {
       "health": "280",
       "shield": "90",
@@ -1329,7 +1329,7 @@
     ],
     "rarity": "Relic",
     "group": "void-walkers",
-    "abilityName": "",
+    "abilityName": "Blood Price",
     "stats": {
       "health": "350",
       "shield": "120",
@@ -1587,7 +1587,7 @@
     ],
     "rarity": "Relic",
     "group": "the-stellar-alliance",
-    "abilityName": "",
+    "abilityName": "Circle of Sanctuary",
     "stats": {
       "health": "180",
       "shield": "40",
@@ -1650,7 +1650,7 @@
     ],
     "rarity": "Relic",
     "group": "barber-brothers",
-    "abilityName": "",
+    "abilityName": "Provoking Rally",
     "stats": {
       "health": "275",
       "shield": "225",
@@ -1713,7 +1713,7 @@
     ],
     "rarity": "Relic",
     "group": "the-last-academy",
-    "abilityName": "",
+    "abilityName": "Living Ink",
     "isMulti": true,
     "stats": {
       "health": "290",
@@ -1758,7 +1758,7 @@
         ],
         "rarity": "Relic",
         "group": "the-last-academy",
-        "abilityName": "",
+        "abilityName": "Raven Flight",
         "stats": {
           "health": "-",
           "shield": "-",
@@ -1838,7 +1838,7 @@
     ],
     "rarity": "Relic",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Scouting Mark",
     "stats": {
       "health": "250",
       "shield": "50",
@@ -1890,7 +1890,7 @@
     ],
     "rarity": "Relic",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Totemic Rebirth",
     "stats": {
       "health": "140",
       "shield": "0",
@@ -1942,7 +1942,7 @@
     ],
     "rarity": "Relic",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Binding Leap",
     "stats": {
       "health": "70",
       "shield": "25",
@@ -1994,7 +1994,7 @@
         ],
         "rarity": "Relic",
         "group": "",
-        "abilityName": "",
+        "abilityName": "Finishing Leap",
         "stats": {
           "health": "100",
           "shield": "45",

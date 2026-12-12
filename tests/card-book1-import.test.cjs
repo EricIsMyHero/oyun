@@ -1,4 +1,4 @@
-const {restoreHistoricalRoles,restorePreBalance,restorePreFaction,rebalancedPower}=require('./card-role-history.cjs');
+const {restoreHistoricalRoles,restoreHistoricalAbilityNames,restorePreBalance,restorePreFaction,rebalancedPower}=require('./card-role-history.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),manifest=require('../data/card-imports/book1.json'),before=require('./fixtures/pre-book1-cards.json');
 const cards=fs.readdirSync(path.join(root,'rarity')).filter(f=>f.endsWith('.json')).flatMap(f=>JSON.parse(fs.readFileSync(path.join(root,'rarity',f)))),byId=new Map(cards.map(c=>[c.id,c]));
@@ -8,7 +8,10 @@ const all=cards.flatMap(c=>walk(c));
 test('Book1 preserves prior source data after accounting for subsequent card edits',()=>{
  assert.equal(cards.length,181);assert.equal(all.length,247);assert.equal(byId.size,181);assert.equal(manifest.newRootCount,9);
  const added=cards.filter(c=>c.sourceWorkbook?.file==='Book1.xlsx');assert.deepEqual(new Set(added.map(c=>c.id)),new Set(manifest.newCards.map(c=>c.id)));
- for(const[id,hash]of Object.entries(before.hashes))assert.equal(crypto.createHash('sha256').update(JSON.stringify(restoreHistoricalRoles(restorePreBalance(restorePreFaction(byId.get(id)))))).digest('hex'),hash,id);
+ for(const[id,hash]of Object.entries(before.hashes)){
+  const historical=restoreHistoricalRoles(restoreHistoricalAbilityNames(restorePreBalance(restorePreFaction(byId.get(id)))));
+  assert.equal(crypto.createHash('sha256').update(JSON.stringify(historical)).digest('hex'),hash,id);
+ }
 });
 
 test('new rows retain workbook stats, native ability prose, rarity, source rows and percentage conversions',()=>{

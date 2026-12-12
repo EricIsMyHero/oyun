@@ -78,7 +78,7 @@
     ],
     "rarity": "Arcane",
     "group": "botanical-gardens",
-    "abilityName": "",
+    "abilityName": "Deepening Thirst",
     "stats": {
       "health": "415",
       "shield": "0",
@@ -141,7 +141,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-amazing-circus",
-    "abilityName": "",
+    "abilityName": "Silent Trap",
     "isMulti": true,
     "stats": {
       "health": "110",
@@ -193,7 +193,7 @@
         ],
         "rarity": "Arcane",
         "group": "the-amazing-circus",
-        "abilityName": "",
+        "abilityName": "Spring Ambush",
         "stats": {
           "health": "60",
           "shield": "50",
@@ -442,7 +442,7 @@
     ],
     "rarity": "Arcane",
     "group": "corsair-bay",
-    "abilityName": "",
+    "abilityName": "Corsair Counterfire",
     "isMulti": true,
     "stats": {
       "health": "430",
@@ -487,7 +487,7 @@
         ],
         "rarity": "Arcane",
         "group": "corsair-bay",
-        "abilityName": "",
+        "abilityName": "Longshot",
         "stats": {
           "health": "120",
           "shield": "0",
@@ -562,7 +562,7 @@
     ],
     "rarity": "Arcane",
     "group": "corsair-bay",
-    "abilityName": "",
+    "abilityName": "Breach Overdrive",
     "stats": {
       "health": "120",
       "shield": "400",
@@ -625,7 +625,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-dreadful-swamp",
-    "abilityName": "",
+    "abilityName": "Venom Coating",
     "stats": {
       "health": "120",
       "shield": "40",
@@ -695,7 +695,7 @@
     ],
     "rarity": "Arcane",
     "group": "solar-order",
-    "abilityName": "",
+    "abilityName": "Radiant Erosion",
     "stats": {
       "health": "450",
       "shield": "450",
@@ -758,7 +758,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-infernals",
-    "abilityName": "",
+    "abilityName": "Infernal Rage",
     "stats": {
       "health": "210",
       "shield": "35",
@@ -821,7 +821,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-ghost-town",
-    "abilityName": "",
+    "abilityName": "Fatal Edge",
     "stats": {
       "health": "135",
       "shield": "25",
@@ -884,7 +884,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-ghost-town",
-    "abilityName": "",
+    "abilityName": "Wanted List",
     "stats": {
       "health": "210",
       "shield": "40",
@@ -947,7 +947,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-ghost-town",
-    "abilityName": "",
+    "abilityName": "Transfusion Surge",
     "stats": {
       "health": "130",
       "shield": "30",
@@ -1010,7 +1010,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-primal-vanguard",
-    "abilityName": "",
+    "abilityName": "Coordinated Throw",
     "stats": {
       "health": "55",
       "shield": "40",
@@ -1073,7 +1073,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-primal-vanguard",
-    "abilityName": "",
+    "abilityName": "Groundbreaker",
     "stats": {
       "health": "215",
       "shield": "100",
@@ -1209,7 +1209,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-ghost-town",
-    "abilityName": "",
+    "abilityName": "Blinding Strike",
     "stats": {
       "health": "240",
       "shield": "40",
@@ -1272,7 +1272,7 @@
     ],
     "rarity": "Arcane",
     "group": "void-walkers",
-    "abilityName": "",
+    "abilityName": "Void Snap",
     "stats": {
       "health": "300",
       "shield": "210",
@@ -1406,7 +1406,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-stellar-alliance",
-    "abilityName": "",
+    "abilityName": "Strength in Motion",
     "stats": {
       "health": "155",
       "shield": "155",
@@ -1475,7 +1475,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-nether-flux",
-    "abilityName": "",
+    "abilityName": "Opportunistic Pounce",
     "stats": {
       "health": "130",
       "shield": "100",
@@ -1538,7 +1538,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-far-east",
-    "abilityName": "",
+    "abilityName": "Charged Reprisal",
     "stats": {
       "health": "445",
       "shield": "10",
@@ -1607,7 +1607,7 @@
     ],
     "rarity": "Arcane",
     "group": "the-stellar-alliance",
-    "abilityName": "",
+    "abilityName": "Shadow Retreat",
     "stats": {
       "health": "155",
       "shield": "45",
@@ -1670,7 +1670,7 @@
     ],
     "rarity": "Arcane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Growing Momentum",
     "stats": {
       "health": "140",
       "shield": "30",
@@ -1722,7 +1722,7 @@
     ],
     "rarity": "Arcane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Stunning Hatchet",
     "stats": {
       "health": "270",
       "shield": "0",
@@ -1774,7 +1774,7 @@
     ],
     "rarity": "Arcane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Elemental Rotation",
     "stats": {
       "health": "200",
       "shield": "20",
@@ -1826,7 +1826,7 @@
     ],
     "rarity": "Arcane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Ghostwalk",
     "stats": {
       "health": "100",
       "shield": "0",
@@ -1878,7 +1878,7 @@
     ],
     "rarity": "Arcane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Blood Conversion",
     "stats": {
       "health": "125",
       "shield": "65",
@@ -1931,7 +1931,7 @@
     ],
     "rarity": "Arcane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Restless Charge",
     "stats": {
       "health": "150",
       "shield": "0",
@@ -1983,7 +1983,7 @@
     ],
     "rarity": "Arcane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Renewing Ward",
     "stats": {
       "health": "215",
       "shield": "15",
@@ -2038,9 +2038,9 @@
     "group": "keepers-of-the-fractured-rift",
     "class": "Assassin",
     "subclass": "Diver",
-    "abilityName": "Qırıq Keçid",
+    "abilityName": "Fractured Passage",
     "stats": {
-      "health": "93",
+      "health": "120",
       "shield": "0",
       "damage": "19",
       "sps": "18",

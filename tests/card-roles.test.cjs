@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const {restorePreBalance,restorePreFaction,rebalancedPower}=require('./card-role-history.cjs');
+const {restoreHistoricalAbilityNames,restorePreBalance,restorePreFaction,rebalancedPower}=require('./card-role-history.cjs');
 const root=path.resolve(__dirname,'..'),taxonomy=require('../data/card-roles.json'),audit=require('../data/card-role-audit.json'),before=require('./fixtures/pre-role-gameplay.json');
 const cards=fs.readdirSync(path.join(root,'rarity')).filter(f=>f.endsWith('.json')).sort().flatMap(f=>JSON.parse(fs.readFileSync(path.join(root,'rarity',f))));
 function walk(c,key=c.id){return[[c,key],...(c.forms||[]).flatMap((f,i)=>walk(f,key+'/forms/'+i)),...['type1','type2','upgradedsecondForm'].flatMap(k=>c[k]?walk(c[k],key+'/'+k):[])];}
@@ -20,7 +20,10 @@ test('the audit reviews every entry exactly once and matches current labels',()=
 
 test('role changes leave source data and Power intact after accounting for later card edits',async()=>{
  await import('../arena/js/power.mjs');
- for(const card of cards.filter(c=>Object.hasOwn(before.raw,c.id)))assert.equal(crypto.createHash('sha256').update(JSON.stringify(withoutRoles(restorePreBalance(restorePreFaction(card))))).digest('hex'),before.raw[card.id],card.id);
+ for(const card of cards.filter(c=>Object.hasOwn(before.raw,c.id))){
+  const historical=withoutRoles(restoreHistoricalAbilityNames(restorePreBalance(restorePreFaction(card))));
+  assert.equal(crypto.createHash('sha256').update(JSON.stringify(historical)).digest('hex'),before.raw[card.id],card.id);
+ }
  for(const[c,key]of entries.filter(([,key])=>Object.hasOwn(before.power,key)))assert.equal(globalThis.ClashCardPower.raw(c),rebalancedPower[key]??before.power[key],key);
 });
 

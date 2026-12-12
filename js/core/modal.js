@@ -679,7 +679,7 @@ function renderModalContent(card, rootCard, activeFormIndex, backOrigin) {
   renderModalIdentity(card, root);
   applyModalRarity(card.rarity || root.rarity || backOrigin?.root.rarity, card.name || root.name);
   const isEmergentCard = !!(card.isEmergent && card.turns && emergentTurnKeys(card).length);
-  const trait       = card.trait || null;
+  const trait       = card.trait && card.trait !== '-' ? card.trait : null;
   const abilityName = card.abilityName && card.abilityName !== '—' ? card.abilityName : null;
   const story = card.story && card.story !== '-' ? card.story : null;
 
@@ -694,9 +694,10 @@ function renderModalContent(card, rootCard, activeFormIndex, backOrigin) {
     ${activeFormIndex !== null ? buildFormSwitcher(root, activeFormIndex) : ''}
 
     ${buildCardSections(card, `
-      ${(trait || isEmergentCard) ? `
-        ${abilityName ? `<div class="modal-ability-name">${modalIcon('ability')} ${abilityName}</div>` : ''}
-        ${isEmergentCard ? buildEmergentTraitTabs(card) : `<div class="modal-trait-box" lang="az">${trait}</div>`}` : '<p class="no-stat-msg">No ability has been specified.</p>'}
+      ${abilityName ? `<div class="modal-ability-name" lang="en">${modalIcon('ability')} ${modalEscape(abilityName)}</div>` : ''}
+      ${isEmergentCard ? buildEmergentTraitTabs(card)
+        : trait ? `<div class="modal-trait-box" lang="az">${trait}</div>`
+        : '<p class="no-stat-msg">Ability description unavailable.</p>'}
     `, story)}
   `;
 

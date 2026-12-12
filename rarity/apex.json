@@ -189,7 +189,7 @@
     ],
     "rarity": "Apex",
     "group": "the-charmers",
-    "abilityName": "",
+    "abilityName": "Heartstrings",
     "stats": {
       "health": "110",
       "shield": "65",
@@ -256,6 +256,7 @@
     ],
     "rarity": "Apex",
     "group": "steam-alliance",
+    "abilityName": "Enhanced Volley",
     "stats": {
       "health": "390",
       "shield": "180",
@@ -318,7 +319,7 @@
     ],
     "rarity": "Apex",
     "group": "the-nether-flux",
-    "abilityName": "",
+    "abilityName": "Kill Confirmed",
     "stats": {
       "health": "110",
       "shield": "200",
@@ -381,7 +382,7 @@
     ],
     "rarity": "Apex",
     "group": "the-nether-flux",
-    "abilityName": "",
+    "abilityName": "Scorching Strike",
     "stats": {
       "health": "350",
       "shield": "150",
@@ -451,7 +452,7 @@
     ],
     "rarity": "Apex",
     "group": "botanical-gardens",
-    "abilityName": "",
+    "abilityName": "Poisonous Rebirth",
     "isMulti": true,
     "stats": {
       "health": "230",
@@ -496,7 +497,7 @@
         ],
         "rarity": "Apex",
         "group": "botanical-gardens",
-        "abilityName": "",
+        "abilityName": "Venom Mist",
         "stats": {
           "health": "80",
           "shield": "0",
@@ -571,7 +572,7 @@
     ],
     "rarity": "Apex",
     "group": "the-bounty-hunters",
-    "abilityName": "",
+    "abilityName": "Mana Bounty",
     "stats": {
       "health": "265",
       "shield": "105",
@@ -634,6 +635,7 @@
     ],
     "rarity": "Apex",
     "group": "the-ghost-town",
+    "abilityName": "Hidden Parasite",
     "stats": {
       "health": "160",
       "shield": "0",
@@ -696,7 +698,7 @@
     ],
     "rarity": "Apex",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Rain Phase",
     "stats": {
       "health": "-",
       "shield": "-",
@@ -748,7 +750,7 @@
         ],
         "rarity": "Apex",
         "group": "",
-        "abilityName": "",
+        "abilityName": "Downpour Phase",
         "stats": {
           "health": "-",
           "shield": "-",
@@ -800,7 +802,7 @@
         ],
         "rarity": "Apex",
         "group": "",
-        "abilityName": "",
+        "abilityName": "Tempest Phase",
         "stats": {
           "health": "-",
           "shield": "-",
@@ -855,6 +857,7 @@
     ],
     "rarity": "Apex",
     "group": "the-ghost-town",
+    "abilityName": "Stolen Talent",
     "stats": {
       "health": "320",
       "shield": "50",
@@ -917,7 +920,7 @@
     ],
     "rarity": "Apex",
     "group": "void-walkers",
-    "abilityName": "",
+    "abilityName": "Rotling Swarm",
     "isMulti": true,
     "stats": {
       "health": "140",
@@ -962,7 +965,7 @@
         ],
         "rarity": "Apex",
         "group": "void-walkers",
-        "abilityName": "",
+        "abilityName": "Rotting Fog",
         "stats": {
           "health": "40",
           "shield": "20",
@@ -1044,7 +1047,7 @@
     ],
     "rarity": "Apex",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Shared Aegis",
     "stats": {
       "health": "275",
       "shield": "25",
@@ -1096,7 +1099,7 @@
     ],
     "rarity": "Apex",
     "group": "the-vampire-family",
-    "abilityName": "",
+    "abilityName": "Stolen Precision",
     "stats": {
       "health": "200",
       "shield": "70",
@@ -1298,7 +1301,7 @@
     ],
     "rarity": "Apex",
     "group": "constructs",
-    "abilityName": "",
+    "abilityName": "Overclocked Strikes",
     "stats": {
       "health": "200",
       "shield": "60",
@@ -1361,7 +1364,7 @@
     ],
     "rarity": "Apex",
     "group": "void-walkers",
-    "abilityName": "",
+    "abilityName": "Siphon Strength",
     "stats": {
       "health": "440",
       "shield": "230",
@@ -1424,7 +1427,7 @@
     ],
     "rarity": "Apex",
     "group": "the-iron-legion",
-    "abilityName": "",
+    "abilityName": "Reactive Plating",
     "stats": {
       "health": "265",
       "shield": "75",
@@ -1487,7 +1490,7 @@
     ],
     "rarity": "Apex",
     "group": "the-vampire-family",
-    "abilityName": "",
+    "abilityName": "Vital Harvest",
     "stats": {
       "health": "160",
       "shield": "0",
@@ -1613,7 +1616,7 @@
     ],
     "rarity": "Apex",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Fearless Breaker",
     "stats": {
       "health": "310",
       "shield": "90",
@@ -1666,7 +1669,7 @@
     ],
     "rarity": "Apex",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Last Hunt",
     "stats": {
       "health": "80",
       "shield": "0",
@@ -1718,7 +1721,7 @@
     ],
     "rarity": "Apex",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Mark of Misfortune",
     "stats": {
       "health": "310",
       "shield": "0",
@@ -1773,9 +1776,9 @@
     "group": "conclave-of-illusions",
     "class": "Assassin",
     "subclass": "Phantom",
-    "abilityName": "Kristal Əks",
+    "abilityName": "Crystal Reflection",
     "stats": {
-      "health": "126",
+      "health": "160",
       "shield": "0",
       "damage": "25",
       "sps": "26",
@@ -1836,7 +1839,7 @@
         "group": "conclave-of-illusions",
         "class": "Specialist",
         "subclass": "Mimic",
-        "abilityName": "Saxta Hədəf",
+        "abilityName": "Decoy Target",
         "stats": {
           "health": "65",
           "shield": "0",

@@ -7,6 +7,7 @@
     ],
     "rarity": "Ethereal",
     "group": "constructs",
+    "abilityName": "Giga-R Assembly",
     "isDual": true,
     "stats": {
       "mana": "5"
@@ -19,6 +20,7 @@
       ],
       "rarity": "Ethereal",
       "group": "constructs",
+      "abilityName": "Giga-R Assembly",
       "isMulti": true,
       "stats": {
         "health": "140",
@@ -64,6 +66,7 @@
           ],
           "rarity": "Ethereal",
           "group": "constructs",
+          "abilityName": "Reinforced Chassis",
           "stats": {
             "health": "500",
             "shield": "500",
@@ -146,6 +149,7 @@
       ],
       "rarity": "Ethereal",
       "group": "constructs",
+      "abilityName": "Giga-R Assembly",
       "isMulti": true,
       "stats": {
         "health": "140",
@@ -191,6 +195,7 @@
           ],
           "rarity": "Ethereal",
           "group": "constructs",
+          "abilityName": "Overclock on Kill",
           "stats": {
             "health": "300",
             "shield": "300",
@@ -292,6 +297,7 @@
     ],
     "rarity": "Ethereal",
     "group": "steam-alliance",
+    "abilityName": "Dual Disciplines",
     "isDual": true,
     "stats": {
       "mana": "12"
@@ -304,6 +310,7 @@
       ],
       "rarity": "Ethereal",
       "group": "steam-alliance",
+      "abilityName": "Opening Precision",
       "stats": {
         "health": "220",
         "shield": "120",
@@ -366,6 +373,7 @@
       ],
       "rarity": "Ethereal",
       "group": "steam-alliance",
+      "abilityName": "Creature Hunter",
       "stats": {
         "health": "190",
         "shield": "90",
@@ -447,6 +455,7 @@
     ],
     "rarity": "Ethereal",
     "group": "underworld",
+    "abilityName": "Two Aspects of the Crown",
     "isDual": true,
     "stats": {
       "mana": "15"
@@ -669,6 +678,7 @@
     ],
     "rarity": "Ethereal",
     "group": "the-vampire-family",
+    "abilityName": "Crimson Legacy",
     "isDual": true,
     "stats": {
       "mana": "16"
@@ -681,6 +691,7 @@
       ],
       "rarity": "Ethereal",
       "group": "the-vampire-family",
+      "abilityName": "Thirst for Blood",
       "stats": {
         "health": "400",
         "shield": "85",
@@ -743,6 +754,7 @@
       ],
       "rarity": "Ethereal",
       "group": "the-vampire-family",
+      "abilityName": "Bloodbound Resilience",
       "isMulti": true,
       "stats": {
         "health": "280",
@@ -788,6 +800,7 @@
           ],
           "rarity": "Ethereal",
           "group": "the-vampire-family",
+          "abilityName": "Winged Ambush",
           "stats": {
             "health": "30",
             "shield": "-",
@@ -889,6 +902,7 @@
     ],
     "rarity": "Ethereal",
     "group": "mission-1",
+    "abilityName": "Special Munitions",
     "isDual": true,
     "stats": {
       "mana": "8"
@@ -901,6 +915,7 @@
       ],
       "rarity": "Ethereal",
       "group": "mission-1",
+      "abilityName": "Blinding Bomb",
       "stats": {
         "health": "110",
         "shield": "120",
@@ -969,6 +984,7 @@
       ],
       "rarity": "Ethereal",
       "group": "mission-1",
+      "abilityName": "Rending Volley",
       "stats": {
         "health": "110",
         "shield": "64",
@@ -1056,6 +1072,7 @@
     ],
     "rarity": "Ethereal",
     "group": "underworld",
+    "abilityName": "Mastery of Death",
     "isDual": true,
     "stats": {
       "mana": "18"
@@ -1278,6 +1295,7 @@
     ],
     "rarity": "Ethereal",
     "group": "the-nomads",
+    "abilityName": "Shapeshifting Hunt",
     "isDual": true,
     "stats": {
       "mana": "6"
@@ -1290,6 +1308,7 @@
       ],
       "rarity": "Ethereal",
       "group": "the-nomads",
+      "abilityName": "Beast Hunter",
       "isMulti": true,
       "stats": {
         "health": "120",
@@ -1335,6 +1354,7 @@
           ],
           "rarity": "Ethereal",
           "group": "the-nomads",
+          "abilityName": "Shield-Rending Fangs",
           "stats": {
             "health": "200",
             "shield": "0",
@@ -1417,6 +1437,7 @@
       ],
       "rarity": "Ethereal",
       "group": "the-nomads",
+      "abilityName": "Human Hunter",
       "isMulti": true,
       "stats": {
         "health": "160",
@@ -1462,6 +1483,7 @@
           ],
           "rarity": "Ethereal",
           "group": "the-nomads",
+          "abilityName": "Piercing Talons",
           "stats": {
             "health": "180",
             "shield": "0",
@@ -1564,6 +1586,7 @@
     "rarity": "Ethereal",
     "isDual": true,
     "group": "void-walkers",
+    "abilityName": "Reaping Souls",
     "stats": {
       "mana": "7"
     },
@@ -1575,6 +1598,7 @@
       ],
       "rarity": "Ethereal",
       "group": "void-walkers",
+      "abilityName": "Soul Accumulation",
       "stats": {
         "health": "140",
         "shield": "100",
@@ -1637,6 +1661,7 @@
       ],
       "rarity": "Ethereal",
       "group": "void-walkers",
+      "abilityName": "Soul Rend",
       "stats": {
         "health": "140",
         "shield": "100",
@@ -1718,6 +1743,7 @@
     ],
     "rarity": "Ethereal",
     "group": "the-last-academy",
+    "abilityName": "Shared Charge",
     "isDual": true,
     "stats": {
       "mana": "17"
@@ -1730,6 +1756,7 @@
       ],
       "rarity": "Ethereal",
       "group": "the-last-academy",
+      "abilityName": "Radiant Fusion",
       "isMulti": true,
       "stats": {
         "health": "360",
@@ -1782,6 +1809,7 @@
           ],
           "rarity": "Ethereal",
           "group": "the-last-academy",
+          "abilityName": "Radiant Fusion",
           "stats": {
             "health": "260",
             "shield": "30",
@@ -1871,6 +1899,7 @@
       ],
       "rarity": "Ethereal",
       "group": "the-last-academy",
+      "abilityName": "Fusion Dash",
       "isMulti": true,
       "stats": {
         "health": "420",
@@ -1916,6 +1945,7 @@
           ],
           "rarity": "Ethereal",
           "group": "the-last-academy",
+          "abilityName": "Fusion Dash",
           "stats": {
             "health": "320",
             "shield": "60",
@@ -2017,6 +2047,7 @@
     ],
     "rarity": "Ethereal",
     "group": "",
+    "abilityName": "Dragon's Return",
     "isDual": true,
     "stats": {
       "mana": "16"
@@ -2029,7 +2060,7 @@
       ],
       "rarity": "Ethereal",
       "group": "",
-      "abilityName": "",
+      "abilityName": "Light Dragon's Return",
       "stats": {
         "health": "280",
         "shield": "120",
@@ -2081,7 +2112,7 @@
       ],
       "rarity": "Ethereal",
       "group": "",
-      "abilityName": "",
+      "abilityName": "Dark Dragon's Return",
       "stats": {
         "health": "280",
         "shield": "120",

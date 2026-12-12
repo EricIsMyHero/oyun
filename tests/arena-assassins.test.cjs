@@ -58,6 +58,17 @@ test('all five low-cost assassins and the unselectable reflection are authored a
   assert.ok(!catalog.cards.some(card => card.id === 'mirror-phantom/reflection'));
 });
 
+test('each new root gains at least 25% health and rounds up to the next multiple of five',async () => {
+  const {catalog} = await fixture();
+  const original=[52,70,93,78,126];
+  const expected=[65,90,120,100,160];
+  for(const [i,id] of assassinIds.entries()){
+    const health=catalog.byId.get(id).stats.health;
+    assert.equal(health,expected[i],id);
+    assert.ok(health%5===0&&health>=original[i]*1.25&&health-5<original[i]*1.25,id);
+  }
+});
+
 test('Shadow Thief ignores buildings and fog when choosing its farthest visible opponent',async () => {
   const {e,spawn,dummy} = await fixture();
   const [thief] = spawn('shadow-thief',0,pt(12));
@@ -202,10 +213,10 @@ test('Blood Moth hits only ranged or flying units, drains 40% through shields an
   assert.equal(e._target(moth),ranged);
   moth.hp = moth.maxHp*.3;
   close(e.attackInterval(moth),.9);
-  moth.hp = 20;
+  moth.hp = 25;
   close(e.attackInterval(moth),.45);
   e._fire(moth,ranged);
-  close(moth.hp,27.6);
+  close(moth.hp,32.6);
   close(e.attackInterval(moth),.9);
 });
 

@@ -7,7 +7,7 @@
     ],
     "rarity": "Familiar",
     "group": "the-ghost-town",
-    "abilityName": "",
+    "abilityName": "Focused Fire",
     "stats": {
       "health": "250",
       "shield": "10",
@@ -139,7 +139,7 @@
     ],
     "rarity": "Familiar",
     "group": "steam-alliance",
-    "abilityName": "",
+    "abilityName": "Patient Frost",
     "stats": {
       "health": "110",
       "shield": "50",
@@ -209,7 +209,7 @@
     ],
     "rarity": "Familiar",
     "group": "beasts",
-    "abilityName": "",
+    "abilityName": "Hardened Swarm",
     "stats": {
       "health": "170",
       "shield": "20",
@@ -272,7 +272,7 @@
     ],
     "rarity": "Familiar",
     "group": "the-iron-legion",
-    "abilityName": "",
+    "abilityName": "Shield Renewal",
     "stats": {
       "health": "140",
       "shield": "300",
@@ -342,7 +342,7 @@
     ],
     "rarity": "Familiar",
     "group": "steam-alliance",
-    "abilityName": "",
+    "abilityName": "Stored Power",
     "stats": {
       "health": "110",
       "shield": "150",
@@ -405,7 +405,7 @@
     ],
     "rarity": "Familiar",
     "group": "the-nomads",
-    "abilityName": "",
+    "abilityName": "Wanderer's Momentum",
     "stats": {
       "health": "130",
       "shield": "90",
@@ -532,7 +532,7 @@
     "rarity": "Familiar",
     "isMulti": true,
     "group": "beasts",
-    "abilityName": "",
+    "abilityName": "Shell Renewal",
     "stats": {
       "health": "240",
       "shield": "110",
@@ -583,7 +583,7 @@
         ],
         "rarity": "Familiar",
         "group": "beasts",
-        "abilityName": "",
+        "abilityName": "Shellbound Vengeance",
         "stats": {
           "health": "120",
           "shield": "80",
@@ -658,7 +658,7 @@
     ],
     "rarity": "Familiar",
     "group": "beasts",
-    "abilityName": "",
+    "abilityName": "Feral Charge",
     "stats": {
       "health": "160",
       "shield": "0",
@@ -848,7 +848,7 @@
     ],
     "rarity": "Familiar",
     "group": "beasts",
-    "abilityName": "",
+    "abilityName": "Rising Ferocity",
     "stats": {
       "health": "320",
       "shield": "10",
@@ -911,7 +911,7 @@
     ],
     "rarity": "Familiar",
     "group": "beasts",
-    "abilityName": "",
+    "abilityName": "Grasping Tentacles",
     "stats": {
       "health": "200",
       "shield": "20",
@@ -1107,7 +1107,7 @@
     ],
     "rarity": "Familiar",
     "group": "the-stellar-alliance",
-    "abilityName": "",
+    "abilityName": "Chain Discharge",
     "stats": {
       "health": "160",
       "shield": "80",
@@ -1171,7 +1171,7 @@
     ],
     "rarity": "Familiar",
     "group": "beasts",
-    "abilityName": "",
+    "abilityName": "Silencing Bite",
     "stats": {
       "health": "260",
       "shield": "0",
@@ -1241,7 +1241,7 @@
     ],
     "rarity": "Familiar",
     "group": "the-stellar-alliance",
-    "abilityName": "",
+    "abilityName": "Concussive Rhythm",
     "stats": {
       "health": "160",
       "shield": "0",
@@ -1448,7 +1448,7 @@
     ],
     "rarity": "Familiar",
     "group": "the-stellar-alliance",
-    "abilityName": "",
+    "abilityName": "Tenth-Shot Nova",
     "stats": {
       "health": "280",
       "shield": "70",
@@ -1512,7 +1512,7 @@
     ],
     "rarity": "Familiar",
     "group": "the-far-east",
-    "abilityName": "",
+    "abilityName": "Retaliation Charge",
     "stats": {
       "health": "180",
       "shield": "90",
@@ -1601,7 +1601,7 @@
     ],
     "rarity": "Familiar",
     "group": "the-last-academy",
-    "abilityName": "",
+    "abilityName": "Anthem of Supremacy",
     "stats": {
       "health": "110",
       "shield": "100",
@@ -1664,7 +1664,7 @@
     ],
     "rarity": "Familiar",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Siphoned Silence",
     "stats": {
       "health": "120",
       "shield": "120",
@@ -1716,7 +1716,7 @@
     ],
     "rarity": "Familiar",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Serpent Pursuit",
     "stats": {
       "health": "175",
       "shield": "35",
@@ -1768,7 +1768,7 @@
     ],
     "rarity": "Familiar",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Heavy Hands",
     "stats": {
       "health": "160",
       "shield": "60",
@@ -1820,7 +1820,7 @@
     ],
     "rarity": "Familiar",
     "group": "the-dreadful-swamp",
-    "abilityName": "",
+    "abilityName": "Last Toll",
     "stats": {
       "health": "195",
       "shield": "0",
@@ -1872,7 +1872,7 @@
     ],
     "rarity": "Familiar",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Surrounded and Unbroken",
     "stats": {
       "health": "400",
       "shield": "400",
@@ -1924,7 +1924,7 @@
     ],
     "rarity": "Familiar",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Charged Tremor",
     "stats": {
       "health": "100",
       "shield": "100",
@@ -1976,7 +1976,7 @@
     ],
     "rarity": "Familiar",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Predominant Thirst",
     "stats": {
       "health": "180",
       "shield": "85",
@@ -2031,9 +2031,9 @@
     "group": "the-silent-brotherhood",
     "class": "Assassin",
     "subclass": "Ambusher",
-    "abilityName": "Kölgə Basqını",
+    "abilityName": "Shadow Ambush",
     "stats": {
-      "health": "52",
+      "health": "65",
       "shield": "0",
       "damage": "23",
       "sps": "24",
@@ -2094,9 +2094,9 @@
     "group": "crimson-moon-cult",
     "class": "Assassin",
     "subclass": "Vampire",
-    "abilityName": "Qan Susuzluğu",
+    "abilityName": "Bloodthirst",
     "stats": {
-      "health": "78",
+      "health": "100",
       "shield": "0",
       "damage": "19",
       "sps": "21",

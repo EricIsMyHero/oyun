@@ -7,7 +7,7 @@
     ],
     "rarity": "Mundane",
     "group": "beasts",
-    "abilityName": "",
+    "abilityName": "Quick Start",
     "stats": {
       "health": "45",
       "shield": "0",
@@ -70,7 +70,7 @@
     ],
     "rarity": "Mundane",
     "group": "the-amazing-circus",
-    "abilityName": "",
+    "abilityName": "Beast Ward",
     "stats": {
       "health": "325",
       "shield": "0",
@@ -133,7 +133,7 @@
     ],
     "rarity": "Mundane",
     "group": "constructs",
-    "abilityName": "",
+    "abilityName": "Piercing Scrapshot",
     "stats": {
       "health": "160",
       "shield": "0",
@@ -196,7 +196,7 @@
     ],
     "rarity": "Mundane",
     "group": "steam-alliance",
-    "abilityName": "",
+    "abilityName": "Rapid-Fire Aura",
     "stats": {
       "health": "120",
       "shield": "40",
@@ -259,7 +259,7 @@
     ],
     "rarity": "Mundane",
     "group": "the-stellar-alliance",
-    "abilityName": "",
+    "abilityName": "Escalating Burst",
     "stats": {
       "health": "110",
       "shield": "50",
@@ -448,7 +448,7 @@
     ],
     "rarity": "Mundane",
     "group": "the-dreadful-swamp",
-    "abilityName": "",
+    "abilityName": "Venom Snare",
     "stats": {
       "health": "250",
       "shield": "0",
@@ -581,7 +581,7 @@
     ],
     "rarity": "Mundane",
     "group": "barber-brothers",
-    "abilityName": "",
+    "abilityName": "Veil of Blindness",
     "stats": {
       "health": "200",
       "shield": "35",
@@ -651,7 +651,7 @@
     ],
     "rarity": "Mundane",
     "group": "barber-brothers",
-    "abilityName": "",
+    "abilityName": "Open Wounds",
     "stats": {
       "health": "200",
       "shield": "35",
@@ -841,7 +841,7 @@
     ],
     "rarity": "Mundane",
     "group": "the-unseen",
-    "abilityName": "",
+    "abilityName": "Ill-Fated Ambush",
     "stats": {
       "health": "160",
       "shield": "0",
@@ -904,7 +904,7 @@
     ],
     "rarity": "Mundane",
     "group": "the-ghost-town",
-    "abilityName": "",
+    "abilityName": "Twin's Vengeance",
     "stats": {
       "health": "60",
       "shield": "25",
@@ -1030,7 +1030,7 @@
     ],
     "rarity": "Mundane",
     "group": "beasts",
-    "abilityName": "",
+    "abilityName": "Piercing Venom",
     "stats": {
       "health": "80",
       "shield": "0",
@@ -1233,7 +1233,7 @@
     ],
     "rarity": "Mundane",
     "group": "the-amazing-circus",
-    "abilityName": "",
+    "abilityName": "Sweeping Precision",
     "stats": {
       "health": "270",
       "shield": "80",
@@ -1359,7 +1359,7 @@
     ],
     "rarity": "Mundane",
     "group": "chrono-mechanics",
-    "abilityName": "",
+    "abilityName": "Returning Strike",
     "stats": {
       "health": "140",
       "shield": "40",
@@ -1422,7 +1422,7 @@
     ],
     "rarity": "Mundane",
     "group": "the-amazing-circus",
-    "abilityName": "",
+    "abilityName": "Shield Buster",
     "stats": {
       "health": "210",
       "shield": "55",
@@ -1618,7 +1618,7 @@
     ],
     "rarity": "Mundane",
     "group": "steam-alliance",
-    "abilityName": "",
+    "abilityName": "Iron Thirst",
     "stats": {
       "health": "290",
       "shield": "50",
@@ -1681,7 +1681,7 @@
     ],
     "rarity": "Mundane",
     "group": "constructs",
-    "abilityName": "",
+    "abilityName": "Mana Income",
     "stats": {
       "health": "130",
       "shield": "40",
@@ -1744,7 +1744,7 @@
     ],
     "rarity": "Mundane",
     "group": "steam-alliance",
-    "abilityName": "",
+    "abilityName": "Crowd Precision",
     "stats": {
       "health": "290",
       "shield": "120",
@@ -1807,7 +1807,7 @@
     ],
     "rarity": "Mundane",
     "group": "the-faceless",
-    "abilityName": "",
+    "abilityName": "Unmasked Freeze",
     "stats": {
       "health": "150",
       "shield": "200",
@@ -1870,7 +1870,7 @@
     ],
     "rarity": "Mundane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Wounded Prey",
     "stats": {
       "health": "800",
       "shield": "200",
@@ -1922,7 +1922,7 @@
     ],
     "rarity": "Mundane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Last Stand Repulse",
     "stats": {
       "health": "250",
       "shield": "70",
@@ -1974,7 +1974,7 @@
     ],
     "rarity": "Mundane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Rat Toss",
     "stats": {
       "health": "230",
       "shield": "0",
@@ -2026,7 +2026,7 @@
     ],
     "rarity": "Mundane",
     "group": "the-nether-flux",
-    "abilityName": "",
+    "abilityName": "Chain Lightning",
     "stats": {
       "health": "160",
       "shield": "40",
@@ -2089,7 +2089,7 @@
     ],
     "rarity": "Mundane",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Bubble Prison",
     "stats": {
       "health": "235",
       "shield": "35",
@@ -2144,9 +2144,9 @@
     "group": "emerald-mire-clan",
     "class": "Assassin",
     "subclass": "Pursuer",
-    "abilityName": "Üçüncü İynə",
+    "abilityName": "Third Needle",
     "stats": {
-      "health": "70",
+      "health": "90",
       "shield": "0",
       "damage": "11",
       "sps": "17",

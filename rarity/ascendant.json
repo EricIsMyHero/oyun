@@ -141,7 +141,7 @@
     ],
     "rarity": "Ascendant",
     "group": "the-joy-of-the-zenith-city",
-    "abilityName": "",
+    "abilityName": "Formation Fire",
     "isAscendant": true,
     "stats": {
       "health": "115",
@@ -185,7 +185,7 @@
       ],
       "rarity": "Ascendant",
       "group": "the-joy-of-the-zenith-city",
-      "abilityName": "",
+      "abilityName": "Formation Fire",
       "isAscendant": true,
       "stats": {
         "health": "140",
@@ -276,7 +276,7 @@
     ],
     "rarity": "Ascendant",
     "group": "the-joy-of-the-zenith-city",
-    "abilityName": "",
+    "abilityName": "Power Dampener",
     "isAscendant": true,
     "stats": {
       "health": "110",
@@ -328,7 +328,7 @@
       ],
       "rarity": "Ascendant",
       "group": "the-joy-of-the-zenith-city",
-      "abilityName": "",
+      "abilityName": "Power Dampener",
       "isAscendant": true,
       "stats": {
         "health": "110",
@@ -419,7 +419,7 @@
     ],
     "rarity": "Ascendant",
     "group": "the-joy-of-the-zenith-city",
-    "abilityName": "",
+    "abilityName": "Triple Barrage",
     "isAscendant": true,
     "stats": {
       "health": "150",
@@ -474,7 +474,7 @@
       ],
       "rarity": "Ascendant",
       "group": "the-joy-of-the-zenith-city",
-      "abilityName": "",
+      "abilityName": "Triple Barrage",
       "isAscendant": true,
       "stats": {
         "health": "180",
@@ -619,7 +619,7 @@
     ],
     "rarity": "Ascendant",
     "group": "the-ghost-town",
-    "abilityName": "",
+    "abilityName": "Rallying Steed",
     "isAscendant": true,
     "stats": {
       "health": "305",
@@ -662,7 +662,7 @@
         "İnsan"
       ],
       "rarity": "Ascendant",
-      "abilityName": "",
+      "abilityName": "Rallying Steed",
       "stats": {
         "health": "335",
         "shield": "190",
@@ -749,7 +749,7 @@
     ],
     "rarity": "Ascendant",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Hypnotic Charge",
     "stats": {
       "health": "160",
       "shield": "90",
@@ -806,7 +806,7 @@
       ],
       "rarity": "Ascendant",
       "group": "",
-      "abilityName": "",
+      "abilityName": "Hypnotic Charge",
       "stats": {
         "health": "260",
         "shield": "190",
@@ -860,7 +860,7 @@
     ],
     "rarity": "Ascendant",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Hemorrhage Volley",
     "stats": {
       "health": "80",
       "shield": "30",
@@ -917,7 +917,7 @@
       ],
       "rarity": "Ascendant",
       "group": "",
-      "abilityName": "",
+      "abilityName": "Hemorrhage Volley",
       "stats": {
         "health": "160",
         "shield": "60",
@@ -971,7 +971,7 @@
     ],
     "rarity": "Ascendant",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Crimson Haste",
     "stats": {
       "health": "100",
       "shield": "60",
@@ -1028,7 +1028,7 @@
       ],
       "rarity": "Ascendant",
       "group": "",
-      "abilityName": "",
+      "abilityName": "Crimson Haste",
       "stats": {
         "health": "120",
         "shield": "80",
@@ -1082,7 +1082,7 @@
     ],
     "rarity": "Ascendant",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Restorative Guard",
     "stats": {
       "health": "130",
       "shield": "260",
@@ -1139,7 +1139,7 @@
       ],
       "rarity": "Ascendant",
       "group": "",
-      "abilityName": "",
+      "abilityName": "Restorative Guard",
       "stats": {
         "health": "180",
         "shield": "360",
@@ -1193,7 +1193,7 @@
     ],
     "rarity": "Ascendant",
     "group": "",
-    "abilityName": "",
+    "abilityName": "Concussive Pulse",
     "stats": {
       "health": "180",
       "shield": "30",
@@ -1250,7 +1250,7 @@
       ],
       "rarity": "Ascendant",
       "group": "",
-      "abilityName": "",
+      "abilityName": "Concussive Pulse",
       "stats": {
         "health": "235",
         "shield": "65",
