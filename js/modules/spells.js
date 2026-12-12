@@ -83,11 +83,19 @@ const SPELL_STAT_DEFS = [
   { key: 'damageToCastle',    label: 'Tower Damage',   icon: '🏰', max: 500,  color: '#fb923c' },
   { key: 'health',            label: 'Health',           icon: '❤️', max: 1000, color: '#4ade80' },
   { key: 'range',             label: 'Range',        icon: '🏹', max: 5000, color: '#60a5fa' },
+  { key: 'vision',            label: 'Vision',       icon: '👁', max: 8000, color: '#a78bfa' },
+  { key: 'speed',             label: 'Speed',        icon: '⚡', max: 3000, color: '#60a5fa' },
   { key: 'attackSpeed',       label: 'Attack Speed',   icon: '⏳', max: 5,    color: '#fb923c' },
   { key: 'timeBetweenDamage', label: 'Interval',     icon: '⏱️', max: 5,    color: '#fbbf24' },
   { key: 'lifetime',          label: 'Lifetime',          icon: '⌛', max: 200,  color: '#a78bfa' },
   { key: 'size',              label: 'Size',          icon: '📐', max: 10,   color: '#94a3b8' },
 ];
+
+function spellStatDisplay(key,value) {
+  const rectangle=key==='range'&&String(value).match(/^(\d+)\s*[x×]\s*(\d+)$/i);
+  if(rectangle)return `${Number(rectangle[1])/1000} × ${Number(rectangle[2])/1000} tiles`;
+  return key==='vision'?modalTiles(value):modalStatDisplay(key,value);
+}
 
 function buildSpellStatBars(stats) {
   return SPELL_STAT_DEFS
@@ -103,7 +111,7 @@ function buildSpellStatBars(stats) {
                  style="width:${pct}%;background:${s.color};box-shadow:0 0 8px ${s.color}60">
             </div>
           </div>
-          <div class="stat-val-sm">${modalEscape(modalStatDisplay(s.key, stats[s.key]))}</div>
+            <div class="stat-val-sm">${modalEscape(spellStatDisplay(s.key, stats[s.key]))}</div>
         </div>`;
     })
     .join('');
@@ -213,7 +221,7 @@ function createSpellEl(spell, idx) {
   const statPairs = [
     ['DMG',    stats.damageToCard],
     ['Tower',   stats.damageToCastle],
-    ['Range', stats.range && stats.range !== '-' ? modalStatDisplay('range', stats.range) : stats.range],
+    ['Range', stats.range && stats.range !== '-' ? spellStatDisplay('range', stats.range) : stats.range],
   ].filter(([, v]) => v && v !== '-');
 
   /* Charge dots */

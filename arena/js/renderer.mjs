@@ -930,7 +930,8 @@ export class ArenaRenderer {
     }
     if(showLabel&&p.x>0&&p.y>0&&p.x<this.view.width&&p.y<this.view.height){
       const compact=this.view.width<600||this.camera.zoom<.8;
-      const label=`${compact?'':v.label+'  '}${v.remaining.toFixed(1)}s`,font=clamp(s*.34,9,11);
+      const timer=Number.isFinite(v.remaining)?`${v.remaining.toFixed(1)}s`:'∞';
+      const label=`${compact?'':v.label+'  '}${timer}`,font=clamp(s*.34,9,11);
       ctx.font=`600 ${font}px system-ui,sans-serif`;
       const width=ctx.measureText(label).width+27,x=clamp(p.x,width/2+4,this.view.width-width/2-4),y=clamp(p.y+(v.width+v.height)*s*.23+13,11,this.view.height-11);
       ctx.fillStyle='#0a1724e8';ctx.strokeStyle=v.color+'b3';ctx.lineWidth=.8;roundRect(ctx,x-width/2,y-9,width,18,5);ctx.fill();ctx.stroke();

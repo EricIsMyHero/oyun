@@ -3,7 +3,7 @@ import { clamp, num } from './rules.mjs';
 // Canonical status rules from data/info.json. Native cards still supply their
 // own damage, duration, radius and thresholds; prose is never executed at runtime.
 export const STATUS_INTERVALS=Object.freeze({burn:1,poison:.75,bleed:1,regen:1});
-export const NEGATIVE_STATUSES=new Set(['slow','movementSlow','stun','root','silence','blind','poison','burn','bleed','curse','misfortune','imprisonment','suppression','healBlock','fear','conversion','statReduction','airborne','betrayal','frozen','taunted','knockback','engulfed','soulMark','ink','parasite','weakness','absoluteWeakness']);
+export const NEGATIVE_STATUSES=new Set(['slow','movementSlow','stun','root','silence','blind','poison','burn','bleed','curse','marked','vortexPull','misfortune','imprisonment','suppression','healBlock','fear','conversion','statReduction','airborne','betrayal','frozen','taunted','knockback','engulfed','soulMark','ink','parasite','weakness','absoluteWeakness']);
 export const STACKING_STATUSES=new Set(['burn','poison','bleed','slow','frozen']);
 export const SINGLE_TARGET_STATUSES=new Set(['berserk','untargetable','reflection','fearless','imprisonment','betrayal']);
 export const STATUS_HIERARCHY=Object.freeze([
@@ -11,11 +11,12 @@ export const STATUS_HIERARCHY=Object.freeze([
   ['predominance'],
   ['betrayal','airborne','imprisonment'],
   ['cleanse'],
-  ['root','misfortune','stun','curse','blind','statReduction','slow','burn','poison','frozen','bleed','knockback','taunt','taunted','silence','weakness','absoluteWeakness'],
+  ['root','misfortune','stun','curse','marked','vortexPull','blind','statReduction','slow','burn','poison','frozen','bleed','knockback','taunt','taunted','silence','weakness','absoluteWeakness'],
   ['invisible','reflection','fearless','berserk','regen'],
 ].map(tier=>Object.freeze(tier)));
 const ranks=new Map(STATUS_HIERARCHY.flatMap((tier,index)=>tier.map(kind=>[kind,STATUS_HIERARCHY.length-index])));
 const BONUS_STATUSES=new Set(['damageBonus','attackHaste','speedBonus','protection','defense','spellProtection','allStatsBonus','blessedShield']);
+const SUPPRESSED_STATS=new Set(['healrecovery','lifesteal','lifestealChance','criticalChance','criticDamage','shieldrecovery']);
 const aliases={heal:'regen',healing:'regen',bleeding:'bleed',invisibility:'invisible',reflection:'reflection',statreduction:'statReduction',knockback:'knockback',movementslow:'movementSlow',healblock:'healBlock',attackhaste:'attackHaste',damagebonus:'damageBonus',speedbonus:'speedBonus',absoluteweakness:'absoluteWeakness'};
 // Locked possession is deliberately outside the set removed by Cleanse.
 const canonical=['blessed','regen','burn','poison','bleed','untouchable','immortal','predominance','fearless','taunt','taunted','cleanse','berserk','invisible','untargetable','reflection','possession',...NEGATIVE_STATUSES];
@@ -57,6 +58,7 @@ export function statModifiers(u,key,time) {
   return {flat,factor};
 }
 export function statValue(u,key,time,base=num(u?.stats?.[key])) {
+  if(SUPPRESSED_STATS.has(key)&&hasStatus(u,'suppression',time))return key==='criticDamage'?1:0;
   const {flat,factor}=statModifiers(u,key,time),inverse=key==='attackSpeed'||key==='delay';
   let value=inverse?(base+flat)/Math.max(.001,factor):Math.max(0,base-flat)*factor;
   if(!['mana','number','life'].includes(key))for(const buff of statusesAt(u,'allStatsBonus',time)){const bonus=buff.magnitude*bonusMultiplier(u,time);value=inverse?value/(1+bonus):value*(1+bonus);}

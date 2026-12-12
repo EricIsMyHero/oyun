@@ -18,13 +18,13 @@
     "name": "Spirit Of The Wild",
     "type": "Normal",
     "rarity": "Mystic",
-    "treat": "10 saniyəlik olduğu yerdəki kartların Can Yeniləmə, Can Çalma, Kritik Şansı və Qalxan yeniləmə etkilərini 100% azaldar",
+    "treat": "Sahədəki rəqib kartların Can Yeniləmə, Can Çalma və şansı, Kritik Hasar və şansı, eləcə də Qalxan Yeniləmə dəyərlərini 12.00s müddətində 100% azaldar.",
     "story": "-",
     "stats": {
       "damageToCard": "-",
       "damageToCastle": "-",
       "timeBetweenDamage": "-",
-      "range": "3500",
+      "range": "3750",
       "energy": "4",
       "charge": 3
     }
@@ -48,13 +48,13 @@
     "name": "Laser",
     "type": "Normal",
     "rarity": "Epic",
-    "treat": "2 və daha az kart varsa ekstra +50/+25 Hasar bonusu",
+    "treat": "2×5 karoluq sahədən düz xətt üzrə keçər. Yolundakı rəqibin cari canı maksimum canının 50%-dən və ya 200-dən aşağıdırsa əlavə 125 hasar verər.",
     "story": "-",
     "stats": {
-      "damageToCard": "250",
-      "damageToCastle": "125",
+      "damageToCard": "175",
+      "damageToCastle": "75",
       "timeBetweenDamage": "-",
-      "range": "1500x3000",
+      "range": "2000x5000",
       "energy": "6",
       "charge": 2
     }
@@ -78,15 +78,15 @@
     "name": "Nightfall Curse",
     "type": "Normal",
     "rarity": "Epic",
-    "treat": "İçindəki kartlar +40% daha çox hasar alar",
+    "treat": "Sahənin içindəki bütün rəqib kartlar 50% daha çox hasar alar.",
     "story": "-",
     "stats": {
-      "damageToCard": "7x12",
+      "damageToCard": "7x7",
       "damageToCastle": "7x5",
       "timeBetweenDamage": "0,90s",
-      "range": "2750",
+      "range": "4000",
       "energy": "5",
-      "charge": 3 
+      "charge": 3
     }
   },
   {
@@ -138,11 +138,11 @@
     "name": "Lunar Mirrage",
     "type": "Normal",
     "rarity": "Common",
-    "treat": "-",
-    "story": "Olduğu yerdə dost kartların kopyalarını çıxardar, kartların ömrü 27 saniyə olar",
+    "treat": "Olduğu yerdə dost kartların kopyalarını çıxardar, kartların ömrü 27.00s olar (maksimum 5 kopya). Hasar verməz.",
+    "story": "-",
     "stats": {
-      "damageToCard": "140",
-      "damageToCastle": "55",
+      "damageToCard": "-",
+      "damageToCastle": "-",
       "timeBetweenDamage": "-",
       "range": "2000",
       "energy": "3",
@@ -168,7 +168,7 @@
     "name": "Shield Of Serenity",
     "type": "Normal",
     "rarity": "Common",
-    "treat": "Dost kartlara ekstra +20% Qalxan verər",
+    "treat": "Dost kartlara maksimum qalxanlarının 20%-i qədər əlavə qalxan verər. Cari qalxanı 0 olan və ya qalxanı olmayan kart 25 qalxan qazanar.",
     "story": "-",
     "stats": {
       "damageToCard": "-",
@@ -247,34 +247,52 @@
     "name": "Guard Post",
     "type": "Building",
     "rarity": "Common",
-    "treat": "-",
+    "treat": "Hər 8.00s-də bir döyüşçü çağırar (maksimum 5). Döyüşçülər 4 karo görüş sahəsinə girən rəqib kartlara doğru hərəkət edər.",
     "story": "Kənd qoruycuları çox uzun vaxt böyük savaşlara qaldı.",
     "stats": {
-      "health": "150",
-      "lifetime": "35s",
-      "damageToCard": "30",
-      "damageToCastle": "5",
-      "attackSpeed": "0,80s",
-      "range": "1500",
+      "health": "400",
+      "lifetime": "100.00s",
+      "damageToCard": "-",
+      "damageToCastle": "-",
+      "attackSpeed": "-",
+      "range": "-",
       "energy": "4",
       "charge": 1
-    }
+    },
+    "isMulti": true,
+    "forms": [
+      {
+        "name": "Guard Post Döyüşçüsü",
+        "type": [
+          "Human"
+        ],
+        "stats": {
+          "health": "60",
+          "damageToCard": "8",
+          "attackSpeed": "1.00s",
+          "range": "1000",
+          "vision": "4000",
+          "speed": "1050"
+        }
+      }
+    ]
   },
   {
     "name": "Watchtower",
     "type": "Building",
     "rarity": "Common",
-    "treat": "Işarə: +10% Dostlar Hasar",
+    "treat": "Hər 4-cü uğurlu vuruşda rəqib kartı 6.00s işarətləyər. İşarətlənən kart 20% daha çox hasar alar.",
     "story": "Qara dağlardan uzaq görülə bilir. Qalanın gözləri.",
     "stats": {
       "health": "100",
       "lifetime": "50s",
       "damageToCard": "10",
       "damageToCastle": "0",
-      "attackSpeed": "2,00s",
-      "range": "5000",
+      "attackSpeed": "1.75s",
+      "range": "6000",
       "energy": "3",
-      "charge": 2
+      "charge": 2,
+      "vision": "8000"
     }
   },
   {
@@ -416,25 +434,25 @@
     "name": "Mana Surge",
     "rarity": "Common",
     "type": "normal",
-    "treat": "Channels raw mana into a devastating forward blast that damages all units in its path.",
+    "treat": "Sahədəki rəqiblərə cari mananın 75%-nin 10 qatı qədər hasar verər. Qalaya 80% daha az hasar verər.",
     "stats": {
       "energy": 3,
-      "damageToCard": "250",
-      "damageToCastle": "100",
-      "range": "800",
+      "damageToCard": "-",
+      "damageToCastle": "-",
+      "range": "1200",
       "charge": 1
     }
   },
   {
     "name": "Arcane Shield",
     "rarity": "Epic",
-    "type": "building",
-    "treat": "Summons a crystalline barrier that absorbs damage for friendly units behind it.",
+    "type": "normal",
+    "treat": "Sahədəki maksimum 3 dost kartı 10.00s müddətində bütün hasara qarşı toxunulmaz edər.",
     "stats": {
       "energy": 4,
       "damageToCard": "-",
       "damageToCastle": "-",
-      "range": "600",
+      "range": "1000",
       "charge": 2
     }
   },
@@ -442,25 +460,26 @@
     "name": "Void Rift",
     "rarity": "Epic",
     "type": "normal",
-    "treat": "Tears a hole in reality, pulling all nearby enemies toward the epicentre before detonating.",
+    "treat": "4.00s boyunca sahədəki rəqib kartları mərkəzə çəkər və onların hasar verməsinə mane olar. Sonda sahədəki kartlara maksimum canlarının 25%-i, qalaya maksimum canının 1%-i qədər əlavə partlayış hasarı verər.",
     "stats": {
       "energy": 6,
-      "damageToCard": "500",
-      "damageToCastle": "300",
-      "range": "1000",
-      "charge": 2
+      "damageToCard": "4x5",
+      "damageToCastle": "4x2",
+      "range": "2000",
+      "charge": 2,
+      "timeBetweenDamage": "1.00s"
     }
   },
   {
     "name": "Stagnantia's Wrath",
     "rarity": "Legendary",
     "type": "normal",
-    "treat": "The full weight of a bored civilisation, channelled into one catastrophic strike.",
+    "treat": "Sahəyə girən ilk rəqib kartı anında yox edər və 1.00s sonra partlayışla 100 hasar verər. 3 belə partlayışdan sonra yox olar. Canı 200-dən az olan kartı partlayışsız udar və həmin kart limitdən sayılmaz. Qalaya hasar verməz.",
     "stats": {
       "energy": 9,
-      "damageToCard": "1200",
-      "damageToCastle": "600",
-      "range": "Global",
+      "damageToCard": "100",
+      "damageToCastle": "-",
+      "range": "800",
       "charge": 3
     }
   }

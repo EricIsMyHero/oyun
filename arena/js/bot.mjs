@@ -33,7 +33,7 @@ export function buildBotLoadout(cards,spells,random) {
   const spellPool=shuffled(spells.filter(s=>s.ready&&s.charge>0&&s.charge<=RULES.spellBudget),random),spellIds=[];
   let capacity=RULES.spellBudget;
   // A usable offensive spell keeps a random support spell from blocking combat.
-  const offense=spellPool.find(s=>s.kind!=='building'&&!['healing-light','shield-of-serenity','lunar-mirrage'].includes(s.id));
+  const offense=spellPool.find(s=>s.kind!=='building'&&!['healing-light','shield-of-serenity','arcane-shield','lunar-mirrage'].includes(s.id));
   if(offense){spellIds.push(offense.id);capacity-=offense.charge;}
   for(const spell of spellPool)if(!spellIds.includes(spell.id)&&spell.charge<=capacity){spellIds.push(spell.id);capacity-=spell.charge;}
   const formChoices={};
@@ -149,7 +149,7 @@ function castUsefulSpell(engine,view,plan) {
   if(spell.kind==='building'){
     const lane=plan?.lane??view.lanes.reduce((best,l)=>l.danger>best.danger?l:best).lane;
     if(view.allies.some(u=>u.isBuilding&&u.buildingKind===id))return;
-    if(id==='watchtower'||id==='obsidian-fortress'){
+    if(id==='obsidian-fortress'){
       if(!view.lanes[lane].army.some(u=>!u.isBuilding))return;
     }
     for(const point of engine._deploymentCandidates(view.side,lane,objectiveFor(engine.map,lane),true).slice(0,24))if(engine.cast(view.side,point).ok){ai.nextSpellAt=engine.time+3;return;}
@@ -157,19 +157,19 @@ function castUsefulSpell(engine,view,plan) {
   }
   let pool;
   if(id==='healing-light')pool=allies.filter(u=>u.hp<engine.maxHealth(u)*.7||u.statuses.some(s=>['stun','frozen','poison','burn','bleed'].includes(s.kind)));
-  else if(id==='shield-of-serenity')pool=allies.filter(u=>u.maxShield>0&&enemies.some(t=>distance(t,u)<=5));
+  else if(id==='shield-of-serenity'||id==='arcane-shield')pool=allies.filter(u=>enemies.some(t=>distance(t,u)<=5));
   else if(id==='lunar-mirrage')pool=allies.filter(u=>enemies.some(t=>distance(t,u)<=5)||distance(u,view.castle)>10);
   else if(id==='illustration-spell')pool=enemies.filter(u=>!u.isBuilding&&!u.possessedBy&&!u.memory.conversion);
   else pool=id==='roots'?enemies.filter(u=>!u.def.combat.groundEffectImmune):enemies;
   const shape=engine._shape(spell);
   const scored=pool.map(target=>({target,value:pool.filter(u=>engine._inside(u,target,shape)).reduce((n,u)=>n+(id==='healing-light'?Math.min(engine.maxHealth(u)-u.hp,engine.maxHealth(u)*.3)/50:unitPower(u)),0)})).sort((a,b)=>b.value-a.value);
   let target=scored[0]?.target;
-  if(target&&!['healing-light','shield-of-serenity','lunar-mirrage'].includes(id)){
+  if(target&&!['healing-light','shield-of-serenity','arcane-shield','lunar-mirrage'].includes(id)){
     const victims=pool.filter(u=>engine._inside(u,target,shape)),danger=distance(target,view.castle)<=7.5;
     if(!danger&&victims.length<2&&unitPower(target)<3)return;
     if(id==='giga-bomb'&&!danger&&victims.reduce((n,u)=>n+unitPower(u),0)<8)return;
   }
-  if(!target&&!['healing-light','shield-of-serenity','lunar-mirrage','illustration-spell','spirit-of-the-wild'].includes(id)){
+  if(!target&&!['healing-light','shield-of-serenity','arcane-shield','lunar-mirrage','illustration-spell','spirit-of-the-wild','stagnantias-wrath'].includes(id)){
     const castle=engine.castles[0];if(isEntityVisible(engine.state,view.side,castle))target=castle;
   }
   if(target&&engine.cast(view.side,target).ok)ai.nextSpellAt=engine.time+2+engine.random();

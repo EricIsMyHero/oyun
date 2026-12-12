@@ -38,6 +38,8 @@ function nativeHTML(value) {
 function formatValue(key,value) {
   if (value==null||String(value).trim()===''||/^[-—–]$/.test(String(value).trim())) return '—';
   if (['range','speed','vision'].includes(key)) {
+    const rectangle=key==='range'&&String(value).match(/^(\d+)\s*[x×]\s*(\d+)$/i);
+    if(rectangle)return `${Number(rectangle[1])/1000} × ${Number(rectangle[2])/1000} tiles`;
     const segments=String(value).split('/').map(x=>Number(x.replace(',','.')));
     if (segments.every(Number.isFinite)) return `${segments.map(x=>Number((x/1000).toFixed(3))).join(' / ')} ${segments.length===1&&segments[0]===1000?'tile':'tiles'}${key==='speed'?'/s':''}`;
   }
@@ -230,6 +232,13 @@ function openInspector(def,kind='card',unit=null) {
   }
   if(unit?.def.ethereal)$('inspector-content').querySelector('.inspector-body').insertAdjacentHTML('afterbegin',`<section class="live-status-section" data-ethereal-locked><h3>Form ${unit.def.ethereal.formNumber} · Locked for This Match</h3></section>`);
   if(kind==='card')$('inspector-content').querySelector('.inspector-body').insertAdjacentHTML('afterbegin',globalThis.ClashCardPower.markup(raw));
+  if(kind==='spell'&&raw.forms?.length){
+    const names={damageToCard:'Unit Damage',...STAT_LABELS};
+    const summons=raw.forms.map(form=>`<section class="live-status-section" data-spell-summon><h3>${escapeHTML(form.name)}</h3><p>${
+      Object.entries(form.stats||{}).map(([key,value])=>`${escapeHTML(names[key]||label(key))} ${escapeHTML(formatValue(key,value))}`).join(' · ')
+    }</p></section>`).join('');
+    $('inspector-content').querySelector('.inspector-body').insertAdjacentHTML('beforeend',summons);
+  }
   if(liveEffects)$('inspector-content').querySelector('.inspector-body').insertAdjacentHTML('afterbegin',`<section class="live-status-section"><h3>Active Effects</h3><div class="live-status-list">${liveEffects}</div></section>`);
   if(def.ascension?.active)$('inspector-content').querySelector('.inspector-body').insertAdjacentHTML('afterbegin',`<section class="live-status-section" data-ascended><h3>Partner Bonus Active</h3><p>${def.ascension.partners.map(id=>escapeHTML(state.catalog.byId.get(id)?.name||id)).join(' · ')} in this deck.<br>Mana: ${def.ascension.baseMana} → ${def.stats.mana}. The bonus remains active for the match.</p></section>`);
   else if(raw.ascension?.partnerIds)$('inspector-content').querySelector('.inspector-body').insertAdjacentHTML('afterbegin',`<section class="live-status-section" data-partner-ready><h3>Partner Bonus Available</h3><p>Add ${raw.ascension.partnerIds.map(id=>escapeHTML(state.catalog.byId.get(id)?.name||id)).join(' or ')} to the same deck.</p></section>`);

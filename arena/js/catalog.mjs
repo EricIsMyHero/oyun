@@ -101,7 +101,9 @@ function normalizeSpell(raw) {
   const reasons=[...(SPELL_GAPS[id]||[])];
   if(!SPELL_RULES[id]&&!reasons.length)reasons.push('Essential spell behavior is not fully authored.');
   const range=spellRange(stats.range);
-  if(range.shape!=='global'&&!(range.radius>0||range.width>0&&range.height>0)&&!['deathBlast'].includes(SPELL_RULES[id]?.kind))reasons.push('An effect area is not authored.');
+  // Laser's source dimensions are transverse width × travel length.
+  if(id==='laser'&&range.shape==='rect')[range.width,range.height]=[range.height,range.width];
+  if(range.shape!=='global'&&!(range.radius>0||range.width>0&&range.height>0)&&!['deathBlast','guardPost'].includes(SPELL_RULES[id]?.kind))reasons.push('An effect area is not authored.');
   const energy=num(stats.energy),charge=num(stats.charge);
   if(!(energy>0))reasons.push('A positive Energy cost is not authored.');
   if(!Number.isInteger(charge)||charge<1||charge>5)reasons.push('Charge must be an authored integer from 1 to 5.');

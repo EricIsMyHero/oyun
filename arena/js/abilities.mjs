@@ -1,6 +1,7 @@
 /* Native card rules. Missing facts are explicit locks, never invented effects. */
 import { RULES, clamp, addCharge } from './rules.mjs';
-import { STATUS_INTERVALS, hasStatus, transferCriticalChance } from './statuses.mjs';
+import { STATUS_INTERVALS, hasStatus, statusMagnitude, transferCriticalChance } from './statuses.mjs';
+import { distance } from './map.mjs';
 import { LATE_ABILITIES } from './late-abilities.mjs';
 
 const animal = u => (u?.def?.type || []).includes('Animal');
@@ -794,6 +795,20 @@ for(const id of ['reacher','bastra','maapp','avara','john-reynolds'])ABILITIES[`
 
 // Phoenix is a reachable form rather than a separately selectable root card.
 ABILITIES['tphoenix/phoenix']={attack(ctx,u,t,hit){hit.bypassShield=true;},hit(ctx,u,t,r){if(damageEvent(r))growDamage(u,1);}};
+ABILITIES['guard-post/fighter']={
+  exclusiveTarget:true,
+  target(ctx,u){
+    const vision=ctx.statValue(u,'vision')/1000*(1-statusMagnitude(u,'blind',ctx.time));
+    return ctx.near(u,vision,t=>!t.isBuilding&&distance(u,t)<=vision&&ctx.canTarget(u,t))
+      .sort((a,b)=>distance(u,a)-distance(u,b)||a.id.localeCompare(b.id))[0];
+  },
+};
+ABILITIES.watchtower={
+  hit(ctx,u,target){
+    const {markEvery,markDuration,magnitude}=SPELL_RULES.watchtower;
+    if(u.hits%markEvery===0&&!target.isBuilding)ctx.status(target,'marked',markDuration,magnitude,u);
+  },
+};
 
 export function abilityReadiness(raw,id) {
   if(ABILITY_GAPS[id]?.length)return [...ABILITY_GAPS[id]];
@@ -804,22 +819,24 @@ export function abilityReadiness(raw,id) {
 
 export const SPELL_RULES = Object.freeze({
   'giga-bomb':{kind:'burn',interval:STATUS_INTERVALS.burn},
-  'spirit-of-the-wild':{kind:'suppression',duration:10},
+  'spirit-of-the-wild':{kind:'suppression',duration:12},
   'illustration-spell':{kind:'conversion',duration:20},
-  laser:{kind:'laser'},
-  'nightfall-curse':{kind:'curse',magnitude:.4},
+  laser:{kind:'laser',healthFraction:.5,healthThreshold:200,bonusDamage:125},
+  'nightfall-curse':{kind:'curse',magnitude:.5},
   roots:{kind:'slow',magnitude:.15,groundOnly:true},
-  'lunar-mirrage':{kind:'copies',duration:27},
+  'lunar-mirrage':{kind:'copies',duration:27,maxCopies:5},
   'shock-bomb':{kind:'stun',duration:1.5},
-  'shield-of-serenity':{kind:'shield',magnitude:.2},
+  'shield-of-serenity':{kind:'shield',magnitude:.2,emptyShield:25},
   'healing-light':{kind:'heal',magnitude:.3,cleanse:true},
   'dark-orb':{kind:'deathBlast'},
   reflector:{kind:'reflect',magnitude:.6,castleMagnitude:.4},
-  'guard-post':{kind:'turret'},
-  watchtower:{kind:'turret',aura:'damageBonus',magnitude:.1},
+  'guard-post':{kind:'guardPost',interval:8,maxFighters:5},
+  watchtower:{kind:'turret',markEvery:4,markDuration:6,magnitude:.2},
   'obsidian-fortress':{kind:'aura',aura:'spellProtection',magnitude:.5},
-  'mana-surge':{kind:'blast'},
-  'stagnantias-wrath':{kind:'global'},
+  'mana-surge':{kind:'manaBlast',manaFraction:.75,multiplier:10,castleMultiplier:.2},
+  'arcane-shield':{kind:'untouchable',duration:10,maxAllies:3},
+  'void-rift':{kind:'vortex',duration:4,damageFraction:.25,castleFraction:.01},
+  'stagnantias-wrath':{kind:'trap',maxExplosions:3,delay:1,swallowBelow:200},
 });
 export const SPELL_GAPS = {
   'ember-strike':['The healing-reduction effect has no authored duration.'],
@@ -829,6 +846,4 @@ export const SPELL_GAPS = {
   'ice-tower':['The 25% Slow has no authored duration.'],
   'stone-wall':['The blocking wall footprint and collision dimensions are not authored.'],
   'dragon-nest':['Fire Dragon and Shadow Dragon lack essential combat profiles and travel distances.'],
-  'arcane-shield':['The barrier has no authored Health or lifetime.'],
-  'void-rift':['The pull duration and detonation timing are not authored.'],
 };

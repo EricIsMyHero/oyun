@@ -38,6 +38,7 @@ const STATUS_VISUALS=Object.freeze({
   blind:visual('Blind','#dbc1e2','eye',6),slow:visual('Slow','#8edbff','slow',7),
   poison:visual('Poison','#b5e673','poison',8),burn:visual('Burn','#ffb478','flame',9),
   bleed:visual('Bleeding','#ff8296','drop',10),curse:visual('Curse','#e6a4f4','curse',11),
+  marked:visual('Marked','#ffa697','eye',11),vortexPull:visual('Void Rift','#c7a0ff','wind',3),
   misfortune:visual('Misfortune','#cfb0eb','curse',12),suppression:visual('Suppression','#bdaeff','lock',13),
   taunted:visual('Taunted','#ffb18a','target',14),betrayal:visual('Betrayal','#ff8ba9','sword',15),
   conversion:visual('Conversion','#d1b5ff','moon',16),possession:visual('Possession','#cbb5ff','moon',16),
@@ -98,6 +99,8 @@ const FIELDS=Object.freeze({
   roots:{label:'Roots',color:'#a9d77f',icon:'root',texture:'roots'},
   'nightfall-curse':{label:'Nightfall Curse',color:'#c3a0f7',icon:'curse',texture:'runes'},
   suppression:{label:'Spirit of the Wild',color:'#8bdfdc',icon:'lock',texture:'runes'},
+  'void-rift':{label:'Void Rift',color:'#c7a0ff',icon:'wind',texture:'runes'},
+  'stagnantias-wrath':{label:"Stagnantia's Wrath",color:'#ffe092',icon:'curse',texture:'runes'},
   'poison-cloud':{label:'Poison',color:'#b4de70',icon:'poison',texture:'poison'},
   'blinding-mist':{label:'Blinding Mist',color:'#c3d4ec',icon:'eye',texture:'mist'},
 });
@@ -108,7 +111,7 @@ export function fieldVisual(field,time=0){
   const remaining=Math.max(0,field.until-time),duration=field.until-(field.born??time);
   return {...(FIELDS[field.kind]||{label:'Spell Area',color:'#bcbded',icon:'curse',texture:'runes'}),
     shape:rect?'rect':'circle',width:rect?shape.width:shape.radius*2,height:rect?shape.height:shape.radius*2,
-    radius:rect?null:shape.radius,remaining,fraction:duration>0?clamp(remaining/duration,0,1):1,
+    radius:rect?null:shape.radius,remaining,fraction:Number.isFinite(duration)&&duration>0?clamp(remaining/duration,0,1):1,
     fade:clamp(remaining/.45,0,1)};
 }
 

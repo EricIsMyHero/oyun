@@ -2,7 +2,7 @@ import { RULES, clamp, num, burst, energyForMana, RAY_CHARGE, addCharge } from '
 import { arenaFor, bindMap, portalJump, objectiveFor, routeLength, distance, projectSegment } from './map.mjs';
 import { gateBlocked, tickTopology, topologyWaypoint, gateTravelBlocked } from './topology.mjs';
 import { createEnvironment, tickEnvironment, terrainSlow } from './environment.mjs';
-import { ABILITIES } from './abilities.mjs';
+import { ABILITIES, SPELL_RULES } from './abilities.mjs';
 import { visibilitySources, isEntityVisible } from './vision.mjs';
 import { NEGATIVE_STATUSES as NEGATIVE, STATUS_INTERVALS, statusKind, statusParameters, statValue, statModifiers, statusMagnitude, effectDefinition, canApplyStatuses, canRemoveStatus, weaknessDurationMultiplier, bonusMultiplier } from './statuses.mjs';
 import { buildBotLoadout, createBotState, tickBot } from './bot.mjs';
@@ -539,7 +539,7 @@ export class ArenaEngine {
     }
     let slot=count;
     for(const parent of [...made]){
-      const companions=this._spawnCompanions(parent,options.positions?.slice(slot));
+      const companions=options.spawnCompanions===false?[]:this._spawnCompanions(parent,options.positions?.slice(slot));
       slot+=companions.length;made.push(...companions);
     }
     return made;
@@ -591,8 +591,7 @@ export class ArenaEngine {
     const building=(spell.kind||String(spell.raw?.type).toLowerCase())==='building';
     if(building&&!this.isDeployable(point,side,this.units.filter(u=>u.alive&&u.isBuilding)))return {ok:false,error:'Place buildings on a road or courtyard within your castle\'s 7.5-tile range.'};
     const id=spell.id||slug(spell.name);
-    const handled=new Set(['giga-bomb','spirit-of-the-wild','illustration-spell','laser','nightfall-curse','roots','lunar-mirrage','shock-bomb','shield-of-serenity','healing-light','dark-orb','reflector','guard-post','watchtower','obsidian-fortress','mana-surge','stagnantias-wrath']);
-    if(!handled.has(id))return {ok:false,error:'This spell has incomplete battle data.'};
+    if(!Object.hasOwn(SPELL_RULES,id))return {ok:false,error:'This spell has incomplete battle data.'};
     team.energy=Math.max(0,Math.round((team.energy-cost)*1e9)/1e9);
     team.spellIndex=(team.spellIndex+1)%team.spellIds.length;
     this._applySpell(side,spell,point,id);
@@ -600,9 +599,9 @@ export class ArenaEngine {
     return {ok:true,spell};
   }
   _applySpell(side,spell,point,id){
-    const raw=spell.raw.stats,shape=this._shape(spell);
+    const raw=spell.raw.stats,shape=this._shape(spell),rule=spell.rule||SPELL_RULES[id];
     const source={id:`spell-${++this.serial}`,side,x:point.x,y:point.y,isSpell:true,stats:{},statuses:[]};
-    const targets=this.units.filter(u=>u.alive&&!u.banished&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto&&this._inside(u,point,shape));
+    const targets=this.units.filter(u=>this._spellTarget(u)&&this._inside(u,point,shape));
     const enemies=targets.filter(u=>u.side!==side),allies=targets.filter(u=>u.side===side&&!u.isBuilding);
     const castles=this.castles.filter(u=>u.alive&&u.side!==side&&this._inside(u,point,shape));
     const visualRadius=shape.shape==='global'?12:shape.radius||Math.max(shape.width||0,shape.height||0)/2;
@@ -618,7 +617,27 @@ export class ArenaEngine {
     if(id==='healing-light'){
       for(const u of allies){this.cleanse(u,{source});this.heal(u,u.maxHp*.3,source);}return;
     }
-    if(id==='shield-of-serenity'){for(const u of allies)this.giveShield(u,u.maxShield*.2);return;}
+    if(id==='shield-of-serenity'){
+      for(const u of allies){
+        const capacity=u.maxShield;
+        const bonus=this.giveShield(u,u.shield>0?this.maxShield(u)*rule.magnitude:rule.emptyShield,source);
+        if(bonus>0)u.maxShield=Math.max(u.maxShield,capacity+bonus);
+      }
+      return;
+    }
+    if(id==='arcane-shield'){
+      const nearest=allies.filter(u=>!u.healthless).sort((a,b)=>distance(a,point)-distance(b,point)||a.id.localeCompare(b.id));
+      this.statusMany(nearest.slice(0,rule.maxAllies),'untouchable',rule.duration,1,source);
+      return;
+    }
+    if(id==='lunar-mirrage'){
+      const nearest=allies.filter(u=>!u.memory.illusion).sort((a,b)=>distance(a,point)-distance(b,point)||a.id.localeCompare(b.id));
+      for(const u of nearest.slice(0,rule.maxCopies)){
+        const [copy]=this.spawn(u.def,side,{x:clamp(u.x+.3,0,this.map.width),y:u.y},u.lane,{count:1,spawnCompanions:false});
+        if(copy){copy.memory.illusion=true;copy.expiresAt=this.time+rule.duration;}
+      }
+      return;
+    }
     if(id==='illustration-spell'){
       for(const u of enemies.filter(u=>!u.isBuilding)){
         if(u.memory.conversion||u.possessedBy)continue;
@@ -628,34 +647,50 @@ export class ArenaEngine {
         this.fx('capture',u.x,u.y,{side,duration:.8});
       }return;
     }
-    if(id==='spirit-of-the-wild'){
-      this.state.fields.push({id:`field-${++this.serial}`,kind:'suppression',...point,side,shape,born:this.time,until:this.time+10,next:this.time,source});return;
-    }
-    if(id==='roots'||id==='nightfall-curse'){
-      const attack=burst(raw.damageToCard),castleAttack=burst(raw.damageToCastle),interval=num(raw.timeBetweenDamage);
-      this.state.fields.push({id:`field-${++this.serial}`,kind:id,...point,side,shape,born:this.time,until:this.time+attack.count*interval,next:this.time,left:attack.count,interval,attack,castleAttack,source});return;
-    }
+    const field={id:`field-${source.id}`,kind:id,...point,side,shape,born:this.time,source,rule};
     const attack=burst(raw.damageToCard)||{damage:0,count:1},castleAttack=burst(raw.damageToCastle)||{damage:0,count:1};
-    let extra=0,castleExtra=0;
-    if(id==='laser'&&enemies.length<=2){extra=50;castleExtra=25;}
-    for(const u of enemies){this.damage(source,u,attack.damage+extra,{kind:'spell'});if(id==='shock-bomb')this.status(u,'stun',1.5,1,source,{area:true});}
-    for(const c of castles)this.damage(source,c,castleAttack.damage+castleExtra,{kind:'spell'});
-    if(id==='lunar-mirrage'){
-      for(const u of allies.filter(u=>!u.memory.illusion)){
-        const copies=this.spawn(u.def,side,{x:clamp(u.x+.3,0,this.map.width),y:u.y},u.lane,{count:1});
-        for(const copy of copies){copy.memory.illusion=true;copy.expiresAt=this.time+27;}
-      }
+    const interval=num(raw.timeBetweenDamage);
+    if(id==='spirit-of-the-wild'){
+      this.state.fields.push({...field,kind:'suppression',until:this.time+rule.duration});return;
     }
+    if(id==='roots'||id==='nightfall-curse'||id==='void-rift'){
+      const vortex=id==='void-rift';
+      this.state.fields.push({...field,until:this.time+(vortex?rule.duration:attack.count*interval),
+        next:this.time+(vortex?interval:0),left:attack.count,interval,attack,castleAttack});
+      return;
+    }
+    if(id==='laser'){
+      const direction=side===0?1:-1,start=point.x-direction*shape.width/2;
+      this.state.fields.push({...field,until:this.time+shape.width/RULES.projectileSpeed,
+        attack,castleAttack,direction,front:start,start,hit:new Set()});
+      return;
+    }
+    if(id==='stagnantias-wrath'){
+      this.state.fields.push({...field,until:Infinity,explosions:0,blast:null,attack});
+      return;
+    }
+    if(id==='mana-surge'){
+      const damage=this.teams[side].mana*rule.manaFraction*rule.multiplier;
+      for(const u of enemies)this.damage(source,u,damage,{kind:'spell'});
+      for(const c of castles)this.damage(source,c,damage*rule.castleMultiplier,{kind:'spell'});
+      return;
+    }
+    for(const u of enemies){this.damage(source,u,attack.damage,{kind:'spell'});if(id==='shock-bomb')this.status(u,'stun',rule.duration,1,source,{area:true});}
+    for(const c of castles)this.damage(source,c,castleAttack.damage,{kind:'spell'});
+  }
+  _spellTarget(u){
+    return u.alive&&!u.engulfedBy&&!u.banished&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto;
   }
   _building(spell,side,point,kind){
     const raw=spell.raw.stats,reach=num(raw.range)/1000;
     const def={id:spell.id,name:spell.name,image:spell.image,rarity:spell.rarity,type:['Building'],raw:spell.raw,
-      stats:{health:num(raw.health),shield:0,damage:num(raw.damageToCard),attackSpeed:num(raw.attackSpeed),delay:0,sps:0,mana:0,number:1,range:reach*1000,speed:0,vision:reach*1000,criticalChance:0,criticDamage:1,lifestealChance:0,lifesteal:0,dodge:0,damageminimiser:0,shieldtakendamage:0},
+      stats:{health:num(raw.health),shield:0,damage:num(raw.damageToCard),attackSpeed:num(raw.attackSpeed),delay:0,sps:0,mana:0,number:1,range:reach*1000,speed:0,vision:num(raw.vision,reach*1000),criticalChance:0,criticDamage:1,lifestealChance:0,lifesteal:0,dodge:0,damageminimiser:0,shieldtakendamage:0},
       attack:{count:1,damage:num(raw.damageToCard),interval:num(raw.attackSpeed),delay:0},
       combat:{attackType:num(raw.attackSpeed)>0?'ranged':'none',attackWidth:500,attackDistance:reach*1000,attackShape:'single',multiTarget:false,maxTargets:1,movementType:'ground',targets:'both',weight:'very-heavy'},forms:[]};
     const [u]=this.spawn(def,side,point,this.closestRoute(point).lane,{count:1});
     if(!u)return;
     u.isBuilding=true;u.radius=.44;u.buildingKind=kind;u.spell=spell;u.expiresAt=this.time+num(raw.lifetime);
+    if(kind==='guard-post')u.memory.nextFighterAt=this.time+SPELL_RULES[kind].interval;
   }
   status(target,kind,duration,magnitude=0,source=null,extra={}){
     if(Array.isArray(target))return this.statusMany(target,kind,duration,magnitude,source,extra);
@@ -870,7 +905,7 @@ export class ArenaEngine {
     const empty={healthDamage:0,shieldDamage:0,total:0,killed:false};
     if(!target?.alive||target.healthless||target.banished||target.possessingId||target.parasitizingId||target.fusedInto&&!['dot','parasite'].includes(options.kind)||!(amount>0)||this.damageDepth>16)return empty;
     if(source?.possessingId||source?.fusedInto&&options.kind!=='dot'||source?.parasitizingId&&!(options.parasiteDamage&&target.id===source.parasitizingId))return empty;
-    if(source?.memory?.vortexHeld)return empty;
+    if(source&&(source.memory?.vortexHeld||has(source,'vortexPull',this.time)))return empty;
     if(source&&!options.persistentField&&(source.engulfedBy||has(source,'imprisonment',this.time)||has(source,'airborne',this.time)))return empty;
     if(target.engulfedBy&&source?.id!==target.engulfedBy)return empty;
     if(has(target,'imprisonment',this.time)||has(target,'untouchable',this.time)||has(target,'untargetable',this.time))return empty;
@@ -879,7 +914,7 @@ export class ArenaEngine {
     if(hit.kind==='ability'&&!hit.accuracyChecked&&source&&this._abilityMiss(source,target)){this.fx('miss',target.x,target.y,{side:source.side});return empty;}
     if(hit.kind==='attack'&&!hit.secondary&&this.random()<clamp(this.statValue(target,'dodge'),0,70)/100){this.fx('miss',target.x,target.y,{side:target.side});return empty;}
     this.damageDepth++;
-    if(source&&this.ability(source)?.cannotCrit)hit.critical=false;
+    if(source&&(this.ability(source)?.cannotCrit||has(source,'suppression',this.time)))hit.critical=false;
     if(source&&hit.kind==='attack'&&hit.critical&&this.ability(source)?.criticalPiercesShield&&!has(source,'silence',this.time))hit.bypassShield=true;
     this._hook('incoming',target,source,hit);
     if(hit.instantKill&&!target.isCastle&&!target.isBuilding){hit.damage=target.hp+target.shield+1;hit.bypassShield=true;hit.kind='execution';}
@@ -897,7 +932,7 @@ export class ArenaEngine {
     const protection=strongest(target,'protection',this.time)||strongest(target,'defense',this.time);
     const spellProtection=hit.kind==='spell'?strongest(target,'spellProtection',this.time):0;
     if(hit.kind!=='execution')hit.damage*=Math.max(0,(1-reduction)*(1-protection)*(1-spellProtection)*(1-fearless));
-    hit.damage*=1+strongest(target,'curse',this.time);
+    hit.damage*=1+Math.max(strongest(target,'curse',this.time),strongest(target,'marked',this.time));
     if(!Number.isFinite(hit.damage)||hit.damage<=0){this.damageDepth--;return empty;}
     const beforeHp=target.hp,beforeShield=target.shield;
     let healthPart=hit.damage;
@@ -1037,6 +1072,7 @@ export class ArenaEngine {
   _holding(u){return this._preparing(u)||!!this.ability(u)?.holdsPosition?.(this,u);}
   _move(u,target,dt){
     if(this._holding(u)||u.isBuilding||this.ability(u)?.immobile||u.possessingId||u.parasitizingId||u.fusedInto||['root','stun','imprisonment','airborne','frozen'].some(kind=>has(u,kind,this.time)))return;
+    if(!target&&u.def.id==='guard-post/fighter')return;
     const movement=u.def.combat?.movementType;
     let destination;
     if(target)destination=target;
@@ -1389,13 +1425,85 @@ export class ArenaEngine {
     }
     u.damageWindow=(u.damageWindow||[]).filter(d=>d.time>this.time-1);u.dps=u.damageWindow.reduce((sum,d)=>sum+d.damage,0);
   }
-  _fields(){
+  _fieldStatus(field,targets,kind,magnitude){
+    const inside=new Set(targets);
+    for(const u of this.units){
+      if(inside.has(u))this.status(u,kind,.12,magnitude,field.source,{area:true,scheduled:true,fieldId:field.id});
+      else if(u.statuses.some(s=>s.fieldId===field.id))u.statuses=u.statuses.filter(s=>s.fieldId!==field.id);
+    }
+  }
+  _sweepLaser(field){
+    const front=field.start+field.direction*Math.min(field.shape.width,(this.time-field.born)*RULES.projectileSpeed);
+    const segment={shape:'rect',width:Math.abs(front-field.front),height:field.shape.height};
+    const center={x:(front+field.front)/2,y:field.y};
+    field.front=front;
+    for(const target of this.units.concat(this.castles)){
+      if(!this._spellTarget(target)||target.side===field.side||field.hit.has(target.id)||!this._inside(target,center,segment))continue;
+      field.hit.add(target.id);
+      const {healthFraction,healthThreshold,bonusDamage}=field.rule;
+      const bonus=!target.isCastle&&(target.hp<this.maxHealth(target)*healthFraction||target.hp<healthThreshold)?bonusDamage:0;
+      this.damage(field.source,target,(target.isCastle?field.castleAttack.damage:field.attack.damage)+bonus,{kind:'spell'});
+    }
+    this.fx('blastArea',center.x,center.y,{side:field.side,width:segment.width,height:segment.height,color:'#a9ebff',duration:.12});
+  }
+  _tickVortex(field,targets,dt){
+    const finished=field.until<=this.time+EPS;
+    this._fieldStatus(field,targets.filter(u=>!u.isBuilding),'vortexPull',1);
+    for(const u of targets){
+      if(!u.statuses.some(s=>s.kind==='vortexPull'&&s.fieldId===field.id))continue;
+      const fraction=Math.min(1,dt/Math.max(dt,field.until-this.time+dt));
+      const p={x:u.x+(field.x-u.x)*fraction,y:u.y+(field.y-u.y)*fraction};
+      if(u.def.combat?.movementType!=='flying'&&(!this.isWalkable(p)||gateTravelBlocked(this,u,p)))continue;
+      if(this.castles.some(c=>c.alive&&distance(p,c)<c.radius+u.radius))continue;
+      u.x=p.x;u.y=p.y;
+      this._resetWaypoint(u);
+    }
+    const castles=this.castles.filter(c=>c.alive&&c.side!==field.side&&this._inside(c,field,field.shape));
+    if(field.left>0&&field.next<=this.time+EPS){
+      for(const u of targets)this.damage(field.source,u,field.attack.damage,{kind:'spell'});
+      for(const c of castles)this.damage(field.source,c,field.castleAttack.damage,{kind:'spell'});
+      field.left--;field.next+=field.interval;
+    }
+    if(finished){
+      for(const u of targets)this.damage(field.source,u,this.maxHealth(u)*field.rule.damageFraction,{kind:'spell'});
+      for(const c of castles)this.damage(field.source,c,this.maxHealth(c)*field.rule.castleFraction,{kind:'spell'});
+      this._fieldStatus(field,[],'vortexPull',1);
+      this.fx('explosion',field.x,field.y,{side:field.side,radius:field.shape.radius,color:'#c7a0ff'});
+    }
+  }
+  _tickWrath(field,targets){
+    if(field.blast){
+      if(field.blast.at>this.time+EPS)return;
+      const {x,y}=field.blast;
+      for(const u of this.units){
+        if(this._spellTarget(u)&&u.side!==field.side&&this._inside(u,field.blast,field.shape))this.damage(field.source,u,field.attack.damage,{kind:'spell'});
+      }
+      this.fx('explosion',x,y,{side:field.side,radius:field.shape.radius,color:'#ffe092'});
+      field.blast=null;
+      if(++field.explosions===field.rule.maxExplosions)field.until=this.time;
+      return;
+    }
+    const target=targets.filter(u=>!u.isBuilding&&!u.healthless&&this._canHit(field.source,u)&&
+      !has(u,'immortal',this.time)&&!has(u,'untouchable',this.time))
+      .sort((a,b)=>distance(a,field)-distance(b,field)||a.id.localeCompare(b.id))[0];
+    if(!target)return;
+    const swallow=target.hp<field.rule.swallowBelow;
+    const result=this.damage(field.source,target,target.hp+1,{kind:'spell',instantKill:true});
+    if(!result.killed)return;
+    if(swallow){this.fx('engulf',target.x,target.y,{side:field.side,radius:field.shape.radius,color:'#ffe092'});return;}
+    field.blast={x:target.x,y:target.y,at:this.time+field.rule.delay};
+  }
+  _fields(dt=RULES.fixedStep){
     for(const field of this.state.fields){
+      if(field.kind==='laser'){this._sweepLaser(field);continue;}
+      const targets=this.units.filter(u=>this._spellTarget(u)&&u.side!==field.side&&this._inside(u,field,field.shape));
+      if(field.kind==='void-rift'){this._tickVortex(field,targets,dt);continue;}
+      if(field.kind==='stagnantias-wrath'){this._tickWrath(field,targets);continue;}
       if(field.until<=this.time+EPS){
         if(field.kind==='blinding-mist')for(const u of this.units)u.statuses=u.statuses.filter(s=>s.mistFieldId!==field.id);
+        if(field.kind==='suppression'||field.kind==='nightfall-curse')this._fieldStatus(field,[],field.kind,0);
         continue;
       }
-      const targets=this.units.filter(u=>u.alive&&!u.fusedInto&&u.side!==field.side&&this._inside(u,field,field.shape));
       if(field.kind==='blinding-mist'){
         const affected=new Set(targets.filter(u=>!u.isBuilding&&!u.engulfedBy&&!u.banished&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto).map(u=>u.id));
         for(const u of this.units){
@@ -1411,8 +1519,9 @@ export class ArenaEngine {
         }
         continue;
       }
-      if(field.kind==='suppression'){for(const u of targets)this.status(u,'suppression',.1,1,field.source,{area:true});continue;}
-      for(const u of targets)this.status(u,field.kind==='roots'?'slow':'curse',.1,field.kind==='roots'?.15:.4,field.source,{groundOnly:field.kind==='roots',area:true});
+      if(field.kind==='suppression'){this._fieldStatus(field,targets,'suppression',1);continue;}
+      if(field.kind==='nightfall-curse')this._fieldStatus(field,targets,'curse',field.rule.magnitude);
+      else for(const u of targets)this.status(u,'slow',.1,.15,field.source,{groundOnly:true,area:true});
       if(field.left>0&&field.next<=this.time+EPS){
         for(const u of targets){if(field.kind!=='roots'||!u.def.combat.groundEffectImmune)this.damage(field.source,u,field.attack.damage,{kind:'spell'});}
         for(const c of this.castles.filter(c=>c.alive&&c.side!==field.side&&this._inside(c,field,field.shape)))this.damage(field.source,c,field.castleAttack.damage,{kind:'spell'});
@@ -1423,8 +1532,23 @@ export class ArenaEngine {
   }
   _buildingAura(u){
     const radius=num(u.spell?.raw?.stats?.range)/1000;
-    if(u.buildingKind==='watchtower'||u.buildingKind==='obsidian-fortress'){
-      for(const ally of this.near(u,radius,t=>t.side===u.side&&!t.isBuilding))this.status(ally,u.buildingKind==='watchtower'?'damageBonus':'spellProtection',.12,u.buildingKind==='watchtower'?.1:.5,u,{area:true});
+    if(u.buildingKind==='obsidian-fortress'){
+      for(const ally of this.near(u,radius,t=>t.side===u.side&&!t.isBuilding))this.status(ally,'spellProtection',.12,.5,u,{area:true});
+    }
+    if(u.buildingKind==='guard-post'){
+      const rule=SPELL_RULES['guard-post'];
+      if((u.memory.fighterCount||0)>=rule.maxFighters||u.memory.nextFighterAt>this.time+EPS||has(u,'silence',this.time))return;
+      const raw=u.spell.raw.forms[0],stats=raw.stats;
+      const fighter={id:'guard-post/fighter',name:raw.name,rarity:u.def.rarity,raw,type:raw.type,
+        stats:{health:num(stats.health),damage:num(stats.damageToCard),attackSpeed:num(stats.attackSpeed),
+          range:num(stats.range),speed:num(stats.speed),vision:num(stats.vision),shield:0,number:1},
+        combat:{attackType:'melee',attackWidth:500,attackDistance:num(stats.range),attackShape:'single',
+          multiTarget:false,maxTargets:1,movementType:'ground',targets:'ground',weight:'medium'},forms:[]};
+      const point={x:clamp(u.x+u.facingX*(u.radius+.35),0,this.map.width),y:u.y};
+      if(this.spawn(fighter,u.side,point,u.lane,{count:1}).length){
+        u.memory.fighterCount=(u.memory.fighterCount||0)+1;
+        u.memory.nextFighterAt=this.time+rule.interval;
+      }
     }
   }
   _castles(dt){
@@ -1463,7 +1587,7 @@ export class ArenaEngine {
       if(d>=min)continue;if(d<.001){dx=0;dy=(i%2?1:-1)*.001;d=.001;}
       const overlap=Math.min(.04,(min-d)*.3),total=a.mass+b.mass;
       for(const [u,sign,weight] of [[a,1,b.mass/total],[b,-1,a.mass/total]]){
-        if(this._holding(u)||['stun','root','imprisonment','airborne','frozen'].some(kind=>has(u,kind,this.time)))continue;
+        if(this._holding(u)||['stun','root','imprisonment','airborne','frozen','vortexPull'].some(kind=>has(u,kind,this.time)))continue;
         const p={x:u.x+dx/d*overlap*sign*weight,y:u.y+dy/d*overlap*sign*weight};
         if(this.isWalkable(p)&&!gateTravelBlocked(this,u,p)&&!this.castles.some(c=>c.alive&&distance(p,c)<c.radius+u.radius)){u.x=p.x;u.y=p.y;}
       }
@@ -1539,7 +1663,7 @@ export class ArenaEngine {
       const owned=this.state.nodes.filter(n=>n.owner===side).length;
       this.teams[side].mana=Math.min(RULES.maxMana,this.teams[side].mana+dt/RULES.manaInterval*(1+owned*RULES.nodeBonus+(this.state.arena.orb?.bonusUntil[side]>this.time? .02:0))*(this.state.phase==='overtime'?2:1));
     }
-    this._fields();this._trails(dt);
+    this._fields(dt);this._trails(dt);
     this._syncCaptives();
     for(const castle of this.castles)if(castle.alive)this._statuses(castle,dt);
     // Snapshot prevents summons from taking an extra action in their birth tick.
@@ -1554,6 +1678,7 @@ export class ArenaEngine {
       if(!u.alive)continue;
       if(u.expiresAt<=this.time+EPS||u.def.stats.life>0&&this.time-u.born+EPS>=this.statValue(u,'life')){this.killUnit(u);continue;}
       if(u.engulfedBy)continue;
+      if(has(u,'vortexPull',this.time))continue;
       if(u.isBuilding)this._buildingAura(u);
       if(has(u,'silence',this.time)||has(u,'imprisonment',this.time))for(const key of this.ability(u)?.conditionalStats||[])u.stats[key]=u.def.stats[key];
       if(!has(u,'silence',this.time)&&!has(u,'imprisonment',this.time))this._hook('tick',u,dt);

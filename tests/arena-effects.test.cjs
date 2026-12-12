@@ -39,7 +39,7 @@ test('persistent fields display their actual circle or rectangle and remaining l
 
 test('real persistent spells retain their timing and geometry while exposing a correct visual countdown',async()=>{
   const{e,catalog,fieldVisual}=await fixture();
-  for(const[id,seconds,radius]of[['roots',12,3],['nightfall-curse',6.3,2.75],['spirit-of-the-wild',10,3.5]]){
+  for(const[id,seconds,radius]of[['roots',12,3],['nightfall-curse',6.3,4],['spirit-of-the-wild',12,3.75]]){
     const spell=catalog.spells.find(s=>s.id===id);assert.ok(spell.ready);e._applySpell(0,spell,{x:20,y:14},id);const field=e.state.fields.at(-1),v=fieldVisual(field,e.time);
     assert.equal(field.born,e.time);assert.ok(Math.abs(v.remaining-seconds)<1e-7);assert.equal(v.radius,radius);assert.equal(v.fraction,1);
   }
