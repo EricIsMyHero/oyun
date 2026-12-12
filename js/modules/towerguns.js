@@ -30,7 +30,7 @@ async function initTowerGuns() {
   if (!towerGunsLoaded) {
     grid.innerHTML = '<div class="no-results">Loading tower guns…</div>';
     try {
-      const res = await fetch('data/towerguns.json');
+      const res = await fetch('data/towerguns.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       allTowerGuns = await res.json();
       towerGunsLoaded = true;
@@ -75,7 +75,13 @@ function renderTowerGuns() {
       </article>`;
   }).join('');
 
-  allTowerGuns.forEach((gun, index) => {
-    if (gun.levels) grid.children[index].appendChild(buildCodexTable(gun.levels));
+  allTowerGuns.forEach(({ levels }, index) => {
+    if (!levels) return;
+    const rows = levels.rows.map(row => row.map((value, column) =>
+      Number.isFinite(value) && levels.columns[column].endsWith(' (s)')
+        ? `${value.toFixed(2)}s`
+        : value
+    ));
+    grid.children[index].appendChild(buildCodexTable({ ...levels, rows }));
   });
 }
