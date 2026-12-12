@@ -7,21 +7,21 @@ const entries=cards.flatMap(c=>walk(c)),byKey=new Map(entries.map(([c,key])=>[ke
 function withoutRoles(c){const out=structuredClone(c);delete out.class;delete out.subclass;out.forms?.forEach((f,i)=>out.forms[i]=withoutRoles(f));for(const k of['type1','type2','upgradedsecondForm'])if(out[k])out[k]=withoutRoles(out[k]);return out;}
 
 test('every root and reachable form has an English class and compatible defined subclass',()=>{
- assert.equal(cards.length,176);assert.equal(entries.length,241);assert.deepEqual(taxonomy.classes.map(c=>c.name),['Tank','Fighter','Assassin','Marksman','Mage','Support','Specialist']);
+ assert.equal(cards.length,181);assert.equal(entries.length,247);assert.deepEqual(taxonomy.classes.map(c=>c.name),['Tank','Fighter','Assassin','Marksman','Mage','Support','Specialist']);
  const allowed=new Map(taxonomy.classes.map(c=>[c.name,new Set(c.subclasses.map(s=>s.name))]));
  for(const[c,key]of entries){assert.ok(allowed.has(c.class),key+' class');assert.ok(allowed.get(c.class).has(c.subclass),key+' subclass');assert.match(c.class,/^[A-Za-z ]+$/);assert.match(c.subclass,/^[A-Za-z ]+$/);}
  for(const role of taxonomy.classes){assert.ok(role.description);assert.equal(new Set(role.subclasses.map(s=>s.name)).size,role.subclasses.length);for(const sub of role.subclasses){assert.ok(sub.description);assert.ok(entries.some(([c])=>c.class===role.name&&c.subclass===sub.name));}}
 });
 
 test('the audit reviews every entry exactly once and matches current labels',()=>{
- assert.equal(audit.reviewed,241);assert.equal(audit.records.length,241);assert.equal(new Set(audit.records.map(r=>r.key)).size,241);assert.equal(audit.changed,audit.records.filter(r=>r.changed).length);
+ assert.equal(audit.reviewed,247);assert.equal(audit.records.length,247);assert.equal(new Set(audit.records.map(r=>r.key)).size,247);assert.equal(audit.changed,audit.records.filter(r=>r.changed).length);
  for(const row of audit.records){const c=byKey.get(row.key);assert.ok(c,row.key);assert.equal(c.class,row.after.class);assert.equal(c.subclass,row.after.subclass);assert.ok(row.reason.length>20);assert.equal(row.changed,JSON.stringify(row.before)!==JSON.stringify(row.after));}
 });
 
 test('role changes leave source data and Power intact after accounting for later card edits',async()=>{
  await import('../arena/js/power.mjs');
- for(const card of cards)assert.equal(crypto.createHash('sha256').update(JSON.stringify(withoutRoles(restorePreBalance(restorePreFaction(card))))).digest('hex'),before.raw[card.id],card.id);
- for(const[c,key]of entries)assert.equal(globalThis.ClashCardPower.raw(c),rebalancedPower[key]??before.power[key],key);
+ for(const card of cards.filter(c=>Object.hasOwn(before.raw,c.id)))assert.equal(crypto.createHash('sha256').update(JSON.stringify(withoutRoles(restorePreBalance(restorePreFaction(card))))).digest('hex'),before.raw[card.id],card.id);
+ for(const[c,key]of entries.filter(([,key])=>Object.hasOwn(before.power,key)))assert.equal(globalThis.ClashCardPower.raw(c),rebalancedPower[key]??before.power[key],key);
 });
 
 test('clear role mismatches, missing summons and obsolete placeholder classes are corrected',()=>{
@@ -36,7 +36,7 @@ test('selectable Ethereal forms carry their own roles and parent labels match th
 });
 
 test('Arena still exposes the authored per-form roles without unlocking incomplete battle data',async()=>{
- const{buildCatalog}=await import('../arena/js/catalog.mjs'),catalog=buildCatalog(cards,[]);assert.equal(catalog.cards.filter(c=>c.ready).length,138);assert.equal(catalog.cards.filter(c=>!c.ready).length,38);
+ const{buildCatalog}=await import('../arena/js/catalog.mjs'),catalog=buildCatalog(cards,[]);assert.equal(catalog.cards.filter(c=>c.ready).length,143);assert.equal(catalog.cards.filter(c=>!c.ready).length,38);
  for(const def of catalog.forms){assert.equal(def.class,def.raw.class,def.id);assert.equal(def.subclass,def.raw.subclass,def.id);}
  const{resolveDeckCard}=await import('../arena/js/ascension.mjs');for(const form of['type1','type2']){const king=resolveDeckCard(catalog.byId,'king',['king'],{king:form});assert.equal(king.class,form==='type1'?'Support':'Tank');}
 });

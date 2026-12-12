@@ -305,14 +305,14 @@ test('all 24 Codex keys and labels are reused, while Power references do not cha
   assert.ok(!g.run('survivalUpgradePool()').some(c => c.key === 'stat:sps'));
 });
 
-test('all 176 repository cards can start and simulate; forms and raw data are preserved', () => {
+test('all 181 repository cards can start and simulate; forms and raw data are preserved', () => {
   const g = game();
   const cards = fs.readdirSync(path.join(__dirname,'../rarity')).flatMap(name => JSON.parse(fs.readFileSync(path.join(__dirname,'../rarity',name),'utf8')));
-  assert.equal(cards.length, 176);
+  assert.equal(cards.length, 181);
   const snapshot = JSON.stringify(cards);
   g.context.cards = cards;
   g.run('for (const card of cards) SURVIVAL_CHARACTERS[card.id] = survivalCardConfig(card)');
-  assert.equal(g.run('Object.keys(SURVIVAL_CHARACTERS).length'), 176);
+  assert.equal(g.run('Object.keys(SURVIVAL_CHARACTERS).length'), 181);
   for (const card of cards) {
     g.context.characterId = card.id;
     g.run('startSurvivalRun(characterId); for(let i=0;i<5;i++) survivalUpdate(0.05)');
@@ -903,5 +903,5 @@ test('role metadata audit preserves every established Survival starting weapon a
  const before=require('./fixtures/pre-role-gameplay.json'),crypto=require('node:crypto'),g=game();
  const {restorePreBalance,restorePreFaction}=require('./card-role-history.cjs');
  const cards=fs.readdirSync(path.join(__dirname,'../rarity')).filter(f=>f.endsWith('.json')).flatMap(f=>JSON.parse(fs.readFileSync(path.join(__dirname,'../rarity',f))));
- for(const card of cards){g.context.card=restorePreBalance(restorePreFaction(card));const config=JSON.parse(g.run('JSON.stringify(survivalCardConfig(card))'));assert.equal(config.role,card.class,card.id);assert.equal(config.weapon,before.survival[card.id].weapon,card.id);delete config.role;assert.equal(crypto.createHash('sha256').update(JSON.stringify(config)).digest('hex'),before.survival[card.id].hash,card.id);}
+ for(const card of cards.filter(card=>Object.hasOwn(before.survival,card.id))){g.context.card=restorePreBalance(restorePreFaction(card));const config=JSON.parse(g.run('JSON.stringify(survivalCardConfig(card))'));assert.equal(config.role,card.class,card.id);assert.equal(config.weapon,before.survival[card.id].weapon,card.id);delete config.role;assert.equal(crypto.createHash('sha256').update(JSON.stringify(config)).digest('hex'),before.survival[card.id].hash,card.id);}
 });

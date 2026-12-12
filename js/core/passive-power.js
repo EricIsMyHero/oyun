@@ -1689,6 +1689,48 @@ root.ClashPassivePower=Object.freeze([
     "score": 150,
     "signature": "[\"erica\",\"Erica\",\"Saqqızlar hər rəqib karta dəydikdə rəqib hər saqqız üçün 10 yük qazanar. 100 yükdə rəqib kart 8 saniyəlik həbs olunar.\"]",
     "derived": false
+  },
+  {
+    "key": "shadow-thief",
+    "name": "Shadow Thief",
+    "score": 130,
+    "signature": "[\"shadow-thief\",\"Shadow Thief\",\"Arenaya çıxanda 2.50s görünməz qalır və görünən ən uzaq rəqib vahidini təqib edir. Bu müddətdə hücum etmir. Görünməzlik bitəndən sonra ilk uğurlu vuruşu 2.2x kritik hasar vurur.\"]",
+    "derived": false
+  },
+  {
+    "key": "venom-needle",
+    "name": "Venom Needle",
+    "score": 110,
+    "signature": "[\"venom-needle\",\"Venom Needle\",\"Qalxanı qalmayan rəqibə hər uğurlu vuruş 3.00s ərzində saniyədə 3 zəhər hasarı tətbiq edir və hücum sürətini 20% azaldır. Eyni hədəfə ardıcıl üçüncü zərbə onun üzərindəki öz zəhərinin qalan hasarını dərhal vurur.\"]",
+    "derived": false
+  },
+  {
+    "key": "rift-stalker",
+    "name": "Rift Stalker",
+    "score": 145,
+    "signature": "[\"rift-stalker\",\"Rift Stalker\",\"Yerləşdirildikdən 1.00s sonra arenanın qarşı tərəfindəki simmetrik, keçilə bilən nöqtəyə sıçrayır. Son 0.50s ərzində yerində qalır və hədəf alına bilir. Eniş nöqtəsindən 2.50 karo daxilində ən az cari canı olan düşmənə 0.15s arayla 3 dəfə 17 hasar vurur. Bir rəqib vahidini öldürdükdə 1.50s müddətinə +35% sürət qazanır.\"]",
+    "derived": false
+  },
+  {
+    "key": "blood-moth",
+    "name": "Blood Moth",
+    "score": 130,
+    "signature": "[\"blood-moth\",\"Blood Moth\",\"Uçan və ya uzaqvuran rəqib vahidlərinə hücum edir. Vurduğu hasarın 40%-i qədər can bərpa edir. Canı maksimumun 30%-indən aşağı düşəndə hücum sürəti ikiqat artır.\"]",
+    "derived": false
+  },
+  {
+    "key": "mirror-phantom",
+    "name": "Mirror Phantom",
+    "score": 145,
+    "signature": "[\"mirror-phantom\",\"Mirror Phantom\",\"Bir əsas bədən və hasar vurmayan bir klon yerləşdirilir. Klon yaxın rəqiblərin və atış mənzilindəki qalanın diqqətini çəkir. Əsas bədən +30% hasar vurur və 4.00 karo daxilində uyğun rəqibin arxasına bir dəfə keçir. Klon məhv ediləndə 1.50 karo daxilində rəqibləri 1.00s sərsəmlədir.\"]",
+    "derived": false
+  },
+  {
+    "key": "mirror-phantom/forms/0",
+    "name": "Mirror Reflection",
+    "score": 85,
+    "signature": "[\"reflection\",\"Mirror Reflection\",\"3.50 karo mənzilindəki rəqib vahidlərinin və atış mənzilindəki qalanın diqqətini çəkir. Məhv ediləndə 1.50 karo daxilində rəqib vahidlərini 1.00s sərsəmlədir.\"]",
+    "derived": false
   }
 ].map(entry=>Object.freeze(entry)));
 })(globalThis);

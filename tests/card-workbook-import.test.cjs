@@ -6,8 +6,8 @@ const cards=files.flatMap(file=>JSON.parse(fs.readFileSync(path.join(root,'rarit
 function walk(c){return[c,...(c.forms||[]).flatMap(walk),...['type1','type2','upgradedsecondForm'].flatMap(k=>c[k]?walk(c[k]):[])];}
 
 test('Book2 retains all originals apart from rarity moves and explicitly authorized later audit corrections',()=>{
- assert.equal(cards.length,176);assert.equal(cards.flatMap(walk).length,241);assert.equal(byId.size,cards.length);assert.equal(manifest.newCards.length,29);
- assert.deepEqual(new Set(manifest.newCards.map(c=>c.id)),new Set(cards.filter(c=>!before.order.includes(c.id)&&c.sourceWorkbook?.file!=='Book1.xlsx').map(c=>c.id)));
+ assert.equal(cards.length,181);assert.equal(cards.flatMap(walk).length,247);assert.equal(byId.size,cards.length);assert.equal(manifest.newCards.length,29);
+ assert.deepEqual(new Set(manifest.newCards.map(c=>c.id)),new Set(cards.filter(c=>c.sourceWorkbook?.file==='Book2.xlsx').map(c=>c.id)));
  for(const id of before.order){
   const c=restoreHistoricalRoles(restorePreBalance(restorePreFaction(byId.get(id))));assert.ok(c,id);delete c.rarity;
   // Restore the earlier post-import corrections, too.
@@ -20,7 +20,7 @@ test('Book2 retains all originals apart from rarity moves and explicitly authori
 });
 
 test('rarity files, visible rarity and moved card identities remain consistent without duplicate Stormblade or Umbra entries',()=>{
- const counts={Mundane:33,Familiar:31,Arcane:29,Relic:26,Ascendant:10,Apex:24,Emergent:13,Ethereal:10};
+ const counts={Mundane:34,Familiar:33,Arcane:30,Relic:26,Ascendant:10,Apex:25,Emergent:13,Ethereal:10};
  for(const file of files){const roots=JSON.parse(fs.readFileSync(path.join(root,'rarity',file)));for(const c of roots){assert.equal(c.rarity.toLowerCase()+'.json',file,c.id);for(const f of walk(c))assert.equal(f.rarity,c.rarity,f.name);}assert.equal(roots.length,counts[roots[0].rarity]);}
  assert.equal(byId.get('stormblade').rarity,'Mundane');assert.equal(byId.get('umbra').rarity,'Arcane');
  assert.deepEqual(manifest.rarityMoves.map(c=>[c.id,c.from,c.to]),[['stormblade','Apex','Mundane'],['umbra','Apex','Arcane']]);
@@ -49,7 +49,7 @@ test('new Ascendant partner rows, Bolt companion, Cloud phases and Dragon choice
 });
 
 test('unprovided combat facts remain explicit instead of inventing profiles, while all original Arena cards remain playable',async()=>{
- const{buildCatalog}=await import('../arena/js/catalog.mjs'),catalog=buildCatalog(cards,[]);assert.equal(catalog.cards.filter(c=>c.ready).length,138);
+ const{buildCatalog}=await import('../arena/js/catalog.mjs'),catalog=buildCatalog(cards,[]);assert.equal(catalog.cards.filter(c=>c.ready).length,143);
  for(const id of before.order)assert.equal(catalog.byId.get(id).ready,true,id);
  for(const entry of manifest.newCards){const c=byId.get(entry.id),d=catalog.byId.get(entry.id);assert.equal(d.ready,false,entry.id);assert.match(d.reasons.join(' '),/combat profile|native ability/);for(const f of walk(c)){assert.equal(f.combatStats,undefined);assert.ok(f.story==null||f.story==='-');assert.ok(f.class&&f.subclass,'later role audit fills class and subclass');assert.equal(f.sourceWorkbook.file,'Book2.xlsx');if(f.additionalStats)assert.equal(f.additionalStats.criticDamage,'-');}}
 });

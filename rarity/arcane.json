@@ -2026,5 +2026,74 @@
       "sheet": "Arcane",
       "row": 35
     }
+  },
+  {
+    "id": "rift-stalker",
+    "name": "Rift Stalker",
+    "localizedName": "Məkan Yırtıcısı",
+    "type": [
+      "Entity"
+    ],
+    "rarity": "Arcane",
+    "group": "keepers-of-the-fractured-rift",
+    "class": "Assassin",
+    "subclass": "Diver",
+    "abilityName": "Qırıq Keçid",
+    "stats": {
+      "health": "93",
+      "shield": "0",
+      "damage": "19",
+      "sps": "18",
+      "attackSpeed": "1.05s",
+      "delay": "-",
+      "mana": "5",
+      "number": "1"
+    },
+    "additionalStats": {
+      "range": "1050",
+      "speed": "1700",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "lifesteal": "0%",
+      "damageminimiser": "0%",
+      "dodge": "0%",
+      "vision": "8000",
+      "healBonus": "0%",
+      "healrecovery": "0",
+      "shieldrecovery": "0",
+      "criticdamageminimiser": "0%",
+      "flexibility": "0%",
+      "shieldtakendamage": "70%",
+      "life": "-"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "weight": "light",
+      "targets": "ground",
+      "attackDistance": 1050,
+      "attackDistanceMatchesRange": true,
+      "attackAngle": null,
+      "impactSize": null,
+      "projectileEndEffect": "none",
+      "movementType": "ground",
+      "groundEffectImmune": false
+    },
+    "trait": "Yerləşdirildikdən 1.00s sonra arenanın qarşı tərəfindəki simmetrik, keçilə bilən nöqtəyə sıçrayır. Son 0.50s ərzində yerində qalır və hədəf alına bilir. Eniş nöqtəsindən 2.50 karo daxilində ən az cari canı olan düşmənə 0.15s arayla 3 dəfə 17 hasar vurur. Bir rəqib vahidini öldürdükdə 1.50s müddətinə +35% sürət qazanır.",
+    "mechanicStats": {
+      "delay": 1,
+      "windup": 0.5,
+      "radius": 2.5,
+      "hits": 3,
+      "interval": 0.15,
+      "damage": 17,
+      "killBoost": 0.35,
+      "killDuration": 1.5
+    },
+    "story": "The Rift Stalkers survived the Great Collapse, when tears in space and time opened across Stagnantia. Distance no longer binds them. They fold the arena around themselves and strike when an enemy is most vulnerable. Every successful hunt accelerates the unstable energy in their bodies."
   }
 ]

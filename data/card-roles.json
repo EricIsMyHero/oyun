@@ -195,6 +195,14 @@
         {
           "name": "Phantom",
           "description": "Uses stealth and repositioning to escape or reset an engagement."
+        },
+        {
+          "name": "Pursuer",
+          "description": "Chases priority targets and builds pressure through repeated hits on the same target."
+        },
+        {
+          "name": "Vampire",
+          "description": "Sustains through successful attacks and uses that sustain to finish isolated targets."
         }
       ]
     },

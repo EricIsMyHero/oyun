@@ -21,9 +21,9 @@ const {restorePreBalance} = require('./card-role-history.cjs');
 const originalCards = require('./fixtures/pre-book2-cards.json').order.map(id => cards.find(c => c.id === id));
 const originalForms = originalCards.flatMap(allForms);
 
-test('original cards retain complete combat profiles while the imported roster grows to 176 cards and 241 definitions', () => {
-  assert.equal(cards.length, 176);
-  assert.equal(forms.length, 241);
+test('original cards retain complete combat profiles while the imported roster grows to 181 cards and 247 definitions', () => {
+  assert.equal(cards.length, 181);
+  assert.equal(forms.length, 247);
   assert.equal(originalForms.length, 193);
   for (const card of originalForms) {
     const p = card.combatStats;
@@ -168,7 +168,7 @@ test('movement classifications match the provided hovering and flying rosters', 
   assert.deepEqual(forms.filter(c=>!c.isDual&&c.combatStats?.movementType==='hovering').map(key).sort(),
     ['cryon','tornado','astranova','whisper','fallen-angel','void-wraith','xii-josh','dracula'].sort());
   assert.deepEqual(forms.filter(c=>!c.isDual&&c.combatStats?.movementType==='flying').map(key).sort(),
-    ['bees','angels','hornets','venom-fangs','bats','butterflies','phoenix','neon-droid','flock-of-ravens','dracula','eagle'].sort());
+    ['bees','angels','hornets','venom-fangs','bats','butterflies','phoenix','neon-droid','flock-of-ravens','dracula','eagle','blood-moth'].sort());
   assert.equal(run('MODAL_MOVEMENT.hovering.layer'),'ground');
   assert.equal(run('MODAL_MOVEMENT.hovering.groundEffectImmune'),true);
   assert.equal(run('MODAL_MOVEMENT.ground.groundEffectImmune'),false);
@@ -244,7 +244,7 @@ test('Mundane projectile geometry follows the requested values, including Mini F
 
 
 test('Familiar geometry and explicit weight, target and impact overrides match the request', () => {
-  const familiar=JSON.parse(fs.readFileSync(path.join(root,'rarity/familiar.json'))).filter(c=>!c.sourceWorkbook);
+  const familiar=originalCards.filter(c=>c.rarity==='Familiar');
   assert.equal(familiar.length,24);
   const geometry={warborn:[1000,500],trac:[1000,500],tornado:[750,1200],'shadow-reaper':[1500,1000]};
   const weights={frostshot:'heavy',warborn:'very-heavy',nyra:'light',trac:'heavy',dino:'very-heavy',tenta:'heavy',astranova:'light',cassandra:'light'};

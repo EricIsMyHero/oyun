@@ -459,6 +459,19 @@ amounts display as `+<1` rather than `+0`.
 
 ## Codex fidelity and locked cards
 
+### Backline assassins
+
+Five additional battle-ready assassins use the Codex rarity ladder. Common is
+Mundane, Rare is Familiar, Epic is Arcane, and Legendary is Apex.
+
+| Card | Mana | Arena behavior |
+| --- | ---: | --- |
+| Shadow Thief | 4 | Pursues the farthest currently visible unit during its opener. Area damage can still hit it during its 2.50 seconds of stealth. Its first landed attack after stealth is a 2.2× critical hit. |
+| Venom Needle | 3 | Prioritizes the backline. Each qualifying hit applies a separate 3-second poison packet with 3 damage per second and refreshes a 20% attack-rate reduction. Three consecutive hits detonate its own remaining poison on that target. An active shield prevents application. |
+| Rift Stalker | 5 | Telegraphs for 0.50 seconds and mirrors its deployment point at 1.00 second. It attacks the lowest-current-Health enemy within 2.5 tiles for three hits of 17 damage, and unit kills grant 35% movement speed for 1.50 seconds. |
+| Blood Moth | 4 | Flies, and only attacks flying units or ranged ground units. It drains 40% of damage dealt and doubles its attack rate below 30% Health. |
+| Mirror Phantom | 8 | Deploys a non-attacking reflection that lures units and citadels. The main body flanks once and deals 30% bonus damage. The reflection's death stuns nearby enemies for 1.00 second. |
+
 All **138 original root cards** remain battle-ready. The 29 Book2 additions are
 listed with their current missing-data reasons. **Nightfang** completes the
 original roster with
@@ -472,9 +485,8 @@ the counter. Outgoing attacks retain stealth; incoming damage breaks it under
 the shared Invisibility rule. Silence prevents renewal, and each deployed body
 starts its own hit counter. Native ability prose stays in Azerbaijani.
 
-The authored status timing completes three additional native card profiles:
-**Snaykies**, **Bees** and **Toxic**. There are now **138 playable root cards** and
-**17 playable spells**, including **Giga Bomb**. Poison packets use the native
+The authored status timing also covers **Snaykies**, **Bees** and **Toxic**.
+Their poison packets use the native
 A × B hit-count rule: Snaykies 2 × 4, Bees 8 × 2, Toxic 2 × 3, one tick each
 0.75 seconds. Each successful hit keeps its own packet. Bees sacrifice themselves
 after the first successful hit; their poison continues and keeps its original

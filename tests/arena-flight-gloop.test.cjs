@@ -49,6 +49,7 @@ test('every playable flying profile damages an encountered legal enemy before th
   for(const def of catalog.forms.filter(c=>c.ready&&c.combat.movementType==='flying'))for(const side of [0,1]){
     const {e,dummy}=await fixture(),u=e.spawn(def,side,{x:17,y:14},1,{count:1})[0];
     const t=dummy(1-side,{x:17+(side?-.8:.8),y:14});
+    if(def.combat.groundTargetsRangedOnly) t.def.combat.attackType='ranged';
     e.step(3);assert.ok(t.hp<1000,`${def.id}, team ${side} must strike the encountered unit`);
     assert.ok(e.castles.every(c=>c.hp===c.maxHp));
   }

@@ -1761,5 +1761,134 @@
       "sheet": "Apex",
       "row": 31
     }
+  },
+  {
+    "id": "mirror-phantom",
+    "name": "Mirror Phantom",
+    "localizedName": "Güzgü Klonu",
+    "type": [
+      "Spirit"
+    ],
+    "rarity": "Apex",
+    "group": "conclave-of-illusions",
+    "class": "Assassin",
+    "subclass": "Phantom",
+    "abilityName": "Kristal Əks",
+    "stats": {
+      "health": "126",
+      "shield": "0",
+      "damage": "25",
+      "sps": "26",
+      "attackSpeed": "0.95s",
+      "delay": "-",
+      "mana": "8",
+      "number": "1"
+    },
+    "additionalStats": {
+      "range": "1250",
+      "speed": "1750",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "lifesteal": "0%",
+      "damageminimiser": "0%",
+      "dodge": "0%",
+      "vision": "8000",
+      "healBonus": "0%",
+      "healrecovery": "0",
+      "shieldrecovery": "0",
+      "criticdamageminimiser": "0%",
+      "flexibility": "0%",
+      "shieldtakendamage": "70%",
+      "life": "-"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "weight": "light",
+      "targets": "ground",
+      "attackDistance": 1250,
+      "attackDistanceMatchesRange": true,
+      "attackAngle": null,
+      "impactSize": null,
+      "projectileEndEffect": "none",
+      "movementType": "ground",
+      "groundEffectImmune": false
+    },
+    "trait": "Bir əsas bədən və hasar vurmayan bir klon yerləşdirilir. Klon yaxın rəqiblərin və atış mənzilindəki qalanın diqqətini çəkir. Əsas bədən +30% hasar vurur və 4.00 karo daxilində uyğun rəqibin arxasına bir dəfə keçir. Klon məhv ediləndə 1.50 karo daxilində rəqibləri 1.00s sərsəmlədir.",
+    "mechanicStats": {
+      "damageBonus": 0.3,
+      "flankRadius": 4
+    },
+    "story": "Born from the echoes of travelers lost in Stagnantia’s Crystal Desert, the Mirror Phantoms blur the line between reality and illusion. At the start of a fight, they send their reflections ahead to draw the enemy’s attention. When a decoy shatters, a pulse of crystal energy freezes nearby foes and gives the real Phantom a clear opening.",
+    "isMulti": true,
+    "forms": [
+      {
+        "id": "reflection",
+        "name": "Mirror Reflection",
+        "type": [
+          "Spirit"
+        ],
+        "rarity": "Apex",
+        "group": "conclave-of-illusions",
+        "class": "Specialist",
+        "subclass": "Mimic",
+        "abilityName": "Saxta Hədəf",
+        "stats": {
+          "health": "65",
+          "shield": "0",
+          "damage": "0",
+          "sps": "-",
+          "attackSpeed": "-",
+          "delay": "-",
+          "mana": "-",
+          "number": "1"
+        },
+        "additionalStats": {
+          "range": "3500",
+          "speed": "1650",
+          "criticalChance": "0%",
+          "criticDamage": "1.5x",
+          "lifestealChance": "0%",
+          "lifesteal": "0%",
+          "damageminimiser": "0%",
+          "dodge": "0%",
+          "vision": "8000",
+          "healBonus": "0%",
+          "healrecovery": "0",
+          "shieldrecovery": "0",
+          "criticdamageminimiser": "0%",
+          "flexibility": "0%",
+          "shieldtakendamage": "70%",
+          "life": "-"
+        },
+        "combatStats": {
+          "attackType": "none",
+          "multiTarget": false,
+          "maxTargets": 1,
+          "attackShape": "single",
+          "attackWidth": 500,
+          "weight": "light",
+          "targets": "both",
+          "attackDistance": 3500,
+          "attackDistanceMatchesRange": true,
+          "attackAngle": null,
+          "impactSize": null,
+          "projectileEndEffect": "none",
+          "movementType": "ground",
+          "groundEffectImmune": false
+        },
+        "trait": "3.50 karo mənzilindəki rəqib vahidlərinin və atış mənzilindəki qalanın diqqətini çəkir. Məhv ediləndə 1.50 karo daxilində rəqib vahidlərini 1.00s sərsəmlədir.",
+        "mechanicStats": {
+          "lureRadius": 3.5,
+          "burstRadius": 1.5,
+          "stun": 1
+        },
+        "story": "A crystal echo of the Mirror Phantom, built to draw attacks and shatter under pressure."
+      }
+    ]
   }
 ]

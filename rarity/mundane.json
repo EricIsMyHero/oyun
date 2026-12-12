@@ -2132,5 +2132,70 @@
       "sheet": "Mundane",
       "row": 36
     }
+  },
+  {
+    "id": "venom-needle",
+    "name": "Venom Needle",
+    "localizedName": "Zəhərli İynə",
+    "type": [
+      "Human"
+    ],
+    "rarity": "Mundane",
+    "group": "emerald-mire-clan",
+    "class": "Assassin",
+    "subclass": "Pursuer",
+    "abilityName": "Üçüncü İynə",
+    "stats": {
+      "health": "70",
+      "shield": "0",
+      "damage": "11",
+      "sps": "17",
+      "attackSpeed": "0.65s",
+      "delay": "-",
+      "mana": "3",
+      "number": "1"
+    },
+    "additionalStats": {
+      "range": "1000",
+      "speed": "2100",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "lifesteal": "0%",
+      "damageminimiser": "0%",
+      "dodge": "0%",
+      "vision": "8000",
+      "healBonus": "0%",
+      "healrecovery": "0",
+      "shieldrecovery": "0",
+      "criticdamageminimiser": "0%",
+      "flexibility": "0%",
+      "shieldtakendamage": "70%",
+      "life": "-"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "weight": "light",
+      "targets": "ground",
+      "attackDistance": 1000,
+      "attackDistanceMatchesRange": true,
+      "attackAngle": null,
+      "impactSize": null,
+      "projectileEndEffect": "none",
+      "movementType": "ground",
+      "groundEffectImmune": false
+    },
+    "trait": "Qalxanı qalmayan rəqibə hər uğurlu vuruş 3.00s ərzində saniyədə 3 zəhər hasarı tətbiq edir və hücum sürətini 20% azaldır. Eyni hədəfə ardıcıl üçüncü zərbə onun üzərindəki öz zəhərinin qalan hasarını dərhal vurur.",
+    "mechanicStats": {
+      "duration": 3,
+      "damagePerSecond": 3,
+      "attackSlow": 0.2,
+      "hits": 3
+    },
+    "story": "Deep in the poisonous pools of southern Stagnantia, these fighters coat their weapons in deadly spores. To them, combat is a test of patience. Each drop of venom weakens the enemy, and the third strike lets the poison tear its victim apart from within."
   }
 ]

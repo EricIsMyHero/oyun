@@ -950,7 +950,7 @@ export class ArenaEngine {
     const result={healthDamage:Math.max(0,beforeHp-target.hp),shieldDamage:Math.max(0,beforeShield-target.shield),total:0,killed:target.hp<=0};
     result.total=result.healthDamage+result.shieldDamage;
     if(result.total>0){
-      target.statuses=target.statuses.filter(s=>s.kind!=='invisible');
+      target.statuses=target.statuses.filter(s=>s.kind!=='invisible'||s.persistsOnDamage);
       target.memory.lastDamageReceived=this.time;
       this.fx('hit',target.x,target.y,{amount:result.total,side:target.side,critical:hit.critical,color:hit.kind==='dot'?'#b9db72':undefined});
       if(source&&!source.isSpell){
@@ -996,6 +996,7 @@ export class ArenaEngine {
     if(has(target,'untargetable',this.time)||has(target,'imprisonment',this.time))return false;
     if(layers==='none')return false;
     const air=target.def?.combat?.movementType==='flying';
+    if(u.def?.combat?.groundTargetsRangedOnly&&(target.isBuilding||!air&&this._profile(target).attackType!=='ranged'))return false;
     return layers==='both'||(layers==='air'?air:!air);
   }
   _legalTarget(u,target,sources=null,layers){return this._canHit(u,target,layers)&&(target.engulfedBy===u.id&&this.ability(u)?.captiveTarget||isEntityVisible(this.state,u.side,target,sources));}
@@ -1022,7 +1023,7 @@ export class ArenaEngine {
     if(u.burstTargetId){const locked=this.units.concat(this.castles).find(t=>t.id===u.burstTargetId);if(this._legalTarget(u,locked,sources))return locked;
       if(u.burstIndex>0&&u.def.attack?.sequence?.length)u.sequenceIndex++;
       u.burstTargetId=null;u.burstIndex=0;this._cancelBurstBoost(u);u.cooldown=Math.max(u.cooldown,u.def.attack?.delay||0);}
-    const prioritized=this._hook('target',u);
+    const prioritized=this._hook('target',u,sources);
     if(prioritized&&this._legalTarget(u,prioritized,sources))return prioritized;
     if(this.ability(u)?.exclusiveTarget)return null;
     const reach=this._range(u);
@@ -1089,10 +1090,11 @@ export class ArenaEngine {
       while(u.waypoint<u.route.length-1&&distance(u,u.route[u.waypoint])<.25)u.waypoint++;
       destination=u.route[u.waypoint];
     }
-    destination=topologyWaypoint(this,u,destination);
+    const crossLanePursuit=!!target&&this.ability(u)?.crossLanePursuit;
+    destination=topologyWaypoint(this,u,destination,crossLanePursuit);
     const node=this.state.nodes.find(n=>n.owner!==u.side&&distance(n,u)<=RULES.captureRadius);
     if(!target&&node&&!this.near(node,RULES.captureRadius,t=>t.side!==u.side&&!t.isBuilding).length)return;
-    if(movement!=='flying'&&this.isCourtyard(u,u.side)&&!this.isCourtyard(destination,u.side)){
+    if(!crossLanePursuit&&movement!=='flying'&&this.isCourtyard(u,u.side)&&!this.isCourtyard(destination,u.side)){
       // An off-road courtyard placement must enter its chosen lane through the
       // road/courtyard intersection, not aim across the forest toward a bend.
       const exit=this._courtyardExit(u);
@@ -1103,7 +1105,7 @@ export class ArenaEngine {
     }else delete u.memory.leavingCourtyard;
     let dx=destination.x-u.x,dy=destination.y-u.y,d=Math.hypot(dx,dy);
     if(d<EPS)return;
-    let slow=Math.max(strongest(u,'slow',this.time),strongest(u,'movementSlow',this.time),strongest(u,'ink',this.time));if(has(u,'poison',this.time))slow=Math.max(slow,.1);slow=Math.max(slow,terrainSlow(this,u));
+    let slow=Math.max(strongest(u,'slow',this.time),strongest(u,'movementSlow',this.time),strongest(u,'ink',this.time));if(active(u,'poison',this.time).some(s=>s.movementSlow!==false))slow=Math.max(slow,.1);slow=Math.max(slow,terrainSlow(this,u));
     let speed=this.statValue(u,'speed')/1000*(1+strongest(u,'speedBonus',this.time))*(1-clamp(slow,0,.95));
     if(has(u,'fear',this.time)){dx=-dx;dy=-dy;}
     const travel=Math.min(d,speed*dt),p={x:u.x+dx/d*travel,y:u.y+dy/d*travel};
@@ -1207,7 +1209,7 @@ export class ArenaEngine {
   }
   _fire(u,target){
     if(u.memory.returningShotId||this.ability(u)?.noBasicAttack||this._pool(u)?.kind==='ray'||u.rayDash)return;
-    if(this._holding(u))return;
+    if(this._holding(u)||this.ability(u)?.holdAttack?.(this,u))return;
     this.prepareWeapon(u,target);
     const booster=this.ability(u)?.burstBoost;
     if(booster&&u.burstIndex===0){const state=u.memory.burstBoost||={queued:false,active:false};state.active=state.queued;state.queued=false;}
@@ -1319,8 +1321,9 @@ export class ArenaEngine {
     if(result.total<=0)return;
     source.hits=(source.hits||0)+1;
     this._hook('hit',source,target,result,hit);
-    if(result.healthDamage>0&&source.alive&&!source.isCastle&&!source.isBuilding&&!has(source,'suppression',this.time)&&this.random()<clamp(this.statValue(source,'lifestealChance'),0,100)/100){
-      const healed=this.heal(source,result.healthDamage*clamp(this.statValue(source,'lifesteal'),0,100)/100,source);
+    const drain=this.ability(source)?.lifestealOnShield?result.total:result.healthDamage;
+    if(drain>0&&source.alive&&!source.isCastle&&!source.isBuilding&&!has(source,'suppression',this.time)&&this.random()<clamp(this.statValue(source,'lifestealChance'),0,100)/100){
+      const healed=this.heal(source,drain*clamp(this.statValue(source,'lifesteal'),0,100)/100,source);
       if(healed>0)this._hook('lifesteal',source,healed);
     }
   }
@@ -1566,7 +1569,8 @@ export class ArenaEngine {
       const targets=this.units.filter(u=>this._legalTarget(castle,u,sources)&&distance(castle,u)<=RULES.castleRange+EPS);
       targets.sort((a,b)=>distance(castle,a)-distance(castle,b));
       if(!targets.length)continue;
-      const target=targets[0];
+      const taunter=this.tauntTarget(castle,sources);
+      const target=targets.includes(taunter)?taunter:targets[0];
       castle.def={combat:{targets:'both',movementType:'ground'}};
       this._projectile(castle,target,{damage:RULES.castleDamage,kind:'attack',critical:false,secondary:false,bypassShield:false},{attackDistance:RULES.castleRange*1000,attackWidth:500,attackShape:'single',multiTarget:false,maxTargets:1});
       castle.cooldown=RULES.castleInterval;

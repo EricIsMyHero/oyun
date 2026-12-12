@@ -438,5 +438,50 @@
       "Plauge",
       "Toxic"
     ]
+  },
+  {
+    "name": "The Silent Brotherhood",
+    "description": "Shadow-mana assassins from the sewers beneath Stagnantia.",
+    "color": "#5b4f85",
+    "icon": "fa-mask",
+    "members": [
+      "Shadow Thief"
+    ]
+  },
+  {
+    "name": "Emerald Mire Clan",
+    "description": "Spore-coated fighters from the poisonous pools of southern Stagnantia.",
+    "color": "#198153",
+    "icon": "fa-flask",
+    "members": [
+      "Venom Needle"
+    ]
+  },
+  {
+    "name": "Keepers of the Fractured Rift",
+    "description": "Survivors of the Great Collapse who fold space to reach their prey.",
+    "color": "#7350a1",
+    "icon": "fa-hourglass-half",
+    "members": [
+      "Rift Stalker"
+    ]
+  },
+  {
+    "name": "Crimson Moon Cult",
+    "description": "Nocturnal hunters who draw life force from their prey.",
+    "color": "#af4058",
+    "icon": "fa-moon",
+    "members": [
+      "Blood Moth"
+    ]
+  },
+  {
+    "name": "Conclave of Illusions",
+    "description": "Crystal Desert spirits that send reflections into battle.",
+    "color": "#387c9f",
+    "icon": "fa-gem",
+    "members": [
+      "Mirror Phantom"
+    ]
   }
 ]

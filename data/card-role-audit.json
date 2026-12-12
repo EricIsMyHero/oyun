@@ -1,7 +1,7 @@
 {
   "baseCommit": "196afcbc247922d94e960fb762f967e94991b2e7",
-  "reviewed": 241,
-  "changed": 157,
+  "reviewed": 247,
+  "changed": 163,
   "records": [
     {
       "key": "azrith",
@@ -3333,6 +3333,90 @@
       },
       "changed": true,
       "reason": "Fighter / Charger: Closes distance or rushes through targets with an empowered opening or dash. Filled or corrected the role label."
+    },
+    {
+      "key": "shadow-thief",
+      "name": "Shadow Thief",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Ambusher"
+      },
+      "changed": true,
+      "reason": "Opens with concealment and a guaranteed critical attack."
+    },
+    {
+      "key": "venom-needle",
+      "name": "Venom Needle",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Pursuer"
+      },
+      "changed": true,
+      "reason": "Pursues the backline and detonates poison after repeated strikes."
+    },
+    {
+      "key": "rift-stalker",
+      "name": "Rift Stalker",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Diver"
+      },
+      "changed": true,
+      "reason": "Teleports into enemy territory to hit a vulnerable enemy."
+    },
+    {
+      "key": "blood-moth",
+      "name": "Blood Moth",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Vampire"
+      },
+      "changed": true,
+      "reason": "Uses damage to recover health while hunting aerial and ranged units."
+    },
+    {
+      "key": "mirror-phantom",
+      "name": "Mirror Phantom",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Phantom"
+      },
+      "changed": true,
+      "reason": "Distracts enemies with a reflection before attacking from behind."
+    },
+    {
+      "key": "mirror-phantom/forms/0",
+      "name": "Mirror Reflection",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Specialist",
+        "subclass": "Mimic"
+      },
+      "changed": true,
+      "reason": "A decoy copy that draws aggression and releases a disabling burst."
     }
   ]
 }

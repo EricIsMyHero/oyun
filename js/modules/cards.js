@@ -166,7 +166,7 @@ function renderCards() {
 
   // Search
   if (search)
-    filtered = filtered.filter(c => (c.name || '').toLowerCase().includes(search));
+    filtered = filtered.filter(c => [c.name,c.localizedName].some(name => name?.toLowerCase().includes(search)));
 
   // Sort
   filtered = [...filtered].sort((a, b) => {

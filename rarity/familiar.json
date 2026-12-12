@@ -2019,5 +2019,132 @@
       "sheet": "Familiar",
       "row": 34
     }
+  },
+  {
+    "id": "shadow-thief",
+    "name": "Shadow Thief",
+    "localizedName": "Kölgə Oğrusu",
+    "type": [
+      "Human"
+    ],
+    "rarity": "Familiar",
+    "group": "the-silent-brotherhood",
+    "class": "Assassin",
+    "subclass": "Ambusher",
+    "abilityName": "Kölgə Basqını",
+    "stats": {
+      "health": "52",
+      "shield": "0",
+      "damage": "23",
+      "sps": "24",
+      "attackSpeed": "0.95s",
+      "delay": "-",
+      "mana": "4",
+      "number": "1"
+    },
+    "additionalStats": {
+      "range": "1000",
+      "speed": "2500",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "lifesteal": "0%",
+      "damageminimiser": "0%",
+      "dodge": "0%",
+      "vision": "8000",
+      "healBonus": "0%",
+      "healrecovery": "0",
+      "shieldrecovery": "0",
+      "criticdamageminimiser": "0%",
+      "flexibility": "0%",
+      "shieldtakendamage": "70%",
+      "life": "-"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "weight": "light",
+      "targets": "ground",
+      "attackDistance": 1000,
+      "attackDistanceMatchesRange": true,
+      "attackAngle": null,
+      "impactSize": null,
+      "projectileEndEffect": "none",
+      "movementType": "ground",
+      "groundEffectImmune": false
+    },
+    "trait": "Arenaya çıxanda 2.50s görünməz qalır və görünən ən uzaq rəqib vahidini təqib edir. Bu müddətdə hücum etmir. Görünməzlik bitəndən sonra ilk uğurlu vuruşu 2.2x kritik hasar vurur.",
+    "mechanicStats": {
+      "stealth": 2.5,
+      "openingCritical": 2.2
+    },
+    "story": "Raised in the sewers beneath Stagnantia, these assassins learned to draw shadow mana into their bodies and move without leaving a trace. They are hired to eliminate the strategists and mages who command an army. Their tracks vanish after the first strike, as though they had never been there."
+  },
+  {
+    "id": "blood-moth",
+    "name": "Blood Moth",
+    "localizedName": "Qan Pərvanəsi",
+    "type": [
+      "Animal"
+    ],
+    "rarity": "Familiar",
+    "group": "crimson-moon-cult",
+    "class": "Assassin",
+    "subclass": "Vampire",
+    "abilityName": "Qan Susuzluğu",
+    "stats": {
+      "health": "78",
+      "shield": "0",
+      "damage": "19",
+      "sps": "21",
+      "attackSpeed": "0.90s",
+      "delay": "-",
+      "mana": "4",
+      "number": "1"
+    },
+    "additionalStats": {
+      "range": "1150",
+      "speed": "1900",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "100%",
+      "lifesteal": "40%",
+      "damageminimiser": "0%",
+      "dodge": "0%",
+      "vision": "8000",
+      "healBonus": "0%",
+      "healrecovery": "0",
+      "shieldrecovery": "0",
+      "criticdamageminimiser": "0%",
+      "flexibility": "0%",
+      "shieldtakendamage": "70%",
+      "life": "-"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "weight": "light",
+      "targets": "both",
+      "attackDistance": 1150,
+      "attackDistanceMatchesRange": true,
+      "attackAngle": null,
+      "impactSize": null,
+      "projectileEndEffect": "none",
+      "movementType": "flying",
+      "groundEffectImmune": true,
+      "groundTargetsRangedOnly": true
+    },
+    "trait": "Uçan və ya uzaqvuran rəqib vahidlərinə hücum edir. Vurduğu hasarın 40%-i qədər can bərpa edir. Canı maksimumun 30%-indən aşağı düşəndə hücum sürəti ikiqat artır.",
+    "mechanicStats": {
+      "threshold": 0.3,
+      "haste": 1
+    },
+    "story": "These winged assassins hunt high in the night sky and feed on the life force of their prey. They leave heavily armored ground fighters alone and prey on those who guard the skies or fight from a distance. Wounds only sharpen their thirst, driving them to strike faster."
   }
 ]

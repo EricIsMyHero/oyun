@@ -19,9 +19,9 @@ async function fixture(){
   return {e,catalog,vision,spawn,dummy,hit};
 }
 
-test('Nightfang completes all 138 roots with authored geometry and independent Range and Vision',async()=>{
+test('Nightfang completes all 143 roots with authored geometry and independent Range and Vision',async()=>{
   const {catalog}=await fixture(),u=catalog.byId.get('nightfang');
-  assert.equal(catalog.cards.filter(c=>c.ready).length,138);assert.deepEqual(u.reasons,[]);
+  assert.equal(catalog.cards.filter(c=>c.ready).length,143);assert.deepEqual(u.reasons,[]);
   assert.equal(u.combat.attackWidth,500);assert.equal(u.combat.attackDistance,500);assert.equal(u.combat.scoutingRadius,12.5);
   close(u.stats.vision,12500);close(u.stats.range,8000);close(u.attack.interval,.25);close(u.attack.damage,3);close(u.stats.criticalChance,25);close(u.stats.sps,12);
 });

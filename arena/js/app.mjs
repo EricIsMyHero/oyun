@@ -158,7 +158,7 @@ function renderCatalog() {
   const isSpell=state.tab==='spells',entries=isSpell?state.catalog.spells:state.catalog.cards;
   const query=$('card-search').value.trim().toLowerCase(),readiness=$('readiness-filter').value,rarity=$('rarity-filter').value,role=$('class-filter').value;
   const shown=entries.filter(def=>{
-    const haystack=[def.name,def.raw?.class,def.raw?.subclass,...(def.typeVariants||[]).flatMap(c=>[c.class,c.subclass]),...(Array.isArray(def.type)?def.type:[def.type||'']),def.raw?.group].join(' ').toLowerCase();
+    const haystack=[def.name,def.raw?.localizedName,def.raw?.class,def.raw?.subclass,...(def.typeVariants||[]).flatMap(c=>[c.class,c.subclass]),...(Array.isArray(def.type)?def.type:[def.type||'']),def.raw?.group].join(' ').toLowerCase();
     return (!query||haystack.includes(query))&&(readiness==='all'||def.ready===(readiness==='ready'))&&(rarity==='all'||String(def.rarity||def.raw?.rarity).toLowerCase()===rarity)&&(role==='all'||libraryRoles(def).includes(role));
   }).sort((a,b)=>Number(b.ready)-Number(a.ready));
   $('catalog-summary').textContent=`${shown.length} ${isSpell?'spells':'units'} · ${entries.filter(c=>c.ready).length} battle-ready`;

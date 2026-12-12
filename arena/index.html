@@ -11,23 +11,24 @@
   <link rel="preload" as="image" href="assets/sprites/arena-structures.webp">
   <script type="importmap">
     {"imports":{
-      "./js/app.mjs":"./js/app.mjs?v=53",
+      "./js/app.mjs":"./js/app.mjs?v=54",
       "./js/ascension.mjs":"./js/ascension.mjs?v=51",
-      "./js/abilities.mjs":"./js/abilities.mjs?v=53",
+      "./js/abilities.mjs":"./js/abilities.mjs?v=54",
+      "./js/assassin-abilities.mjs":"./js/assassin-abilities.mjs?v=1",
       "./js/late-abilities.mjs":"./js/late-abilities.mjs?v=51",
       "./js/art.mjs":"./js/art.mjs?v=51",
       "./js/bot.mjs":"./js/bot.mjs?v=52",
       "./js/camera.mjs":"./js/camera.mjs?v=51",
       "./js/catalog.mjs":"./js/catalog.mjs?v=54",
-      "./js/engine.mjs":"./js/engine.mjs?v=53",
+      "./js/engine.mjs":"./js/engine.mjs?v=54",
       "./js/power.mjs":"./js/power.mjs?v=51",
       "../js/core/card-power.js":"../js/core/card-power.js?v=2",
-      "../js/core/passive-power.js":"../js/core/passive-power.js?v=3",
+      "../js/core/passive-power.js":"../js/core/passive-power.js?v=4",
       "./js/map.mjs":"./js/map.mjs?v=51",
       "./js/projection.mjs":"./js/projection.mjs?v=51",
       "./js/scene-art.mjs":"./js/scene-art.mjs?v=51",
       "./js/environment.mjs":"./js/environment.mjs?v=51",
-      "./js/topology.mjs":"./js/topology.mjs?v=51",
+      "./js/topology.mjs":"./js/topology.mjs?v=52",
       "./js/topology-art.mjs":"./js/topology-art.mjs?v=51",
       "./js/biomes.mjs":"./js/biomes.mjs?v=51",
       "./js/renderer.mjs":"./js/renderer.mjs?v=52",
@@ -37,7 +38,7 @@
       "./js/vision.mjs":"./js/vision.mjs?v=51"
     }}
   </script>
-  <script type="module" src="js/app.mjs?v=53"></script>
+  <script type="module" src="js/app.mjs?v=54"></script>
 <link rel="stylesheet" href="../styles/card-power.css?v=1">
 </head>
 <body data-mode="lobby">
@@ -119,7 +120,7 @@
 
       <section id="library" class="library lobby-only" aria-labelledby="library-title">
         <div class="section-heading"><div><p class="eyebrow">THE ENTITY REGISTRY</p><h2 id="library-title">Choose your allegiance.</h2></div><p id="roster-summary" class="roster-summary"></p></div>
-        <div class="library-controls"><div class="library-tabs" role="tablist" aria-label="Catalog type"><button type="button" id="troop-tab" role="tab" aria-selected="true" aria-controls="catalog-grid">Units <span id="troop-total">138</span></button><button type="button" id="spell-tab" role="tab" aria-selected="false" aria-controls="catalog-grid">Spells <span id="spell-total">26</span></button></div><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="card-search" placeholder="Search names, roles, types…" aria-label="Search the catalog"></label><label class="filter-label"><span class="sr-only">Readiness</span><select id="readiness-filter"><option value="all">All entries</option><option value="ready">Battle-ready</option><option value="locked">Needs data</option></select></label><label class="filter-label"><span class="sr-only">Rarity</span><select id="rarity-filter"><option value="all">All rarities</option></select></label><label class="filter-label"><span class="sr-only">Class</span><select id="class-filter"><option value="all">All roles</option></select></label></div>
+        <div class="library-controls"><div class="library-tabs" role="tablist" aria-label="Catalog type"><button type="button" id="troop-tab" role="tab" aria-selected="true" aria-controls="catalog-grid">Units <span id="troop-total">181</span></button><button type="button" id="spell-tab" role="tab" aria-selected="false" aria-controls="catalog-grid">Spells <span id="spell-total">26</span></button></div><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="card-search" placeholder="Search names, roles, types…" aria-label="Search the catalog"></label><label class="filter-label"><span class="sr-only">Readiness</span><select id="readiness-filter"><option value="all">All entries</option><option value="ready">Battle-ready</option><option value="locked">Needs data</option></select></label><label class="filter-label"><span class="sr-only">Rarity</span><select id="rarity-filter"><option value="all">All rarities</option></select></label><label class="filter-label"><span class="sr-only">Class</span><select id="class-filter"><option value="all">All roles</option></select></label></div>
         <div class="library-caption"><p id="catalog-summary" role="status"></p><span><i class="small-lock" aria-hidden="true"></i> Unfinished Codex entries stay locked. No invented stats.</span></div>
         <div id="catalog-grid" class="catalog-grid" role="tabpanel" aria-labelledby="troop-tab"></div>
       </section>

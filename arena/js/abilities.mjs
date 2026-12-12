@@ -3,6 +3,7 @@ import { RULES, clamp, addCharge } from './rules.mjs';
 import { STATUS_INTERVALS, hasStatus, statusMagnitude, transferCriticalChance } from './statuses.mjs';
 import { distance } from './map.mjs';
 import { LATE_ABILITIES } from './late-abilities.mjs';
+import { ASSASSIN_ABILITIES } from './assassin-abilities.mjs';
 
 const animal = u => (u?.def?.type || []).includes('Animal');
 const airborne = u => u?.def?.combat?.movementType === 'flying';
@@ -790,7 +791,7 @@ export const ABILITIES = {
 
 /* These are author-data gaps, not substitute versions of the native abilities. */
 export const ABILITY_GAPS = {};
-Object.assign(ABILITIES,LATE_ABILITIES);
+Object.assign(ABILITIES,LATE_ABILITIES,ASSASSIN_ABILITIES);
 for(const id of ['reacher','bastra','maapp','avara','john-reynolds'])ABILITIES[`${id}/ascended`]=ABILITIES[id];
 
 // Phoenix is a reachable form rather than a separately selectable root card.

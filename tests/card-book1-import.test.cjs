@@ -6,8 +6,8 @@ function walk(c,key=c.id){return[[c,key],...(c.forms||[]).flatMap((f,i)=>walk(f,
 const all=cards.flatMap(c=>walk(c));
 
 test('Book1 preserves prior source data after accounting for subsequent card edits',()=>{
- assert.equal(cards.length,176);assert.equal(all.length,241);assert.equal(byId.size,176);assert.equal(manifest.newRootCount,9);
- const added=cards.filter(c=>!Object.hasOwn(before.hashes,c.id));assert.deepEqual(new Set(added.map(c=>c.id)),new Set(manifest.newCards.map(c=>c.id)));
+ assert.equal(cards.length,181);assert.equal(all.length,247);assert.equal(byId.size,181);assert.equal(manifest.newRootCount,9);
+ const added=cards.filter(c=>c.sourceWorkbook?.file==='Book1.xlsx');assert.deepEqual(new Set(added.map(c=>c.id)),new Set(manifest.newCards.map(c=>c.id)));
  for(const[id,hash]of Object.entries(before.hashes))assert.equal(crypto.createHash('sha256').update(JSON.stringify(restoreHistoricalRoles(restorePreBalance(restorePreFaction(byId.get(id)))))).digest('hex'),hash,id);
 });
 
@@ -25,7 +25,7 @@ test('Martel is a documented alias for Mertel and workbook typos do not silently
 });
 
 test('missing combat facts remain unspecified and new cards cannot enter an Arena deck accidentally',async()=>{
- const{buildCatalog}=await import('../arena/js/catalog.mjs'),catalog=buildCatalog(cards,JSON.parse(fs.readFileSync(path.join(root,'data/spells.json'))));assert.equal(catalog.cards.filter(c=>c.ready).length,138);assert.equal(catalog.cards.filter(c=>!c.ready).length,38);
+ const{buildCatalog}=await import('../arena/js/catalog.mjs'),catalog=buildCatalog(cards,JSON.parse(fs.readFileSync(path.join(root,'data/spells.json'))));assert.equal(catalog.cards.filter(c=>c.ready).length,143);assert.equal(catalog.cards.filter(c=>!c.ready).length,38);
  for(const entry of manifest.newCards){const c=byId.get(entry.id),d=catalog.byId.get(entry.id);assert.equal(c.combatStats,undefined);assert.ok(c.class&&c.subclass,'later role audit supplies the role');assert.equal(restorePreFaction(c).group,'');assert.equal(c.additionalStats.criticDamage,'-');assert.equal(d.ready,false);assert.match(d.reasons.join(' '),/combat profile|native ability/);}
  const{ArenaEngine}=await import('../arena/js/engine.mjs');const deck=catalog.cards.filter(c=>c.ready).slice(0,7).map(c=>c.id).concat('plauge');assert.throws(()=>new ArenaEngine({cards:catalog.cards,spells:catalog.spells,deck,spellDeck:['healing-light'],bot:false}),/complete root/);
 });
