@@ -933,6 +933,10 @@ export class ArenaEngine {
     const spellProtection=hit.kind==='spell'?strongest(target,'spellProtection',this.time):0;
     if(hit.kind!=='execution')hit.damage*=Math.max(0,(1-reduction)*(1-protection)*(1-spellProtection)*(1-fearless));
     hit.damage*=1+Math.max(strongest(target,'curse',this.time),strongest(target,'marked',this.time));
+    const attackingSide=hit.fieldSide??source?.side;
+    if(target.isCastle&&(hit.kind==='spell'||source?.isSpell||source?.spell)
+      &&(attackingSide===0||attackingSide===1)&&attackingSide!==target.side
+      &&!isEntityVisible(this.state,attackingSide,target))hit.damage*=RULES.hiddenCastleSpellMultiplier;
     if(!Number.isFinite(hit.damage)||hit.damage<=0){this.damageDepth--;return empty;}
     const beforeHp=target.hp,beforeShield=target.shield;
     let healthPart=hit.damage;

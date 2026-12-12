@@ -223,10 +223,12 @@ test('successive poison attacks each retain their full authored damage packet',a
 
 test('Giga Bomb applies its impact and ten one-second burns to units and castles',async()=>{
   const {e,make}=await fixture();e.teams[0].spellIds=['giga-bomb'];e.teams[0].energy=20;
+  e._castles=()=>{};
+  make(0,35);
   const target=make(1,37.5,{health:2000});
   assert.equal(e.cast(0,{x:39,y:14}).ok,true);
-  assert.equal(target.hp,1000);assert.equal(e.castles[1].hp,500);
-  e.step(.9);assert.equal(target.hp,1000);assert.equal(e.castles[1].hp,500);
-  e.step(9.1);close(target.hp,750);close(e.castles[1].hp,450);
+  assert.equal(target.hp,1000);assert.equal(e.castles[1].hp,725);
+  e.step(.9);assert.equal(target.hp,1000);assert.equal(e.castles[1].hp,725);
+  e.step(9.1);close(target.hp,750);close(e.castles[1].hp,675);
   assert.equal(e.statusSources.size,0);
 });

@@ -229,6 +229,8 @@ casting does not by itself reveal the area or produce hidden-enemy UI reports.
 Fog and invisibility prevent acquired targets, not incidental projectile hits or
 area damage. A cone, splash, damage field or blind skillshot can still hit an
 unseen enemy without revealing the ground around it.
+Spells deal 10% of their normal damage to an enemy castle outside the casting
+team's current vision. Vision is checked for each hit, explosion and burn tick.
 
 The bot uses its own team vision for enemy-aware decisions. The illustrated lobby
 preview shows the full arena before battle; match results may show final castle

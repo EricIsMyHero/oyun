@@ -97,6 +97,7 @@ test('Mana Surge uses the current mana without spending it and deals 20% damage 
   const {e,unit,cast}=await fixture();
   const target=unit(1,20,14),outside=unit(1,22,14);
   const castle=e.castles[1];castle.x=22;
+  unit(0,17,14);
   e.teams[0].mana=20;
   cast('mana-surge');
   near(target.hp,350);near(outside.hp,500);near(castle.hp,970);
@@ -108,6 +109,7 @@ test('Laser moves down a two-tile-wide line, hits once and uses the two alternat
   const nearHealthy=unit(1,18,14),half=unit(1,20,14,900),low=unit(1,21.5,14,350),outside=unit(1,20,16);
   half.hp=400;low.hp=190;
   const castle=e.castles[1];castle.x=23;
+  unit(0,17,14);
   cast('laser');
   assert.equal(nearHealthy.hp,500);
   e.step(.12);
@@ -116,6 +118,41 @@ test('Laser moves down a two-tile-wide line, hits once and uses the two alternat
   e.step(.5);
   near(nearHealthy.hp,325);near(half.hp,100);assert.equal(low.alive,false);
   near(outside.hp,500);near(castle.hp,925);
+});
+
+test('Dark Orb uses team vision at detonation to deal 250 or 25 castle damage',async()=>{
+  for (const visible of [true,false]){
+    const {e,unit,cast}=await fixture();
+    const castle=e.castles[1],scout=unit(0,castle.x-4,castle.y);
+    assert.equal(e.canSee(scout,castle),true);
+    cast('dark-orb',{x:10,y:14});
+    const orb=e.units.find(u=>u.buildingKind==='dark-orb');
+    if(!visible)scout.x=20;
+    assert.equal(e.canSee(scout,castle),visible);
+
+    e.damage(null,orb,1000,{kind:'spell'});
+    e._drainDeaths();
+    near(castle.hp,visible?750:975);
+  }
+});
+
+test('Giga Bomb scales each castle burn tick with current vision',async()=>{
+  const {e,unit,cast}=await fixture();
+  const castle=e.castles[1],scout=unit(0,20,castle.y);
+  assert.equal(e.canSee(scout,castle),false);
+  cast('giga-bomb',{x:castle.x,y:castle.y});
+  near(castle.hp,972.5);
+  e.step(1);
+  near(castle.hp,972);
+
+  scout.x=castle.x-4;
+  e.step(1);
+  near(castle.hp,967);
+
+  scout.x=20;
+  e.step(1);
+  near(castle.hp,966.5);
+  near(e.damage(scout,castle,10,{kind:'attack',secondary:true}).total,10);
 });
 
 test('Nightfall amplifies incoming damage inside its four-tile area only',async()=>{
