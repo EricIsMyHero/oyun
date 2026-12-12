@@ -9,9 +9,6 @@ let playerPoints  = 0;
 let MP_DATA       = null;
 
 const MP_PER_TIER = 500;
-function ownsManaPass(plan) {
-  return plan === 'silver' || ownedManaPass === plan;
-}
 
 /* ── Load data then init ── */
 async function initManaPass() {
@@ -93,7 +90,7 @@ function buildUI() {
           <span class="mp-prog-total" id="mp-total-pts">0</span>
         </div>
       </div>
-      <div class="mp-sim-btns">
+      <div class="mp-sim-btns" role="group" aria-label="Mana Pass simulyatoru">
         <button class="mp-sim-btn" data-pts="250">⚔️ +250</button>
         <button class="mp-sim-btn" data-pts="125">💀 +125</button>
         <button class="mp-sim-btn" data-pts="175">🎮 +175</button>
@@ -114,7 +111,7 @@ function buildUI() {
     </div>
 
     <section class="mp-totals-section" aria-labelledby="mp-totals-title">
-      <h3 class="mp-totals-title" id="mp-totals-title">Mövsüm cəmi</h3>
+      <h3 class="mp-totals-title" id="mp-totals-title">Toplanan ödüllər</h3>
       <div class="mp-totals-grid" id="mp-totals-grid"></div>
       <h3 class="mp-totals-title mp-cosmetics-title" id="mp-cosmetics-title">Cosmetics</h3>
       <div class="mp-totals-grid" id="mp-cosmetics" aria-labelledby="mp-cosmetics-title"></div>
@@ -186,8 +183,7 @@ function currentTier() {
   return Math.min(Math.floor(playerPoints / MP_PER_TIER), tierLimit());
 }
 
-function renderTrack() {
-  const tier = currentTier();
+function renderTrack(tier, visiblePlans) {
   const lastTier = tierLimit();
   const nextTier = Math.min(tier + 1, lastTier);
   const levels = MP_DATA.tiers.map(level => {
@@ -209,18 +205,14 @@ function renderTrack() {
       ${current ? '<div class="mp-cur-arrow" aria-hidden="true">▼</div>' : ''}
     </div>`).join('');
 
-  const plans = Object.keys(MP_DATA.plans);
-  const visiblePlans = plans.slice(0, plans.indexOf(currentPass) + 1);
   const rewardRows = visiblePlans.map(plan => {
-    const unlocked = ownsManaPass(plan);
     const name = MP_DATA.plans[plan].name;
     const rewardCells = levels.map(({ level, number, reached, classes }) => {
       const [key, quantity] = level[plan];
       const reward = MP_DATA.rewards[key];
-      const complete = reached && unlocked;
-      return `<div class="mp-cell mp-cell--reward ${classes} ${complete ? 'claimed' : ''}"
-        title="${number} · ${quantity} ${modalEscape(reward.name)}">
-        ${complete ? '<div class="mp-check-sm" aria-hidden="true">✓</div>' : ''}
+      return `<div class="mp-cell mp-cell--reward ${classes} ${reached ? 'claimed' : ''}"
+        title="${number} · ${quantity} ${modalEscape(reward.name)}${reached ? ' · Toplanıb' : ''}">
+        ${reached ? '<div class="mp-check-sm" aria-hidden="true">✓</div>' : ''}
         <span class="mp-rwd-icon" aria-hidden="true">${reward.icon}</span>
         <span class="mp-rwd-qty">${quantity}</span>
         <span class="mp-rwd-lbl">${modalEscape(reward.name)}</span>
@@ -237,18 +229,21 @@ function renderTrack() {
   document.getElementById('mp-row-rewards').innerHTML = rewardRows;
 }
 
-function renderSeasonRewards() {
+function renderCollectedRewards(tier, visiblePlans) {
   const totals = {};
   const cosmetics = [];
-  document.getElementById('mp-totals-title').textContent = `${MP_DATA.plans[currentPass].name} · Mövsüm cəmi`;
+  document.getElementById('mp-totals-title').textContent = `Səviyyə ${tier} · Toplanan ödüllər`;
 
   for (const level of MP_DATA.tiers) {
-    const [key, quantity] = level[currentPass];
-    const reward = MP_DATA.rewards[key];
-    if (reward.kind) {
-      cosmetics.push({ ...reward, tier: level.tier });
-    } else {
-      totals[key] = (totals[key] || 0) + quantity;
+    if (level.tier > tier) break;
+    for (const plan of visiblePlans) {
+      const [key, quantity] = level[plan];
+      const reward = MP_DATA.rewards[key];
+      if (reward.kind) {
+        cosmetics.push({ ...reward, quantity, plan, tier: level.tier });
+      } else {
+        totals[key] = (totals[key] || 0) + quantity;
+      }
     }
   }
 
@@ -257,18 +252,23 @@ function renderSeasonRewards() {
     <span class="mp-total-qty">${quantity.toLocaleString()}</span>
     <span class="mp-total-name">${modalEscape(name)}</span>
   </div>`;
-  document.getElementById('mp-totals-grid').innerHTML = Object.entries(totals)
+  const cards = Object.entries(totals)
     .map(([key, quantity]) => totalCard(MP_DATA.rewards[key].name, MP_DATA.rewards[key].icon, quantity))
-    .join('') + totalCard('Cosmetics', '◇', cosmetics.length);
+    .join('');
+  const cosmeticCount = cosmetics.reduce((sum, item) => sum + item.quantity, 0);
+  const cosmeticTotal = cosmeticCount ? totalCard('Cosmetics', '◇', cosmeticCount) : '';
+  document.getElementById('mp-totals-grid').innerHTML = cards + cosmeticTotal ||
+    '<p class="mp-totals-empty">İlk səviyyəni tamamladıqda ödüllər burada görünəcək.</p>';
 
-  document.getElementById('mp-cosmetics').innerHTML = cosmetics.length ? cosmetics.map(item => `
+  document.getElementById('mp-cosmetics-title').hidden = cosmetics.length === 0;
+  document.getElementById('mp-cosmetics').innerHTML = cosmetics.map(item => `
     <div class="mp-total-card mp-cosmetic-card">
       <span class="mp-total-icon" aria-hidden="true">${item.icon}</span>
       <div>
         <strong>${modalEscape(item.name)}</strong>
-        <p>${modalEscape(item.kind)} · Tier ${item.tier}</p>
+        <p>${modalEscape(item.kind)} · ${modalEscape(MP_DATA.plans[item.plan].name)} · Tier ${item.tier}</p>
       </div>
-    </div>`).join('') : '<p class="mp-totals-empty">Silver planında kosmetik ödül yoxdur.</p>';
+    </div>`).join('');
 }
 
 /* ── Progress bar ── */
@@ -302,10 +302,13 @@ function scrollToCurrentTier() {
 }
 
 function rerender() {
+  const tier = currentTier();
+  const plans = Object.keys(MP_DATA.plans);
+  const visiblePlans = plans.slice(0, plans.indexOf(currentPass) + 1);
   renderManaPassOffer();
   updateProgress();
-  renderTrack();
-  renderSeasonRewards();
+  renderTrack(tier, visiblePlans);
+  renderCollectedRewards(tier, visiblePlans);
 }
 
 window.initManaPass = initManaPass;

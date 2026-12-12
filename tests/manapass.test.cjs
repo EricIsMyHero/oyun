@@ -74,3 +74,37 @@ test('old Mana Pass purchases keep their corresponding plan and shop subscriptio
     assert.equal(vm.runInContext('wallet.ruby', vmContext), 321);
   }
 });
+
+test('Mana Pass progress counts reached rewards from all displayed plans', () => {
+  const elements = {};
+  const context = vm.createContext({
+    source: { plans, rewards, tiers },
+    window: {},
+    document: {
+      getElementById(id) {
+        return elements[id] ??= {};
+      },
+    },
+    modalEscape: String,
+  });
+  vm.runInContext(fs.readFileSync(path.join(root, 'js/modules/manapass.js'), 'utf8'), context);
+  vm.runInContext("MP_DATA = source; currentPass = 'diamond';", context);
+
+  const visible = "['silver', 'gold', 'diamond']";
+  vm.runInContext(`renderTrack(2, ${visible}); renderCollectedRewards(2, ${visible});`, context);
+  assert.match(elements['mp-totals-title'].textContent, /Səviyyə 2/);
+  assert.deepEqual([...elements['mp-totals-grid'].innerHTML.matchAll(/data-qty="(\d+)"/g)]
+    .map(match => Number(match[1])), [250, 320]);
+  assert.equal((elements['mp-row-rewards'].innerHTML.match(/mp-check-sm/g) || []).length, 6);
+
+  vm.runInContext(`renderCollectedRewards(30, ${visible});`, context);
+  const cosmetics = elements['mp-cosmetics'].innerHTML;
+  assert.match(cosmetics, /Mana Crackle/);
+  assert.match(cosmetics, /Crimson Crown/);
+  assert.doesNotMatch(cosmetics, /Void Coliseum/);
+
+  vm.runInContext(`renderTrack(0, ${visible}); renderCollectedRewards(0, ${visible});`, context);
+  assert.doesNotMatch(elements['mp-totals-grid'].innerHTML, /data-qty/);
+  assert.doesNotMatch(elements['mp-row-rewards'].innerHTML, /mp-check-sm/);
+  assert.equal(elements['mp-cosmetics-title'].hidden, true);
+});
