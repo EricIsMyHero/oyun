@@ -470,16 +470,16 @@ Mundane, Rare is Familiar, Epic is Arcane, and Legendary is Apex.
 | Venom Needle | 3 | Prioritizes the backline. Each qualifying hit applies a separate 3-second poison packet with 3 damage per second and refreshes a 20% attack-rate reduction. Three consecutive hits detonate its own remaining poison on that target. An active shield prevents application. |
 | Rift Stalker | 5 | Telegraphs for 0.50 seconds and mirrors its deployment point at 1.00 second. It attacks the lowest-current-Health enemy within 2.5 tiles for three hits of 17 damage, and unit kills grant 35% movement speed for 1.50 seconds. |
 | Blood Moth | 4 | Flies, and only attacks flying units or ranged ground units. It drains 40% of damage dealt and doubles its attack rate below 30% Health. |
-| Mirror Phantom | 8 | Deploys a non-attacking reflection that lures units and citadels. The main body flanks once and deals 30% bonus damage. The reflection's death stuns nearby enemies for 1.00 second. |
+| Mirror Phantom | 8 | Deploys a non-attacking reflection in front of the main body. The reflection draws fire from nearby units and citadels within firing range. Its death stuns units within 1.50 tiles for 1.25 seconds. Every 12 seconds the main body can flank an eligible unit within 4.25 tiles. |
 
 Five higher-cost assassins share those factions:
 
 | Card | Mana | Arena behavior |
 | --- | ---: | --- |
 | Void Executioner | 10 | Opens a one-second black hole that pulls light ground units within 2.5 tiles. Basic attacks add 15% of the enemy's current Health. A unit kill clears negative effects and grants two seconds of Untouchable. |
-| Soul Harvester | 17 | Each kill grants 10% damage and 5% attack rate until death, then triggers a dash and a strike on the weakest visible unit within 3.5 tiles if the route is walkable. The stack cap starts at five and increases by one each deployment, up to ten. |
-| Blade of the Crimson Moon | 8 | Every fourth attack deals 1.5× damage and cannot be dodged. It executes a unit left below 25% Health and refunds two mana. Crowd control resets the sequence. Night lasts 30 seconds after each 60 seconds of daylight, and marked shadow zones in Verdant Basin and Hollowfen also grant 30% movement speed. Each deployment adds 2% speed, capped at 30%. |
-| Chaos Shade | 8 | Splits among up to three visible opposing units ranked by Mana in their half. The echoes share the original Health budget. After four seconds they merge beside the healthiest visible assigned target, or at a surviving echo if none remains, and deal 65 area damage. |
+| Soul Harvester | 17 | Each enemy unit kill grants 10% damage and 5% attack rate for the rest of the match, including later deployments. The cap starts at five and rises by one per new deployment, up to ten. A kill triggers a dash and immediate strike on the visible unit with the least current Health within 3.50 tiles if the route is walkable. |
+| Blade of the Crimson Moon | 8 | Every second landed attack deals 25% more damage. It executes a unit left below 25% Health and refunds two mana. Crowd control resets the sequence. Night lasts 30 seconds after 60 seconds of daylight. Night and marked shadow zones grant 30% movement speed. Each deployment adds 2% speed, capped at 30%. |
+| Chaos Shade | 8 | Chooses up to three visible enemies in their own half, ranked by Mana, and traps them for four seconds. Only each assigned shade can damage its prisoner during that time. Each hits for 6 every 0.50 seconds and supplies 4.00 tiles of vision. The shades merge near the assigned unit with the most current Health. Each survivor contributes 25 damage within 2.50 tiles and 20 maximum Health. Blood Moth in the deck ascends the card to 10 Mana, with 7 damage per hit, 30 explosion damage within 2.75 tiles, and 25 maximum Health per survivor. |
 | Crystal Venomancer | 8 | The first landed strike shatters a shield or strips armor and roots the unit for 1.50 seconds with 40% increased damage taken. When that unit dies, shards slow nearby enemy units by 30% for two seconds. |
 
 All **138 original root cards** remain battle-ready. The 29 Book2 additions are

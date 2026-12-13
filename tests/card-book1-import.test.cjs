@@ -6,7 +6,7 @@ function walk(c,key=c.id){return[[c,key],...(c.forms||[]).flatMap((f,i)=>walk(f,
 const all=cards.flatMap(c=>walk(c));
 
 test('Book1 preserves prior source data after accounting for subsequent card edits',()=>{
- assert.equal(cards.length,186);assert.equal(all.length,253);assert.equal(byId.size,186);assert.equal(manifest.newRootCount,9);
+ assert.equal(cards.length,186);assert.equal(all.length,255);assert.equal(byId.size,186);assert.equal(manifest.newRootCount,9);
  const added=cards.filter(c=>c.sourceWorkbook?.file==='Book1.xlsx');assert.deepEqual(new Set(added.map(c=>c.id)),new Set(manifest.newCards.map(c=>c.id)));
  for(const[id,hash]of Object.entries(before.hashes)){
   const historical=restoreHistoricalRoles(restoreHistoricalAbilityNames(restorePreBalance(restorePreFaction(byId.get(id)))));

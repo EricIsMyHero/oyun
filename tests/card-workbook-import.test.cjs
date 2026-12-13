@@ -6,7 +6,7 @@ const cards=files.flatMap(file=>JSON.parse(fs.readFileSync(path.join(root,'rarit
 function walk(c){return[c,...(c.forms||[]).flatMap(walk),...['type1','type2','upgradedsecondForm'].flatMap(k=>c[k]?walk(c[k]):[])];}
 
 test('Book2 retains all originals apart from rarity moves and explicitly authorized later audit corrections',()=>{
- assert.equal(cards.length,186);assert.equal(cards.flatMap(walk).length,253);assert.equal(byId.size,cards.length);assert.equal(manifest.newCards.length,29);
+ assert.equal(cards.length,186);assert.equal(cards.flatMap(walk).length,255);assert.equal(byId.size,cards.length);assert.equal(manifest.newCards.length,29);
  assert.deepEqual(new Set(manifest.newCards.map(c=>c.id)),new Set(cards.filter(c=>c.sourceWorkbook?.file==='Book2.xlsx').map(c=>c.id)));
  for(const id of before.order){
   const c=restoreHistoricalRoles(restoreHistoricalAbilityNames(restorePreBalance(restorePreFaction(byId.get(id)))));assert.ok(c,id);delete c.rarity;

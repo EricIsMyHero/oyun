@@ -1722,14 +1722,14 @@ root.ClashPassivePower=Object.freeze([
     "key": "mirror-phantom",
     "name": "Mirror Phantom",
     "score": 145,
-    "signature": "[\"mirror-phantom\",\"Mirror Phantom\",\"Bir əsas bədən və hasar vurmayan bir klon yerləşdirilir. Klon yaxın rəqiblərin və atış mənzilindəki qalanın diqqətini çəkir. Əsas bədən +30% hasar vurur və 4.00 karo daxilində uyğun rəqibin arxasına bir dəfə keçir. Klon məhv ediləndə 1.50 karo daxilində rəqibləri 1.00s sərsəmlədir.\"]",
+    "signature": "[\"mirror-phantom\",\"Mirror Phantom\",\"Bir əsas bədən və hasar vurmayan bir klon yerləşdirir. Klon öndə gedir və yaxın rəqib kartların və atış mənzilindəki qalanın diqqətini çəkir. Əsas bədən hər 12.00s-də 4.25 karo daxilində uyğun rəqib kartın arxasına keçə bilər. Klon məhv ediləndə 1.50 karo daxilində rəqibləri 1.25s sərsəmlədir.\"]",
     "derived": false
   },
   {
     "key": "mirror-phantom/forms/0",
     "name": "Mirror Reflection",
     "score": 85,
-    "signature": "[\"reflection\",\"Mirror Reflection\",\"3.50 karo mənzilindəki rəqib vahidlərinin və atış mənzilindəki qalanın diqqətini çəkir. Məhv ediləndə 1.50 karo daxilində rəqib vahidlərini 1.00s sərsəmlədir.\"]",
+    "signature": "[\"reflection\",\"Mirror Reflection\",\"Hasar vurmadan öndə gedir və 3.50 karo daxilində rəqib kartların və atış mənzilindəki qalanın diqqətini çəkir. Məhv ediləndə 1.50 karo daxilində rəqibləri 1.25s sərsəmlədir.\"]",
     "derived": false
   },
   {
@@ -1743,21 +1743,21 @@ root.ClashPassivePower=Object.freeze([
     "key": "soul-harvester",
     "name": "Soul Harvester",
     "score": 150,
-    "signature": "[\"soul-harvester\",\"Soul Harvester\",\"Hər öldürmə bu yerləşdirmədə daimi +10% hasar və +5% hücum sürəti verir. İlk limit 5 yükdür; hər yeni yerləşdirmədə 1 artır və maksimum 10 olur. Öldürdükdə 3.50 karo daxilində cari canı ən az olan görünən rəqib vahidinə sıçrayıb dərhal vuruş edir.\"]",
+    "signature": "[\"soul-harvester\",\"Soul Harvester\",\"Hər öldürdüyü rəqib kart üçün matçın sonuna qədər +10% hasar və +5% hücum sürəti qazanır. İlk limit 5 yükdür; hər yeni yerləşdirmədə 1 artaraq maksimum 10 olur. Öldürdükdə 3.50 karo daxilində cari canı ən az olan görünən rəqib karta sıçrayıb dərhal vuruş edir.\"]",
     "derived": false
   },
   {
     "key": "blade-of-the-crimson-moon",
     "name": "Blade of the Crimson Moon",
     "score": 140,
-    "signature": "[\"blade-of-the-crimson-moon\",\"Blade of the Crimson Moon\",\"Hər dördüncü hücumda 1.50× zərbə vurur və rəqib bu zərbədən yayına bilmir. Zərbədən sonra canı 25%-dən aşağı qalan rəqib vahidini edam edib 2 mana qaytarır. İdarəetmə effektləri zərbə seriyasını sıfırlayır. Gecə və ya kölgə sahəsində +30% hərəkət sürəti, hər yerləşdirmədə əlavə +2% sürət qazanır (maksimum +30%).\"]",
+    "signature": "[\"blade-of-the-crimson-moon\",\"Blade of the Crimson Moon\",\"Hər ikinci uğurlu vuruşda +25% hasar verir. Bu zərbədən sonra canı 25%-dən aşağı qalan rəqib kartı edam edib 2 mana qaytarır. Kontrol effektləri vuruş seriyasını sıfırlayır. Gecə və ya kölgə sahəsində +30% hərəkət sürəti, hər yerləşdirmədə əlavə +2% sürət qazanır (maksimum +30%).\"]",
     "derived": false
   },
   {
     "key": "chaos-shade",
     "name": "Chaos Shade",
     "score": 155,
-    "signature": "[\"chaos-shade\",\"Chaos Shade\",\"Yerləşdirildikdə rəqib yarısında görünən ən yüksək manalı 3 fərqli vahidə qədər seçir. Bədən bölünür və kölgələr əlçatan hədəflərin arxasında 4.00s sürətli vuruşlar edir. Sağ qalan kölgələr seçilmiş və hələ görünən ən çox cari canlı hədəfin yanında birləşir. Partlayış 2.50 karo radiusda 65 hasar verir.\"]",
+    "signature": "[\"chaos-shade\",\"Chaos Shade\",\"Yerləşdirildikdə rəqib yarısında görünən ən yüksək manalı 3 fərqli rəqib kartına qədər seçir. Kölgələr əlçatan hədəflərin arxasına keçib onları 4.00s həbs edir. Həbsdəki kartlar kənardan hasar almır və hasar verə bilmir, öz kölgələrindən isə hər 0.50s-də 6 hasar alırlar. Hər kölgə 4.00 karo görüş verir. Kölgələr sonra cari canı ən çox olan seçilmiş hədəfin yanında birləşir. Partlayış 2.50 karo daxilində hər sağ qalan kölgə üçün 25 hasar verir, əsas bədən isə hər biri üçün +20 maksimum can qazanır.\"]",
     "derived": false
   },
   {
@@ -1771,7 +1771,21 @@ root.ClashPassivePower=Object.freeze([
     "key": "chaos-shade/forms/0",
     "name": "Shade Echo",
     "score": 65,
-    "signature": "[\"shade-echo\",\"Shade Echo\",\"Chaos Shade-in bölünməsindən yaranır. Təyin edilmiş hədəfə sürətli zərbələr endirir və bölünmə bitdikdə əsas bədənlə birləşir.\"]",
+    "signature": "[\"shade-echo\",\"Shade Echo\",\"Chaos Shade-in bölünməsindən yaranır. Həbs edilmiş hədəfinə hər 0.50s-də 6 hasar vurur və 4.00 karo görüş verir. Bölünmə bitdikdə sağ qalan hər kölgə əsas bədənə +20 maksimum can verir.\"]",
+    "derived": false
+  },
+  {
+    "key": "chaos-shade/upgradedsecondForm",
+    "name": "Chaos Shade",
+    "score": 155,
+    "signature": "[\"\",\"Chaos Shade\",\"Yerləşdirildikdə rəqib yarısında görünən ən yüksək manalı 3 fərqli rəqib kartına qədər seçir. Kölgələr əlçatan hədəflərin arxasına keçib onları 4.00s həbs edir. Həbsdəki kartlar kənardan hasar almır və hasar verə bilmir, öz kölgələrindən isə hər 0.50s-də 7 hasar alırlar. Hər kölgə 4.00 karo görüş verir. Kölgələr sonra cari canı ən çox olan seçilmiş hədəfin yanında birləşir. Partlayış 2.75 karo daxilində hər sağ qalan kölgə üçün 30 hasar verir, əsas bədən isə hər biri üçün +25 maksimum can qazanır.\"]",
+    "derived": false
+  },
+  {
+    "key": "chaos-shade/upgradedsecondForm/forms/0",
+    "name": "Shade Echo",
+    "score": 65,
+    "signature": "[\"shade-echo\",\"Shade Echo\",\"Chaos Shade-in bölünməsindən yaranır. Həbs edilmiş hədəfinə hər 0.50s-də 7 hasar vurur və 4.00 karo görüş verir. Bölünmə bitdikdə sağ qalan hər kölgə əsas bədənə +25 maksimum can verir.\"]",
     "derived": false
   }
 ].map(entry=>Object.freeze(entry)));

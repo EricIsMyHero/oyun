@@ -1778,10 +1778,10 @@
     "subclass": "Phantom",
     "abilityName": "Crystal Reflection",
     "stats": {
-      "health": "160",
+      "health": "145",
       "shield": "0",
-      "damage": "25",
-      "sps": "26",
+      "damage": "16",
+      "sps": "17",
       "attackSpeed": "0.95s",
       "delay": "-",
       "mana": "8",
@@ -1789,7 +1789,7 @@
     },
     "additionalStats": {
       "range": "1250",
-      "speed": "1750",
+      "speed": "1350",
       "criticalChance": "5%",
       "criticDamage": "1.5x",
       "lifestealChance": "0%",
@@ -1821,10 +1821,10 @@
       "movementType": "ground",
       "groundEffectImmune": false
     },
-    "trait": "Bir əsas bədən və hasar vurmayan bir klon yerləşdirilir. Klon yaxın rəqiblərin və atış mənzilindəki qalanın diqqətini çəkir. Əsas bədən +30% hasar vurur və 4.00 karo daxilində uyğun rəqibin arxasına bir dəfə keçir. Klon məhv ediləndə 1.50 karo daxilində rəqibləri 1.00s sərsəmlədir.",
+    "trait": "Bir əsas bədən və hasar vurmayan bir klon yerləşdirir. Klon öndə gedir və yaxın rəqib kartların və atış mənzilindəki qalanın diqqətini çəkir. Əsas bədən hər 12.00s-də 4.25 karo daxilində uyğun rəqib kartın arxasına keçə bilər. Klon məhv ediləndə 1.50 karo daxilində rəqibləri 1.25s sərsəmlədir.",
     "mechanicStats": {
-      "damageBonus": 0.3,
-      "flankRadius": 4
+      "flankRadius": 4.25,
+      "flankInterval": 12
     },
     "story": "Born from the echoes of travelers lost in Stagnantia’s Crystal Desert, the Mirror Phantoms blur the line between reality and illusion. At the start of a fight, they send their reflections ahead to draw the enemy’s attention. When a decoy shatters, a pulse of crystal energy freezes nearby foes and gives the real Phantom a clear opening.",
     "isMulti": true,
@@ -1841,7 +1841,7 @@
         "subclass": "Mimic",
         "abilityName": "Decoy Target",
         "stats": {
-          "health": "65",
+          "health": "145",
           "shield": "0",
           "damage": "0",
           "sps": "-",
@@ -1852,7 +1852,7 @@
         },
         "additionalStats": {
           "range": "3500",
-          "speed": "1650",
+          "speed": "1350",
           "criticalChance": "0%",
           "criticDamage": "1.5x",
           "lifestealChance": "0%",
@@ -1884,11 +1884,11 @@
           "movementType": "ground",
           "groundEffectImmune": false
         },
-        "trait": "3.50 karo mənzilindəki rəqib vahidlərinin və atış mənzilindəki qalanın diqqətini çəkir. Məhv ediləndə 1.50 karo daxilində rəqib vahidlərini 1.00s sərsəmlədir.",
+        "trait": "Hasar vurmadan öndə gedir və 3.50 karo daxilində rəqib kartların və atış mənzilindəki qalanın diqqətini çəkir. Məhv ediləndə 1.50 karo daxilində rəqibləri 1.25s sərsəmlədir.",
         "mechanicStats": {
           "lureRadius": 3.5,
           "burstRadius": 1.5,
-          "stun": 1
+          "stun": 1.25
         },
         "story": "A crystal echo of the Mirror Phantom, built to draw attacks and shatter under pressure."
       }

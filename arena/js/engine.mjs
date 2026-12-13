@@ -487,7 +487,8 @@ export class ArenaEngine {
     const positions=[];
     const buildings=occupants.filter(u=>u.isBuilding);
     const candidates=[{...point}];
-    if(forms.length)for(const sign of [-1,1])candidates.push({x:point.x+(side===0?-1:1)*(radius*2+.1),y:point.y+sign*(radius+.1)});
+    const companionDirection=(side===0?1:-1)*(ability?.leadCompanions?1:-1);
+    if(forms.length)for(const sign of [-1,1])candidates.push({x:point.x+companionDirection*(radius*2+.1),y:point.y+sign*(radius+.1)});
     // Stable radial packing; every paid unit receives a legal in-range location.
     for(let ring=1;ring<=6;ring++)for(let k=0;k<ring*8;k++){
       const angle=k/(ring*8)*Math.PI*2;
@@ -551,8 +552,9 @@ export class ArenaEngine {
     for(const index of ability?.spawnForms||[]){
       const form=def.forms[index];if(!form)continue;
       for(let j=0;j<Math.max(1,Math.floor(num(ability.spawnFormCounts?.[index],num(form.stats.number,1))));j++){
-        const placement=positions?.[slot++],back=parent.radius+.18+.07*(bodyMass[form.combat?.weight]||1)+.1;
-        const point=placement||{x:clamp(parent.x+(side===0?-back:back),.5,this.map.width-.5),y:clamp(parent.y+(j%2?1:-1)*.35,.5,this.map.height-.5)};
+        const placement=positions?.[slot++],gap=parent.radius+.18+.07*(bodyMass[form.combat?.weight]||1)+.1;
+        const direction=(side===0?1:-1)*(ability.leadCompanions?1:-1);
+        const point=placement||{x:clamp(parent.x+direction*gap,.5,this.map.width-.5),y:clamp(parent.y+(j%2?1:-1)*.35,.5,this.map.height-.5)};
         made.push(...this.spawn(form,side,point,lane,{count:1,groupId,positions:placement?[placement]:undefined}));
       }
     }
@@ -909,8 +911,12 @@ export class ArenaEngine {
     if(source?.possessingId||source?.fusedInto&&options.kind!=='dot'||source?.parasitizingId&&!(options.parasiteDamage&&target.id===source.parasitizingId))return empty;
     if(source&&(source.memory?.vortexHeld||has(source,'vortexPull',this.time)))return empty;
     if(source&&!options.persistentField&&(source.engulfedBy||has(source,'imprisonment',this.time)||has(source,'airborne',this.time)))return empty;
+    if(source?.statuses?.some(s=>s.chaosPrison&&s.until>this.time+EPS))return empty;
     if(target.engulfedBy&&source?.id!==target.engulfedBy)return empty;
-    if(has(target,'imprisonment',this.time)||has(target,'untouchable',this.time)||has(target,'untargetable',this.time))return empty;
+    const prison=target.statuses?.find(s=>s.chaosPrison&&s.until>=this.time-EPS);
+    const pairedShade=prison&&source?.id===prison.chaosPrison&&options.chaosPrison===source.id;
+    if(options.chaosPrison&&!pairedShade)return empty;
+    if((prison||has(target,'imprisonment',this.time))&&!pairedShade||has(target,'untouchable',this.time)||has(target,'untargetable',this.time))return empty;
     const hit={damage:amount,kind:'attack',bypassShield:false,critical:false,secondary:false,...options};
     if(source&&!(options.fieldSide!=null?target.side!==options.fieldSide:this.isEnemy(source,target))&&!options.friendlyFire)return empty;
     if(hit.kind==='ability'&&!hit.accuracyChecked&&source&&this._abilityMiss(source,target)){this.fx('miss',target.x,target.y,{side:source.side});return empty;}

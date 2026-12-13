@@ -21,84 +21,113 @@ function behind(ctx,u,target){
 }
 
 function splitShade(ctx,u){
-  const cfg=u.def.raw.mechanicStats;
+  const cfg=u.def.raw.mechanicStats,echoDef=u.def.forms[0];
   const center=(ctx.map.bases[0].x+ctx.map.bases[1].x)/2;
   const targets=targetOrder(ctx,u,Infinity,(a,b)=>b.stats.mana-a.stats.mana)
-    .filter(t=>(t.x-center)*(u.side?-1:1)>0).slice(0,cfg.maxShades);
-  const parts=[], assignments=[];
+    .filter(t=>(t.x-center)*(u.side?-1:1)>0&&!hasStatus(t,'predominance',ctx.time));
+  const originalHealth=u.hp;
+  const saved={...u.stats};
+  const pairs=[];
+  const field={kind:'chaos-merge',id:'chaos-'+u.id,side:u.side,rootId:u.id,def:u.def,deployment:u.deploymentNumber,
+    groupId:u.groupId,until:ctx.time+cfg.duration,nextHit:ctx.time+echoDef.stats.attackSpeed,saved,originalHealth,pairs};
+  field.x=u.x;field.y=u.y;
   for(const target of targets){
+    if(pairs.length>=cfg.maxShades)break;
     const [point,valid]=behind(ctx,u,target);
-    if(!parts.length){
-      if(!blink(ctx,u,point,valid))continue;
-      parts.push(u);
-    }else{
-      const landing=landingPoint(ctx,{radius:u.radius},point,valid);
-      if(!landing)continue;
-      const [echo]=ctx.spawn(u.def.forms[0],u.side,landing,ctx.closestRoute(landing).lane,
-        {count:1,groupId:u.groupId,positions:[landing]});
-      if(!echo)continue;
-      parts.push(echo);
+    const landing=landingPoint(ctx,u,point,valid);
+    if(!landing)continue;
+    const part=pairs.length?ctx.spawn(echoDef,u.side,landing,ctx.closestRoute(landing).lane,
+      {count:1,groupId:u.groupId,positions:[landing]})[0]:u;
+    if(!part)continue;
+    const prison=ctx.status(target,'imprisonment',cfg.duration,0,part,{chaosPrison:part.id,scheduled:true});
+    if(!prison){if(part!==u)ctx.vanishUnit(part);continue;}
+    prison.until=field.until;
+    if(part===u){
+      blink(ctx,u,landing,valid);
+      const {health,damage,attackSpeed,range,vision}=echoDef.stats;
+      Object.assign(u.stats,{health,damage,attackSpeed,range,vision});
+      u.maxHp=health;
+      u.hp=health*originalHealth/saved.health;
     }
-    assignments.push(target.id);
+    part.memory.shadeTarget=target.id;
+    pairs.push({shade:part,target});
+    ctx.fx('status',target.x,target.y,{side:target.side,unitId:target.id,statusKind:'imprisonment',duration:.5});
   }
-  if(!parts.length)return;
-  const saved={health:u.stats.health,damage:u.stats.damage,attackSpeed:u.stats.attackSpeed};
-  const hp=u.hp/parts.length,capacity=u.maxHp/parts.length;
-  for(const [index,part] of parts.entries()){
-    part.maxHp=capacity;
-    part.hp=hp;
-    Object.assign(part.stats,{health:capacity,damage:cfg.shadeDamage,attackSpeed:cfg.shadeInterval});
-    part.memory.shadeTarget=assignments[index];
-  }
-  ctx.state.fields.push({kind:'chaos-merge',x:u.x,y:u.y,id:'chaos-'+u.id,born:ctx.time,until:ctx.time+cfg.duration,
-    side:u.side,rootId:u.id,def:u.def,deployment:u.deploymentNumber,groupId:u.groupId,saved,
-    members:parts.map(p=>p.id),targets:assignments});
+  if(pairs.length)ctx.state.fields.push(field);
 }
 
-function shadeTarget(ctx,u,sources){
-  if(!u.memory.shadeTarget)return null;
-  const target=ctx.units.find(t=>t.id===u.memory.shadeTarget);
-  return ctx._legalTarget(u,target,sources)?target:null;
+const waitForShadeMerge=(ctx,u)=>!!u.memory.shadeTarget;
+
+function harvestCap(ctx,u){
+  const {initialCap,maxCap}=u.def.raw.mechanicStats;
+  const team=ctx.teams[u.side];
+  const deploys=Math.max(u.deploymentNumber,team.cardDeployments[u.def.id]||1);
+  return Math.min(maxCap,initialCap+deploys-1);
 }
-const waitForShadeTarget=(ctx,u)=>!!u.memory.shadeTarget&&!shadeTarget(ctx,u);
 
 function applyHarvestStats(ctx,u){
-  const {damagePerKill,hastePerKill}=u.def.raw.mechanicStats,stacks=u.memory.harvestedSouls||0;
+  const {damagePerKill,hastePerKill}=u.def.raw.mechanicStats;
+  const stacks=ctx.teams[u.side].harvestedSouls||0;
+  u.memory.harvestedSouls=stacks;
   u.stats.damage=u.def.stats.damage*(1+stacks*damagePerKill);
   u.stats.attackSpeed=u.def.stats.attackSpeed/(1+stacks*hastePerKill);
 }
 
-function mergeShade(ctx,field){
-  const parts=ctx.units.filter(u=>u.alive&&field.members.includes(u.id));
-  const allies=parts.filter(u=>u.side===field.side&&!u.engulfedBy&&!u.banished&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto);
-  if(!allies.length){for(const part of parts)ctx.vanishUnit(part);return;}
+function survivingShades(field){
+  return field.pairs.map(({shade})=>shade).filter(u=>u.alive&&u.side===field.side&&
+    !u.engulfedBy&&!u.banished&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto);
+}
+
+function mergeShade(ctx,field,allies){
+  for(const {shade,target} of field.pairs)target.statuses=target.statuses.filter(s=>s.chaosPrison!==shade.id);
   const survivor=allies.sort((a,b)=>b.hp-a.hp||a.id.localeCompare(b.id))[0];
-  const health=allies.reduce((sum,part)=>sum+part.hp,0);
-  const anchor=targetOrder(ctx,survivor,Infinity,(a,b)=>b.hp-a.hp)
-    .find(t=>field.targets.includes(t.id));
+  const anchor=survivor&&field.pairs.map(({target})=>target)
+    .filter(target=>ctx.canTarget(survivor,target)).sort((a,b)=>b.hp-a.hp||a.id.localeCompare(b.id))[0];
+  const shadeHealth=allies.reduce((sum,part)=>sum+part.hp,0);
   let body=allies.find(part=>part.id===field.rootId);
+  for(const {shade} of field.pairs)if(shade!==body)ctx.vanishUnit(shade);
+  if(!survivor)return;
   const origin={x:survivor.x,y:survivor.y};
-  for(const part of parts)if(part!==body)ctx.vanishUnit(part);
   if(!body)[body]=ctx.spawn(field.def,field.side,origin,ctx.closestRoute(origin).lane,
     {count:1,groupId:field.groupId,deploymentNumber:field.deployment,chaosMerged:true});
   if(!body)return;
-  Object.assign(body.stats,field.saved);
-  body.maxHp=field.saved.health;
-  body.hp=Math.min(body.maxHp,health);
+  const {blastPerShade,blastRadius,healthPerShade}=field.def.raw.mechanicStats;
+  const healthFraction=shadeHealth/(field.pairs.length*field.def.forms[0].stats.health);
+  const bonus=allies.length*healthPerShade;
+  Object.assign(body.stats,field.saved,{health:field.saved.health+bonus});
+  body.maxHp=body.stats.health;
+  body.hp=Math.min(body.maxHp,field.saved.health*healthFraction);
+  body.cooldown=Math.max(body.cooldown,body.stats.attackSpeed);
   delete body.memory.shadeTarget;
   if(anchor){
     const [point,valid]=behind(ctx,body,anchor);
     blink(ctx,body,point,valid);
   }else if(distance(body,origin)>.1)blink(ctx,body,origin);
-  const {blastDamage,blastRadius}=field.def.raw.mechanicStats;
   for(const enemy of ctx.near(body,blastRadius,t=>unitTarget(t)&&ctx.isEnemy(body,t)))
-    ctx.damage(body,enemy,blastDamage,{kind:'ability',secondary:true});
+    ctx.damage(body,enemy,blastPerShade*allies.length,{kind:'ability',secondary:true,accuracyChecked:true});
   ctx.fx('explosion',body.x,body.y,{side:body.side,radius:blastRadius,color:'#d49aff',duration:.8});
+}
+
+function tickChaosField(ctx,field){
+  const interval=field.def.forms[0].stats.attackSpeed;
+  while(field.nextHit<=Math.min(ctx.time,field.until)+EPS){
+    const allies=survivingShades(field);
+    for(const {shade,target} of field.pairs){
+      if(!allies.includes(shade)||!target.alive)continue;
+      const result=ctx.damage(shade,target,shade.stats.damage,{kind:'ability',secondary:true,accuracyChecked:true,chaosPrison:shade.id});
+      if(result.total>0)ctx.fx('slash',shade.x,shade.y,{side:shade.side,dx:target.x-shade.x,dy:target.y-shade.y,radius:distance(shade,target),duration:.24});
+    }
+    field.nextHit+=interval;
+  }
+  const allies=survivingShades(field);
+  if(allies.length&&field.until>ctx.time+EPS)return;
+  mergeShade(ctx,field,allies);
+  field.until=ctx.time;
 }
 
 export function tickAssassinField(ctx,field,dt){
   if(field.kind==='chaos-merge'){
-    if(field.until<=ctx.time+EPS)mergeShade(ctx,field);
+    tickChaosField(ctx,field);
     return true;
   }
   if(field.kind!=='black-hole')return false;
@@ -117,6 +146,13 @@ export function crystalDeath(ctx,u){
   ctx.statusMany(victims,'slow',mark.config.slowDuration,mark.config.slow,source,{scheduled:true});
   ctx.fx('explosion',u.x,u.y,{side:mark.side,radius:mark.config.shardRadius,color:'#8fe6c9',duration:.65});
 }
+
+const chaosShadeAbility={
+  spawn(ctx,u,options){
+    if(!options?.chaosMerged)splitShade(ctx,u);
+  },
+  holdsPosition:waitForShadeMerge,
+};
 
 export const HIGH_ASSASSIN_ABILITIES={
   'void-executioner':{
@@ -139,11 +175,13 @@ export const HIGH_ASSASSIN_ABILITIES={
   },
   'soul-harvester':{
     conditionalStats:['damage','attackSpeed'],
+    spawn:applyHarvestStats,
     tick:applyHarvestStats,
     unitDeath(ctx,u,dead,killer){
       if(!ownedKill(u,dead,killer))return;
-      const {initialCap,maxCap,dashRange}=u.def.raw.mechanicStats;
-      u.memory.harvestedSouls=Math.min(maxCap,initialCap+u.deploymentNumber-1,(u.memory.harvestedSouls||0)+1);
+      const {dashRange}=u.def.raw.mechanicStats;
+      const team=ctx.teams[u.side];
+      team.harvestedSouls=Math.min(harvestCap(ctx,u),(team.harvestedSouls||0)+1);
       applyHarvestStats(ctx,u);
       if(crowdControl.some(kind=>hasStatus(u,kind,ctx.time)))return;
       const target=targetOrder(ctx,u,dashRange,lowest).find(t=>distance(u,t)<=dashRange+EPS);
@@ -170,34 +208,32 @@ export const HIGH_ASSASSIN_ABILITIES={
     statusApplied(ctx,u,status){
       if(crowdControl.includes(status.kind))u.memory.crimsonChain=0;
     },
-    attackAttempt(ctx,u,target,hit){
+    attack(ctx,u,target,hit){
       const cfg=u.def.raw.mechanicStats;
-      u.memory.crimsonChain=((u.memory.crimsonChain||0)+1)%cfg.attackCount;
-      if(u.memory.crimsonChain!==0)return;
-      ctx.fx('leap',u.x,u.y,{side:u.side,color:'#e5a1cb',duration:.45});
+      if((u.memory.crimsonChain||0)+1!==cfg.attackCount)return;
       hit.crimsonSentence=true;
-      hit.undodgeable=true;
       hit.damage*=cfg.strikeMultiplier;
     },
     hit(ctx,u,target,result,hit){
-      if(!hit.crimsonSentence||!unitTarget(target))return;
+      if(hit.kind!=='attack'||hit.secondary)return;
+      const {attackCount}=u.def.raw.mechanicStats;
+      u.memory.crimsonChain=((u.memory.crimsonChain||0)+1)%attackCount;
+      if(!hit.crimsonSentence)return;
+      ctx.fx('leap',u.x,u.y,{side:u.side,color:'#e5a1cb',duration:.45});
+      if(!unitTarget(target))return;
       const {executeBelow,manaRefund}=u.def.raw.mechanicStats;
-      if(target.hp>=ctx.maxHealth(target)*executeBelow)return;
-      if(target.alive)ctx.damage(u,target,target.hp+1,{kind:'ability',instantKill:true,secondary:true,accuracyChecked:true});
+      if(!target.alive||target.hp>=ctx.maxHealth(target)*executeBelow)return;
+      ctx.damage(u,target,target.hp+1,{kind:'ability',instantKill:true,secondary:true,accuracyChecked:true});
       if(!target.alive){
         const team=ctx.teams[u.side];
         team.mana=Math.min(RULES.maxMana,team.mana+manaRefund);
       }
     },
   },
-  'chaos-shade':{
-    spawn(ctx,u,options){
-      if(!options?.chaosMerged)splitShade(ctx,u);
-    },
-    target:shadeTarget,
-    holdsPosition:waitForShadeTarget,
-  },
-  'chaos-shade/shade-echo':{target:shadeTarget,holdsPosition:waitForShadeTarget},
+  'chaos-shade':chaosShadeAbility,
+  'chaos-shade/ascended':chaosShadeAbility,
+  'chaos-shade/shade-echo':{holdsPosition:waitForShadeMerge},
+  'chaos-shade/ascended/shade-echo':{holdsPosition:waitForShadeMerge},
   'crystal-venomancer':{
     attack(ctx,u,target,hit){
       if(u.memory.crystalOpened||!unitTarget(target))return;

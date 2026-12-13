@@ -21,7 +21,7 @@ async function fixture(arenaId='verdant') {
   const fireCastles = e._castles.bind(e);
   e._castles = () => {};
   const spawn = (id,side,point) => {
-    const card = structuredClone(catalog.byId.get(id));
+    const card = structuredClone(typeof id === 'string' ? catalog.byId.get(id) : id);
     card.stats.criticalChance = 0;
     return e.spawn(card,side,point,e.closestRoute(point).lane,{count:1});
   };
@@ -60,9 +60,9 @@ test('all five low-cost assassins and the unselectable reflection are authored a
 
 test('each new root gains at least 25% health and rounds up to the next multiple of five',async () => {
   const {catalog} = await fixture();
-  const original=[52,70,93,78,126];
-  const expected=[65,90,120,100,160];
-  for(const [i,id] of assassinIds.entries()){
+  const original=[52,70,93,78];
+  const expected=[65,90,120,100];
+  for(const [i,id] of assassinIds.slice(0,4).entries()){
     const health=catalog.byId.get(id).stats.health;
     assert.equal(health,expected[i],id);
     assert.ok(health%5===0&&health>=original[i]*1.25&&health-5<original[i]*1.25,id);
@@ -220,28 +220,48 @@ test('Blood Moth hits only ranged or flying units, drains 40% through shields an
   close(e.attackInterval(moth),.9);
 });
 
-test('Mirror Phantom pays for one body and one decoy, flanks once and stuns on decoy death',async () => {
+test('Mirror Reflection leads and lures while the main body flanks every 12 seconds',async () => {
   const {e,dummy} = await fixture();
   const index = e.teams[0].hand.indexOf('mirror-phantom');
-  const team = e.teams[0];
   const {ok,units} = e.deploy(0,index,pt(10));
   assert.equal(ok,true);
-  assert.equal(team.mana,4);
+  assert.equal(e.teams[0].mana,4);
   assert.equal(units.length,2);
   const [body,clone] = units;
-  body.stats.criticalChance = 0;
-  const foe = dummy(pt(12),{attackType:'ranged'});
+  assert.ok(clone.x>body.x);
+  assert.equal(body.stats.damage,16);
+  assert.equal(body.hp,145);
+  assert.equal(clone.hp,145);
+  assert.equal(body.stats.speed,1350);
+  assert.equal(clone.stats.speed,1350);
+  body.stats.criticalChance=0;
+  body.cooldown=Infinity;
+  const foe=dummy(pt(12),{attackType:'ranged'});
   e.step(.05);
+  assert.equal(body.memory.flanked,undefined);
+  assert.equal(clone.attacks,0);
+  assert.equal(e.tauntTarget(foe),clone);
+  e.state.time=11.99;
+  e._hook('tick',body,.05);
+  assert.equal(body.memory.flanked,undefined);
+  e.state.time=12;
+  e._hook('tick',body,.05);
   assert.ok(body.x>foe.x);
   assert.equal(body.memory.flanked,foe.id);
-  assert.equal(clone.attacks,0);
-  close(foe.hp,267.5);
-  assert.equal(e.tauntTarget(foe),clone);
+  close(body.memory.nextMirrorShift,24);
+  e._fire(body,foe);
+  close(foe.hp,284);
+  e.state.time=23.99;
+  e._hook('tick',body,.05);
+  close(body.memory.nextMirrorShift,24);
+  e.state.time=24;
+  e._hook('tick',body,.05);
+  close(body.memory.nextMirrorShift,36);
   clone.x=foe.x+.3;clone.y=foe.y;
   e.damage(foe,clone,1000,{kind:'attack'});
   e._drainDeaths();
   assert.equal(clone.alive,false);
-  close(foe.statuses.find(s => s.kind === 'stun').until-e.time,1);
+  close(foe.statuses.find(s=>s.kind==='stun').until-e.time,1.25);
   assert.equal(e.tauntTarget(foe),null);
 });
 
@@ -249,7 +269,9 @@ test('a citadel shoots the Mirror Reflection over a closer eligible target',asyn
   const {e,spawn,fireCastles} = await fixture();
   const [body,clone] = spawn('mirror-phantom',0,pt(34));
   e.step(.05);
-  assert.ok(Math.hypot(body.x-39,body.y-14)<Math.hypot(clone.x-39,clone.y-14));
+  assert.ok(clone.x>body.x);
+  const closer=spawn('soldier',0,pt(36))[0];
+  assert.ok(closer.x>clone.x);
   fireCastles(.1);
   assert.equal(e.state.projectiles.find(p => p.source===e.castles[1]).targetId,clone.id);
 });
@@ -323,41 +345,63 @@ test('Soul Harvester picks the weakest enemy within 3.50 tiles and dashes into a
   assert.ok(e.isWalkable(harvester));
 });
 
-test('Soul Harvester starts with a five-stack cap, raises it per deployment and caps it at ten',async () => {
-  for(const [deployment,limit] of [[1,5],[3,7],[7,10]]){
-    const {e,spawn,dummy}=await fixture();
-    const [harvester]=spawn('soul-harvester',0,pt(10));
-    harvester.deploymentNumber=deployment;
+test('Soul Harvester carries its stacks across death, with a deployment cap and separate teams',async () => {
+  const {e,spawn,dummy}=await fixture();
+  e.teams[0].cardDeployments['soul-harvester']=1;
+  let [harvester]=spawn('soul-harvester',0,pt(10));
+  assert.equal(harvester.hp,205);
+  const kills=()=>{
     for(let i=0;i<12;i++){
       const target=dummy(pt(25),{health:1});
       e.damage(harvester,target,10,{kind:'ability'});
       e._drainDeaths();
     }
-    assert.equal(harvester.memory.harvestedSouls,limit);
-  }
+  };
+  kills();
+  assert.equal(harvester.memory.harvestedSouls,5);
+  e.killUnit(harvester);
+  e._drainDeaths();
+  e.teams[0].cardDeployments['soul-harvester']=2;
+  [harvester]=spawn('soul-harvester',0,pt(10));
+  assert.equal(harvester.memory.harvestedSouls,5);
+  close(harvester.stats.damage,36);
+  close(harvester.stats.attackSpeed,1);
+  const [opposingHarvester]=spawn('soul-harvester',1,pt(27));
+  assert.equal(opposingHarvester.memory.harvestedSouls,0);
+  kills();
+  assert.equal(harvester.memory.harvestedSouls,6);
+  e.teams[0].cardDeployments['soul-harvester']=12;
+  kills();
+  assert.equal(harvester.memory.harvestedSouls,10);
 });
 
-test('Crimson Blade executes on hit four, bypasses dodge, refunds mana and loses its combo to stun',async () => {
+test('Crimson Blade empowers every second landed strike, refunds 2 mana on execution and resets on CC',async () => {
   const {e,spawn,dummy}=await fixture();
   const [blade]=spawn('blade-of-the-crimson-moon',0,pt(16));
-  const target=dummy(pt(17),{health:120});
+  const target=dummy(pt(17),{health:60});
   e.teams[0].mana=8;
-  for(let i=0;i<3;i++)e._fire(blade,target);
+  e.random=()=>.99;
+  e._fire(blade,target);
+  close(target.hp,38);
   target.stats.dodge=70;
   e.random=()=>.05;
   e._fire(blade,target);
+  close(target.hp,38);
+  assert.equal(blade.memory.crimsonChain,1);
+  e.random=()=>.99;
+  e._fire(blade,target);
   assert.equal(target.alive,false);
   assert.equal(e.teams[0].mana,10);
-  e.random=()=>.99;
   const next=dummy(pt(17),{health:250});
-  for(let i=0;i<3;i++)e._fire(blade,next);
-  assert.equal(blade.memory.crimsonChain,3);
+  e._fire(blade,next);
+  assert.equal(blade.memory.crimsonChain,1);
   const stun=e.status(blade,'stun',1,0,next);
   assert.equal(blade.memory.crimsonChain,0);
   stun.until=e.time;
   e._fire(blade,next);
-  assert.equal(blade.memory.crimsonChain,1);
-  close(next.hp,162);
+  close(next.hp,206);
+  e._fire(blade,next);
+  close(next.hp,178.5);
 });
 
 test('Crimson Blade gains deployment speed and the same 30% bonus in shadow or at night',async () => {
@@ -374,35 +418,41 @@ test('Crimson Blade gains deployment speed and the same 30% bonus in shadow or a
   close(blade.stats.speed,base*1.6);
 });
 
-test('Chaos Shade splits behind the three highest-mana visible enemy units and merges by the healthiest target',async () => {
+test('Chaos Shade isolates the three highest-mana visible opponents and lands eight paired strikes',async () => {
   const {e,spawn,dummy}=await fixture();
   const higherHp=dummy(pt(24.2),{health:420}),mostMana=dummy(pt(22.8),{health:350});
   const third=dummy(pt(25.3),{health:180}),lower=dummy(pt(26.6),{health:700});
-  const hidden=dummy(pt(31.5),{health:450});
-  higherHp.stats.mana=15;mostMana.stats.mana=18;third.stats.mana=13;lower.stats.mana=8;hidden.stats.mana=20;
+  const hidden=dummy(pt(31.5),{health:450}),ownHalf=dummy(pt(18),{health:500});
+  higherHp.stats.mana=15;mostMana.stats.mana=18;third.stats.mana=13;
+  lower.stats.mana=8;hidden.stats.mana=20;ownHalf.stats.mana=24;
   const [shade]=spawn('chaos-shade',0,pt(20));
   const parts=e.units.filter(u=>u.groupId===shade.groupId);
-  assert.equal(parts.length,3);
   assert.deepEqual(parts.map(u=>u.memory.shadeTarget),[mostMana.id,higherHp.id,third.id]);
   for(const part of parts){
     const assigned=e.units.find(u=>u.id===part.memory.shadeTarget);
     assert.ok(part.x>assigned.x);
-    close(part.stats.attackSpeed,.55);
-    part.cooldown=Infinity;
+    assert.equal(part.hp,75);
+    assert.equal(part.stats.vision,4000);
+    assert.equal(part.stats.range,1000);
+    close(part.stats.attackSpeed,.5);
+    assert.ok(assigned.statuses.some(s=>s.kind==='imprisonment'));
   }
-  close(parts.reduce((sum,part)=>sum+part.hp,0),180);
+  assert.equal(e.damage(null,higherHp,50,{kind:'spell'}).total,0);
+  assert.equal(e.damage(higherHp,ownHalf,50,{kind:'ability',persistentField:true}).total,0);
+  assert.equal(e.damage(shade,higherHp,50,{kind:'ability',chaosPrison:shade.id}).total,0);
   e.step(3.9);
-  assert.equal(e.units.filter(u=>u.groupId===shade.groupId).length,3);
+  close(higherHp.hp,420-7*6);
   e.step(.1);
   assert.equal(e.units.filter(u=>u.groupId===shade.groupId).length,1);
   assert.ok(shade.x>higherHp.x);
-  close(shade.hp,180);
+  assert.ok(!higherHp.statuses.some(s=>s.kind==='imprisonment'));
+  close(shade.maxHp,255);
+  close(shade.hp,195);
   close(shade.stats.attackSpeed,1.1);
-  close(higherHp.hp,355);
-  assert.ok(!shade.memory.shadeTarget);
+  close(higherHp.hp,420-8*6-75);
 });
 
-test('Chaos Shade can regroup surviving echoes once without restoring lost split health',async () => {
+test('Chaos Shade reconstitutes once from surviving echoes and scales blast and maximum HP by survivors',async () => {
   const {e,spawn,dummy}=await fixture();
   const a=dummy(pt(23)),b=dummy(pt(25));
   a.stats.mana=7;b.stats.mana=9;
@@ -410,14 +460,49 @@ test('Chaos Shade can regroup surviving echoes once without restoring lost split
   assert.equal(e.units.filter(u=>u.groupId===shade.groupId).length,2);
   e.damage(null,shade,999,{kind:'spell'});
   e._drainDeaths();
-  const echo=e.units.find(u=>u.groupId===shade.groupId);
-  echo.cooldown=Infinity;
   e.step(4);
   const merged=e.units.filter(u=>u.groupId===shade.groupId);
   assert.equal(merged.length,1);
   assert.equal(merged[0].def.id,'chaos-shade');
-  close(merged[0].hp,90);
+  close(merged[0].maxHp,215);
+  close(merged[0].hp,97.5);
+  close(a.hp,300-8*6-25);
+  close(b.hp,300-25);
   assert.ok(!e.state.fields.some(f=>f.kind==='chaos-merge'));
+});
+
+test('Chaos Shade releases prisoners if no shade survives to merge',async () => {
+  const {e,spawn,dummy}=await fixture();
+  const prisoner=dummy(pt(23));
+  const [shade]=spawn('chaos-shade',0,pt(20));
+  assert.ok(prisoner.statuses.some(s=>s.kind==='imprisonment'));
+  e.damage(null,shade,999,{kind:'spell'});
+  e.step(.05);
+  assert.ok(!prisoner.statuses.some(s=>s.kind==='imprisonment'));
+  assert.ok(!e.state.fields.some(f=>f.kind==='chaos-merge'));
+  assert.equal(e.damage(null,prisoner,20,{kind:'spell'}).total,20);
+});
+
+test('Chaos Shade ascends with Blood Moth and uses upgraded echo damage, blast radius and Health',async () => {
+  const {e,spawn,dummy}=await fixture();
+  e.teams[0].deck=['chaos-shade'];
+  assert.equal(e.cardFor(0,'chaos-shade').stats.mana,8);
+  e.teams[0].deck.push('blood-moth');
+  const ascended=e.cardFor(0,'chaos-shade');
+  assert.equal(ascended.stats.mana,10);
+  assert.equal(ascended.stats.health,215);
+  assert.equal(ascended.stats.damage,24);
+  const anchor=dummy(pt(24),{health:400});
+  anchor.stats.mana=9;
+  const [shade]=spawn(ascended,0,pt(20));
+  assert.equal(shade.hp,80);
+  assert.equal(shade.stats.vision,4000);
+  assert.equal(shade.stats.damage,7);
+  e.step(4);
+  close(anchor.hp,400-8*7-30);
+  close(shade.maxHp,240);
+  assert.equal(shade.stats.damage,24);
+  close(e.state.effects.find(fx=>fx.type==='explosion').radius,2.75);
 });
 
 test('Crystal Venomancer shatters the entire shield, roots and amplifies damage from allies',async () => {

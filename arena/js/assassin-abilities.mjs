@@ -8,10 +8,10 @@ export const targetOrder = (ctx, u, radius, compare, sources = visibilitySources
   !target.isBuilding && !target.healthless && ctx._legalTarget(u,target,sources)
 ).sort((a, b) => compare(a, b) || a.id.localeCompare(b.id));
 
-function backlineTarget(ctx, u, radius, sources) {
+function backlineTarget(ctx, u, radius, sources, withinRadius = () => true) {
   const backline = target => target.def.class === 'Support' || ctx._profile(target).attackType === 'ranged';
   const compare = (a,b) => Number(backline(b)) - Number(backline(a)) || distance(u,a) - distance(u,b);
-  return targetOrder(ctx,u,radius,compare,sources)[0];
+  return targetOrder(ctx,u,radius,compare,sources).find(withinRadius);
 }
 
 export function landingPoint(ctx, u, destination, onLandingSide = () => true) {
@@ -177,15 +177,19 @@ export const ASSASSIN_ABILITIES = {
   'mirror-phantom': {
     crossLanePursuit:true,
     spawnForms:[0],
+    leadCompanions:true,
+    spawn(ctx,u) {
+      u.memory.nextMirrorShift = ctx.time + u.def.raw.mechanicStats.flankInterval;
+    },
     target(ctx,u,sources) {
       const flanked = ctx.units.find(t => t.id === u.memory.flanked);
       if (flanked && ctx._legalTarget(u,flanked,sources) && distance(u,flanked) <= ctx.statValue(u,'vision')/1000) return flanked;
       return backlineTarget(ctx,u,ctx.statValue(u,'vision')/1000,sources);
     },
     tick(ctx,u) {
-      if (u.memory.mirrorShift || ['stun','root'].some(kind => hasStatus(u,kind,ctx.time))) return;
-      const {flankRadius} = u.def.raw.mechanicStats;
-      const target = backlineTarget(ctx,u,flankRadius);
+      if (ctx.time + EPS < u.memory.nextMirrorShift || ['stun','root'].some(kind => hasStatus(u,kind,ctx.time))) return;
+      const {flankRadius,flankInterval} = u.def.raw.mechanicStats;
+      const target = backlineTarget(ctx,u,flankRadius,undefined,t => distance(u,t) <= flankRadius + EPS);
       if (!target) return;
       const castle = ctx.castles[1-u.side],length = distance(target,castle);
       const dx = length > EPS ? (castle.x-target.x)/length : u.side ? -1 : 1;
@@ -194,13 +198,10 @@ export const ASSASSIN_ABILITIES = {
       ctx.useAbility(u,() => {
         const behind = point => (point.x-target.x)*dx+(point.y-target.y)*dy>0;
         if (blink(ctx,u,{x:target.x+dx*offset,y:target.y+dy*offset},behind)) {
-          u.memory.mirrorShift = true;
+          u.memory.nextMirrorShift = ctx.time + flankInterval;
           u.memory.flanked = target.id;
         }
       });
-    },
-    attack(ctx,u,target,hit) {
-      hit.damage *= 1+u.def.raw.mechanicStats.damageBonus;
     },
   },
   'mirror-phantom/reflection': {

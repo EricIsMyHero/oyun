@@ -1,7 +1,7 @@
 {
   "baseCommit": "196afcbc247922d94e960fb762f967e94991b2e7",
-  "reviewed": 253,
-  "changed": 169,
+  "reviewed": 255,
+  "changed": 171,
   "records": [
     {
       "key": "azrith",
@@ -3501,6 +3501,34 @@
       },
       "changed": true,
       "reason": "Phantom classification follows the authored kill, ambush or target-elimination mechanics."
+    },
+    {
+      "key": "chaos-shade/upgradedsecondForm",
+      "name": "Chaos Shade",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Phantom"
+      },
+      "changed": true,
+      "reason": "The ascended Phantom retains the deployment ambush and merges its surviving echoes."
+    },
+    {
+      "key": "chaos-shade/upgradedsecondForm/forms/0",
+      "name": "Shade Echo",
+      "before": {
+        "class": "",
+        "subclass": ""
+      },
+      "after": {
+        "class": "Assassin",
+        "subclass": "Phantom"
+      },
+      "changed": true,
+      "reason": "The ascended Shade Echo ambushes an isolated target and reunites with its summoner."
     }
   ]
 }

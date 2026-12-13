@@ -1281,7 +1281,7 @@
     "subclass": "Pursuer",
     "abilityName": "Harvest Chain",
     "stats": {
-      "health": "180",
+      "health": "205",
       "shield": "0",
       "damage": "24",
       "sps": "19",
@@ -1324,7 +1324,7 @@
       "movementType": "ground",
       "groundEffectImmune": false
     },
-    "trait": "Hər öldürmə bu yerləşdirmədə daimi +10% hasar və +5% hücum sürəti verir. İlk limit 5 yükdür; hər yeni yerləşdirmədə 1 artır və maksimum 10 olur. Öldürdükdə 3.50 karo daxilində cari canı ən az olan görünən rəqib vahidinə sıçrayıb dərhal vuruş edir.",
+    "trait": "Hər öldürdüyü rəqib kart üçün matçın sonuna qədər +10% hasar və +5% hücum sürəti qazanır. İlk limit 5 yükdür; hər yeni yerləşdirmədə 1 artaraq maksimum 10 olur. Öldürdükdə 3.50 karo daxilində cari canı ən az olan görünən rəqib karta sıçrayıb dərhal vuruş edir.",
     "mechanicStats": {
       "damagePerKill": 0.1,
       "hastePerKill": 0.05,
@@ -1391,17 +1391,17 @@
       "movementType": "ground",
       "groundEffectImmune": false
     },
-    "trait": "Hər dördüncü hücumda 1.50× zərbə vurur və rəqib bu zərbədən yayına bilmir. Zərbədən sonra canı 25%-dən aşağı qalan rəqib vahidini edam edib 2 mana qaytarır. İdarəetmə effektləri zərbə seriyasını sıfırlayır. Gecə və ya kölgə sahəsində +30% hərəkət sürəti, hər yerləşdirmədə əlavə +2% sürət qazanır (maksimum +30%).",
+    "trait": "Hər ikinci uğurlu vuruşda +25% hasar verir. Bu zərbədən sonra canı 25%-dən aşağı qalan rəqib kartı edam edib 2 mana qaytarır. Kontrol effektləri vuruş seriyasını sıfırlayır. Gecə və ya kölgə sahəsində +30% hərəkət sürəti, hər yerləşdirmədə əlavə +2% sürət qazanır (maksimum +30%).",
     "mechanicStats": {
-      "attackCount": 4,
-      "strikeMultiplier": 1.5,
+      "attackCount": 2,
+      "strikeMultiplier": 1.25,
       "executeBelow": 0.25,
       "manaRefund": 2,
       "shadowSpeed": 0.3,
       "speedPerDeployment": 0.02,
       "maxDeploymentSpeed": 0.3
     },
-    "story": "The Crimson Moon Cult entrusts its sword to one hunter at a time. Under the cult’s rites, the fourth blow is pronounced as a sentence, and the blade is drawn only after the first three have been counted.",
+    "story": "The Crimson Moon Cult entrusts its sword to one hunter at a time. The first strike measures the foe, and the second delivers the cult’s sentence.",
     "isEmergent": true,
     "localizedName": "Qırmızı Ayın Qılıncı"
   }

@@ -364,7 +364,7 @@ and individual passive ratings](docs/card-power.md). Export scores with
 The nine Book1 additions and JSON preservation policy are documented in
 [the Book1 import record](docs/card-imports/book1.md).
 
-All 253 definitions have reviewed class/subclass labels using seven primary
+All 255 definitions have reviewed class/subclass labels using seven primary
 classes. The [role audit and subclass glossary](docs/card-roles.md) records every
 assignment and correction. Class filters include either selectable Ethereal form.
 

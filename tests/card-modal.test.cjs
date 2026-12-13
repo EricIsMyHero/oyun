@@ -21,9 +21,9 @@ const {restoreHistoricalAbilityNames,restorePreBalance} = require('./card-role-h
 const originalCards = require('./fixtures/pre-book2-cards.json').order.map(id => cards.find(c => c.id === id));
 const originalForms = originalCards.flatMap(allForms);
 
-test('original cards retain complete combat profiles while the imported roster grows to 186 cards and 253 definitions', () => {
+test('original cards retain complete combat profiles while the imported roster grows to 186 cards and 255 definitions', () => {
   assert.equal(cards.length, 186);
-  assert.equal(forms.length, 253);
+  assert.equal(forms.length, 255);
   assert.equal(originalForms.length, 193);
   for (const card of originalForms) {
     const p = card.combatStats;

@@ -140,7 +140,7 @@ const server = http.createServer(async (req, res) => {
       }
       return {forms,rarities:[...rarities]};
     });
-    assert.equal(rendered.forms, 253);
+    assert.equal(rendered.forms, 255);
     assert.equal(new Set(rendered.rarities.map(x => x[1])).size, 8);
 
     await page.evaluate(()=>openModal(allCards.find(c=>c.id==='henry')));
@@ -335,7 +335,7 @@ const server = http.createServer(async (req, res) => {
       closeModal();
       return count;
     });
-    assert.equal(mobileForms,253);
+    assert.equal(mobileForms,255);
     await page.evaluate(() => openModal({id:'missing-art',name:'Missing art',rarity:'Apex',stats:{health:0},additionalStats:{}}));
     await page.waitForFunction(() => document.getElementById('modal-placeholder').style.display === 'flex');
     assert.equal(await page.locator('#modal-img').isVisible(), false);
