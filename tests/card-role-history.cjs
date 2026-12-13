@@ -1,11 +1,21 @@
 /* Restore explicitly superseded labels for checks against historical snapshots. */
 const audit=require('../data/card-role-audit.json');
 const records=new Map(audit.records.map(row=>[row.key,row]));
+const previousStories=require('./fixtures/pre-codex-lore.json');
 const previousAbilityNames=require('./fixtures/pre-english-ability-names.json');
 function visitDefinitions(card,key,apply){
  apply(card,key);
  card.forms?.forEach((form,i)=>visitDefinitions(form,key+'/forms/'+i,apply));
  for(const field of ['type1','type2','upgradedsecondForm'])if(card[field])visitDefinitions(card[field],key+'/'+field,apply);
+}
+// Import and role snapshots include the original lore, including missing story fields.
+function restoreHistoricalStories(card){
+ const out=structuredClone(card);
+ visitDefinitions(out,card.id,(c,key)=>{
+  if(Object.hasOwn(previousStories,key))c.story=previousStories[key];
+  else delete c.story;
+ });
+ return out;
 }
 function restoreHistoricalRoles(card,key=card.id){
  const out=structuredClone(card);
@@ -61,4 +71,4 @@ function restorePreFaction(card){
  if(!Object.hasOwn(previousGroups,card.id))return card;
  return {...card,group:previousGroups[card.id]};
 }
-module.exports={restoreHistoricalRoles,restoreHistoricalAbilityNames,restorePreBalance,restorePreFaction,rebalancedPower};
+module.exports={restoreHistoricalStories,restoreHistoricalRoles,restoreHistoricalAbilityNames,restorePreBalance,restorePreFaction,rebalancedPower};

@@ -40,6 +40,23 @@ const server = http.createServer(async (req, res) => {
       await page.locator('#cards-grid .card-item').filter({has:page.getByText(name,{exact:true})}).click();assert.equal(await page.locator('#modal-box').getAttribute('data-rarity'),rarity);await page.locator('#modal-close').click();
     }
     await page.locator('.filter-btn[data-rarity="all"]').click();
+    await page.evaluate(() => openModal(allCards.find(c => c.id === 'dragon')));
+    await page.locator('#modal-content .modal-lore-button').click();
+    assert.equal(await page.locator('#lore-fullscreen-text').textContent(), await page.evaluate(() => allCards.find(c => c.id === 'dragon').story));
+    await page.locator('#lore-fullscreen-close').click();
+    await page.locator('#modal-close').click();
+
+    await page.evaluate(() => openModal(allCards.find(c => c.id === 'chaos-shade')));
+    await page.locator('#ascended-toggle').click();
+    await page.locator('[data-form-index="0"]').click();
+    await page.locator('[data-card-section="lore"]').click();
+    const shade = await page.evaluate(() => allCards.find(c => c.id === 'chaos-shade'));
+    assert.equal(await page.locator('.modal-lore-copy').textContent(), shade.upgradedsecondForm.forms[0].story);
+    await page.locator('#ascended-toggle').click();
+    await page.locator('[data-form-index="0"]').click();
+    assert.equal(await page.locator('.modal-lore-copy').textContent(), shade.forms[0].story);
+    await page.locator('#modal-close').click();
+
     await page.evaluate(()=>openModal(allCards.find(c=>c.id==='mertel')));assert.equal(await page.locator('#modal-box').getAttribute('data-rarity'),'arcane');assert.equal(await page.locator('[data-stat="health"] .modal-stat-value').textContent(),'125');
     await page.locator('[data-stat-page="3"]').click();assert.equal(await page.locator('[data-profile="attackDistance"] strong').textContent(),'—');await page.locator('[data-card-section="ability"]').click();assert.match(await page.locator('.modal-trait-box').textContent(),/kritik şansı can çalma şansına/);await page.locator('#modal-box').screenshot({path:'/tmp/oyun-book2-mertel.png'});
     await page.evaluate(()=>openModal(allCards.find(c=>c.id==='marcy')));await page.locator('#ascended-toggle').click();assert.equal(await page.locator('[data-stat="health"] .modal-stat-value').textContent(),'120');

@@ -75,6 +75,7 @@ function openLoreFullscreen(name, text) {
   loreReturnFocus = document.activeElement;
   document.getElementById('lore-fullscreen-name').textContent = name || '';
   document.getElementById('lore-fullscreen-text').innerHTML   = text || '';
+  loreOverlay.querySelector('.lore-fullscreen-box').scrollTop = 0;
   loreOverlay.classList.add('open');
   loreOverlay.inert = false;
   loreOverlay.setAttribute('aria-hidden', 'false');
@@ -464,7 +465,7 @@ function buildCardSections(card, abilityHtml, story) {
     { key:'stats', label:'Stats', body:buildModalStats(card) },
     { key:'ability', label:'Ability', body:abilityHtml },
     { key:'levels', label:'Star Levels', body:buildStarLevels(card.showlevels) },
-    { key:'lore', label:'Lore', body:story ? `<div class="modal-lore-copy">${story}</div>` : '<p class="no-stat-msg">No lore has been added for this card.</p>' },
+    { key:'lore', label:'Lore', body:story ? `<div class="modal-lore-copy" lang="en">${modalEscape(story)}</div>` : '<p class="no-stat-msg">No lore has been added for this card.</p>' },
   ];
   return `<div class="modal-card-body">
     <div class="modal-section-panels">${sections.map(section => `
@@ -623,6 +624,11 @@ function buildDualTypeSelector(card) {
     </div>
   `;
 
+  if (card.story && card.story !== '-') {
+    const content = document.getElementById('modal-content');
+    content.insertAdjacentHTML('beforeend', buildLoreBlock(card.story));
+    wireLoreExpand(content, card.name, card.story);
+  }
   document.getElementById('dual-pick-1').addEventListener('click', () => {
     renderDualForm({ ...t1, group: card.group }, card);
   });
@@ -674,7 +680,7 @@ function wireEmergentTraitTabs(card) {
    backOrigin      : { kind: 'dual', root } when this card was reached via
                      the Ethereal dual-form picker; null otherwise
 ──────────────────────────────────────────────────────── */
-function renderModalContent(card, rootCard, activeFormIndex, backOrigin) {
+function renderModalContent(card, rootCard, activeFormIndex, backOrigin, ascended = false) {
   const root = rootCard || card;
   renderModalIdentity(card, root);
   applyModalRarity(card.rarity || root.rarity || backOrigin?.root.rarity, card.name || root.name);
@@ -683,15 +689,15 @@ function renderModalContent(card, rootCard, activeFormIndex, backOrigin) {
   const abilityName = card.abilityName && card.abilityName !== '—' ? card.abilityName : null;
   const story = card.story && card.story !== '-' ? card.story : null;
 
-  const isAscended = (rootCard !== null && activeFormIndex === null && card !== rootCard);
+  const formParent = ascended ? root.upgradedsecondForm : root;
 
   const backBtn = backOrigin ? `
     <button class="dual-back-btn" id="origin-back">${modalIcon('back')} Back to form selection</button>` : '';
 
   document.getElementById('modal-content').innerHTML = `
     ${backBtn}
-    ${buildAscendedBanner(root, isAscended)}
-    ${activeFormIndex !== null ? buildFormSwitcher(root, activeFormIndex) : ''}
+    ${buildAscendedBanner(root, ascended)}
+    ${activeFormIndex !== null ? buildFormSwitcher(formParent, activeFormIndex) : ''}
 
     ${buildCardSections(card, `
       ${abilityName ? `<div class="modal-ability-name" lang="en">${modalIcon('ability')} ${modalEscape(abilityName)}</div>` : ''}
@@ -718,12 +724,12 @@ function renderModalContent(card, rootCard, activeFormIndex, backOrigin) {
   const ascBtn = document.getElementById('ascended-toggle');
   if (ascBtn) {
     ascBtn.addEventListener('click', () => {
-      if (isAscended) {
-        renderModalContent(root, root, null, backOrigin);
+      if (ascended) {
+        renderModalContent(root, root, root.forms?.length ? -1 : null, backOrigin);
         updateModalImage(root);
       } else {
         const form = { ...root.upgradedsecondForm, group: root.group };
-        renderModalContent(form, root, null, backOrigin);
+        renderModalContent(form, root, form.forms?.length ? -1 : null, backOrigin, true);
         updateModalImage(form, root);
       }
     });
@@ -733,14 +739,10 @@ function renderModalContent(card, rootCard, activeFormIndex, backOrigin) {
   document.querySelectorAll('.form-switch-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const idx = parseInt(btn.dataset.formIndex, 10);
-      if (idx === -1) {
-        renderModalContent(root, root, -1, backOrigin);
-        updateModalImage(root);
-      } else {
-        const form = { ...root.forms[idx], group: root.group };
-        renderModalContent(form, root, idx, backOrigin);
-        updateModalImage(form, root);
-      }
+      const selected = idx === -1 ? formParent : formParent.forms[idx];
+      const form = { ...selected, group: root.group };
+      renderModalContent(form, root, idx, backOrigin, ascended);
+      updateModalImage(form, root);
     });
   });
 }

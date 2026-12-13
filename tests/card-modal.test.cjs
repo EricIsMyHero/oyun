@@ -42,6 +42,16 @@ test('original cards retain complete combat profiles while the imported roster g
   }
 });
 
+test('every card and form has a complete, distinct English story', () => {
+  const seen = new Set();
+  for (const form of forms) {
+    const story = form.story?.trim() || '';
+    assert.ok(Array.from(story).length >= 2500, form.name);
+    assert.ok(!seen.has(story), form.name);
+    seen.add(story);
+  }
+});
+
 test('burst damage is independent from simultaneous target count, including distinct dual forms', () => {
   assert.equal(cards.find(c => c.id === 'soldier').combatStats.maxTargets, 1);
   assert.equal(cards.find(c => c.id === 'tenta').combatStats.maxTargets, 5);

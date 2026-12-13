@@ -105,6 +105,7 @@
 #modal-overlay .modal-trait-box b { color: #e4edf9; font-weight: 600; }
 #modal-overlay .modal-ability-name { font: 500 .73rem/1.6 var(--modal-ui); color: var(--modal-color); letter-spacing: .04em; margin-bottom: 16px; }
 .modal-lore-copy { color: #aab8cc; font: 400 .85rem/1.95 var(--modal-ui); overflow-wrap: anywhere; }
+.modal-lore-copy, .lore-fullscreen-text { white-space: pre-line; }
 #modal-overlay .star-level-row { gap: 15px; padding: 20px 0; margin: 0; border: 0; border-bottom: 1px solid #ffffff0c; border-radius: 0; background: transparent; }
 #modal-overlay .star-level-icon { display: grid; place-items: center; width: 32px; min-width: 32px; height: 32px; border: 1px solid #ffffff13; border-radius: 7px; color: var(--modal-color); font: 500 .72rem/1 var(--modal-ui); }
 #modal-overlay .star-level-label { font: 500 .7rem/1.5 var(--modal-ui); }
