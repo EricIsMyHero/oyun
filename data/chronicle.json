@@ -1,0 +1,169 @@
+{
+  "year": 2467,
+  "home": "01026277",
+  "worlds": [
+    {
+      "code": "01026277",
+      "name": "Stagnantia",
+      "description": "The receiving world. Its old municipal number, 1026277, still appears on water bills and arena tickets.",
+      "shortCode": "1026277"
+    },
+    {
+      "code": "12583639",
+      "name": "Veloria",
+      "description": "The world of the art ban. Four different years are missing from the records of its last school."
+    },
+    {
+      "code": "30419762",
+      "name": "UnderWorld",
+      "description": "An ink river runs below the drowned capital. A year on the bank can pass in one evening here."
+    },
+    {
+      "code": "38457021",
+      "name": "Viridia",
+      "description": "The Botanical Gardens grow across folds of time. Their roots carry voices between seasons."
+    },
+    {
+      "code": "71803465",
+      "name": "Orison",
+      "description": "Bell towers keep different hours in the home of the Spellbound. The bridges open when two towers agree."
+    },
+    {
+      "code": "62180574",
+      "name": "Bellweather",
+      "description": "The awnings of Zenith City once turned every rainstorm into music."
+    },
+    {
+      "code": "19642780",
+      "name": "Westreach",
+      "description": "A transit network links far coastal towns to the passes patrolled by Mission-1."
+    },
+    {
+      "code": "35274081",
+      "name": "Marl",
+      "description": "Farmers breed remarkable livestock on the fertile plains beyond the auction towns."
+    },
+    {
+      "code": "81249056",
+      "name": "Aurell",
+      "description": "A royal standard rides ahead of the court, from orchard country up to the high eyries."
+    },
+    {
+      "code": "60317924",
+      "name": "Firstgreen",
+      "description": "The world of the great ferns. Its ice ridges overlook a shallow sea where a turtle can grow as large as an island."
+    },
+    {
+      "code": "20178543",
+      "name": "Vesper",
+      "description": "The clockmakers date a machine by the oldest part still turning inside it."
+    },
+    {
+      "code": "90011638",
+      "name": "The Hollow",
+      "description": "The last address the towers can read at the edge of the Void. Beyond it lie the remnants of lost worlds."
+    },
+    {
+      "code": "45162809",
+      "name": "Drywater",
+      "description": "The railway ends where a bank of fog moves inland over the salt flats."
+    },
+    {
+      "code": "87430159",
+      "name": "Tamar",
+      "description": "Families on the open steppe carry their maps in the hems of their coats."
+    },
+    {
+      "code": "23147680",
+      "name": "Valdren",
+      "description": "Carriages travel the hospital road after sunset. Even the night birds have learned its bends."
+    },
+    {
+      "code": "50198237",
+      "name": "Merrin",
+      "description": "The towns on the winter circuit keep spaces in their squares for travelling performers."
+    },
+    {
+      "code": "61278049",
+      "name": "The Binary Divide",
+      "description": "One address serves two layers. A disturbance in the Dark Layer can lift a mountain in the Light."
+    },
+    {
+      "code": "40572913",
+      "name": "Rime",
+      "description": "The oldest names in the world are thawing out of its ice."
+    },
+    {
+      "code": "94326017",
+      "name": "Parallax",
+      "description": "Two moons cast moving lines of light across the high settlements."
+    },
+    {
+      "code": "38146027",
+      "name": "Silkwood",
+      "description": "Musicians and couriers share the long caravan road through the eastern hills."
+    },
+    {
+      "code": "76012483",
+      "name": "Brasswater",
+      "description": "Rivers drove the first factories of the Steam Alliance. The furnaces now burn through the hardest winters."
+    },
+    {
+      "code": "56103479",
+      "name": "Saltwake",
+      "description": "Crews know the ports of Corsair Bay by the scraps of cloth hung out to dry."
+    },
+    {
+      "code": "28493051",
+      "name": "Solenne",
+      "description": "The Solar Order keeps a bed for every traveller who comes over the mountain pass."
+    },
+    {
+      "name": "Eru",
+      "code": "53410286",
+      "description": "Rooms in a single house can occupy different dimensions. Far inspected the doors each morning."
+    },
+    {
+      "name": "Issen",
+      "code": "26705134",
+      "description": "The small moon that raised Pyhsic sends a thought through its white grass every twenty-two seconds."
+    }
+  ],
+  "chapters": [
+    {
+      "years": "2376–2398",
+      "title": "When the river ran uphill",
+      "text": "As a girl, Mara Venn sold places in a queue. She would come down to the eastern pump before dawn, put her shoes on two different stones and wait. A baker paid for the first place in bread. The second she kept for her mother, who needed clean water to dress the sores the river fever left behind.\n\nOn the morning the engineers struck mana beneath the old stadium, every tap in the quarter began to sing. The river climbed the steps of the embankment. Mara saw a fish going up a drainpipe and ran after it all the way to the roof. From there she could see three fountains rising out of the playing field, one on either side and a third at the centre mark.\n\nThe city put the wells to work. Water came clean through a membrane of light. Clinics learned to grow healthy tissue from the memory a body carried of itself. The last ward for river fever closed in 2398. Mara’s mother went to the closing dance in a pair of new shoes and wore through both soles.\n\nTo settle the cost of the works, the council gave the families who had financed them the right to sell the surplus. The charter ran until the next drought. There would never be another drought."
+    },
+    {
+      "years": "2399–2418",
+      "title": "A city with a perfect ear",
+      "text": "The families of the Crimson Crown discovered that mana could carry an impression of a choice a fraction of a second before a person made it. At first they used the effect to send a tram where passengers were about to gather. Then came a kitchen that knew what you wanted for supper. Then a theatre that could measure an audience’s pleasure and change the ending halfway through the play.\n\nMara grew up to keep the evening current steady in the theatre district. One winter she saw the same wedding scene close eleven different plays. Each time the bride dropped a glove. Each time the man in the last row caught it. On the twelfth night she left the current off for a minute. The glove fell into the orchestra. A bass player put it on his head and brought the house down.\n\nThe board fined her a week’s wages. By then the people who kept the wells running wore the blue work coats of the Azure Core. They could have all the bread and medicine they needed. They could lose their homes for opening a valve without permission.\n\nBy 2418 the theatres were empty. Crown surveys gave every performance a perfect score. A director looking through old receipts found a single night on which the audience had stayed past the last tram. He sent for the woman who had cut the power."
+    },
+    {
+      "years": "2420–2431",
+      "title": "The receiving floor",
+      "text": "Mara had spent years listening to the wells after the city went to sleep. In the gaps between pulses she heard markets, birds and once a schoolmaster calling a roll. Eight brass dials let her return to the same voice. Turning a separate wheel took her to an earlier or later day in that world. She had even found her mother’s old pump, at the address her neighbours wrote as 1026277. On eight dials it read 01026277.\n\nThe Crown paid for a gate beneath the stadium. Its only intended destination was Stagnantia. The directors wanted performers whose choices their theatres had never measured. A trial with a violin brought back a little varnish and the last note played on it. Mara asked for a second platform at the other end so a visitor could choose to come and go.\n\nWhen she came back from lunch the plans had been signed. The money for the second platform had gone to building seats.\n\nA portal worked in two strokes. The first caught a traveller by a sound or a gesture. The second was meant to draw them down to the receiving floor. In those early years the gate released its hold the moment it heard a matching echo. A gull crying above a different ocean could take a sailor halfway across creation. The operators watched the floor stay empty and entered each attempt as a failure.\n\nMara kept the night shift. She could hear people asking where they were."
+    },
+    {
+      "years": "2432–2446",
+      "title": "The first hand",
+      "text": "Mara’s solution used the three wells under the pitch. Two sent a pulse through the red and blue towers at opposite ends of the stadium. The third held the gate open until it heard both pulses come back together. The first thing to arrive intact was a wooden spoon, wet with soup. The cook came through a moment later, shouting. Mara promised to get him home.\n\nThe receiving apparatus kept a trace of each arrival. An engineer copied the cook’s trace onto a thin digital card. When he pressed it to the table, the cook vanished from the infirmary and reappeared on the grass. He was still holding the hand of the nurse who had been tending him. For the first public Clash-A-Mana match in 2434 the engineers made sure the competitors stood well apart.\n\nThe Crown took two Azure Core workers from the night tram and seated them behind the towers. Each was dealt eight cards. Mana rose in the glass of the table. A name lit up, a finger came down, and a living stranger was forced out onto one of the three roads. The red seats cheered for the Crown. The blue benches stamped for the Core. Both wielders had been promised release if they brought down the other tower.\n\nMara watched the winner go through a bright door marked EXIT. Her shift ended six hours later. As she crossed the empty stadium she saw him on the far side of the glass, asleep at the other table, with a fresh hand of cards."
+    },
+    {
+      "years": "2446–2454",
+      "title": "Four absences on the same street",
+      "text": "A raven got into the records room in 2446. Its feet left black prints on four old slips, all bearing the code 12583639. A clerk laid the slips together against the light. The addresses lined up exactly. On Veloria the building had been a theatre, a prison annexe and a laundry in different years. Behind the same door, through all those years, the Last Academy had taught the forbidden arts.\n\nThe gate had found the rhythm of a dancer’s heel in the bells of Orison, his partner’s answering step in the rain on Bellweather. A painter’s last stroke had spilled into an ink river in the UnderWorld. A singer’s breath had stirred long grass in Viridia. Four people had opened their eyes in four different worlds. All four files had been stamped EMPTY.\n\nThe director ordered the collectors to follow the echoes. They seized Alice in 2446, Cassandra in 2450 and the two Rays in 2454. The dancers arrived together, though the prison clock in Veloria had turned into a new year between their disappearances. The last link of their chain came through hot enough to leave a black oval in the grass.\n\nBy then Mara had grown old. Her granddaughter Ilyan brought her a copy of the slips. The old woman put a finger on the line that gave the date of each theft. With the other hand she turned an imaginary wheel backwards. Ilyan understood. Somewhere in the wells there might still be a way to put a person back on the very day they left."
+    },
+    {
+      "years": "2449–2466",
+      "title": "The Great Collapse",
+      "text": "There was a reason the collectors took eight years to finish their work. In the middle of the search, in 2449, the directors tried to fill two bills at once. One tower drew from the Light Layer of the Binary Divide, the other from the Dark. Both gave the third well the same eight digits. It accepted the two layers of a world as the two ends of a single journey and tried to fit them together beneath the stadium.\n\nA street fell through its own shadow. The river ran uphill again, this time carrying a train. Far below the stands, the people who would become the Keepers of the Fractured Rift tied themselves to one another and went looking for survivors.\n\nThe Crown named the disaster the Great Collapse and paid for a memorial with room for six hundred names. The stonecutters ran out of space on the first afternoon. In the years that followed, people arrived on foot from the broken districts, through gates disguised as roads, in the holds of ships and, once, with an entire factory shift. The clerks filed them by faction so that the announcers could pronounce their names in time.\n\nIlyan took a job entering those names. In the official copy she wrote what the announcers needed. In the narrow space inside the binding she kept the worlds, the dates and the names of the people who had come through holding hands."
+    },
+    {
+      "years": "2467",
+      "title": "The other side of the card",
+      "text": "You remember the tram. You were on your way home from a shift when the doors opened inside a room with no windows. Now there is a tower at your back and someone in a blue work coat sitting opposite you, beneath a red flag. Your first card is warm. When you lift it to the light you see a woman painting boats on the wall behind the stands.\n\nThe announcer promises you freedom. The other wielder mouths the words along with him.\n\nA scrap of paper slides from the lining of your sleeve. On one side is a drawing of a bird in a green hat. On the other, in Ilyan’s small precise hand, are the dates of four journeys and the instruction her grandmother left her. Hold the two tower pulses apart for one breath. Listen at the middle well. Ask the person on the card where they want to go.\n\nThe gate has spent forty-seven years learning to bring people here. Nobody knows what will happen if the receiving floor stands empty by choice. The woman on your card has stopped painting. From somewhere below the field a harp gives you the first few bars of a song.\n\nFor the first time in the history of the arena, both players wait for the answer."
+    }
+  ]
+}

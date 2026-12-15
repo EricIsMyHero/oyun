@@ -1,7 +1,7 @@
 [
   {
     "name": "Mission-1",
-    "description": "-",
+    "description": "A bus arrives from Westreach with a full load of passengers and the wrong name on its destination board.",
     "icon": "fa-shield-halved",
     "color": "#4a9eff",
     "members": [
@@ -13,11 +13,46 @@
       "Reacher",
       "Leila",
       "Deadscope"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2457,
+        "world": "19642780",
+        "members": [
+          "Soldier",
+          "Bethe",
+          "Reacher"
+        ]
+      },
+      {
+        "year": 2458,
+        "world": "19642780",
+        "members": [
+          "Blocker",
+          "Aegis Guard",
+          "Sniper"
+        ]
+      },
+      {
+        "year": 2460,
+        "world": "19642780",
+        "members": [
+          "Leila"
+        ]
+      },
+      {
+        "year": 2462,
+        "world": "19642780",
+        "members": [
+          "Deadscope"
+        ]
+      }
+    ],
+    "story": "Mum,\n\nI’ve made a change to the map. Put your finger on Bethe’s workshop, go down two streets to the vinegar works and draw a little blue circle there. You’ll want a sharp point to get the lettering in. I’ve just sharpened Dad’s blue pencil and lost a good half inch.\n\nDo you remember the day the roof came in at the transit hall? The man we got out from under the shutter was called Reacher. He came round to the house that Sunday to teach me how to bring a party through a mountain pass. You kept finding him things to mend. He says to tell you he’s sorry about the piano.\n\nIn 2457, when the three of us came through from Westreach, I gave him and Bethe clean copies of my map of Stagnantia. I’d spent a great deal of time on the approaches to the arena. By supper Reacher had put a large greasy cross over the whole concern and written WHERE DO WE EAT?\n\nYou can follow the history of Mission-1 on that sheet now. There’s a place where the paper went brown in the blue fire the day Blocker, Aegis Guard and Sniper came over in 2458. Leila’s square of white paint dates from 2460, when we put the pictures on down in quarters. Deadscope joined us here in 2462. Those very fine little figures along the roads are his estimates of how long it takes to walk them with a sore foot.\n\nWell, it’s market day, the first warm one of 2467, and this morning a number six came through the breach.\n\nI expect you still catch it on Thursdays. Green seats, that awful smell of damp felt. It pulled up outside the vinegar works with WESTREACH CENTRAL in big gold letters above the driver. By the time we got there people were hanging off the back trying to get on. Inside, a woman had her little girl up on the luggage rack for air.\n\nThe driver was Mr. Vale, the one who used to let me ring the bell. He kept saying he’d be turning round in a minute. He’d been trying to do it for an hour.\n\nI climbed on the bonnet to tell them where the road ended. I got as far as “Ladies” and had to sit down. You see, Mum, I’d had my hand in my pocket feeling for my fare.\n\nThen Leila, who was up on the roof, reached down and gave the handle of the destination board a turn. The next stop came up. Then the next. All those lovely names went by, right down to the little beach where Dad lost his teeth. When the blank bit came round she handed me a piece of chalk.\n\nI wrote HOT DINNER.\n\nIt took a while to get everybody settled. Blocker rode on the step calling out the menu. We made three trips to quarters and one to the infirmary and this evening Mr. Vale came round to ask what time he should start tomorrow. He’d like a regular run. We got the map out and found we’d had a route laid down for years, right down to the minutes between stops.\n\nSo that’s the name to put in the circle. Westreach Central. We’ve got a bench out there already.\n\nYour loving son,\nSoldier\n\nP.S. The piano wants a shorter screw."
   },
   {
     "name": "UnderWorld",
-    "description": "-",
+    "description": "An usher knows how to empty the stands in seven minutes. The King’s household has taken thirty-one years.",
     "icon": "fa-skull",
     "color": "#c62828",
     "members": [
@@ -27,11 +62,44 @@
       "Dark Necromancer",
       "Nightfang",
       "Shadow Reaper"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2436,
+        "world": "30419762",
+        "members": [
+          "King",
+          "Malvaris"
+        ]
+      },
+      {
+        "year": 2439,
+        "world": "30419762",
+        "members": [
+          "Lord"
+        ]
+      },
+      {
+        "year": 2444,
+        "world": "30419762",
+        "members": [
+          "Dark Necromancer",
+          "Nightfang"
+        ]
+      },
+      {
+        "year": 2458,
+        "world": "30419762",
+        "members": [
+          "Shadow Reaper"
+        ]
+      }
+    ],
+    "story": "I can get nine thousand people out of the west stand in seven minutes, allowing for a wet day and the sale of pies. My father could do it in six. He was the man who admitted the household of the King of the UnderWorld in 2436, and to his dying day he maintained they were still coming in.\n\nHe saw the King himself go by with a little model of his drowned capital under one arm. Malvaris came close behind, walking backward, dusting the threshold with black sand. After them came the citizens in the order in which the river had taken their streets. A man at the end of a long file of rope makers asked my father where the way out was.\n\nFather showed him. The man went through and came up at the back of his own street.\n\nIn 2439 the Lord of Works came up through the paving during a dedication and knocked a hole clean through the wall of the passage. My father spent his dinner hour watching the rope makers try it. Every time they came round they had a little more river weed in their hair.\n\nI took up the family trade in 2444. Two more visitors came through from the deep that year. The Dark Necromancer bought my whole stack of old programs for the sake of the stitching down the backs. Nightfang came in pursuit of a soul. I was close enough to see a boy reach out to help her and to hear the lovely clear voice that hauled her away.\n\nFor years afterward I heard that same voice at the close of play. Sometimes the singer held a note so long the hair rose on my arms. On those evenings a few people got as far as the street before the river took them back.\n\nBy 2458 a furrow through the sand had brought the Shadow Reaper to our end of the field. I saw a familiar face in the curve of his scythe. There was a bit of weed in the fellow’s hair. When I went home that night I took down my father’s old brass pitch pipe and began to practice.\n\nIt’s a wet afternoon in 2467. The Crimson Crown has laid on a choir of six hundred for the close of Clash-A-Mana. I know the choirmaster. As a boy he used to sit in the front row and I once lent him a pair of woolen gloves to warm his fingers after a very cold shock.\n\nHe gives me the nod. Down in the passage the singer begins her verse. I give the choir her last note.\n\nThey take it up a dozen at a time, breathing in turns. Under our feet the river heaves against the boards. A woman comes up out of the west stair wringing water from her apron. Another follows. Then a whole company of men go by at a run with the ends of a great wet rope between them.\n\nMalvaris is at the outer door. He looks down at the print of a little kitchen shoe in his sand.\n\nHis thumb moves.\n\nIt takes us an hour to empty the stand today. In the square I find a length of good new rope looped around a lamp post. It runs off along the cobbles in the rain, round two corners and into a light so pleasant I have to sit down for a while with my father’s pipe in my hand."
   },
   {
     "name": "The Spellbound",
-    "description": "-",
+    "description": "A bridge from Orison opens between two hospital beds. Laura has been saving a visiting hour for years.",
     "icon": "fa-wand-sparkles",
     "color": "#b39ddb",
     "members": [
@@ -40,11 +108,43 @@
       "Arcanyx",
       "Unara",
       "Laura"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2432,
+        "world": "01026277",
+        "members": [
+          "Chrono Mage"
+        ]
+      },
+      {
+        "year": 2435,
+        "world": "71803465",
+        "members": [
+          "Naar",
+          "Arcanyx"
+        ]
+      },
+      {
+        "year": 2442,
+        "world": "71803465",
+        "members": [
+          "Unara"
+        ]
+      },
+      {
+        "year": 2460,
+        "world": "71803465",
+        "members": [
+          "Laura"
+        ]
+      }
+    ],
+    "story": "When a child of the Spellbound goes away to school, the family breaks a small clay bell in two. One piece travels in the child’s trunk. The other stays on the kitchen sill. In Orison, where two towers striking the same hour can swing a bridge across a mile of running water, even a pair of potsherds can be persuaded to lay a plank or two.\n\nMost children learn the trick in a week. The school kitchens allow for an occasional parent at breakfast.\n\nThe first attempt to reach Orison from Stagnantia began with a clock setter going about his rounds. In 2432 the Chrono Mage brought his ladder into the arena district to set the dial above the new receiving gate. From the top rung he could hear a dinner bell ringing in the house of his fellow scholars in Orison. He spent his fee on clay and a little charcoal stove. By winter he could put a foot down in their herb garden.\n\nNaar and Arcanyx crossed to Stagnantia in 2435 with claims on the water in the arena wells and the trees it ought to have been feeding. They found the garden full of enormous clay bells in various stages of collapse. Naar suggested a pair of living things might stand the strain better. Arcanyx grew two white saplings from a single bean and the three scholars spent a glorious summer passing full cups of tea between the worlds.\n\nIn 2442 a party of Crown scouts fled out of a cellar in Orison with Unara at their heels. The ward maker arrived in Stagnantia carrying half a little bell in the pocket of her house dress. Arcanyx offered to help her ring it. Unara had once spent a year keeping her daughter a step ahead of a magistrate who knew the size of the child’s shoes. She asked for a room with a lock.\n\nThe other half lay wrapped in a child’s coat in a country between ticks of the court clock. When Laura came from Orison to take up her post at the arena infirmary in 2460, she unpacked it along with her blue jars. She knew a great deal about the passages between hours. Her guardian had given her the run of them. She had very little practice in the art of asking her mother to come over.\n\nSeven years went by.\n\nOn a hot evening in 2467 a dozen bearers bring in the injured from the Clash. An old woman in the last bed cries out for her son. He lies six beds away with a splinted leg. Laura looks down the length of the ward at the press of bodies and sees a hand drawing a blue circle around each occupied bed to give the patients room to breathe.\n\n“Have you still got it?” she calls.\n\nUnara feels in her pocket.\n\nThey strike the pieces against the iron bedsteads. For a moment the ward smells of herbs crushed under a heavy boot. A bridge of white wood opens between two pillows, the ends of the planks still in bud. The old woman reaches over and gets her son by the ear, quite gently.\n\nAll evening the women work down opposite sides of the ward, bringing families together. At midnight they come to the two empty beds by the door.\n\nLaura sits down on one. Her mother takes the other.\n\n“Did he ever learn to cook?” Unara asks across the plank.\n\nLaura has to move closer to tell her about the soup."
   },
   {
     "name": "Twisted-Farm",
-    "description": "-",
+    "description": "Henry puts a price on the loyalty of his livestock. A girl in oversized boots spoils the bidding.",
     "icon": "fa-building-wheat",
     "color": "#FF2B00",
     "members": [
@@ -54,11 +154,32 @@
       "Venomspikes",
       "Rockback",
       "Worms"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2451,
+        "world": "35274081",
+        "members": [
+          "Henry",
+          "Chicken",
+          "Venomspikes",
+          "Rockback"
+        ]
+      },
+      {
+        "year": 2452,
+        "world": "35274081",
+        "members": [
+          "Bees",
+          "Worms"
+        ]
+      }
+    ],
+    "story": "The auctioneer had sold a bull that could count to seven, a parcel of land under six feet of water and, on one memorable afternoon in Marl, his own horse out from under him. He drew the line at selling the affection of a hen.\n\n“Put down goodwill, then,” said Henry. “That’s what they call it when you sell a shop.”\n\nThey were sitting on the rail of the sale ring in Stagnantia. It was the spring stock fair of 2467. Up on the boards behind them hung a handsome prospectus for a half interest in Twisted-Farm. The purchaser would enjoy the proceeds of every appearance its animals made in Clash-A-Mana. For a further sum Henry undertook to teach the purchaser how to call them home.\n\nThis last item had considerable value. In 2451 the first buyer to bring Henry across with his stock had found it necessary to pay him a second time to round it up. Chicken had taken a fancy to a red tile on the roof of the royal box. The four Venomspikes, smuggled in among the bags, had gone to sleep in a magistrate’s wig. Rockback had dug himself in under the weighing platform. For a week every sack of oats sold in the district had been a hundredweight short.\n\nThe Bees and the Worms followed in 2452. By then Henry had a fee fixed for the recovery of everything down to the last ounce of missing earth. Sixteen years of receipts lay open on the rail.\n\n“Watch,” he told the auctioneer.\n\nAcross the yard a girl in boots several sizes too big for her was going off duty. Henry gave a little whistle. The white hen at his feet cocked her head. He gave the second note, high and sweet, the one that brought her up onto his arm.\n\nChicken shot away across the yard and vanished up the leg of a boot.\n\nThe girl stopped. She had learned the folly of trying to walk with a hot hen in her stocking. While she waited for the bird to come out, four little noses appeared over the wall. A ridge of earth came bustling along the ditch. Out in the ring the weighing platform gave a tremendous heave.\n\n“Ah,” said the auctioneer. “How much for the boots?”\n\nHenry knew those boots. He had given them to the girl in January when she came to sweep the pens. She was slow. Every morning she spent a quarter of an hour standing about till the little family in the straw woke of their own accord. She turned the heavy stones over for the armadillo. Once he had caught her fishing individual bees out of a water trough with a straw.\n\nA small gold cloud was gathering about her head. The girl took off her boots, sat down in the dust and began the long business of saying good night.\n\nHenry canceled the sale. He paid her double to stay on through the summer and sat up late that night making corrections to the prospectus. By morning he had a new figure for the goodwill of the farm.\n\nIn the dairy, on a clean white shelf between two empty jars, stood a pair of enormous boots. He had bought them off her for a month’s wages. He meant to find out how long the effect would last."
   },
   {
     "name": "Royal Blood",
-    "description": "-",
+    "description": "A moving border brings the royal army of Aurell to a laundry where two little girls are holding court.",
     "color": "#ffd700",
     "icon": "fa-crown",
     "members": [
@@ -70,22 +191,69 @@
       "Fire Archer",
       "Trac",
       "Angels"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2440,
+        "world": "81249056",
+        "members": [
+          "Azrith",
+          "Angels"
+        ]
+      },
+      {
+        "year": 2441,
+        "world": "81249056",
+        "members": [
+          "UnTouch",
+          "SkyHunter",
+          "Aeralis"
+        ]
+      },
+      {
+        "year": 2445,
+        "world": "81249056",
+        "members": [
+          "Mecha Shield"
+        ]
+      },
+      {
+        "year": 2459,
+        "world": "81249056",
+        "members": [
+          "Fire Archer",
+          "Trac"
+        ]
+      }
+    ],
+    "story": "Your Majesty,\n\nOn Monday my house stood in Stagnantia. On Tuesday it belonged to you as far as the kitchen. By Thursday I was paying duty on every basket of clean washing I carried down my own stairs. I would be obliged if you could come to some agreement with the Crimson Crown before I have to bring the dirty things back up.\n\nI enclose a history of the matter in case your daughters have given you their version first.\n\nIn 2440 my mother kept a laundry at the ford below the arena. She used to speak very highly of Azrith, who carried her own flag all the way from Aurell and paid in advance for the care of it. The Angels came with her. Mother allowed them the use of the drying loft on wet days. Ten of them could fit on a single line.\n\nIn 2441 your younger daughter UnTouch arrived with SkyHunter and Aeralis. We had the best drying weather in living memory. The pigeons were a trial. As for the princess, she could get a crease out of a tablecloth by running her thumb down it. Mother offered her a position twice.\n\nWe owe our present premises to Mecha Shield. In 2445 the doors of a flooded infirmary opened onto the arena grounds, and by supper we had a contract for eighty beds a week. Even through the Great Collapse of 2449, when half the ford went up into the sky, the Royal Blood saw to it that we had water and a road to carry the linen along.\n\nThen somebody found a stone with a blue stripe on it in our yard.\n\nFire Archer and Trac rode in from the border country in 2459 in search of a party sent to collect just such stones. Several of those poor souls had been put to work under the stands. We took two of the women into the laundry. They have boarded with us for eight years. Their little girls have the run of the house.\n\nWhich brings us to Friday, the fourth day of the spring games of 2467.\n\nThe Crimson Crown sent a man to take the two women back. He had an order giving him the labor of everybody living on his side of the line. Trac was down on his knees examining the stripe when it moved under his hand. In the yard a great shout went up. All along the ford the stones were walking toward the arena.\n\nThe little girls had seen enough. They took the red flag off the line, spread it over the kitchen table and climbed up. One declared herself queen of the country above the cloth. The other offered their mothers asylum.\n\nI wish you could have seen your elder daughter’s face.\n\nShe knelt. So did the whole glittering company in the yard. Under the girls’ bare feet the dice began to tumble in the hem of Bannerox. A little clay bird whistled. From the loft came ten voices singing the words they sing at the crowning of a child.\n\nThe man took his order away to get a better one.\n\nTonight the royal army is camped about my kitchen. Trac is painting the limits of the new kingdom on the floor and Fire Archer has the oven going. Nobody has yet found a way of getting two sleeping sovereigns off a table without a change of government.\n\nPlease send word about the washing. We have a great many sheets to do on Monday.\n\nYour faithful subject, as of the last delivery,\n\nThe Widow Pell"
   },
   {
     "name": "The Joy Of The Zenith City",
-    "description": "-",
+    "description": "Rain on the arena roof plays a tune from a vanished market. Three fruit sellers know the words.",
     "icon": "fa-sun",
     "color": "#ffb703",
     "members": [
       "Bastra",
       "Maapp",
       "Avara"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2463,
+        "world": "62180574",
+        "members": [
+          "Bastra",
+          "Maapp",
+          "Avara"
+        ]
+      }
+    ],
+    "story": "If you woke in Zenith City to a soft pattering in the key of G, you could turn over and go back to sleep. That was a little rain on the silk above the cherry stalls. If the bass came in you had about a minute to get your washing off the line.\n\nThe bass came from the striped canvas over the fish market, a good half mile uphill. A storm big enough to play both ends of the street was going to be a beauty.\n\nAll across Bellweather people knew the tune. A visiting composer had sat out a wet spring in a room above a fruit shop and gone away with a piece called The Joy Of The Zenith City. For the rest of his life he received letters from the family downstairs pointing out that he had left out the fish.\n\nIn 2463 a creature with a multitude of elbows drew a wall of black glass through the lower market. Three children of the fruit shop followed the long scar it left in the earth all the way to Stagnantia. At the end of the trail they found the arena, and in the dark polish of a stranger’s shield they saw a woman trying to take in her washing.\n\nThey’ve brought a good many people through since then. Avara tends the roots that hold the broken streets together. Maapp keeps a map of the rooms in the glass on sheets of music paper. Bastra knows which little pieces of the old life will fly true through the darkness to a waiting hand. Twice she’s found a missing neighbor with the change from a purchase he made years ago.\n\nThey’re still looking for the woman with the washing.\n\nOn the opening night of the summer season of 2467 the Crimson Crown hires an orchestra to play the famous piece between rounds of Clash-A-Mana. Halfway through, the conductor stops. Somewhere high above the strings a very fine G is holding steady. The musicians lower their bows one by one.\n\nA drop of rain falls on Maapp’s nose.\n\nUp in the dark above the royal box a small square of wet silk is flapping in the wind. Maapp turns her map over. All this time they’ve been studying the plans of the houses. On the back, faint as a watermark, runs a web of lines between the roofs.\n\nShe sings the first few bars again. Avara sends a vine curling up into the rafters. Bastra climbs it with a mouthful of wooden pegs from the line in their lodgings. When she gets above the lights the others hear her laugh.\n\n“Give me a hand, will you? She’s got sheets out!”\n\nA tremendous roll of bass shakes the gallery. Down comes a vast white sheet, billowing pink in the mist of Maapp’s song. A second follows. Then a nightdress, a pair of drawers and a small damp woman in carpet slippers land in the arms of the first violins.\n\nFor a moment she sits there with a peg between her teeth, staring up at the roofs of her street spread out like a fan across the sky.\n\nThen she takes it out and points.\n\n“Third chimney along. My husband’s up there with the other basket.”"
   },
   {
     "name": "Constructs",
-    "description": "-",
+    "description": "Scrapy can take a grandstand apart by lunchtime. An old friend has come back to teach it mosaics.",
     "color": "#60a5fa",
     "icon": "fa-gear",
     "members": [
@@ -94,11 +262,43 @@
       "Stacy",
       "M-Manager",
       "Scrapy"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2433,
+        "world": "01026277",
+        "members": [
+          "Neon Droid",
+          "M-Manager"
+        ]
+      },
+      {
+        "year": 2442,
+        "world": "01026277",
+        "members": [
+          "Ase"
+        ]
+      },
+      {
+        "year": 2451,
+        "world": "01026277",
+        "members": [
+          "Scrapy"
+        ]
+      },
+      {
+        "year": 2461,
+        "world": "01026277",
+        "members": [
+          "Stacy"
+        ]
+      }
+    ],
+    "story": "Of all the trades practiced in the caverns of Stagnantia, teaching a machine to go home at the end of a shift is the hardest. A machine that likes its work will find a surprising amount of it in an empty room.\n\nThe forewoman who dug the first galleries learned this in 2433 when she brought Neon Droid and M-Manager into the arena district. The little blue survey lamp kept finding fresh seams for her to mark. The mechanical clerk had half the idle machinery in the hill collecting mana by the drop. She went below to dismiss the crew and found a street with a name, a row of lamps and a lively dispute over whose turn it was to sweep.\n\nShe put in for a municipal charter. It came back with a small amendment. The Constructs could have everything below the level of the street lamps. The Crimson Crown claimed the air above.\n\nAse crossed that line in 2442, a child in a furniture cart being hauled up from the rooms under the cheap seats. The family was moving into the district proper. Ase spent the whole journey on the highest wardrobe, looking down the shafts to see where the light gave out. Years later the young engineer would use those observations to get a whole block of kitchens exempted from the royal tax on smoke.\n\nIn 2451 Scrapy came rolling out of the foundations into the district by a route of its own invention. Seven walls stood between the site of its first job and the square. A dark fault in the old builder’s wiring had made the sight of an unbroken wall excruciating. By the time its friends caught up, there was a fine view of the square all the way from the bottom of the works.\n\nThe town had cause to dispute the terms of its charter in 2461. Stacy, flying up a broken intake, burst into the arena district through a grille under the benches. It happened to be the mouth of the shaft that supplied most of the town with air.\n\nThe Crown sent a bill.\n\nThis morning in 2467 an elderly woman comes down to the repair station under the west stand. She has brought the bill, a folded sketch of the city at night and a very large parcel of cheap white bathroom tiles.\n\n“I owe somebody a lesson,” she says.\n\nStacy goes up to keep watch. Ase lays the tiles edge to edge across the floor. M-Manager climbs onto his stool to get the full effect. When the uneven wheel comes knocking down the passage, Neon Droid lets it come quite close.\n\nScrapy takes the floor to pieces in a transport of delight.\n\n“Good,” says the forewoman. “Now you want to leave a little space between each of the bits.”\n\nBy the opening bell of Clash-A-Mana they have the river in. By noon the first lamps shine along its banks. Scrapy keeps a comfortable gap between every pair of houses, wide enough for a single wheel.\n\nScrapy fishes a little square of copper out of its basket. The forewoman has to show it twice where her new house is. She lives a long way out now, and it takes them well into the evening to lay the road."
   },
   {
     "name": "Beasts",
-    "description": "-",
+    "description": "The most expensive seats at Clash-A-Mana lie in the bed of a river the Beasts still remember.",
     "color": "#4ade80",
     "icon": "fa-paw",
     "members": [
@@ -110,11 +310,52 @@
       "Hornets",
       "Snaykies",
       "Hammies"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2435,
+        "world": "60317924",
+        "members": [
+          "Dino",
+          "Turtle"
+        ]
+      },
+      {
+        "year": 2437,
+        "world": "60317924",
+        "members": [
+          "Tenta"
+        ]
+      },
+      {
+        "year": 2446,
+        "world": "60317924",
+        "members": [
+          "Hornets",
+          "Snaykies",
+          "Hammies"
+        ]
+      },
+      {
+        "year": 2454,
+        "world": "60317924",
+        "members": [
+          "Feral Wolf"
+        ]
+      },
+      {
+        "year": 2464,
+        "world": "60317924",
+        "members": [
+          "Frostmaw"
+        ]
+      }
+    ],
+    "story": "The woman who prints the maps for Clash-A-Mana has put a river through the most expensive seats in the house. She has already had a visit from the Crimson Crown about it. She invited the gentlemen to come back at the turn of the tide.\n\nHer father was the court naturalist. All her life she has had the run of his beautiful big drawings of the Beasts, and as a girl she used to kneel on the floor and try to fit the landscapes at the edges together.\n\nHere was the gravel that came through from Firstgreen with Dino in 2435. Here, in a drawing made later that year, was the great piece of riverbed fetched up under Turtle. Two halves of a fossil fish lay in the stone, the head looking up between Dino’s enormous toes, the tail sticking out over the edge of Turtle’s crater. She had joined those two before she could read.\n\nIn the picture of Tenta’s arrival in 2437 a whole sea hung over the field. Her father had drawn the view up into it from the timekeeper’s account. Through miles of green water a thin yellow plume of silt curled away from a distant shore.\n\nThe girl was old enough to help him in 2446, the summer the Hornets took the ridge. She climbed up there with his measuring chain while the workers were busy making paper. Down in the practice field the Hammies were already at work on their first hundred tunnels. She drew in the long heads of grain they carried and the drowned tree in the ditch where the Snaykies slept. Her father had a bad hand that summer, for reasons intimately connected with the tree.\n\nShe carried the drawings into the print trade. When Feral Wolf came through in 2454, she took to following its tracks at a very respectful distance. Day after day they described a long loop round a patch of perfectly dry land. She knew the curve. She had spent half her childhood trying to draw the missing stretch between the fossil fish and the sea.\n\nIn 2464 an avalanche delivered Frostmaw to Stagnantia. A little of the snow on the northern approach survives even the hottest summer now. Each spring the thaw goes a little farther down the hill.\n\nThis morning in 2467 the printer felt a cold drop land on her bare foot under the press. By noon the Hammies were moving their stores upstairs. She took a stool to the expensive seats and waited.\n\nIt came up through the joints in the marble at high tide. A line of bubbles, a smell of old leaves, then a fine clear rush of water that lifted the gentlemen’s hats off their knees. Out on the field the whole shining length of the Snaykies unrolled into the stream. A great black foot went down beside the gravel and the first of Turtle’s young slid belly first down the aisle.\n\nBy dusk a ribbon of yellow silt was winding out across the bay. Five blue lights came up to meet it.\n\nThe Crown has ordered another thousand copies of the map. On the good paper, the kind that takes a fold and will stand a little wet. The printer has given her father the first one. He is down by the bend with his trousers rolled up, waiting to see what a certain fish looks like alive."
   },
   {
     "name": "Ancients",
-    "description": "-",
+    "description": "The west tower swings open on a forgotten hinge. A would-be queen and a drinks boy have business inside.",
     "color": "#e8c95a",
     "icon": "fa-landmark",
     "members": [
@@ -124,20 +365,63 @@
       "Whisper",
       "Demotron",
       "Fallen Angel"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2434,
+        "world": "01026277",
+        "members": [
+          "Tphoenix",
+          "Whisper"
+        ]
+      },
+      {
+        "year": 2449,
+        "world": "01026277",
+        "members": [
+          "Freak",
+          "Demotron"
+        ]
+      },
+      {
+        "year": 2455,
+        "world": "01026277",
+        "members": [
+          "Tornado"
+        ]
+      },
+      {
+        "year": 2462,
+        "world": "01026277",
+        "members": [
+          "Fallen Angel"
+        ]
+      }
+    ],
+    "story": "The giants left a porter at the western door. His wages were a winter coat, the milk of six cows and the use of a little house built into the thickness of the door itself. His duties consisted of asking whoever rang the bell to state their business and, on the death of a sovereign, laying out the chairs.\n\nFor several thousand years he enjoyed the milk in peace.\n\nOn the afternoon of the first public Clash in 2434 he heard voices. Two of the Ancients had come into the arena district of Stagnantia. Tphoenix arrived on foot with a company of potters. Whisper came out of the infirmary in the body of a physician. The porter put an ear to the keyhole. One was asking for a place to put a kiln. The other was describing a beach in winter.\n\nHe oiled the hinges.\n\nIn 2449 the Great Collapse shook Freak out of the salt beds and brought Demotron to the arena. The porter knew the slow pulse of the architect through the boards beneath his feet. He knew the wet, inquisitive sound of a hundred little fingers trying the lock. He took the chairs out of storage and discovered that mice had eaten the seat of the throne.\n\nTornado reached the district in 2455, in pursuit of a merchant with a blue jug. For seven years the porter sat in a draft, weaving a new seat out of rushes. He tied the last knot on the day in 2462 when the Fallen Angel came down through the royal canopy at the head of the Ancients. At last somebody had thought to bring the cushion.\n\nAll that remained was for someone to ring.\n\nIn 2467 a whole course of black stone turns in the west tower during a round of Clash-A-Mana. A little brass pull comes into view beside the royal box. A boy with a tray of iced drinks gives it a tug.\n\nHalf the afternoon sky swings inward.\n\nThere are six chairs on the other side. The largest stands at the head of a long table and the smallest would comfortably seat the entire lower gallery. The Fallen Angel goes straight up into the sunlight, rust streaming from her wings. She has the cushion under one arm.\n\n“Your business?” calls the porter.\n\n“Succession.”\n\nHe consults the boy, who still has hold of the bell. “And yours?”\n\nThe boy looks down. His tray is level with the roof of the infirmary. A long way below him a man with smoke in his hair is climbing the moving wall, leaving prints of soot on the pale stone.\n\n“I should like to get down.”\n\nThe porter has spent a great deal of time considering the order in which to admit a royal party. The instructions on the back of the door are quite clear. The person who rings has the floor until his business is concluded.\n\nHe lies down on his stomach and offers the boy a finger. Tphoenix gets a shoulder under the tray. Between them they ease the little fellow down onto the broad stone threshold, where at least he can let go of the bell.\n\nThe Fallen Angel alights on the table. Behind her, rank upon rank of the western host waits to see her take the throne.\n\n“Is that everything?” the porter asks.\n\nIt occurs to the boy that he has a whole tray of cold drinks and a very large customer on a warm afternoon. He looks along the table at the six empty places.\n\n“Will the others be joining us?”"
   },
   {
     "name": "Chrono Mechanics",
-    "description": "-",
+    "description": "A clockwork clerk takes an afternoon off. Seventeen years later, his colleagues come to collect him.",
     "icon": "fa-gears",
     "color": "#06b6d4",
     "members": [
       "Boomix"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2450,
+        "world": "20178543",
+        "members": [
+          "Boomix"
+        ]
+      }
+    ],
+    "story": "All through Vesper the clocks stop for tea. Even the great public clock above the fish exchange lets its minute hand droop a little, to the considerable profit of the fishmongers who rent their stalls by the quarter hour.\n\nThis custom dates from a dispute over the wages of the first Chrono Mechanics. A master clockmaker had discovered how to put a finished day back into the morning and get another day’s work out of his apprentices. One young woman went into his shop on a Monday with a bun for her dinner. By closing time she had worn through the soles of two pairs of boots.\n\nShe took the other apprentices out into the street. Together they built a workshop of their own, just far enough back in yesterday to take delivery of the boots before the trouble started. They kept the trick of sending things back. As for the time a person spent at tea, the Mechanics put it beyond the reach of any clockmaker living.\n\nThe shop prospered. Work came in from the far end of next week. A mechanical clerk named Boomix took charge of the parcels, and for a very long time nobody thought to ask how a fellow with a clock for a heart was supposed to take his break.\n\nAn apprentice tried to put that right. In his old age he finally caught up with the clerk in Stagnantia, where a brass disc had led Boomix down a flight of stairs in 2450. He gave his friend a spare spring and invited him to spend the afternoon. The two of them went into a little shop under the stands and ordered a pot of tea.\n\nThe pot is still warm.\n\nOutside, seventeen years of Clash-A-Mana have gone by. Boomix has acquired a following among children who like to guess where his disc will come back into his hand. The apprentice met his wife at the games. They sing duets for the company at the tea shop and lately their little dog has begun to join in. On Vesper the first drops of milk have just begun to leave the jug.\n\nIn 2467 a deputation of the Chrono Mechanics comes down the stairs. Halfway through pouring the milk they noticed the empty counter. They have brought a trolley, a velvet cover and a receipt for the return of one clerk in good working order.\n\nBoomix reads the receipt twice. His friend puts down his cup. The little dog, who has a very sound idea of what a trolley is for, climbs aboard.\n\n“Will you be coming back with us?” the youngest mechanic asks.\n\nIt is the first question of its kind ever put to him. Deep in his chest a small wheel turns over. He thinks of the children along the rail, of the shop bell and the smell of brown paper, of a hundred thousand parcels sent out into the world and the pleasure of seeing even one of them opened.\n\n“I should like to work mornings,” he says.\n\nThere is some figuring to be done on the back of the receipt. They have to move the bottom stair into the tea shop and the top one quite close to the left shelf. Shortly before the afternoon bell a brass disc comes rolling down the stairs. A delighted roar goes up outside.\n\nBack on Vesper the milk lands in the cup."
   },
   {
     "name": "Void Walkers",
-    "description": "-",
+    "description": "A voice in the fog asks a boatman for a line. High above the river, the last strip of sky comes loose.",
     "color": "#4c1d95",
     "icon": "fa-eye",
     "members": [
@@ -147,11 +431,44 @@
       "Rotlings",
       "Void Wraith",
       "Soul Master"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2449,
+        "world": "90011638",
+        "members": [
+          "Void Wraith"
+        ]
+      },
+      {
+        "year": 2450,
+        "world": "90011638",
+        "members": [
+          "Void Striker",
+          "Death"
+        ]
+      },
+      {
+        "year": 2456,
+        "world": "90011638",
+        "members": [
+          "Bloodraider",
+          "Rotlings"
+        ]
+      },
+      {
+        "year": 2465,
+        "world": "90011638",
+        "members": [
+          "Soul Master"
+        ]
+      }
+    ],
+    "story": "On the night the boatman took the line, the river went slack from bank to bank. His daughter, watching from the landing, saw the reflection of the arena come to rest on the water. She could count the teeth in the mouth of a man shouting from the highest gallery.\n\nIt was the summer of 2467. For eighteen years the river families had been keeping an eye on that patch of water.\n\nDuring the Great Collapse of 2449 a crew of masons finished an arch below the field. A white thread came out of every arm that lifted a hammer. All that strength went up into the body of the Void Wraith as it drifted through the arch. On the river a hundred oars hung dripping in the air while the boats slid backward under them.\n\nThe towers gave the source of the disturbance as The Hollow. It was the last place at the edge of the Void for which they had a number. Beyond it lay the scattered remains of worlds, a good deal of which had begun to gather in the current under the city.\n\nIn 2450 a section of roof came downriver bearing a message hammered into the wood. The boatman was a boy then. He remembered the crooked little finger on the hand that came feeling through the fog after it. That year Death crossed into Stagnantia with its orb, and the Void Striker found a perch above the field from which to take small, exquisitely neat samples of the horizon.\n\nPeople took to fishing the wreckage out for sale. A wheel off a carriage fetched a handsome sum. So did a basket of early pears. When Bloodraider and the Rotlings came through in 2456, the wheel began to turn in a locked shed and a whole row of cottages went over on their sides as the pear trees pulled up their roots.\n\nThe salvage trade ended in 2465. Soul Master arrived that winter. After each contest a light like a good fire shone up through the ice. Men went out to see who had lit it. The boatman lost two brothers in a week.\n\nNow a perfectly ordinary voice in the fog had asked him to take a line. He had recognized the elder of the two.\n\nHe took a turn around the seat. His daughter saw the rope draw tight and the bow go down. In the glassy water below him the last thin strip of sky parted from the rim of the arena. A long black figure leaned over the gallery to roll it up.\n\nThe great bright circle slid toward the boat.\n\nFor one wild moment the boatman saw what lay on the other side of it. Every place the Void Walkers had ever passed lay piled up against the curve, as high as the eye could travel. A little carriage swung from a chain among the branches of an orchard. Two men in river boots stood up on the roof of a house and hauled together.\n\nHis daughter caught him by the collar as the boat went under the landing.\n\nAll night they sat on the steps watching the games go on above them. By dawn the stands were empty. Down in the river the man in the highest gallery was still shouting. They could just make out a pair of hands closing over the bright ring to lift it away."
   },
   {
     "name": "The Ghost Town",
-    "description": "-",
+    "description": "A Sunday train pulls into the arena carrying a full load of passengers and a single return ticket.",
     "color": "#9c9b9a",
     "icon": "fa-ghost",
     "members": [
@@ -164,31 +481,101 @@
       "RogueX",
       "Sushu",
       "Thief"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2438,
+        "world": "45162809",
+        "members": [
+          "Sheriff",
+          "RogueX"
+        ]
+      },
+      {
+        "year": 2440,
+        "world": "45162809",
+        "members": [
+          "Nurse",
+          "Twins"
+        ]
+      },
+      {
+        "year": 2447,
+        "world": "45162809",
+        "members": [
+          "SlasherX",
+          "John Reynolds"
+        ]
+      },
+      {
+        "year": 2453,
+        "world": "45162809",
+        "members": [
+          "Albert"
+        ]
+      },
+      {
+        "year": 2462,
+        "world": "45162809",
+        "members": [
+          "Sushu",
+          "Thief"
+        ]
+      }
+    ],
+    "story": "For twenty-nine years the railway paid a man to sit in a little green box above the west gate of the arena. He had a flag, a lunch pail and a book in which to enter the reasons for the late arrival of the Sunday train from Drywater. By the summer of 2467 he had exhausted the possibilities of weather.\n\nOn the first Sunday in July he wrote, with some relief, “Passenger taken ill.”\n\nA woman had put her head through the wall of his box and asked for a glass of water.\n\nHe knew her from a picture the Sheriff kept in his hat. She was one of six dead guests who had taken rooms in the hotel at the end of the line. Their habit of borrowing faces had emptied a whole town. In the picture she was leaning from the window of a railway coach. In 2438 the lawman had followed a chalk star through the fog to Stagnantia, arriving just ahead of RogueX, who could see the rails glinting in the sand. On the strength of their testimony the company had built the box.\n\nIn 2440 Nurse made her first call on the arena. That was also the year the Twins followed a coach bell out of the Ghost Town and wore two little paths across the track. The railway put up a sign asking children to take particular care at the crossing. Nell and June carried it off to mend their wagon.\n\nThe trouble with the pictures began in 2447. SlasherX stepped out of a family picnic in a gallery near the gate. John Reynolds rode in on the glass road that year and recognized three of the picnickers as passengers on the last train out. By the time Albert came down the same road in 2453, a crowd of people could be seen in the morning dew on the painted sign above the box.\n\nThe railway had been on the point of withdrawing the service when Sushu and the Thief came through the fog in 2462. The little ghost insisted there was a train due. She could whistle every note of its approach.\n\nNow the man in the box heard her doing it.\n\nSteam swept over the arena. A locomotive came easing through the middle of the afternoon’s Clash, drawing a coach with every blind pulled down. The sick woman held out a ticket good for one return journey. Behind her in the narrow aisle stood a long man in a cracked white mask.\n\n“Mind if I take that?” said the Thief.\n\nThe woman surrendered the ticket. Over her shoulder the Thief caught the eye of SlasherX. The man in the mask started, felt inside his coat and reached in vain for the edge of his own shadow.\n\nThe Sheriff came up the steps two at a time. Before he could get his breath, the Thief had the photograph out of his hat. With a delicate motion of his gloved hand he lifted the train clean out of the picture.\n\nThe coach came apart in a rain of silver flakes. All along the rails people were sitting in pairs with their bags on their knees. A small boy went on with the difficult business of peeling a boiled egg. Nurse took the water from the railway man and pressed it into the hands of an old lady who was trying to speak.\n\nAt the sound of her voice Sushu dropped her fox.\n\n“Auntie?”\n\nThe old lady looked down at the face of the watch in her lap. Very slowly she turned it over. Then she opened her arms.\n\nThe man in the box dipped his pen again. In the space allowed for the time of departure he wrote the only word the company would ever get out of him on the subject.\n\n“Indefinite.”"
   },
   {
     "name": "The Infernals",
-    "description": "-",
+    "description": "A town inside a volcano sends its champion a rule book. He has waited eighteen years to play.",
     "icon": "fa-fire-flame-curved",
     "color": "#8b0000",
     "members": [
       "Hell boy"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2449,
+        "world": "01026277",
+        "members": [
+          "Hell boy"
+        ]
+      }
+    ],
+    "story": "The people of the crater have had eighteen years to agree on the rules of bottles. They have settled the question of whether a dog may stand in goal. They are still divided on the subject of a sloping field.\n\nThe dispute began during the Great Collapse of 2449, when a young Infernal climbed down into their town to wake the mountain. He had just put four knuckle prints in the rock above the washhouse when a yellow ball rolled up against his foot. He gave it a gentle tap. By the time it came to rest it had gone through both goals and a kitchen window.\n\nWhen a senior fire keeper came to find out what had become of the fifth knock, the youngster pointed to the faces at the broken window. Their argument lasted three days. At the end of it the older creature went tumbling down the mountain, and the town bought the youngster passage to the arena district of Stagnantia. On his first evening there, Hell boy wrote home to inquire which side had scored.\n\nHis letter arrived on a slab of black rock weighing rather more than the postman. They set it up in the square to mark the spot from which the kick had been taken.\n\nThe Infernals have always kept an excellent record of the work of their youngest member. Far down in the hot country, a keeper enters the name of each mountain he wakes in a ledger of beaten gold. For eighteen years a line has stood open across two pages. The keeper has grown quite fond of the little drawings of flowers he makes in the margin while he waits.\n\nEach spring the children send a basket of those flowers down to the games. Each spring they enclose a revised set of rules. The replies have given the town a handsome flight of steps from the square to the post office.\n\nIn the spring of 2467 the basket comes back.\n\nIt contains a ticket for everyone who has ever played bottles in the crater, a purse of winnings from Clash-A-Mana and a small piece of charcoal wrapped in paper. In a careful hand, on the inside of the wrapper, somebody has written, “I have found a flat place.”\n\nThe Crimson Crown has allowed him the use of the field for the interval between bouts. By the time the children get the bottles set up he has seven minutes left. He knows the girl who comes up to pat him on the knee by the little gap between her teeth. She is the mother of two of the younger players now. It was her kitchen window.\n\nA whistle blows. The ball comes skidding across the sand. He counts three little bumps against his ankle and a fourth against the heel of his hand as he bends to scoop it up. A dreadful heat begins to gather in his shoulders.\n\nThe girl is running at him full tilt. Behind him the bottles stand in a neat green row. He can feel the weight of the whole mountain in the soles of his feet.\n\nHe steps aside.\n\nShe goes past in a flurry of skirts, catches the ball on the turn and sends every bottle spinning. The roar brings a fine rain of grit down from the arches. In the deep country the keeper lifts his pen.\n\nThen he hears a sound the gold pages have no provision for. A great booming laugh, a whistle, a pack of children howling for another turn.\n\nHe turns the page. There is room on the fresh sheet for two columns of figures. He puts a one at the head of the first and underlines it twice."
   },
   {
     "name": "The Nomads",
-    "description": "-",
+    "description": "The girl Hunter found on the arena road can lead the spring caravan now. She picks a peculiar route.",
     "icon": "fa-compass",
     "color": "#d97706",
     "members": [
       "Nyra",
       "Stella",
       "Hunter"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2447,
+        "world": "87430159",
+        "members": [
+          "Nyra",
+          "Stella"
+        ]
+      },
+      {
+        "year": 2454,
+        "world": "87430159",
+        "members": [
+          "Hunter"
+        ]
+      }
+    ],
+    "story": "The youngest scout among the Nomads gets to choose the road on the first day of spring. In Tamar this custom once took forty families and a considerable number of sheep on a pleasant walk around the same hill six times. The boy responsible had lost a shoe.\n\nOn the first day of spring in 2467 a young woman in a pair of very large boots leads the wagons straight up to the turnstiles of Clash-A-Mana. She buys a ticket for every member of the company. The sheep get in at the price of a single adult on the understanding that they will see to the grass.\n\nHunter pours himself a cup of tea. He has been expecting this for thirteen years.\n\nThe first stretch of the road belongs to Nyra. In 2447 she walked east out of Tamar along a watercourse she had coaxed out of the red clay and followed it into the stone channels of Stagnantia. Stella came sailing over the last ridge on blue silk, a bundle of captured flags under one arm. The flags paid for a season at the arena. A season became two, and soon the children of the caravan were playing shop in the shadow of the great towers, charging one another a handful of pebbles for a sip of water.\n\nFor two years they could get home by following the stream uphill. After the Great Collapse of 2449 the water came trickling out of a perfectly ordinary hole in a perfectly ordinary wall. Nyra walked the soles off three pairs of boots looking for the country on the other side.\n\nIn 2454 Hunter came out of the grass of Tamar onto the road between the towers. He had followed the prints of a little girl who liked to borrow her father’s boots. She had gone ahead of him through a crease in the steppe with a pear in her pocket and had fed most of it to an animal big enough to carry a house.\n\nHunter brought them both to camp. The little girl had a wonderful account of the crossing. There had been a great deal of sky, she said, and for a bit she could see the top of her own head.\n\nA bandstand covers the place where Hunter came out onto the road these days. The scout has been studying it for a long time. This morning she asks Stella to take her up.\n\nThe company waits on the grass. Very high above them two pairs of boots dangle under a blue wing. Nyra paces the white line around the field until the sound of her steps doubles. Hunter takes a second cup. A tremendous sneeze shakes the boards under the musicians.\n\n“There!” calls the scout.\n\nIn the polished brass of the great drum below her she can see the top of her head. She can also see a thin strip of grass running out from under the drum for miles across the steppe.\n\nIt takes eight musicians to move it. The animal helps.\n\nThat evening, a little way into Tamar, the Nomads pitch camp by a line of deep old footprints. Hunter fits a boot into one and whistles at the size his feet used to be. The young scout sits down beside Nyra to put the new road into the lining of the coat.\n\nThey have plenty of red thread. For the way back they sew on a little round button of polished brass."
   },
   {
     "name": "The Vampire Family",
-    "description": "-",
+    "description": "Two identical guests accept a supper invitation. The Vampire Family has laid a third place just in case.",
     "color": "#5e0e08",
     "icon": "fa-droplet",
     "members": [
@@ -198,33 +585,132 @@
       "Servant",
       "Cow",
       "Venom Fangs"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2441,
+        "world": "23147680",
+        "members": [
+          "Dracula",
+          "Servant"
+        ]
+      },
+      {
+        "year": 2443,
+        "world": "23147680",
+        "members": [
+          "Marcy",
+          "Mixela",
+          "Cow"
+        ]
+      },
+      {
+        "year": 2457,
+        "world": "23147680",
+        "members": [
+          "Venom Fangs"
+        ]
+      }
+    ],
+    "story": "The invitations go out on a Thursday in 2467, one to each of the two gentlemen seen wearing the same face in opposite galleries of the arena. Both accept. Each requests the seat nearest the fire on account of an old injury to his left knee.\n\nThe Servant puts a chair on either side of the hearth. He has waited twenty-six years to give this dinner.\n\nIn 2441 he followed the trail of a false guest from a masquerade in Valdren to the royal boxes of Stagnantia. Dracula came through a red arch that winter in search of a missing member of his household. Comparing impressions over a late supper, the two discovered that between them they had recognized nearly half the village at the foot of the family hill. Many of those dear neighbors had been buried at the family’s expense.\n\nDracula could still pick out their heartbeats in a crowd.\n\nThe hospital road brought Marcy and Mixela to Stagnantia in 2443. One had a gift for catching a pulse in her hand. The other could walk through a wall to find out who was keeping a patient awake. They took rooms above the ward and began paying calls on the old neighbors. Every house had two beds, a single toothbrush and an astonishing quantity of face powder.\n\nCow arrived from Valdren the same year with the ferryman. She joined the investigation quite by chance when a passenger fainted on the deck. After a good sniff at his face she walked to the stern and lay down beside a perfectly healthy gentleman who promptly fainted too.\n\nThe last of the household to make the journey were the Venom Fangs. In 2457 they rode into the city in a duelist’s collar. The Servant has spent ten years teaching them to come to the sound of a silver bell. Tonight he gives them the run of the dining room.\n\nAt the fish course one gentleman asks the other to pass the salt. Two pale streaks dart out of the chandelier. Both hands miss the saltcellar by the same fraction of an inch.\n\nMarcy catches a beat against each wrist. There is a long pause. Dracula leans forward.\n\n“Go on,” he says. “Let him have his turn.”\n\nThe second heart beats.\n\nMixela slips through the wall behind the fireplace. In the kitchen she finds Cow settled comfortably against the back of a little old woman in a powdered wig. Across the woman’s knees lies a long strip of scarlet paper. One end runs through the brickwork toward the fire. The other bears a fine gilt promise from the Crimson Crown.\n\nAdmission for two. Half the years of a vampire apiece.\n\nThe woman takes the wig off. Dracula knows her at once. She used to sell him pears over the orchard wall at a penny for three, picked from his own trees.\n\n“They said we could bring somebody,” she tells him. “I wanted my boys back.”\n\nThe Servant brings a third chair to the fire. He has just remembered where he saw those boys together last. It was raining, and he had held an umbrella over their mother while the men lowered the second box."
   },
   {
     "name": "Botanical Gardens",
-    "description": "-",
+    "description": "A pear ripens in two worlds at once, and the keepers have one evening to get a message into the fruit.",
     "color": "#84cc16",
     "icon": "fa-leaf",
     "members": [
       "Sylviana",
       "Willowshade",
       "Leafshade"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2437,
+        "world": "38457021",
+        "members": [
+          "Sylviana"
+        ]
+      },
+      {
+        "year": 2452,
+        "world": "38457021",
+        "members": [
+          "Willowshade",
+          "Leafshade"
+        ]
+      }
+    ],
+    "story": "If you have a pear from the kitchen wall, eat it over a bowl. There are things in the juice worth catching.\n\nThe elves of Viridia discovered this in the first summer of the Botanical Gardens. A woman bit into a pear and heard her own mother telling her to bring the washing in. Her mother had been dead a hundred years. The woman sat under the tree with her skirt full of fruit until she had heard the rest of the afternoon, down to the little hiss of rain on the kitchen fire.\n\nTime lay in pleats under the sanctuary. A root could drink at the stream on several different afternoons at once. For a long while the keepers’ chief concern was the effect on the vintage.\n\nThen a blind musician from Veloria woke in the long grass beside the stream. One of the early attempts to seize a captive for Stagnantia had gone astray. By the time the gardeners came running, Cassandra had taught a bird the answer to a song. They gave her the room nearest the water. In the evenings she could hear the kitchen staff at work, putting up the summer in jars.\n\nIn 2437 the keeper of the pear went through a passage the butterflies used, following a trail of silver dust to Stagnantia. Sylviana took a cutting wrapped in the damp corner of her apron. It spent thirteen years in a pot by the arena well, producing a single leaf each spring.\n\nThe day the Crown took Cassandra from the Gardens in 2450, every jar in the kitchen cracked. In Stagnantia a little tree burst its pot. Sylviana found its roots halfway down the well, reaching for the sound of a harp.\n\nTwo other keepers came to the arena in 2452. Sylviana’s sister Willowshade followed the fouled waters of her nursery through the coral arch, and Leafshade came up through the buried wood in search of a stolen spring. Between them they found clean water for the pear. In the second garden, sheltered by the Azure stands, it grew tall enough to brush the elbows of the spectators.\n\nThis evening in 2467 there is fruit on both trees. One pear apiece. Through the thin skin of the one by the stands, Sylviana can feel somebody in Viridia cupping the other in a warm palm.\n\nLeafshade lays her cheek against the trunk. There is a kitchen full of people on the far side, all taking turns to speak. A very old voice asks if the girl from the room by the stream ever got where she was going.\n\nWillowshade brings up a ribbon of water from the well and loops it round the thirsty roots. She holds the free end steady in the air. Cassandra puts her mouth to the cool surface. She has had seventeen years to think what she would say to the people who gave her shelter. With the pear coming loose from its stem she can think of one thing only.\n\n“You can let somebody else have my room.”\n\nThe fruit drops. Sylviana catches it in her apron. They split it four ways over a bowl and sit listening while the gardeners on the other side hurry along a passage and throw open a window. A child asks if she can push the bed up close to the sill.\n\nFrom the sound of the legs on the floor, half the kitchen has gone in to help her."
   },
   {
     "name": "The Last Academy",
-    "description": "-",
+    "description": "A painted bird, a laundry song and a dance kept time for four prisoners scattered across four worlds.",
     "color": "#1e3a5f",
     "icon": "fa-graduation-cap",
     "members": [
       "Artist",
       "Cassandra",
       "Mr. & Mrs. Ray"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2446,
+        "world": "12583639",
+        "members": [
+          "Artist"
+        ],
+        "journeys": [
+          {
+            "traveller": "Artist",
+            "departureYear": 1909,
+            "trialYear": 2421,
+            "wokeIn": "30419762"
+          }
+        ]
+      },
+      {
+        "year": 2450,
+        "world": "12583639",
+        "members": [
+          "Cassandra"
+        ],
+        "journeys": [
+          {
+            "traveller": "Cassandra",
+            "departureYear": 1931,
+            "trialYear": 2426,
+            "wokeIn": "38457021"
+          }
+        ]
+      },
+      {
+        "year": 2454,
+        "world": "12583639",
+        "members": [
+          "Mr. & Mrs. Ray"
+        ],
+        "journeys": [
+          {
+            "traveller": "Mr. Ray",
+            "departureYear": 1896,
+            "trialYear": 2429,
+            "wokeIn": "71803465"
+          },
+          {
+            "traveller": "Mrs. Ray",
+            "departureYear": 1897,
+            "trialYear": 2430,
+            "wokeIn": "62180574"
+          }
+        ]
+      }
+    ],
+    "story": "The door at the bottom of the stairs had a peculiar lock. If you wanted a dancing lesson, you had to whistle. If you wanted to learn an instrument, you had to draw a bird on a slip of paper and push it under the door. This was how the teachers of the Last Academy persuaded every pupil to try a second art.\n\nThey opened the school in Veloria in 1881, the spring the ministries closed the theatres. The first pupils paid in lamp oil. Mr. Ray took up the boards each morning to hide the music underneath. Mrs. Ray put them back in a different order so the inspectors could never remember which one squeaked.\n\nOn the last night of 1896, in a cell above the tram depot, the two dancers tried to count the new year in together. Mr. Ray vanished a beat early. Mrs. Ray heard the first stroke of 1897 before the floor opened for her too. He woke under a bridge on Orison. She woke high above a street on Bellweather. Each had an iron cuff and a chain that ran a few feet into the air and stopped. When she tugged, the cold links moved against his skin. They worked out a way of saying “good morning” in salsa time.\n\nBack in Veloria a succession of tenants kept the school open. In 1909 a painter called Alice vanished into the wing of a raven she had drawn. She woke beside the ink river of the UnderWorld and taught the current the shape of her missing hands. In 1931 Cassandra set out to sing in the square and woke in the long grass of Viridia. The birds of the Botanical Gardens learned the part her audience was meant to sing.\n\nFour attempts by the towers of Stagnantia to steal a performer. Four empty platforms. The Academy had been on the same street all that time, at the same address in world 12583639. It took the receiving clerks years to realise the dates in their files belonged to different generations of the same school.\n\nThe Crimson Crown went back for its prisoners. In 2446 the collectors hauled Alice through the bed of the river. The crowds came to know her as Artist. In 2450 they pulled Cassandra through a stream. Alice heard a familiar tune coming up through a drain and whistled the answer. When the singer asked where she had learned it, Alice gave the address of the school. Cassandra began to laugh. She had once been made to scrub a very rude drawing of a minister off that very door.\n\nIn 2454 the collectors hauled the two dancers through separate gates. The clerk gave them a single line in his book, “Mr. & Mrs. Ray.” The Spellbound lifted the weight of the iron from their wrists and bound their breathing together. At their first lesson beneath the western stands, Mrs. Ray asked the two women how many years the school had survived. They could account for fifty. She had expected to hear it closed the morning after the arrests.\n\nIn 2467 a child carrying a folded arena programme waits on the stairs. His father has been taken to wield cards for the Azure Core. He wants to learn the song that carries through the pipes to the holding rooms. Under the door goes a little paper bird. On the back, in a hand Alice recognises from the prison registers, someone has written the names of eleven children who will be coming tomorrow.\n\nShe turns the paper over. The bird is wearing an enormous green hat."
   },
   {
     "name": "The Amazing Circus",
-    "description": "-",
+    "description": "For one night only, a bear takes charge of the grand finale. Even the ringmaster has to buy a ticket.",
     "color": "#FFE600",
     "icon": "fa-tent",
     "members": [
@@ -232,42 +718,107 @@
       "PhewPhew",
       "Jestro",
       "Hailey"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2455,
+        "world": "50198237",
+        "members": [
+          "B-B",
+          "PhewPhew",
+          "Jestro"
+        ]
+      },
+      {
+        "year": 2459,
+        "world": "50198237",
+        "members": [
+          "Hailey"
+        ]
+      }
+    ],
+    "story": "I was a step on the wardrobe wagon for twenty years. You get a good idea of how a show went by the way people come down the stairs afterward.\n\nI can tell you, for instance, that the grand farewell to Merrin in the winter of 2455 went rather badly. The ringmaster came down on me so hard he split me clear through. I heard him say that an invitation to Stagnantia was the only thing standing between The Amazing Circus and a very interesting sale of secondhand tents.\n\nJestro picked me off the rubbish heap that night and spent his last week in Merrin making me into a box. We traveled together to our engagement at the arena. He did the talking for both of us and several other people besides. PhewPhew, the mime, rode on the roof. In the wagon ahead I could hear the white bear B-B dragging his old chains about in his sleep.\n\nMy name is Cratex. You’ll find me in very small print on the bills, down by the price of a seat.\n\nHailey came over with the rest of the winter company in 2459. She used to practice her turns on me when I was part of the wagon. I’d know that quick double tap anywhere. She had a place fixed up for the animals beyond the walls and for years she’s been paying for it out of her earnings in the ring. Last week she got a letter saying the rent had gone up again.\n\nThat brings us to the closing night of the spring fair of 2467. I have a very good position on the boards. I can feel the ringmaster getting ready to take his bow.\n\nOut comes the bear with a little stool.\n\nHe sets it down in front of the ringmaster and waits. B-B can stand still longer than anyone in show business. Eventually the man sits. Jestro takes a collection from him in a velvet cap and Hailey pins a little pink ticket to his lapel. A laugh goes round the tent. I feel it all the way down to my hinges.\n\nPhewPhew starts to build a staircase.\n\nThe bear has a paw on every tread before the mime has quite finished making it. Up they go together past the flags, past the high wire, up through the hole where the rain comes in. A long white arm reaches down. PhewPhew steps onto the paw and disappears.\n\nNow comes the difficult bit. I have to keep the ringmaster quiet.\n\nBy the time I let him have his voice back, the quiet in that tent is worth a fortune. You can hear the wind in the trees half a mile away. From high above us comes the slow sweet whistle of a bird waking up, answered by another and another. Hailey turns the lamps down. A thousand people sit in the dark listening to a bear sing the woods into being.\n\nWe took enough in that hat on the way out to pay the rent for three more winters.\n\nAfterward I asked Jestro how long he’d known B-B could do the birds. He said the bear did them every evening when the little ones had trouble getting to sleep.\n\nYou do miss a great deal on the wardrobe wagon."
   },
   {
     "name": "Barber Brothers",
-    "description": "-",
+    "description": "The Crown wants every curl in a seven-year-old portrait restored. Clara asks the woman in the chair.",
     "color": "#333333",
     "icon": "fa-scissors",
     "members": [
       "Fen",
       "Ben",
       "Clara"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2460,
+        "world": "50198237",
+        "members": [
+          "Fen",
+          "Ben",
+          "Clara"
+        ]
+      }
+    ],
+    "story": "“How would you like to look?” Clara asks.\n\nThe lady from the Crimson Crown unrolls a portrait, taps the painted curls with one lacquered nail and tells her she has twenty minutes.\n\nClara turns the chair a little farther round.\n\n“How would you like to look?”\n\nIn the long mirror a woman with a pale line across her scalp begins to cry.\n\nThe mirror is one of three that traveled from Merrin to Stagnantia in the summer of 2460. They came packed face to face in a crate with the name Barber Brothers stenciled on the lid. The youngest of the family, Fen, had put a sprig of lavender inside to see how many bunches you could get out of three reflections. He was still trying to count them when a duelist came through the dressing room screen.\n\nBen remembers the blood on the white roses. Fen remembers the pretty sound the glass made whirling overhead. Their sister can still feel the weight of a woman’s hair gathered in her left hand while with her right she drew a strand of light through a room full of angry men.\n\nIt was the start of a long engagement. For seven years the family has gone on cutting hair and taking turns on the fighting floor. The green velvet on the chairs has worn smooth. The lavender hangs dry and colorless above the till.\n\nAnd here on the morning of the last exhibition of 2467 is the woman whose hair Clara held that day. Here too is the portrait the court painter made of her afterward, every curl in its place. Her first season in the royal household. She had been very particular about the last pin.\n\n“They kept the picture up,” she says. “Even after my sister ran away and they sent me down to the works to finish out her sentence. My daughter used to come up here on her day off and pay a penny to go in and look at it.”\n\nThe court is bringing twelve women up from the works to ride in the victory parade. Each will be presented to her family on the steps of the royal box. The lady with the lacquered nails has gone to see about the horses.\n\n“She’ll be looking for those curls,” the woman says.\n\nBen puts a saucer down on the counter. In it is a little blue bead with a white bird painted on it. The woman touches a hand to her throat, to the twin of that bead. A young woman left it here yesterday when she paid in advance for the last appointment of the morning. She was very particular about where she wanted to wait.\n\nFen opens the door to the yard.\n\nThey give mother and daughter a good quarter of an hour out there among the tubs of geraniums. With five minutes left Clara goes out to ask her question a third time.\n\n“Short,” says the woman. “That’s how I wore it the summer I taught her to swim.”\n\nBen works around the scar. Fen lifts the fine ends in a current of warm air. Clara gets the wave just right over one eyebrow, checking it against the living face that leans over her shoulder to watch.\n\nThere are three mirrors in the shop. Whichever way the woman turns her head she can see where her daughter got that wave."
   },
   {
     "name": "The Iron Legion",
-    "description": "-",
+    "description": "When the last ferry leaves the arena, three soldiers of the Iron Legion count the empty seats.",
     "icon": "fa-chess-rook",
     "color": "#71717a",
     "members": [
       "Warborn",
       "Bio Mech",
       "XII Josh"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2448,
+        "world": "01026277",
+        "members": [
+          "Warborn"
+        ]
+      },
+      {
+        "year": 2452,
+        "world": "01026277",
+        "members": [
+          "Bio Mech"
+        ]
+      },
+      {
+        "year": 2462,
+        "world": "01026277",
+        "members": [
+          "XII Josh"
+        ]
+      }
+    ],
+    "story": "There is a very old marching song in Stagnantia with a verse for every company of the Iron Legion. By the time the singers get to the baggage train most of them have forgotten the tune. One line survives intact, owing to the ease with which it can be sung on a single note.\n\n“Who have we left on the other side?”\n\nOn the morning Warborn led the Legion into the arena district in 2448, the harbor was thick with little boats. People had come to hear the famous song. At the end of the first verse the ferrymen sang back the names of six soldiers still asleep on the quay. Warborn sent a boat for them. He had spent much of the previous night adding names in charcoal to a blanket and knew exactly which six they meant.\n\nThe Great Collapse of 2449 took a bite out of the waterfront. For a long time after that, the only way to get a wounded fighter from the arena to the hospital was to put a door across two fishing boats and hope the captains liked each other. Warborn took to riding beside the patient. A strip of fresh glass grew across his battered shield every six seconds, and under it a person could make the crossing in considerable comfort.\n\nIn 2452 a second sound joined the song on the water. Two taps, close together. Bio Mech had come in from the white road with the stretcher teams. The first time a piece of falling masonry struck its back, a fringe of silver flowers opened all along the gunwales. The fishermen spent that winter trying to persuade the living suit to come out with them in the crab season.\n\nXII Josh arrived at the arena in 2462 with a proposal for a flying ferry. The harbor board asked him what had become of the last vessel he had sent up. Josh took them to a west window and pointed.\n\nThey gave him a job counting passengers.\n\nIt is the summer of 2467. The last boat out after the evening Clash has four empty seats. The tariff allows a ferryman to go home with as many as eight. Josh stands on the rail, watching a lantern bob up and down in a high window of the deserted grandstand.\n\n“Three in the window,” he tells Warborn.\n\n“Who’s holding the light?”\n\nJosh goes up. A little hostile mana still hangs over the sand, enough to give his engines a glorious start. At the window he finds three small boys, a woman in the blue of the Azure Core and a floor that has parted company with the wall. The woman is keeping the boys afloat on a slab of light. It wavers each time she draws breath.\n\nDown on the quay Bio Mech hears two taps on the glass. It steps into the path of the falling tiles. Silver spreads over the shoulders of the four people above just as the light gives out.\n\nThe woman lets herself fall first. Warborn catches her on the shield and the glass breaks. Up on the ledge Josh hangs on to three fistfuls of shirt, counting slowly. On six he lets go. All three land together on a strip of clear glass. The passengers give a tremendous cheer. The ferryman casts off.\n\nHalfway across the harbor, a very thin voice begins the opening verse of the Legion song. Warborn looks at the four full seats. Then he looks up.\n\nHigh on a ledge, his little engines quite exhausted, the twelfth apprentice of the lift yard is singing for all he’s worth."
   },
   {
     "name": "The Unseen",
-    "description": "-",
+    "description": "Nightprowler’s teacher paid a copper for a mishap. Tonight a girl brings her the same accident twice.",
     "icon": "fa-user-ninja",
     "color": "#1a202c",
     "members": [
       "Nightprowler"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2461,
+        "world": "01026277",
+        "members": [
+          "Nightprowler"
+        ]
+      }
+    ],
+    "story": "It costs a copper to hear how a hat came off a man’s head in the middle of a perfectly still afternoon. For a second copper the girl on the roof of the public baths will show you where it landed.\n\nNightprowler pays both. It is a fine summer evening in 2467 and she can spare the time before the Clash begins.\n\nShe follows the girl down through the steam, past the women at the laundry tubs and into a little court where a green felt hat floats upside down in a barrel. On the way back up they meet a man in a green felt hat. A door swings open. The hat sails off his head, describes a graceful curve above the washing and comes to rest in the barrel.\n\n“Two more,” says the girl.\n\nIt was an accident of this kind that brought the Unseen together in the old city of Stagnantia. A lamplighter on his rounds kept passing a woman trying to get a candle lit in the wind. On his third circuit he stopped to offer her a light. She told him she had been standing on the corner watching him climb the same ladder for the better part of a week.\n\nThey sat down on the curb to puzzle it out. Presently a funeral went by and every mourner stepped over their feet. Neither could get a soul in the procession to look down.\n\nThe woman made a study of such lapses. She found she could slip into one at will, given a little quiet. In time she put the Shadow Syndicate on a handsome retainer to bring her news of the odd things children saw on the streets. The lamplighter went on lighting lamps. There was a growing need for somebody who knew the way out.\n\nIn 2461 Nightprowler entered the arena district on a commission to kill him. A nail caught her sleeve on a stair. By the time she got it free her old teacher was sitting there with a candle, and she had a new profession.\n\nNow she reaches into the barrel. A dozen green hats come up together, nested as neatly as cups. A blue paper ticket is tucked into the band of each.\n\nFrom the far side of the laundry door comes a sound she knows well. A company of the Azure Core is being marched up to the field. Boots on the stair, a cough, a man asking the hour. Boots on the stair, a cough. The same voice asking the hour. Up in the arena the crowd begins to whistle for the missing players.\n\nShe gives the girl her purse.\n\n“Pay him every time he comes round. See how long it takes him to notice.”\n\nTwo quiet seconds pass. The girl feels the weight lift off the stair beside her.\n\nBehind the door a Crown usher raises a punch to clip the next ticket. Something flicks his ear. His thumb slips and the little round hole goes clean through the number on his own badge.\n\nAll at once the stair is full of people trying to get past one another. A man in a green hat stands blinking in the court with both hands full of money. Behind him the players slip out into the alleys of the old city. From the field comes a roar of laughter. The usher has just walked out into the middle of the opening ceremony for the fourth time.\n\nThe girl looks up at the roof. A pair of black boots swings gently against the brick.\n\n“How much for that one?”\n\nA whole silver piece comes spinning down."
   },
   {
     "name": "The Nether-Flux",
-    "description": "-",
+    "description": "A petition from a vanished district of the Dark Layer takes hold of Magmara’s hand and refuses to let go.",
     "color": "#ff4500",
     "icon": "fa-fire",
     "members": [
@@ -276,11 +827,43 @@
       "Shellbyte",
       "Stormblade",
       "Blank"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2448,
+        "world": "61278049",
+        "members": [
+          "Magma"
+        ]
+      },
+      {
+        "year": 2449,
+        "world": "61278049",
+        "members": [
+          "Magmara",
+          "Stormblade"
+        ]
+      },
+      {
+        "year": 2453,
+        "world": "61278049",
+        "members": [
+          "Shellbyte"
+        ]
+      },
+      {
+        "year": 2457,
+        "world": "61278049",
+        "members": [
+          "Blank"
+        ]
+      }
+    ],
+    "story": "The queen liked the petitions best when the clay was wet. Sometimes a nervous man would grip his tablet so hard that the marks of his fingers came through the writing. Magmara could put her own fingers into the hollows and feel the little animal pulse in his thumb.\n\nOne such petition arrived at the arena in the spring of 2467. It asked for the return of an entire district of the capital of the Nether-Flux. There were prints on both sides, dozens of them, overlapping like scales. The queen felt for a pulse.\n\nSomething took hold of her hand.\n\nOn the Dark Layer of the Binary Divide a lord takes possession of land by walking its limits. The old law gave Magmara everything within the circuit of her fire. When she built Magma out of a river and a piece of her own heart, the lords rode out with measuring chains to see how large their country would become. In 2448 they watched the giant’s vast black heels disappear into Stagnantia.\n\nDuring the Great Collapse of 2449 the queen opened the fault and came through herself. Stormblade arrived out of the same upheaval, borne up on a current that tore the iron skins off the towers back home. Between the giant’s track and the runner’s wild blue circuits the royal surveyors laid claim to a considerable portion of the city, including three public baths.\n\nThe expeditions that followed cost the treasury dearly. Venomora went into the Dreadful Swamp in 2452 and left her orders hanging in a tree. In 2453 a party in search of glass came running through the gate with Shellbyte at its heels. The beast settled comfortably over a broken pipe in the service yard. The surveyors lost even the use of the baths.\n\nIn 2457 one of their number came through with a cord around her wrist and Blank at the other end. By the time Toxic disappeared into the swamp in 2458, the court had other concerns. At the center of the capital an avenue ran between two rows of front steps. Every evening a crowd of tired people climbed those steps and stood looking out over a bare slope of ash.\n\nThe queen sent for the woman with the cord.\n\nTogether they carried the petition out onto the sand in a bowl of black glass. Above them the Crimson Crown was announcing the afternoon’s champions. A pair of white eyes opened in the polish of the royal bowl. The surveyor felt the familiar pull at her wrist and saw a print forming in the clay. It had the split thumbnail of the man who had taught her to read a chain.\n\n“Hold him,” she said.\n\nMagmara sank her fingers up to the knuckles. The clay bucked in her grasp. Out on the field Magma stopped in midstride as the word in its chest changed for the first time in nineteen years.\n\n“Home.”\n\nThe great foot came down beside the bowl. Magma walked a slow circle round the two women. When it closed the circuit, the queen felt a hundred little pulses leap under her fingers.\n\nAll round the arena the black ridge of its first journey split open. For a moment the people on the cheaper benches looked straight down a steep street of red houses into a square where a man with a measuring chain was trying to lift a paving stone.\n\nBlank shut its eyes.\n\nAt dusk the court received a new survey of the capital. Across the bare slope someone had drawn a street in a long, wavering line. A single hot paving stone lay on the table to keep the paper flat. Every few minutes it rose an inch and settled back with a knock."
   },
   {
     "name": "The Stellar Alliance",
-    "description": "-",
+    "description": "A fruit seller under the east stand discovers who has been paying for pears on the far side of the sky.",
     "color": "#fbbf24",
     "icon": "fa-star",
     "members": [
@@ -292,70 +875,196 @@
       "Avalith",
       "Ali",
       "Umbra"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2448,
+        "world": "61278049",
+        "members": [
+          "Nortex",
+          "Astranova"
+        ]
+      },
+      {
+        "year": 2449,
+        "world": "61278049",
+        "members": [
+          "Voltriker",
+          "Hexon",
+          "Sunrise"
+        ]
+      },
+      {
+        "year": 2451,
+        "world": "61278049",
+        "members": [
+          "Avalith",
+          "Ali"
+        ]
+      },
+      {
+        "year": 2458,
+        "world": "61278049",
+        "members": [
+          "Umbra"
+        ]
+      }
+    ],
+    "story": "If you mean to sell fruit under the east stand, get yourself a good stout awning and learn to make change above your head. Some of my customers are very tall. Some of them are on the other side of the sky.\n\nThe Stellar Alliance put me in business. I was the boy who lost a shoe coming down out of the Light Layer in 2451. Avalith turned up in Stagnantia with it stuck in the curve of her stone, and Ali arrived looking for the rest of our party. Between them they found me a bed and a job carrying water. That was how I learned what twenty thousand people are willing to pay for a wet pear on a hot afternoon.\n\nBy then the Alliance had a fair little settlement around the arena. In 2448 Nortex had come in search of a mountain and Astranova had caught the little moon over the west seats. The Light Guardians set up their watch in the shelter of the fallen peak. You can still tell where the first tents stood by the way the frost takes the grass.\n\nWhen the Great Collapse struck in 2449, trouble came pouring through every opening in the Binary Divide. Voltriker followed the stolen current out of our pillars. Hexon came to find where the blows that went astray in Clash-A-Mana were landing. Sunrise walked barefoot out of a black rain and spent the summer getting things to grow again. The tree over my stall is one of hers.\n\nIn 2458 Umbra traced a broken silver thread to a stone under my feet. She made me promise to tell her if I ever saw a shadow pointing up. I spent nine years looking for one.\n\nThis morning, midway through the summer games of 2467, I sold a pear to an empty patch of air. A copper fell into my palm. There on the underside of my awning was the shadow of a man eating his breakfast.\n\nI whistled for Umbra. She took one look and asked me to sell him another.\n\nBy the third pear the stands were shaking. Down in the lane the Azure Core had taken a terrible blow. A white streak ran up through the flagstones straight at my customer. Six little panels of crystal came together round him with a noise like a shop shutter going up.\n\n“Where does it go next?” Hexon shouted.\n\nThe man in the awning pointed. We all looked up at the moon.\n\nI saw Astranova turn her wrist. A warm amber circle swung down over the awning, and there in the light was the underside of a bridge, crowded with people hanging on by their belts. Ali dropped her water jar. I knew who she had seen before she got the last name on her list untied from her wrist.\n\nHer old teacher had spent sixteen years keeping that span together.\n\nAvalith put a shoulder under the bridge. Umbra lowered a broad fold of dusk. I called the people down to the stall, and with every pair of feet that landed beside Ali the rings behind her turned a little faster. When the light came back from the moon we had three whole heartbeats of perfect shelter.\n\nThe man who bought the pears is downstairs building us a second counter. I have a partner now. He knows what people will pay for a pear up there. He also knows how many are still waiting on the next span.\n\nWe close early tomorrow. I’ve promised to show him where we keep the ladders."
   },
   {
     "name": "The Faceless",
-    "description": "Qəribə görünüşlü və maska arxasında gizlənən mistik varlıqlar.",
+    "description": "Above the black mirror, a landlady has spent twenty-four years learning to tell the Faceless apart.",
     "icon": "fa-masks-theater",
     "color": "#475569",
     "members": [
       "Cryon",
       "Format",
       "Mimic"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2443,
+        "world": "40572913",
+        "members": [
+          "Cryon"
+        ]
+      },
+      {
+        "year": 2456,
+        "world": "40572913",
+        "members": [
+          "Format",
+          "Mimic"
+        ]
+      }
+    ],
+    "story": "I let the room above the mirror gallery to Cryon the evening he arrived in Stagnantia in 2443. He paid a month in advance and asked if I could do anything about the brass knob on the inside of the door. He could see a little of himself in it when he undressed.\n\nI knitted it a sock.\n\nHe told me about Rime as we went round the room looking for other things that shone. In the ice beneath your house you could see the face you might grow up to wear. A lucky child saw a favorite uncle. Some children grew up quite outside the expectations of their families. A party of the Faceless would take them away by sled to live together in a house where the spoons were made of horn.\n\nHe missed the house. I could tell by the way he spoke of the spoons.\n\nIn 2456 two more of the order came through from Rime. Format arrived at my door in the shape of a woman selling combs. Mimic came in a theater wagon with an elderly mask maker and a very large quantity of wood shavings. By the end of the week they had taken the rest of the floor. My husband put up a sign advertising rooms for the Faceless and a gentleman from the tax office came to ask how many people, on average, we kept in each.\n\nIt was a fair question. One night after a match we had three identical prizefighters at the supper table. The one in the middle was Format. The other two were the work of Mimic. All three had the reach to get at the pickled onions from the far end of the table. Only Format knew what I kept in the jar behind them.\n\nI had a sitting for a family portrait this morning. Here it is, 2467, the year of my seventieth birthday, and I have finally saved enough to get us all into one picture.\n\nThe trouble began when the artist asked my lodgers how they would like to be remembered. Format had brought along a good dozen faces for our consideration. Mimic took out a beautiful piece of carving with a faint blush at the very tip of the nose. Cryon sat quietly in the corner with his fingers at the clasp of his mask.\n\nI knew what he wanted. Once, on the black stone downstairs, he had seen his own smile.\n\nWe put out the lamps. I took the artist down to the gallery and settled him on the step beside my old friend. I told him to get a good grip on his pencil. I lit a match. Cryon slipped off his mask.\n\nThe flame jumped straight to my fingers. The mask was back on.\n\nTwelve seconds had gone by. The artist looked at his blank paper in dismay. Cryon touched his shoulder and showed him a little sketch he had made while the rest of us stood still. In it a very handsome woman of seventy held up a match. Every line of her face was lit with the most outrageous curiosity.\n\nWe spent the rest of the sitting drawing one another. I did Cryon myself, from the two portraits above his bed and a good deal of personal knowledge of the way his ears stick out.\n\nI have the picture here if you care to see it. That’s me with the match. My husband is the one holding the rent book. You can tell which of the other four is Format by the spoon going into the plum brandy."
   },
   {
     "name": "The Extraterrestrials",
-    "description": "Başqa planetlərdən və ölçülərdən gələn yadplanetlilər.",
+    "description": "A blue inspector and a woman raised on a thinking moon trace a child’s footprint beneath the arena.",
     "icon": "fa-meteor",
     "color": "#22d3ee",
     "members": [
       "Far",
       "Pyhsic"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2455,
+        "world": "53410286",
+        "members": [
+          "Far"
+        ],
+        "via": "94326017"
+      },
+      {
+        "year": 2464,
+        "world": "26705134",
+        "members": [
+          "Pyhsic"
+        ],
+        "via": "94326017"
+      }
+    ],
+    "story": "A footprint appeared on the ceiling of the changing room during the first spring tournament of 2467. The toes pointed east. A little gray sand fell from the heel into the open mouth of a sleeping champion.\n\nBy the time Far got there the champion had gone back to sleep and somebody had already tried to wash the print off.\n\nFar climbed onto a wardrobe. The print was small, the second toe bending out at an angle. Under the ball of the foot ran a fine blue scratch. Far took a folded map out of one of sixty pockets and laid it flat against the plaster. For twelve years the inspector had been walking over this very spot.\n\nIn 2455 thirty children had gone missing on their way out to play on the planet Eru. Far had led all thirty out of the gray country between doors, then fallen onto a cavalry road in Stagnantia. The towers of the Crimson Crown traced the crossing back as far as Parallax, where the light of two moons slid across the upper towns. Under that address a clerk opened a file for the Extraterrestrials. The first item in it was a bill for the recovery of a horse.\n\nFar spent nine years looking for the way back. Every fighter sent tumbling through the gaps in the field left a thin blue trail on the far side. Laid one over another the trails described a wheel so vast its rim ran under both towers. The center remained quite blank.\n\nIn 2464 a white seed split above the arena and a woman came down in a shower of pale grass. The towers read Parallax again. The clerk took Pyhsic to see Far.\n\nShe knew that wheel. Deep in the memories of Issen, the moon that had raised her, she had seen bright parasites fastening themselves to its spokes. She put the map to her ear. Through the paper, every twenty-two seconds, she could hear Issen thinking.\n\nNow, balanced on the other end of the wardrobe, Pyhsic sets her cheek against the child’s print. The plaster tastes of chalk. At the next pulse the blue line opens a fraction and something very bright puts out a feeler.\n\n“Shut your eyes,” she says, and sends the pulse back through the creature.\n\nThe champion wakes a second time with a mouth full of plaster. Above him a perfect circle of ceiling has fallen away. Beyond it, in a yard full of sunlight, a young woman is sitting on a step with one bare foot in a basin of water. She looks up at two astonished faces peering out of a puddle.\n\nFar knows that crooked toe. The smallest of the thirty had kicked off both shoes in the rush to get home.\n\nThe woman tips the basin over. For one lovely, dizzy instant the whole schoolyard hangs overhead. A bell is going. Children run past. The woman holds up her hand to show Far a blue button on a string.\n\nThen the water runs away.\n\nPyhsic draws a small, wet circle in the middle of the map. There is work ahead of them. A wheel turns, and it may take a great many pulses to bring that yard above their heads again.\n\nFar sits down on the wardrobe and takes a long look at the last two breakfasts. One sandwich is cut into little triangles for a child. With considerable ceremony the inspector fits the pieces back together."
   },
   {
     "name": "The Street Brawlers",
-    "description": "Yeraltı arenaların və küçələrin amansız döyüşçüləri.",
+    "description": "In the cellar under the fish market, the loser picks the tune. Tonight she wants a whole room to dance.",
     "icon": "fa-hand-fist",
     "color": "#8b4513",
     "members": [
       "Lyra"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2465,
+        "world": "01026277",
+        "members": [
+          "Lyra"
+        ]
+      }
+    ],
+    "story": "A girl came down the cellar steps with a fiddle case and asked what she could get for losing a fight.\n\n“Four silver coins, your supper and the first dance with anybody who’ll have you.”\n\n“How much if I win?”\n\n“Eight. You have to sweep.”\n\nShe considered this and asked to see the broom.\n\nUnder the old fish market in Stagnantia there is a square of floor so smooth you can slide a coin across it on its edge. The Street Brawlers earned that polish in their bare feet. For five years Lyra and the fiddler’s daughter ran a dance hall upstairs and a fighting ring below, and the only way to tell from the quay which business was doing better was to see how often the doctor went down.\n\nHe liked to dance.\n\nThe choice of music belonged to the loser of the previous bout. A good many fortunes changed hands the night a barge porter with a broken nose asked for a waltz. By the second winter the best fighters in the place had learned to keep their feet through everything from a funeral procession to the wild little tune Lyra used to play on the weighing pans.\n\nIn 2465 the Crimson Crown bought the leases. Lyra went up the hill to the arena district to work off a season’s rent for everybody under that roof. The porter kept her place at the cellar door. Every evening he took a piece of chalk and added another mark to the tally of days until she came home.\n\nAt the end of the season he wiped the door clean. In the morning a man brought him a bill for the chalk.\n\nThere were other bills. Lamp oil. Wear on the stairs. A handsome charge for the use of the air over the quay during outdoor dances. By the spring of 2467 half the cellars along the river had signed away a fighter to the Crown, and Lyra had learned to sleep on the cart between the towers and the market.\n\nThat was when the girl with the fiddle case came in.\n\nShe put up a lovely fight. Lyra felt two teeth shift in their sockets. In the third round the girl sat down hard and elected to stay there. When the doctor had finished with her she opened the case. Inside lay a thick sheaf of pink rent bills.\n\n“My father collects these,” she said. “He says you can hear him coming three streets away.”\n\nShe wanted the band to play the sound of his walk.\n\nIt took a little doing. The left boot dragged. There was a squeak on every other step and a sharp double knock whenever he shook his key ring. By midnight everybody in the room could do it. They went upstairs in couples, out across the quay and up the steep street to the arena, collecting dancers at every door.\n\nAt the first double knock a hundred shutters closed. At the second a hundred heads came out to see what was so funny.\n\nThey danced till the morning clerk arrived for work. He found four hundred people waiting to dispute their bills, each with a pink slip of paper folded neatly in half. The first in line was a girl with a black eye and four pieces of silver.\n\nLyra got home at noon. She set her eight coins on the bar and picked up the broom. Her partner had managed to get the squeak exactly right."
   },
   {
     "name": "The Far East",
-    "description": "-",
+    "description": "Two old pupils of the hanging pines have one afternoon to keep a dead courier from taking a bow.",
     "icon": "fa-yin-yang",
     "color": "#dc2626",
     "members": [
       "Kai",
       "Wong"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2458,
+        "world": "38146027",
+        "members": [
+          "Kai"
+        ]
+      },
+      {
+        "year": 2461,
+        "world": "38146027",
+        "members": [
+          "Wong"
+        ]
+      }
+    ],
+    "story": "On the caravan road through Silkwood a good musician could earn three suppers with a single song. At the first inn she sang about the people who had put her up the night before. At the second she added a verse about the first. By the third she usually had enough material to get her run out of town.\n\nThe musicians who brought Kai to Stagnantia in 2458 had a particularly fine account of a skirmish on the mountain road. It included a description of a man going backward into a laundry cart so vivid that people in the cheap seats ducked. The tune had belonged to two performing geese. For years afterward the second goose would come out to take a bow whenever Kai entered the arena.\n\nThe songs kept him in touch with home. A change of cook at the monastery of the hanging pines earned sixteen verses. A landslide got four. He learned that the old woman who had taught him to fall was courting a miller and that the miller had a very high opinion of himself.\n\nThen in 2461 Wong followed a stolen list of couriers from Silkwood to the games. She came to his courtyard in her crimson silk and asked him to sing everything he could remember about the miller.\n\nBy the sixth verse she had her finger on a name inside her sash. The miller had carried dispatches over the pass for twenty years.\n\nThe two of them spent that winter buying suppers. A broker had been paying singers for the names of travelers who used the kitchen door of a certain tea house. Those names turned up on the rolls of the Clash. Under the heading of The Far East, the Crown offered excellent odds on people whose families still expected them home for dinner.\n\nIt took years to get the singers to accept a new arrangement. Wong paid for every verse in which a courier came to a convincing end. There were accidents with oxen, a melancholy incident involving a well and, in one crowded season, eleven separate accounts of the miller eaten by the same bear.\n\nIn 2467 the miller comes to town.\n\nHe is sitting in the front row at the afternoon round of Clash-A-Mana wearing half a wedding garland. The old woman from the monastery sits immediately behind him wearing the other half. The musicians strike up. A clerk in red takes out a pencil. Wong hears the opening bars of the most expensive of the eleven bear songs.\n\nThe miller stands up to sing his own version.\n\nFrom the roof of the musicians’ gallery Kai can see the whole catastrophe unfolding. The clerk has reached the bottom of a page headed with the names of the dead. The old woman is looking straight up at her former pupil. She turns one wrist in the little gesture that used to send him headfirst into a pile of prayer banners.\n\nHe falls.\n\nWong catches his heel on the sole of her slipper and sends him sailing out over the first six rows. His high, indignant cry is answered from beneath the bandstand. An elderly goose with a limp waddles out into the light.\n\nThe house comes down. By the time the clerk looks back at the front row the miller is gone.\n\nThat evening a new verse sets out for the caravan road. In it the Iron Grandmaster launches the Acrobat of the East clean over the western tower. His landing takes up three very good suppers.\n\nThe author, when pressed, admits to a little help with the last rhyme from his bride."
   },
   {
     "name": "The Charmers",
-    "description": "Rəqibləri ovsunlayaraq öz iradəsinə tabe edən manipulyatorlar.",
+    "description": "For thirteen years a captain has been writing to the Charmer who made him turn on his own son.",
     "icon": "fa-heart",
     "color": "#ec4899",
     "members": [
       "Heartix"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2454,
+        "world": "01026277",
+        "members": [
+          "Heartix"
+        ]
+      }
+    ],
+    "story": "On warm evenings the conductor still gets a pain in his bad leg when the audience begins to laugh. His father once knocked him off a balcony during a comedy. The orchestra broke his fall, at considerable expense to the woodwinds.\n\nHe was a guard then. His father was captain of the watch. Both were trying to close a river theater on the orders of a tax collector when a young woman in the gallery decided that for eight seconds the captain ought to love the company as fiercely as she did.\n\nFor a long time the conductor thought he knew what had hurt his father most about that evening. Then he found the letters.\n\nThe Charmers had kept a company on the river at Stagnantia since the days when a stage could be floated under all seven bridges without lowering the scenery. At every landing the actors took on local children to sit among the paying customers and start the tears. A promising child might be taught to coax a little red silk out of the moths beneath the boards. A really gifted one could make a whole audience feel the prick of a thorn in a painted rose.\n\nHeartix went upriver with them in 2454. At the garrison in the arena district she took a contract to play for Clash-A-Mana. The young guard followed once he could walk again. He had learned to read music during his long confinement, and the company felt it owed him a place in the pit.\n\nFor thirteen years he helped her count out the last beats of a charm. He knew the terrible instant when a fighter found himself among friends he had just tried to hurt. Sometimes he had to put down his baton and help a man back across the lane.\n\nIn 2467 his father retired. The conductor went home to carry boxes and found thirteen letters in a drawer, each addressed to Heartix. They all began with an apology for troubling her. They all ended with the same request.\n\nCould she give him those eight seconds again?\n\n“Why would he ever want to feel that again?” he asked her at rehearsal. Heartix read the letters sitting on the edge of the stage with her shoes dangling over the spot where he had landed. Below them the red threads of her harp hummed in the breeze.\n\n“Ask him,” she said at last.\n\nThe old man came that evening. From the front row he could see every face in the pit. His son put the question to him. He took his time.\n\n“When I turned to face my own men,” he said, “I knew I could tell them to go home. All those years I’d been waiting for somebody to give me leave.”\n\nHis son looked down at the silver cap on his heel. “You had eight seconds. I’ve had thirteen years.”\n\n“Yes,” said his father.\n\nThere was a long wait for the next line. The children tucked away among the seats began to glance anxiously at the stage. One little girl drew a long, shuddering breath. Heartix put a finger to her lips.\n\nThen the captain went down into the pit. It was a tight fit between the music stands. He asked his son to tell him what had happened after he fell.\n\nThe curtain went up very late that night. At the first good joke the conductor felt the old pain run up his leg. A hand reached across from the seat beside him and took his elbow. He let it stay there."
   },
   {
     "name": "The Bounty Hunters",
-    "description": "Qənimət və mükafat arxasınca qaçan, resurs toplayan muzdlular.",
+    "description": "A reward for a stolen kettle would buy the Collector his last three warrants. The suspect is Dumpsy.",
     "icon": "fa-sack-dollar",
     "color": "#b8860b",
     "members": [
       "Collector",
       "Dumpsy"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2453,
+        "world": "01026277",
+        "members": [
+          "Collector"
+        ]
+      },
+      {
+        "year": 2460,
+        "world": "01026277",
+        "members": [
+          "Dumpsy"
+        ]
+      }
+    ],
+    "story": "The quartermaster set a little red kettle on the table between the Bounty Hunters. Outside the window another little red kettle went past at a brisk trot, followed by a horseshoe, an iron wheel and the very anxious face of Dumpsy.\n\n“Here’s a sample from the same batch,” she said. “The one stolen from the guild museum has a silver penny riveted inside the lid. There’s your thief going by now.”\n\nThe Collector opened the case of his father’s scales. Both pans were still swinging from the force of the lie.\n\nHe had dealt with the quartermaster since 2453, when his first warrant brought him downriver into the arena district of Stagnantia. The company that had burned Low Lantern had taken work with the Crimson Crown. To bring the men to justice he needed money. To earn it he agreed to fight under guild colors in Clash-A-Mana. Two beads of mana fell into his scales for every opponent he brought down. His companions generally spent both before they reached the dressing room.\n\nIn 2460 the guild acquired a second earner at the arena. Dumpsy had followed a fugitive enchanter all the way from the municipal tip, collecting an extraordinary assortment of valuables on the road. Three pieces remained in permanent orbit about his person. He could give you a price for any of them. He would even let you pay it if you felt confident of getting your purchase home.\n\nThe two hunters went into business together the day the Collector learned what a man could earn selling lost property back to its owners. In seven years they had paid for nearly every warrant on his list. Three men remained at large.\n\nNow, in the wet April of 2467, the guild was offering enough to pay for all three. All he had to do was put his partner in prison.\n\nThe Collector went out into the rain. Dumpsy had taken shelter under an awning and was trying to persuade a pie seller to let him stand a little closer to the stove.\n\n“Tell me about your kettle.”\n\n“Copper bottom. Tin inside. Milk boils over if I take a corner too fast.”\n\n“Who made it?”\n\n“My mother.”\n\nThey took the afternoon train out to the tip. Dumpsy’s mother recognized the sketch. She had made a dozen for a company going up the copper road. Only one had ever needed a penny to patch a hole. The paymaster had given her a note against the next settlement of village debts. When it went unpaid she’d kept the rest of the order. She dug the note out of a tea tin.\n\nThe paymaster’s signature was a little faded. The witness had signed in a fine green hand the Collector knew from his monthly statement of earnings.\n\n“She knows how close we are,” the Collector said on the train back. “She’s trying to buy you off the road.” Beside him his partner was doing sums on the back of a paper bag.\n\n“Half the reward for information leading to recovery,” Dumpsy read aloud. “Full amount on delivery of the stolen article. Where did you see it last?”\n\n“On her table.”\n\n“How many red kettles did Mother make?”\n\n“A dozen.”\n\n“And how many are on the shelf above her stove?”\n\nThe Collector shut his eyes. Ten little spouts all in a row. One more swinging past his nose.\n\nThey went straight to the guild court. The bailiff pried up the lid of the sample with his penknife. A very old penny winked in the afternoon sun.\n\nBy supper the quartermaster had been invited to explain how she came by it and the Collector had three fresh warrants in his pocket.\n\nAt the ticket window Dumpsy bought two singles for the copper road. As the train pulled out he leaned across the aisle.\n\n“Mother says there’s interest owing on that note.”\n\nA bright, unwelcome whistle came from somewhere above his ear. The train had taken a corner too fast."
   },
   {
     "name": "Steam Alliance",
-    "description": "-",
+    "description": "A vote on Button Row comes down to five machines, a saucer of axle grease and the meaning of a shift.",
     "icon": "fa-industry",
     "color": "#cd7f32",
     "members": [
@@ -364,71 +1073,195 @@
       "Srail",
       "Frostshot",
       "X-Bot",
-      "R-1"
-    ]
+      "R-1",
+      "Leno"
+    ],
+    "arrivals": [
+      {
+        "year": 2439,
+        "world": "76012483",
+        "members": [
+          "Leno"
+        ]
+      },
+      {
+        "year": 2443,
+        "world": "76012483",
+        "members": [
+          "Ironjaw",
+          "Srail"
+        ]
+      },
+      {
+        "year": 2446,
+        "world": "76012483",
+        "members": [
+          "Frostshot",
+          "X-Bot"
+        ]
+      },
+      {
+        "year": 2451,
+        "world": "76012483",
+        "members": [
+          "Nitrox"
+        ]
+      },
+      {
+        "year": 2459,
+        "world": "76012483",
+        "members": [
+          "R-1"
+        ]
+      }
+    ],
+    "story": "At seven on Monday morning the Steam Alliance divides on the question of night work. Forty hands go up in favor, forty against. The clerk looks along the benches of the assembly hall for somebody who might have come in late.\n\nOut in the street an enormous steel claw goes up.\n\n“Can it do that?” he asks.\n\nLeno takes the book of minutes down from its shelf. A brass button tied to a bit of thread marks the page she wants. The meeting adjourns for tea.\n\nThere were eleven of them at the first meeting in 2439, sitting on the stones under the western stands of Stagnantia with their feet out in the sun. Half a day earlier they had been changing shifts at a mill on the river in Brasswater. Only Leno had a dry pocket after the crossing. In it they found a pencil and the back half of a wages envelope.\n\nThey voted to call the street Button Row, to share the cost of a roof and to give a vote on the running of the works to everyone who put in a shift there. Leno signed for the two men whose hands were badly burned. The envelope is pasted inside the cover of the book.\n\nThere’s a small bite out of one corner. Ironjaw took it in 2443, the year the great scrap eater and a young engineer named Srail came to the city on separate engagements. Srail spent his first evening on the Row up in the air trying to coax a chimney pot out of its teeth.\n\nWhen Frostshot arrived in 2446 the works had a roof high enough for it to stand upright under. The same expedition brought X-Bot, whose only appearance on the time sheets is a pair of fine scratches at the end of each week. After the Great Collapse of 2449 they spent two winters working under canvas. The roof went back on in 2451 with the help of Nitrox, the new arrival from Nine Chimneys. Nobody who worked those weeks can remember having to stop to warm their hands.\n\nR-1 arrived by way of a broken viaduct in 2459. The foreman has eight years of receipts for the grease it draws at the end of every shift.\n\nIt’s a warm Monday in 2467. Outside the hall the Crown’s contractor is waiting for an answer. He wants the presses running day and night to make souvenir medals for Clash-A-Mana. He can pay enough to put hot water in every house on the Row. He needs an answer by eight.\n\nAt ten to eight they open the big doors.\n\nIronjaw is against. Frostshot and X-Bot are for. Nitrox, responsible for keeping the present supply of hot water moving through six streets of cold pipes, rolls smartly over to join them.\n\nR-1 sits in the middle of the road. The clerk bends down to listen. A small compartment opens and a battered saucer slides out. The watchman kneels to take it away. R-1 rolls over to join Ironjaw. The watchman shows Leno the little book he carries with the times of every refill.\n\n“Oh,” says Leno.\n\nFor the first time in eight years somebody adds up the hours on those pages. Leno calls for volunteers.\n\nBy eight the contractor has gone away empty-handed. The tally stands at forty-three to forty-two in favor of night work, and the first volunteers for the night shift are getting ready for bed. At sundown they’ll take over the hospital laundry run, the coal carts and the long climb up the hill with the city’s milk.\n\nR-1 has the evening off."
   },
   {
     "name": "The Cursed Coven",
-    "description": "Lənət, cadu və uzaq mənzilli qaranlıq sehrdən istifadə edən varlıqlar.",
+    "description": "A letter finally stays delivered. Now the Cursed Coven can hear someone trying to open it in the dark.",
     "icon": "fa-hat-wizard",
     "color": "#a855f7",
     "members": [
       "JS"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2450,
+        "world": "01026277",
+        "members": [
+          "JS"
+        ]
+      }
+    ],
+    "story": "Dear Nell,\n\nThe green dress fits me now. Mother says you can have it back when you come home if you can get your shoulders into it.\n\nThat was as far as Jessica got with her second letter. The women of the Cursed Coven were still passing the first envelope around the table, listening to the sound of a fingernail working under the flap.\n\nThe envelope was a twin. The Coven had been making such things since the river began to eat the streets of Stagnantia. Cut two shapes out of a sheet of paper while the shadow of a lost house lies across it. Fold them together. Send one to the house and keep the other by your ear. In the years just after the Great Collapse the women heard enough chairs scraping back from enough tables to keep them at the work through a succession of bitter winters.\n\nThere were other uses for the thread of darkness that ran between the twins. A curse could travel down it at tremendous speed. A mark at the far end would deepen every cut, widen every crack. In the hands of a woman who knew the ways of stone it could bring a whole building down in a shower of rain.\n\nIn 2450 the Coven sent a girl from the north bank to claim a room on the highest terrace of the arena. She signed the register JS, the letters on a message from her missing sister. Beneath the field ran the old riverbed. From that height, when the light was right and Jessica was hurt badly enough, she could see the roofs of Nell’s street.\n\nFor seventeen years they had been sending letters across the field. Sometimes one came back smelling of the soap Nell used. Once a corner was as damp as if someone had sucked it. Last week, in the dying heat of August 2467, the postman came up the terrace steps with his bag empty for the first time in seven years.\n\nNow a fingernail scratched at the paper in the hands of the oldest witch.\n\nJessica put her ear to it. Scratch, scratch, a little pause. She knew that sound. As girls they had shared a bed with a high wooden headboard. On nights when their mother worked late downstairs Nell would draw letters on the wood and Jessica would guess what they spelled.\n\n“Glass,” she said.\n\nThe women carried the table out onto the terrace. Far below, the Crown was calling JS for her fifth turn on the sand. Jessica ran.\n\nBy the time she could see the street, blood had soaked the top of her boot. Across the water her sister stood at an upstairs window. Behind her a roomful of people pressed forward, their mouths wide open. A dozen palms struck the pane together. Jessica could hear the vendors selling sweet ice in the gallery above her.\n\nShe sent a mark across the river. The black folds opened on the glass.\n\nNell tapped it once with her nail.\n\nFor the last few minutes of the match everyone in the arena heard a kettle boiling, a dog in a yard and a woman laughing so hard she had to sit down. Then the roofs slipped away.\n\nJessica is back at the table now, finishing her letter. She has covered both sides of the paper with questions. In the little space left at the bottom she has written the one thing she knows for certain her sister wants to hear.\n\nYes, Nell. I can see you from here."
   },
   {
     "name": "The Holy Sanctuary",
-    "description": "Müqəddəs güc, xeyir-dua və müttəfiqlərə dəstək verən varlıqlar.",
+    "description": "An old summons brings a miller back to the field. Above her brow the Blesser begins to draw.",
     "icon": "fa-hands-praying",
     "color": "#f59e0b",
     "members": [
       "Blesser"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2451,
+        "world": "01026277",
+        "members": [
+          "Blesser"
+        ]
+      }
+    ],
+    "story": "Every evening at the Holy Sanctuary a monk puts a ladder against the outside wall and climbs up with a bowl of yellow paint. The mark he makes is a long stroke with a little hook at the end. On the mountain above Stagnantia it means a traveler can sleep here. The height is a recent custom. It lets a very tall friend of the house find the door in a crowd.\n\nThe old chapel is still up on the pass. For centuries people warmed their hands at a hollow in the rock there and left a wish for whoever came next. Eventually the wishes got up and walked away. The prior who saw it happen spent the rest of his life drawing the creature from memory. His last drawings were almost entirely hands.\n\nIn 2451 the monks came down to the arena district with the families driven off the pass. The Blesser walked among the carts. It recognized the hook on the door of a flour merchant’s house and stopped there. By dawn the merchant had acquired a congregation, a cook and eighty people asleep on the clean boards of his loft.\n\nHe let them stay. His daughter had been called up to play for the Azure Core, and the loft had a window looking straight down the lane where the fighters came home.\n\nThe monks soon learned to watch for their hook on a brow among the ranks. The Blesser would find the most powerful ally on the field and begin to draw. If that fighter fell or moved too far away, the stroke faded and the search began again. Sometimes the chosen one gained the strength to carry two people home. Sometimes a bright shield unfolded, fierce enough to tear the skin of any hand raised against it.\n\nSixteen years went by. The flour merchant died. His daughter came home to run the mill. The loft filled and emptied like a lung.\n\nThis morning, on the first day of the winter games of 2467, the miller climbed the steps to the field carrying a basket of rolls. An old summons had turned up in the Crown’s winter lists. She would have to play again.\n\nA cheer went up as the mark began to form on the brow of a young giant beside her. The boy blushed to the roots of his hair. Then he bounded out ahead of the others and the mark went with him, dwindling to a speck.\n\nThe miller felt a familiar tickle just above her nose.\n\nShe had three breaths to decide what to do with the basket. She knew the boy would come back hurt. She knew exactly how the crowd behind her would push at the rail for a taste of the warm bread. She handed it up to a monk, turned and spread her arms.\n\nThe shield opened around her. A moment later the boy came stumbling back into its bright embrace.\n\nFor the rest of the afternoon he stayed close enough to hear her telling him when to duck. Together they walked out of the arena in the first snow of the year.\n\nTonight the monk on the ladder is having some difficulty with his brush. The boy offers to finish the job. He can reach the mark quite easily from the ground.\n\nUp in the loft, the miller pushes a bed under the window where she can see the lane. Her father used to sit here with his supper cooling on his knee. For the first time she knows how far down the road he could see her coming."
   },
   {
     "name": "Corsair Bay",
-    "description": "-",
+    "description": "Three missing ships, one royal laundry and a pirate crew with an excellent eye for bed linen.",
     "icon": "fa-skull-crossbones",
     "color": "#0e7490",
     "members": [
       "Corsair Crew",
       "Ship Cannoneer"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2456,
+        "world": "56103479",
+        "members": [
+          "Corsair Crew"
+        ]
+      },
+      {
+        "year": 2457,
+        "world": "56103479",
+        "members": [
+          "Ship Cannoneer"
+        ]
+      }
+    ],
+    "story": "On Saltwake you could sail the length of Corsair Bay in a thick fog and know your port by the washing the wind blew into your rigging. At Gull Head they dyed everything a mournful violet. In the Salt Teeth the women sewed little pockets into the corners of their sheets for the pebbles that kept them on the line. Halfway up the bay lay an island where every clean shirt had been chewed along the bottom by a goat.\n\nA shirt from that island gave Sira just enough warning to save the lives of sixty people eating breakfast on a quay in Stagnantia.\n\nIn 2456 a mirror opened on the sea under Captain Vane’s Second Tide. The Corsair Crew went through on a single spar. Sira, Aven and Osman broke the surface under the stands of Stagnantia to find a customs man waiting to collect duty on a vessel whose bow was still coming out of the water.\n\nFor the next eleven months that bow stood in the harbor like a monument to a very bad idea.\n\nOccasionally a bubble broke alongside it. Once a barrel came up. On a hot morning in 2457 Sira saw a white shirt with a scalloped hem floating high above the mast, suspended in perfectly clear air. She called down to Aven to get the dock cleared. Aven shouted that the captain was buying drinks at the inn across the street.\n\nThe sea arrived while the eggs were still hot.\n\nOut of it came the rest of the Second Tide, carrying the survivors of three lost ships and a thoroughly soaked Ship Cannoneer. Canoballer had spent the intervening time getting the passengers clear of a closing gate. By his reckoning he had been at it for the better part of eight minutes.\n\nThe Crown took charge of the baggage. The passengers were welcome to claim their property on presentation of a receipt from the port of embarkation. All three ports lay on the far side of the mirror.\n\nAven knew a thing or two about receipts. It took her ten years to get one she liked.\n\nIn 2467 a royal laundress comes down to the quay after the morning round of Clash-A-Mana. She has a bill for the washing of four hundred and twelve sheets, with an order to release the entire lot to the bearer of the matching half. Aven fits a torn piece of paper against it. Osman whistles. A procession of handcarts sets out for the palace.\n\nAt the gate the customs man watches a small boy count the sheets into the first cart. There is something painfully familiar about the boy’s arithmetic. He gets to twelve, puts a pebble in his pocket and begins again.\n\n“Where did you get that?” the man asks.\n\n“Out of the corner.”\n\nUp on the wall Sira lets a violet blanket fall. The yard below is full of people shaking out their old lives. A woman sits on a trunk with a pair of tiny shoes in her lap. The boy who wore them is helping Canoballer carry a piano down the steps.\n\nThe customs man demands to know who authorized the removal of a piano on a bill for bed linen.\n\nAven turns the paper over. There, in his own careful hand, is the inventory he made of the cargo in 2457. A long curly bracket runs down the entire page. He had been in a hurry to get home and dry his feet.\n\n“One lot,” she reads aloud.\n\nOsman has been saving a place on the last cart for the gentleman’s desk."
   },
   {
     "name": "Solar Order",
-    "description": "-",
+    "description": "The last guest at the Solar Order’s shelter has been walking up the same flight of steps for years.",
     "icon": "fa-solar-panel",
     "color": "#f97316",
     "members": [
       "Lumina",
       "Etheris",
       "Shine"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2446,
+        "world": "28493051",
+        "members": [
+          "Lumina",
+          "Etheris"
+        ]
+      },
+      {
+        "year": 2450,
+        "world": "28493051",
+        "members": [
+          "Shine"
+        ]
+      }
+    ],
+    "story": "Over the pass on Solenne stands a house where the beds are made up with the corners turned down toward the door. A traveler coming in half blind with snow can find the opening with one sweep of a hand. When the last bed is taken the night porter gives up his own. This accounts for a curious feature of the architecture of the Solar Order. Every room in which a porter might reasonably expect to spend the night has a very wide windowsill.\n\nLumina missed those sills most of all. When she and the two women called Etheris came to Stagnantia in 2446, the only place to sit above the cistern was a flight of damp steps. On the first night a little ice formed on the lowest tread. By the second it had taken the shape of a foot.\n\nThe pearl diver went down to look. On the steps above her the shepherd felt her own toes go cold.\n\nThey had followed the trail of an eclipse from the southern roads. In its wake the ice grew into likenesses of the dead, so dear and so exact that a mother would walk straight into deep water to take one in her arms. The women took turns keeping watch while Lumina warmed the stone. Sometimes they could go a whole winter without seeing the foot again.\n\nAfter the Great Collapse the Order opened a shelter in the passage overhead. Shine arrived from Solenne in 2450 on a wagon full of beds. That first evening she helped clear a fallen portal and sent the beds home empty. The next morning she asked her father to bring them all back. There were a hundred people sleeping on the stairs.\n\nWith a hundred people there to dream of the dead, the ice gained a step each winter.\n\nIn the summer of 2467 a small wet hand comes up over the top step. Beyond the door a crowd is singing the Crown’s opening hymn for Clash-A-Mana. The boy on the stairs knows the tune. He picks up the high part, a clear treble that rings through the shelter.\n\nHis mother is at the linen cupboard with her annual parcel of sheets.\n\nTwenty-one years ago Lumina held her in a ruined bathhouse while the same sweet face melted away in a pool. She has imagined this meeting a thousand times. She knows just how far she will have to reach to catch the woman round the waist. This time the woman catches her first.\n\n“Let me hear him finish.”\n\nThe ice is already spreading under the beds. The diver and the shepherd hold out their hands to Lumina. She knows what it will cost them to share the cold with her. They wait until she says yes.\n\nTwo fine lines of gold draw taut. Shine walks slowly down the aisle, gathering the sleepers into the expanding circle of her light. With each pulse the three women at the door find strength enough for another few bars.\n\nThe boy has a crooked smile. He takes an enormous breath before the last long note, just as his mother said he would. Then the small sun in Lumina’s breast comes up over the stairs.\n\nBy evening the stone is dry. The woman stays to help make up the beds. When they come to the last one she sits down on it and runs her hand over the folded corner several times.\n\n“Could I stay here tonight?”\n\nLumina gives up her bed. The diver brings her a folded blanket, the shepherd a cushion. Shine pulls a trestle table up against the window.\n\nFor the first time in twenty-one years Lumina has a sill wide enough to sleep on."
   },
   {
     "name": "The Primal Vanguard",
-    "description": "-",
+    "description": "A moon passed in the valley while nineteen years went by in the arena. How old is the calf below it?",
     "icon": "fa-mountain",
     "color": "#a16207",
     "members": [
       "Tribe",
       "Earthshakers",
       "Spiritcaller"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2433,
+        "world": "01026277",
+        "members": [
+          "Tribe"
+        ]
+      },
+      {
+        "year": 2452,
+        "world": "01026277",
+        "members": [
+          "Earthshakers",
+          "Spiritcaller"
+        ]
+      }
+    ],
+    "story": "Of the five who went down under the meeting stone, only the youngest had the good sense to take a change of clothes. He was due to be married when the river came back. There was a story in his family about what could happen to a man’s best furs on an errand of that kind.\n\nHe took them out once a year to let the air at them.\n\nThe year the Tribe came up inside the unfinished arena was 2433. A stranger from the city had brought a clay impression of a child’s hand to the valley and a tale of something crying under the foundations. At home the river had gone down a hole in the spring grass. The five had every reason to believe the two events were connected. They expected to be away until the next moon at the very latest.\n\nOn the first anniversary the young man found a white hair in the fur. He plucked it out. By the tenth he was finding them on his head.\n\nBack in the valley the moon filled and began to dwindle. A stampede of the deep herds had shut the road. As soon as the Earthshakers could open it again, Spiritcaller went down ahead of the brothers, her crooked staff rattling in the dark. A little way in she heard a great crowd counting. At the far end of the passage it was 2452.\n\nShe knew the youngest by the blue beads his intended had woven into his hair a month ago. He knew her by the fresh red clay on her cheeks. He had watched her mix it nineteen years before.\n\nThat evening the Primal Vanguard found the head of the river pouring out of a crack beneath the stands. A wide wet muzzle had worn the stone smooth around it. Something had been coming here to drink.\n\nIn 2467, on the night after Orra’s old bone whistle finally draws an answer, the youngest takes his furs down to the water. He has done some figuring. A calf left alone in the dark for thirty-four years will be a substantial animal. A calf lost for the better part of two moons might still be glad of a warm place to lie down.\n\nThe brothers feel it coming through the rock. Three soft knocks, then the fourth that holds the falling drops in the air. Between the drops they see a pair of enormous dark eyes. A split hoof comes down on the fur. Five pairs of hands take hold of the edges. One hand closes. They pull together.\n\nOut of the wall comes a very small animal indeed. It has a white star on its brow and a twist of grass round its neck. Tucked into the grass is a narrow strip of hide covered with little pictures.\n\nSpiritcaller reads them aloud. A woman. A fire. A pot with a fish sticking out of it. Five people walking up out of a hole. At the end a figure wearing a familiar set of furs, each white hair picked out in chalk.\n\n“Does she know?” the youngest asks.\n\nSpiritcaller turns the strip over. On the back the artist has drawn the same man bald.\n\nThey are still laughing when the calf puts its head through the wall again. A warm draft comes through smelling of woodsmoke and fish. This time, before the road can close, the youngest pushes his hand into the dark.\n\nSomeone on the other side takes a very firm hold."
   },
   {
     "name": "The Condemned",
-    "description": "-",
+    "description": "Each time the keys turn, the Condemned have a chance to call their most elusive witness to the stand.",
     "icon": "fa-book-skull",
     "color": "#7f1d1d",
     "members": [
       "The Seven Sins"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2455,
+        "world": "01026277",
+        "members": [
+          "The Seven Sins"
+        ]
+      }
+    ],
+    "story": "The first time we saw her again, half of us had gone out for something to eat.\n\nYou may think that a poor way to conduct a hearing. We had been in the gallery for nearly a year by then. We had watched Pride send the court champion sprawling, watched Greed grow fat on the lives of our friends, watched Sloth take the best part of an afternoon to get out of a patch of shade. We had a standing arrangement with a pie shop across the square. Six went out to eat and six kept our seats.\n\nWhen we got back there was a girl on the sand with a ring of keys in her hand, calling us by our prison numbers.\n\nShe knew every one.\n\nWe came down from Greywheel in 2455. It took us a month on foot to reach the arena district of Stagnantia, carrying the keys of the prison that had gone down the river behind us. In the mill under our cells a great wheel had been turning all our lives, drawing confessions into seven jars. We had seen what came out of those jars when the dam gave way. We wanted the magistrates who paid for the wheel to see it too.\n\nThey gave us a place on the bill for Clash-A-Mana. The Crimson Crown had The Seven Sins printed on the posters in letters a foot high. Beneath that, in very small type, appeared the name the court had given our company.\n\nThe Condemned.\n\nAfter that first sight of Iren we brought our meals with us. We kept a book. On the left we put down the day, the hour and which of us had turned the key. On the right we wrote what came of it. Envy once, Wrath twice, Gluttony for five days running. Beside Lust we left room for the name of the person it chose to shelter. Beside Iren we left a whole page.\n\nWe needed it. Our keeper’s daughter had spent five years sewing evidence into the hem of her work coat. Once in a hundred turns or thereabouts she came back to us in that coat. By the time we learned to get a needle under the stitches without tearing the linen, two of us needed spectacles.\n\nIt is 2467 now. This afternoon the key turned in my hand and there she was, already halfway through a sentence.\n\n“…and if he’s still alive, will you please tell him I can draw one properly now?”\n\nAll around me people were getting out their sewing things. I sat very still.\n\nIn my first winter at Greywheel a little girl brought me a plate of potatoes. I had just confessed to stealing thirty sheep. I asked her what a sheep looked like. The animal she drew for me in the dirt had six legs and a very decent pair of ears.\n\nI got to the rail as they were reading the next name aloud. My own. It sounded strange after so many years of answering to a number.\n\n“Let’s see it, then,” I said.\n\nShe grinned. With the long brass key she drew a sheep in the sand. Four legs, a heavy fleece and a nose like a piece of coal. The crowd stood up to see. By the time the court artist got there to copy it, Pride was looking down in considerable irritation at the state of its boots.\n\nTonight the book lies open on my knees. On the right I have put down everything she said. On the left, where we usually record who turned the key, I have signed my name."
   },
   {
     "name": "The Dreadful Swamp",
-    "description": "-",
+    "description": "On the night ferry from Stagnantia, an empty cage pays its fare in pink shells and asks to go home.",
     "color": "#4d7c0f",
     "icon": "fa-droplet",
     "members": [
@@ -437,56 +1270,173 @@
       "Witch",
       "Plauge",
       "Toxic"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2438,
+        "world": "01026277",
+        "members": [
+          "Witch",
+          "Plauge"
+        ]
+      },
+      {
+        "year": 2445,
+        "world": "01026277",
+        "members": [
+          "Gloop"
+        ]
+      },
+      {
+        "year": 2452,
+        "world": "61278049",
+        "members": [
+          "Venomora"
+        ]
+      },
+      {
+        "year": 2458,
+        "world": "61278049",
+        "members": [
+          "Toxic"
+        ]
+      }
+    ],
+    "story": "You can get a boat to the Dreadful Swamp at any hour you please. Getting one back depends on the swamp.\n\nTake the night crossing. There’s a man at the water gate with a reed boat and a book across his knees. Give him your name and the place you hope to reach. If he asks you to write them down yourself, take care with the spelling. A man bound for the Eel Flats once spent a week on an island shaped like the heel of a shoe.\n\nThe boatman signs himself Plauge. He first came up to the arena in 2438, following a party of collectors who had stripped the southern pools of everything small enough to fit through a cage door. The Witch came that same year under the keel of the last ferry out of the black water. Those are her bells on either side of the gate. She sings to the passengers sometimes if you sit very still.\n\nIn those days the long way round was the only way in. Then the city of Stagnantia dug a channel straight through to the arena. In 2445 Gloop came up through a drain in the middle of a match and ate a good part of the afternoon’s entertainment. You can still see the green high on the stones when the tide goes out.\n\nTwo of our regulars have come considerably farther. Both made the journey from the Dark Layer of the Binary Divide. Venomora came through a split in the water in 2452 in pursuit of a seed. If you hear the branches close on a word you’ve just spoken, she’s probably somewhere near. Toxic arrived in 2458 with a fleet behind it and a whole sea to spoil. The fleet’s gone. The sea has taken to riding about on the creature’s back.\n\nI see you looking at the cage.\n\nYes, it’s empty. Plauge brought it down from the galleries this afternoon. Took him till the autumn of 2467 to get the last one out of there. The keeper had been using it to stand on to wind the clock.\n\nLook what’s happened to the bottom bars since he put it in the boat. See the little beads running along them? Taste one if you like. Salt. Now listen.\n\nThat’s the sound a wave makes going over a bank of shingle. There’s a beach down in the southern pools where we used to go to gather pink shells. One morning my brothers went down there with their buckets and found a clean edge to the world, as sharp as the edge of this seat. You could sit on it and swing your feet over the dark.\n\nThere. Something’s dropped into the boatman’s hand. Pink as the inside of your mouth. He’ll take that for the fare. Put down “Home” in his book, will you? He’ll know where I mean.\n\nI was out on the sandbar that morning, first one there. You’d be surprised how small the whole shore looked through those bars. On good days I could see my brothers sitting on the edge with their feet swinging.\n\nCould you reach over and lift the latch? It’s been a long time since I’ve had the use of my fingers.\n\nAnd when you get back to the landing, if you get back, tell the man with the clock he can keep my bucket."
   },
   {
     "name": "The Silent Brotherhood",
-    "description": "Shadow-mana assassins from the sewers beneath Stagnantia.",
+    "description": "The assassins beneath Stagnantia sit down to supper with the man who paid to have them killed.",
     "color": "#5b4f85",
     "icon": "fa-mask",
     "members": [
       "Shadow Thief",
       "Soul Harvester"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2444,
+        "world": "01026277",
+        "members": [
+          "Shadow Thief"
+        ]
+      },
+      {
+        "year": 2463,
+        "world": "01026277",
+        "members": [
+          "Soul Harvester"
+        ]
+      }
+    ],
+    "story": "Mind your elbows, sir. The fellow on your left liked a good deal of room for his bread.\n\nYes, of course I know the chair is empty. I made the chair. I made all five of them, back when these tunnels carried the overflow from the dye works and a man could tell by his stockings what color would be fashionable come spring.\n\nYou asked for the master of the Silent Brotherhood. Here I am. Have a little more gravy.\n\nOur first commissions came from the city. They paid us in the small change of whatever prince happened to own Stagnantia that week. When we buried our first dead, I had the coins melted down for a bell. There was a voice in the bronze even as it cooled. I let it out. It has been very good company on the long watches.\n\nThe woman who took your coat was our first Shadow Thief to enter the arena district. That was in 2444. She came home with a minister’s silver spoon and an extraordinary proposition. Apparently the gentlemen in the boxes would pay to see us work. You can imagine the difficulty. Even an indifferent practitioner of shadow mana can make a roomful of witnesses doubt their eyesight.\n\nStill, we did well enough to put a roof over this bit of the sewer. We acquired the plates you see before you. We took to asking our employers to supper, a custom I have always enjoyed.\n\nThen we began to lose people. Five good friends in the course of one winter. Each had accepted a private commission to silence a witness. Each in turn had seen enough to make a sixth commission advisable. By 2463 I could hear the address of the service entrance to the arena five times over in the pause between the strokes of our bell.\n\nThat was the year the Soul Harvester went up to the games. Our old friend from the bronze carried those five voices all the way to the steps of a certain gentleman’s box. The gentleman had left in some haste. He left his supper too. A dish of spiced beef, with the cloves picked out and laid in a tidy row along the rim.\n\nJust as you have done this evening.\n\nOh, sit down. You wear the little gold pin the Crimson Crown gives its guests of honor at Clash-A-Mana. I like the way they’ve worked the date, 2467, into the points of the crown. We should hate to send you back upstairs with a mark on you. Besides, you have come here to buy our silence and I am disposed to sell.\n\nMy price is a story. Begin with the crime those first witnesses saw. Give us the names of the five people you sent after them, where you left their bodies and what became of their rings. Then you may take your coat and walk out of here with my word that every living member of this company will keep your secret.\n\nTake your time. There’s a whole candle left.\n\nAh, you hear it too. A little scrape of wood on stone. One of our friends drawing his chair up to the table.\n\nI believe you have his full attention."
   },
   {
     "name": "Emerald Mire Clan",
-    "description": "Spore-coated fighters from the poisonous pools of southern Stagnantia.",
+    "description": "A flower watcher and a salt merchant borrow a curtain of silver coins to catch a thief at auction.",
     "color": "#198153",
     "icon": "fa-flask",
     "members": [
       "Venom Needle",
       "Crystal Venomancer"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2447,
+        "world": "01026277",
+        "members": [
+          "Venom Needle"
+        ]
+      },
+      {
+        "year": 2461,
+        "world": "01026277",
+        "members": [
+          "Crystal Venomancer"
+        ]
+      }
+    ],
+    "story": "The first salt wagon out of the Emerald Mire carried six widows and a very cross goose. The widows had each lost a husband to the poisonous pools of southern Stagnantia. They had a winter’s worth of beautiful green salt laid by between them and every buyer in the district knew how badly they needed the money.\n\nThey hitched up the wagon and took the salt north themselves. The goose went along because nobody could agree who owned it.\n\nBy the time they got home they had orders for twelve more loads. Their grandchildren married into the families who gathered crystals, the flower watchers and the folk who went about dusted green from head to heel with the spores of the pools. At every wedding in the Emerald Mire Clan the happy couple still have to catch a goose together.\n\nIn 2447 somebody stole a whole bed of the underwater flowers. Venom Needle ran the river road all the way to the arena district and got the roots back. In the greenhouse where she found them she noticed a curious thing. Every pot bore the mark of the six widows, a goose with an extravagantly long neck. Someone in the city was selling the clan its own good name by the dozen.\n\nFor fourteen years she saved every false mark she found. There were geese on bad salt, geese on bottles of swamp water, even a goose impressed in the wax of a letter granting a band of ruffians the right to levy a toll at the crossing.\n\nThe Crystal Venomancer arrived under the stands in 2461, on the trail of the silver coins the ruffians gave out as receipts. The mint stood empty. She took a rubbing of the names on the wall and went round to see the woman with a flower in a bowl on her sill.\n\nSeveral of the names belonged to fighters. Every one of them had paid in advance for a share in a salt wagon. One poor fellow had bought the same wagon nine times.\n\nOn market day in 2467 the two women bring a curtain down from the river crossing. The children have agreed to lend it for the afternoon. They hang it across the entrance to the salt auction, where a very prosperous auctioneer is offering the crowd a chance to buy into the spring caravan.\n\nHundreds of silver coins turn in the light. Sunlight through the holes dapples the white canvas floor. Venom Needle has spent six years learning to recognize the tiny flaw in every circle, a little hook where the die slipped. Now she holds up the auctioneer’s sample of green salt. Buried in the middle, bright as a little moon, is a disc of silver with a familiar hook on its rim.\n\nThe Crystal Venomancer splits the salt across her palm. Venom Needle takes down a coin. The disc slips neatly into place.\n\n“Shall we see what you did with the rest of the silver?”\n\nThe auctioneer raises his shield. The Crystal Venomancer touches it once. For one brief, exquisitely uncomfortable moment he stands in a clear green room with all his private papers fluttering about him. When the walls fall away a curious crowd is reading the names of the men who bought the same wagon, all in the auctioneer’s hand.\n\nThere is enough in his cashbox to pay for the spring caravan twice over. The company votes to give the children a share. By sunset the curtain is back at the crossing and six little girls are down at the poultry market, inspecting the livestock with a grave and businesslike air."
   },
   {
     "name": "Keepers of the Fractured Rift",
-    "description": "Survivors of the Great Collapse who fold space to reach their prey.",
+    "description": "A lost market opens for one minute beneath the arena. A surveyor gets a glimpse of her missing partner.",
     "color": "#7350a1",
     "icon": "fa-hourglass-half",
     "members": [
       "Rift Stalker",
       "Void Executioner"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2449,
+        "world": "01026277",
+        "members": [
+          "Rift Stalker"
+        ]
+      },
+      {
+        "year": 2450,
+        "world": "01026277",
+        "members": [
+          "Void Executioner"
+        ]
+      }
+    ],
+    "story": "The first meeting of the Keepers of the Fractured Rift took place in a room above a pie shop a month before the Great Collapse. Seven people attended. Six had already lived through it. The seventh was the owner of the shop, who had come upstairs to find out what had become of all his spoons.\n\nHe took the minutes. They make difficult reading. At one point a woman breaks off in the middle of describing the end of the world to ask him to go downstairs and see if her husband is still buying a pie.\n\nIn 2449 the portal towers drew too deeply on both layers of the Binary Divide. All over Stagnantia the distances people trusted gave way. The pie shop lost its upper floor. A market town on the eastern road vanished, leaving all its weight in a stone the size of a plum. On the canal a woman lost her fellow surveyor twice. The first time she found him a month in the past. The second time she watched the road give way under his feet.\n\nThe woman entered the arena district that year to bring the Keepers out of the cells where a company of raiders had shut them up. She could fold the field along its middle as neatly as a survey plan. They called her the Rift Stalker, and gave her the surviving pages of the minutes to keep safe.\n\nIn 2450 the Void Executioner came to the arena from the cradle the Keepers had built around the little stone. The creature had a gift for taking weight out of the world. Every time its touch brought some great champion low, the stone grew a fraction lighter. Years later an apprentice dug out the ruins of a fruit stall beneath the stands. Behind the back wall, with each small change in the weight of the stone, the market grew a fraction louder.\n\nThe Keepers took to going down there after each contest to listen. They could pick out the poultry woman’s call, the creak of the cheesemonger’s cart and a man at the next stall asking the price of yellow plums. Lately they have heard three taps on wood.\n\nThis morning in 2467 the surveyor sets a peg against the counter and taps back.\n\nThe wall opens onto a wet market square. Rain blows in across the counter. A hand comes through with a paper bag of plums and for one wild minute the Keepers can see clear down the eastern road to the canal.\n\nThere is a young man in a familiar coat leaning on the parapet. He has a parcel under his arm. The surveyor puts a foot on the counter and feels the whole town begin to tilt. Behind her, the creature is on its knees with both hands cupped around a stone that weighs as much as every soul in sight.\n\nShe takes her foot down.\n\n“Breakfast!” she shouts across the square. “You owe me breakfast!”\n\nThe young man turns. He holds up the parcel. The wall closes on a gust of rain.\n\nThat evening the Keepers meet in the pie shop, downstairs, to divide three pounds of yellow plums. The owner takes the minutes as usual. When he gets to the business of the missing persons the surveyor asks him to make a small correction.\n\nBeside her partner’s name, in the space reserved for his last known address, he writes, very carefully, the north bank of the eastern canal. Today."
   },
   {
     "name": "Crimson Moon Cult",
-    "description": "Nocturnal hunters who draw life force from their prey.",
+    "description": "A hunter who can tell the date by touch finds a strip of mourning silk dyed the color of tomorrow.",
     "color": "#af4058",
     "icon": "fa-moon",
     "members": [
       "Blood Moth",
       "Blade of the Crimson Moon"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2453,
+        "world": "01026277",
+        "members": [
+          "Blood Moth"
+        ]
+      },
+      {
+        "year": 2462,
+        "world": "01026277",
+        "members": [
+          "Blade of the Crimson Moon"
+        ]
+      }
+    ],
+    "story": "The dyer knows the color of tomorrow. She has it between her fingers in a dark room under the stands, and there is a little grit in the weave that tells her the wind will be coming out of the west.\n\nSomebody has sent her a sample of mourning silk a full night early.\n\nIn the glass camps of the Crystal Desert a person could once make a fair living telling fortunes by the moon. The founders of the Crimson Moon Cult charged a copper to let customers look through the red windows in a moth’s wings. Children got in free. One old woman came every afternoon to watch her wedding party ride across a stretch of country now buried deep in sand.\n\nA long season of hunger taught the keepers what fed those windows. Their finest moths went out at night and came home warm with the lives of birds. A keeper who shared that warmth could run over the dunes all night and still have the strength to carry somebody home. In time the cult took charge of the search for travelers lost on the western road.\n\nIn 2453 a Blood Moth with a crescent torn out of one wing followed a caravan into the arena district of Stagnantia. From the high galleries it had its pick of prey. The hunters who came to watch it feed began to see familiar faces in the windows. People they had spent whole summers looking for in the desert were carrying trays behind the boxes of the Crimson Crown.\n\nIn 2462 the new Blade of the Crimson Moon came to the games with a list of names. She had dyed the mourning silk for half the families on it. The man who had sold their loved ones into service sent a champion to answer her charge. Two strokes settled the matter on the field. Getting the travelers out has taken rather longer.\n\nIt is 2467 now. Five names remain. The dyer turns the scrap of silk over in her hands. There is a raised seam along one edge, five small knots tied in the loose ends and a sixth so tight she almost misses it.\n\nShe goes up to the ledge where the moth sleeps and holds the sample to its feet. There is sand in the folds and a sliver of looking glass. Sometimes the moth goes hunting with Chaos Shade. In the mirrors that woman walks through, a journey can end half a dozen different ways.\n\nA wing opens against the lamp. Through it she sees a cart at the western gate, five passengers huddled under a brown awning. A sixth figure is running alongside. The wind gets up. For an instant the awning lifts and she sees her own face turned back toward the city, her mouth wide in warning.\n\nAll night the hunters go from house to house along the western road. By dawn they have borrowed every cart in the quarter.\n\nWhen the wind comes out of the west the following evening, a hundred brown awnings go up together. The men sent to reclaim five servants stand on the city wall watching the carts scatter across the dunes. Under every awning is a woman in the colors of the cult. Beside every driver a child is beating a pan for the sheer pleasure of the racket.\n\nUnder one awning five passengers take turns with a pencil, each crossing out a name. Above them a red wing dips and turns for home. In the smallest window an old woman can be seen on her wedding day, laughing fit to fall off her horse."
   },
   {
     "name": "Conclave of Illusions",
-    "description": "Crystal Desert spirits that send reflections into battle.",
+    "description": "A boy inside a bead draws a map of the Conclave’s theater. Only a reflection can read it.",
     "color": "#387c9f",
     "icon": "fa-gem",
     "members": [
       "Mirror Phantom",
       "Chaos Shade"
-    ]
+    ],
+    "arrivals": [
+      {
+        "year": 2456,
+        "world": "01026277",
+        "members": [
+          "Mirror Phantom"
+        ]
+      },
+      {
+        "year": 2466,
+        "world": "01026277",
+        "members": [
+          "Chaos Shade"
+        ]
+      }
+    ],
+    "story": "The boy in the bead drew a map of the theater from the back. He put in the patched seat of the ticket seller’s trousers, the little brass catch on the trick cabinet and the row of wooden teeth that held up the mountains in the distance. He even drew the mouse that lived in the moon.\n\nOnly one member of the Conclave of Illusions could read it.\n\n“I like him,” said the bright reflection of the Mirror Phantom. “He looks at the same things I do.”\n\nChaos Shade had copied the drawing from a basin of rainwater. Such basins were scarce in the desert and famous for showing things a little ahead of their time. The teachers spread her copy on the floor of the wagon. Outside, a hot wind blew the red sand of the arena up against the wheels. It was the last afternoon of their season in 2467. By morning the horses would be well out on the road to the Crystal Desert, and several of the older teachers had begun to hope they might get away with leaving the cabinet behind.\n\nThe Conclave had made a handsome living carrying the wonders of the desert to the towns of Stagnantia. There were mirrors in the wagons that could give a widow one more summer with her wife. For a considerable fee the collectors could find you a world in which you had taken the other turning at a fork in the road. At the end of the hour they drew a curtain. What happened on the other side of it was seldom discussed.\n\nIn 2456 the company entered the arena district with a new act. Two spirits born in a broken pillar had learned to change places in a flash of light. At the toll gate one of them shattered and put itself back together again. After that the pair had engagements on the field almost every evening. The cabinet went into storage.\n\nTen years passed. In 2466 an initiate went looking for her father in the three pieces of a cut mirror and came out of the glass in the auction rooms by the arena. Chaos Shade brought back enough evidence of the collectors’ dealings to send several distinguished members of the company into early retirement. Among the effects of one was a bill for the storage of a caravan.\n\nThe bill gave the dimensions of the cabinet to the inch.\n\nNow the reflection dipped its face into the basin. Somewhere a few years down the road, the red bead sat in the head of a key. Behind it a boy was holding up his map. The reflection waved. The boy waved back. Then he turned the cloth over.\n\n“Oh,” said the reflection, coming up for air. “We’re in his cabinet.”\n\nThat evening the audience watched two figures step inside a box scarcely wide enough for one. Twelve seconds later a bright figure came out through the curtain. The other stepped out behind the last row of benches and gave a hard tug on a little brass catch hanging in the air.\n\nThe entire back of the theater swung open.\n\nFor four seconds the tent stood in a market at noon. A man was buying beads for his daughter. Chaos Shade sent a piece of herself out across the stalls and felt the warm hand of her father close over hers. He was pointing to a merchant in a green coat. She knew that coat. On her way back through the glass she caught sight of a red glint in the fold of the merchant’s sleeve.\n\nAt sunrise the horses were grazing loose beside the wagons. The teachers had spent all night pulling out the false backs of the mirrors. On the steps of the cabinet a woman with three shadows sat drawing a map of a market on a fresh length of cloth.\n\nShe put in the name of every shop. In the margin, in case the boy was watching, she drew the mouse asleep in the moon."
   }
 ]

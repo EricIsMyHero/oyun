@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles/main.css?v=6">
+  <link rel="stylesheet" href="styles/main.css?v=7">
   <link rel="stylesheet" href="styles/card-modal.css?v=4">
   <link rel="stylesheet" href="styles/battle.css">
   <link rel="stylesheet" href="styles/survival.css">
@@ -114,83 +114,35 @@
   <!-- ── LORE ── -->
   <section id="lore-section">
     <div class="section-wrap">
-      <p class="section-eyebrow reveal">Chapter I — The World of Stagnantia</p>
+      <p class="section-eyebrow reveal">Stagnantia · World 1026277 · 2467</p>
       <h2 class="section-title reveal">The Endless Cycle</h2>
       <div class="section-divider reveal"></div>
 
       <div class="lore-intro-block reveal">
         <div class="lore-text-side">
-          <p>The year is 2467. Humanity has reached the pinnacle of technological advancement, but is
-            spiritually exhausted. Diseases have been cured, resource problems solved. However, this
-            perfection has brought about a great curse — a period of stagnation in Stagnantia. People
-            no longer enjoy anything or create anything new.</p>
-          <p>To combat this mass feeling of boredom, a ruthless project is launched: <strong>Clash-A-Mana.</strong>
-            Scientists discovered reality-warping portals that bring beings from different times and
-            dimensions — ancient knights, robots of the future, mythological monsters, and wild beasts —
-            into the arena.</p>
-          <div class="lore-highlight-quote">
-            "The only way to freedom is not to win the game, but to destroy the system itself."
+          <p>Tonight the towers of Stagnantia are lit for the last match of 2467. Above the gates, a sign promises freedom to the winner. Below them, a clerk has spent eighteen years writing the names of the people who came through.</p>
+          <blockquote class="lore-highlight-quote">“If they ever let you hold a card up to the light, look at the little things. Somebody has hung washing in the background. Somebody expects to go home.”</blockquote>
+          <p>Inside the binding of the clerk’s register is a history of the world that built the arena, and of the worlds it took its players from.</p>
+          <div class="archive-actions">
+            <button type="button" class="archive-button" data-jump="arrival-register">Arrival register</button>
+            <button type="button" class="archive-button" data-archive="groups">Faction stories</button>
           </div>
-          <p>You are dealt digital cards. These cards are the only way to control the beings brought
-            through portals. You have only one objective — destroy the opponent tower and be free.
-            But freedom is a lie they tell you.</p>
         </div>
-
         <div class="lore-visual-side">
           <div class="lore-faction-card faction-crimson">
             <span class="faction-badge">Ruling Class</span>
             <div class="faction-name">⚔ The Crimson Crown</div>
-            <p class="faction-desc">The world's rulers and the wealthy. Architects of Stagnantia who
-              live in comfort. For them, life is just a control panel. They watch the battles as
-              entertainment, always from above.</p>
+            <p class="faction-desc">The families who financed the wells own the gates, the towers and every seat in the upper galleries. A season of battles pays for another year in power.</p>
           </div>
           <div class="lore-faction-card faction-azure">
             <span class="faction-badge">Working Class</span>
             <div class="faction-name">🌊 The Azure Core</div>
-            <p class="faction-desc">The rest of society — the working class, ordinary people. They are
-              the cogs in the system created by the Crimson Crown. The Azure Core is always struggling,
-              but this struggle never lifts them to the upper class.</p>
+            <p class="faction-desc">The workers in the blue coats run the wells and mend the towers. On match nights the Crown takes two of them off the tram and deals them a hand of cards.</p>
           </div>
         </div>
       </div>
 
-      <!-- Lore chapters -->
-      <div class="lore-chapters">
-        <p class="section-eyebrow reveal">World Codex</p>
-        <h2 class="section-title reveal">Lore Archives</h2>
-
-        <div class="chapter-grid reveal">
-          <div class="chapter-card">
-            <div class="chapter-num">01</div>
-            <span class="chapter-icon">🌍</span>
-            <div class="chapter-title">The World of Stagnantia</div>
-            <p class="chapter-text">A dystopian 2467 where perfection became a curse. Technological
-              utopia gave rise to spiritual emptiness, and from that void — Clash-A-Mana was born.</p>
-          </div>
-          <div class="chapter-card">
-            <div class="chapter-num">02</div>
-            <span class="chapter-icon">🔮</span>
-            <div class="chapter-title">The Mana Portals</div>
-            <p class="chapter-text">Reality-warping gateways that tear through time and dimension,
-              dragging warriors, monsters, and mythological entities into the arena against their will.</p>
-          </div>
-          <div class="chapter-card">
-            <div class="chapter-num">03</div>
-            <span class="chapter-icon">⚡</span>
-            <div class="chapter-title">The Clash System</div>
-            <p class="chapter-text">Giant symmetrical arenas house the battles. Red castle for the
-              Crimson Crown, blue for the Azure Core. Destroy the enemy tower — but freedom is always
-              one battle away.</p>
-          </div>
-          <div class="chapter-card">
-            <div class="chapter-num">04</div>
-            <span class="chapter-icon">🃏</span>
-            <div class="chapter-title">The Card Wielders</div>
-            <p class="chapter-text">Kidnapped from the Azure Core, forced to fight. Each card wielder
-              controls beings through digital mana bonds — strategy is survival, not sport.</p>
-          </div>
-        </div>
-      </div>
+      <div id="chronicle">Opening the register…</div>
     </div>
   </section>
 
@@ -431,7 +383,7 @@
   <!-- ── CODEX / INFO ── -->
   <section id="info-section">
     <div class="section-wrap">
-      <p class="section-eyebrow">Game Mechanics</p>
+      <p class="section-eyebrow">Game mechanics &amp; world archives</p>
       <h2 class="section-title">The Codex</h2>
       <div class="section-divider"></div>
       <div class="codex-layout">
@@ -1030,12 +982,20 @@
   </div>
 </div>
 
+<dialog id="faction-reader" aria-labelledby="reader-title">
+  <div class="reader-heading">
+    <h2 id="reader-title"></h2>
+    <button type="button" class="archive-button" autofocus>Close ×</button>
+  </div>
+  <div class="reader-body" tabindex="0"></div>
+</dialog>
+
 <!-- ═══════════════════════════════════════════════════════
      SCRIPTS  (order matters — core first, then modules)
 ═══════════════════════════════════════════════════════ -->
 <script src="js/core/particles.js"></script>
 <script src="js/core/modal.js?v=15"></script>
-<script src="js/core/navigation.js?v=2"></script>
+<script src="js/core/navigation.js?v=3"></script>
 <script src="js/core/passive-power.js?v=6"></script>
 <script src="js/core/card-power.js?v=2"></script>
 <script src="js/modules/cards.js?v=11"></script>
@@ -1043,7 +1003,7 @@
 <script src="js/modules/survival-data.js?v=5"></script>
 <script src="js/modules/survival.js?v=3"></script>
 <script src="js/modules/spells.js?v=8"></script>
-<script src="js/modules/info.js?v=44"></script>
+<script src="js/modules/info.js?v=45"></script>
 <script src="js/modules/towerguns.js?v=3"></script>
 <script src="js/modules/powerups.js?v=2"></script>
 <script src="js/modules/shop.js?v=4"></script>

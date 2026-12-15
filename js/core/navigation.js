@@ -24,14 +24,14 @@ const sections = {
 let currentSection = null;
 
 /* ── Show the main portal and switch to a section ── */
-function showPortal(section) {
+function showPortal(section, entry) {
   introScreen.style.display = 'none';
   mainPortal.style.display  = 'block';
-  switchSection(section);
+  switchSection(section, entry);
 }
 
 /* ── Switch between sections ── */
-function switchSection(name) {
+function switchSection(name, entry) {
   currentSection = name;
   if (typeof survivalSetVisible === 'function') survivalSetVisible(name === 'survival');
 
@@ -50,14 +50,15 @@ function switchSection(name) {
   if (name === 'cards')  initCards();
   if (name === 'spells') initSpells();
   if (name === 'towerguns') initTowerGuns();
-  if (name === 'info')   initInfo();
+  if (name === 'info')   initInfo(entry);
+  if (name === 'lore')   initLore(entry);
   if (name === 'powerups') initPowerUps();
   if (name === 'shop')     initShop();
   if (name === 'chests')   initChests();
   if (name === 'manapass') initManaPass();
   if (name === 'trophyroad') initTrophyRoad();
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (entry !== 'arrivals') window.scrollTo({ top: 0, behavior: 'smooth' });
   initReveal();
 }
 
@@ -139,3 +140,13 @@ function initReveal() {
 
 /* Run once on page load for any already-visible elements */
 initReveal();
+
+// Direct links into the archives, after the section scripts have loaded.
+function openArchiveLink() {
+  if (location.hash === '#lore') showPortal('lore');
+  if (location.hash === '#arrivals') showPortal('lore', 'arrivals');
+  if (location.hash === '#factions') showPortal('info', 'groups');
+  if (location.hash === '#worlds') showPortal('info', 'worlds');
+}
+document.addEventListener('DOMContentLoaded', openArchiveLink);
+window.addEventListener('hashchange', openArchiveLink);
