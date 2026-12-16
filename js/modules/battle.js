@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════
    js/modules/battle.js
    Turn-based board arena (Songs of Conquest style)
-   Reuses allCards / getCardImg / _toNum / _calcDPS from cards.js
+   Reuses allCards / getCardImg / _toNum / ClashCardPower.damagePerSecond
 ═══════════════════════════════════════════════════════ */
 
 const BOARD_COLS  = 7;
@@ -16,7 +16,7 @@ let battle = null;         // active battle state
 function _bCardStats(card) { const s = (card.isDual && card.type1) ? card.type1 : card; return s.stats || {}; }
 function _bCardAdd(card)   { const s = (card.isDual && card.type1) ? card.type1 : card; return s.additionalStats || {}; }
 function _rawHP(card)      { const s = _bCardStats(card); return _toNum(s.health) + _toNum(s.shield); }
-function _rawDPS(card)     { return _calcDPS(_bCardStats(card)); }
+function _rawDPS(card)     { return globalThis.ClashCardPower.damagePerSecond(_bCardStats(card)); }
 function _rawSpeed(card)   { return _toNum(_bCardAdd(card).speed); }
 function _rawRange(card)   { return _toNum(_bCardAdd(card).range); }
 
@@ -69,30 +69,41 @@ async function initBattle() {
 /* ═══════════════════════════════════════════════════════
    SQUAD PICKER
 ═══════════════════════════════════════════════════════ */
+function battlePortrait(card) {
+  const name = modalEscape(card.name || 'Unknown');
+  return `<span class="mode-monogram" aria-hidden="true">${name[0]}</span>
+    <img src="${getCardImg(card)}" alt="" loading="lazy" onerror="this.hidden=true">`;
+}
+
+function battleStat(icon, label, n) {
+  return `<span title="${label}" aria-label="${label} ${n}">${modalIcon(icon)}${n}</span>`;
+}
+
 function renderPicker() {
   const grid = document.getElementById('battle-picker-grid');
+  const toolbar = document.createElement('div');
+  toolbar.className = 'battle-toolbar';
+  grid.before(toolbar);
+  const slots = document.createElement('div');
+  slots.className = 'battle-squad';
+  toolbar.append(document.querySelector('#battle-picker .battle-picker-hint'), slots, document.getElementById('battle-start-btn'));
   grid.innerHTML = '';
   allCards.forEach(card => {
     const bs = getBattleStats(card);
     const rarity = (card.rarity || 'mundane').toLowerCase();
-    const mana = (card.stats || {}).mana !== undefined ? card.stats.mana : '?';
-    const el = document.createElement('div');
-    el.className = `card-item battle-pick-item r-${rarity}`;
+    const mana = _bCardStats(card).mana ?? '?';
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = `battle-pick-item r-${rarity}`;
     el.innerHTML = `
-      <div class="card-rarity-bar"></div>
-      <div class="card-img-wrap">
-        <img src="${getCardImg(card)}" alt="${card.name}" loading="lazy"
-             onerror="this.style.display='none'">
-        <div class="card-img-overlay"></div>
-        <div class="card-mana-badge">${mana}</div>
-      </div>
-      <div class="card-body">
-        <div class="card-name">${card.name || 'Unknown'}</div>
-        <div class="battle-pick-stats">
-          <span>❤ ${bs.maxHp}</span><span>⚔ ${bs.atk}</span><span>➤ ${bs.move}</span><span>◎ ${bs.range}</span>
-        </div>
-      </div>
-      <div class="card-rarity-tag">${card.rarity || ''}</div>`;
+      <span class="mode-portrait court-frame frame-${rarity}">${battlePortrait(card)}</span>
+      <span class="mode-mana" title="Mana">${modalEscape(mana)}</span>
+      <span class="mode-name">${modalEscape(card.name || 'Unknown')}</span>
+      <span class="mode-rarity">${modalEscape(card.rarity || '')}</span>
+      <span class="mode-stats">
+        ${battleStat('health','Can',bs.maxHp)}${battleStat('damage','Hasar',bs.atk)}
+        ${battleStat('speed','Hərəkət',bs.move)}${battleStat('range','Mənzil',bs.range)}
+      </span>`;
     el.addEventListener('click', () => togglePick(card, el));
     grid.appendChild(el);
   });
@@ -113,6 +124,27 @@ function togglePick(card, el) {
 }
 
 function updatePickCount() {
+  const cards = document.getElementById('battle-picker-grid').children;
+  for (const card of cards) card.setAttribute('aria-pressed', card.classList.contains('picked'));
+  const squad = document.querySelector('.battle-squad');
+  squad.replaceChildren();
+  for (let i = 0; i < SQUAD_SIZE; i++) {
+    const card = battlePicked[i];
+    const slot = document.createElement(card ? 'button' : 'span');
+    if (card) {
+      slot.type = 'button';
+      slot.innerHTML = battlePortrait(card);
+      slot.title = `${card.name} · Seçimi ləğv et`;
+      slot.setAttribute('aria-label', slot.title);
+      slot.addEventListener('click', () => {
+        togglePick(card, cards[allCards.indexOf(card)]);
+        squad.querySelector('button')?.focus({ preventScroll: true });
+      });
+    } else {
+      slot.textContent = i + 1;
+    }
+    squad.appendChild(slot);
+  }
   document.getElementById('battle-pick-count').textContent = battlePicked.length;
   document.getElementById('battle-start-btn').disabled = battlePicked.length !== SQUAD_SIZE;
 }
@@ -155,6 +187,7 @@ function startBattle() {
   document.getElementById('battle-result').style.display = 'none';
   document.getElementById('battle-log').innerHTML = '';
 
+  window.scrollTo({ top: 0, behavior: 'instant' });
   renderBoard();
   nextUnit();
 }
@@ -345,6 +378,7 @@ function checkWin() {
   document.getElementById('battle-arena').style.display  = 'block';
   document.getElementById('battle-result').style.display = 'block';
   renderBoard();
+  document.getElementById('battle-restart-btn').focus();
   return true;
 }
 
@@ -354,7 +388,8 @@ function checkWin() {
 function updateTurnInfo(unit) {
   const el = document.getElementById('battle-turn-info');
   const faction = unit.side === 'p' ? 'Azure Core' : 'Crimson Crown';
-  el.textContent = `${faction} növbəsi: ${unit.card.name}`;
+  el.setAttribute('aria-live', 'polite');
+  el.innerHTML = `<span>${faction} növbəsi</span> ${modalEscape(unit.card.name)}`;
   el.className = unit.side === 'p' ? 'side-p' : 'side-e';
 }
 
@@ -366,7 +401,7 @@ function showUnitInfo(unit) {
   panel.innerHTML = `
     <div class="info-card side-${unit.side}">
       <div class="info-card-img">
-        <img src="${getCardImg(unit.card)}" alt="${unit.card.name}" onerror="this.style.display='none'">
+        ${battlePortrait(unit.card)}
       </div>
       <div class="info-card-body">
         <div class="info-name">${unit.card.name}${!unit.alive ? ' (məğlub)' : ''}</div>
@@ -376,9 +411,9 @@ function showUnitInfo(unit) {
           <div class="info-hp-bar"><div class="info-hp-fill" style="width:${pct}%"></div></div>
         </div>
         <div class="info-stats-row">
-          <span title="Hasar">⚔ ${unit.atk}</span>
-          <span title="Hərəkət">➤ ${unit.move}</span>
-          <span title="Mənzil">◎ ${unit.range}</span>
+          ${battleStat('damage','Hasar',unit.atk)}
+          ${battleStat('speed','Hərəkət',unit.move)}
+          ${battleStat('range','Mənzil',unit.range)}
         </div>
       </div>
     </div>`;
@@ -393,23 +428,28 @@ function logMsg(text) {
 
 function renderBoard() {
   const board = document.getElementById('battle-board');
+  const focused = [...board.children].indexOf(document.activeElement);
   board.innerHTML = '';
   board.style.gridTemplateColumns = `repeat(${BOARD_COLS}, 1fr)`;
 
   for (let y = 0; y < BOARD_ROWS; y++) {
     for (let x = 0; x < BOARD_COLS; x++) {
-      const cell = document.createElement('div');
+      const cell = document.createElement('button');
+      cell.type = 'button';
       cell.className = 'battle-cell';
       if (battle.reachable.some(p => p.x === x && p.y === y))  cell.classList.add('reachable');
       if (battle.attackable.some(p => p.x === x && p.y === y)) cell.classList.add('attackable');
 
       const unit = getUnitAt(x, y);
+      cell.disabled = !unit && !cell.classList.contains('reachable');
+      const label = unit ? `${unit.card.name} · ${unit.hp} HP` : 'Hərəkət';
+      cell.setAttribute('aria-label', `${label} · ${x+1}, ${y+1}`);
       if (unit) {
         const isFlash = battle.flash && battle.flash.id === unit.id;
         const u = document.createElement('div');
         u.className = `battle-unit side-${unit.side}${unit === battle.active ? ' active' : ''}${isFlash ? ' hit' : ''}`;
         u.innerHTML = `
-          <img src="${getCardImg(unit.card)}" alt="${unit.card.name}" onerror="this.style.display='none'">
+          ${battlePortrait(unit.card)}
           <div class="battle-hp-bar"><div class="battle-hp-fill" style="width:${(unit.hp/unit.maxHp)*100}%"></div></div>
           <div class="battle-hp-num">${unit.hp}</div>
           ${isFlash ? `<div class="dmg-float">${battle.flash.text}</div>` : ''}`;
@@ -419,5 +459,9 @@ function renderBoard() {
       cell.addEventListener('click', () => onCellClick(x, y));
       board.appendChild(cell);
     }
+  }
+  if (focused >= 0) {
+    const target = board.children[focused];
+    (target.disabled ? board.querySelector('.battle-unit.active')?.parentElement : target)?.focus({ preventScroll: true });
   }
 }

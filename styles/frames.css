@@ -1,0 +1,14 @@
+/* Portrait patterns follow the eight rarity sketches. Each frame scales as one unit. */
+.court-frame { border-radius:var(--frame-shape,0); isolation:isolate; }
+.court-frame::after {
+  content:''; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:var(--frame-art) center / 100% 100% no-repeat;
+}
+.frame-mundane { --frame-art:url('../assets/court/frames/mundane.svg'); --frame-shape:15% / 11.25%; }
+.frame-familiar { --frame-art:url('../assets/court/frames/familiar.svg'); --frame-shape:15% / 11.25%; }
+.frame-arcane { --frame-art:url('../assets/court/frames/arcane.svg'); --frame-shape:15% 0 / 11.25% 0; }
+.frame-relic { --frame-art:url('../assets/court/frames/relic.svg'); --frame-shape:0; }
+.frame-ascendant { --frame-art:url('../assets/court/frames/ascendant.svg'); --frame-shape:0 0 15% 15% / 0 0 11.25% 11.25%; }
+.frame-apex { --frame-art:url('../assets/court/frames/apex.svg'); --frame-shape:0; }
+.frame-emergent { --frame-art:url('../assets/court/frames/emergent.svg'); --frame-shape:0; }
+.frame-ethereal { --frame-art:url('../assets/court/frames/ethereal.svg'); --frame-shape:0; }

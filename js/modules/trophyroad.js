@@ -5,22 +5,6 @@
 
 let trInitialized = false;
 
-const TR_ICONS = {
-  'Gold':             '🪙',
-  'Card Piece':       '🃏',
-  'Ruby Piece':       '🔴',
-  'Card Shard':       '✨',
-  'Tower Gear Piece': '⚙️',
-  'Dungeon Key':      '🗝️',
-  'Mana Shard':       '⚡',
-  'Power Up Piece':   '🔋',
-  'Mundane Chest':    '📦',
-  'Familiar Chest':   '🟢',
-  'Arcane Chest':     '🔮',
-  'Relic Chest':      '🟥',
-};
-function trIco(name) { return TR_ICONS[name] || '🎁'; }
-
 const ARENAS = [
   { id:1,  name:'Arena 1',  subtitle:'Başlanğıc Meydanı', minTrophy:0,    maxTrophy:300,  color:'#6a78a8', glow:'rgba(106,120,168,0.45)' },
   { id:2,  name:'Arena 2',  subtitle:'Çöl Diyarı',        minTrophy:300,  maxTrophy:600,  color:'#4ade80', glow:'rgba(74,222,128,0.45)'  },
@@ -109,69 +93,53 @@ function initTrophyRoad() {
   bindTREvents();
   renderTR();
 
-  setTimeout(() => {
-    /* scroll so Arena 1 is visible first */
-    const groups = document.querySelectorAll('.tr-arena-group');
-    const last = groups[groups.length - 1];
-    if (last) last.scrollIntoView({ behavior: 'instant', block: 'start' });
-    updateArenaOpacity();
-  }, 50);
-
-  /* fade arenas based on scroll position */
-  window.addEventListener('scroll', updateArenaOpacity, { passive: true });
+  showTrophyArena(1);
 }
 
-function updateArenaOpacity() {
-  const groups = document.querySelectorAll('.tr-arena-group');
-  if (!groups.length) return;
-
-  const vh = window.innerHeight;
-
-  groups.forEach(group => {
-    const rect = group.getBoundingClientRect();
-    const groupCenter = rect.top + rect.height / 2;
-
-    /* distance of group center from screen center (0 = perfectly centred) */
-    const distFromCenter = Math.abs(groupCenter - vh / 2);
-    /* normalise: 0 at centre, 1 when fully off screen */
-    const norm = Math.min(distFromCenter / (vh * 0.72), 1);
-
-    /* visible range: opacity 1→0.08 */
-    const opacity = 1 - norm * 0.92;
-    group.style.opacity = opacity;
-    group.style.transform = `scale(${1 - norm * 0.025})`;
-  });
+function showTrophyArena(id) {
+  const track = document.getElementById('tr-track');
+  const target = track.querySelector(`[data-arena="${id}"]`);
+  if (target) track.scrollTop = target.offsetTop;
 }
 
 /* ════════════════════════════════ BUILD SHELL ═════════ */
 function buildTRUI() {
   const sec = document.getElementById('trophyroad-section');
   sec.innerHTML = `
+    <div class="section-wrap">
     <div class="tr-topbar">
       <div class="tr-topbar__left">
         <p class="section-eyebrow" style="margin:0">Arenalar</p>
-        <h2 class="tr-hero__title">🏆 Trophy Road</h2>
+        <h2 class="tr-hero__title section-title">Trophy Road</h2>
       </div>
       <div class="tr-topbar__right">
         <div class="tr-trophy-input">
+          <label for="tr-input">${treasuryIcon('Trophy')} Kupa</label>
           <input type="number" id="tr-input" class="tr-input" value="0" min="0" max="3000" step="50" placeholder="Kupa..." />
           <button class="tr-set-btn" id="tr-set-btn">Tətbiq et</button>
         </div>
         <div class="tr-progress-bar">
           <div class="tr-progress-fill" id="tr-progress-fill"></div>
-          <span class="tr-progress-label" id="tr-progress-label">0 / 3000 🏆</span>
+          <span class="tr-progress-label" id="tr-progress-label">0 / 3000</span>
         </div>
       </div>
     </div>
 
-    <div class="tr-track" id="tr-track">
+    <div class="tr-navigation" role="group" aria-label="Arenalar">
+      ${ARENAS.map(arena => `<button type="button" data-jump="${arena.id}" aria-label="${arena.name} · ${arena.subtitle}">${arena.id}</button>`).join('')}
+    </div>
+    <div class="tr-track" id="tr-track" tabindex="0" role="region" aria-label="Trophy Road">
       <div class="tr-track-inner" id="tr-track-inner"></div>
+    </div>
     </div>
   `;
 }
 
 /* ════════════════════════════════ EVENTS ══════════════ */
 function bindTREvents() {
+  document.querySelectorAll('.tr-navigation [data-jump]').forEach(button => {
+    button.addEventListener('click', () => showTrophyArena(button.dataset.jump));
+  });
   document.getElementById('tr-set-btn').addEventListener('click', applyTrophies);
   document.getElementById('tr-input').addEventListener('keydown', e => {
     if (e.key === 'Enter') applyTrophies();
@@ -183,6 +151,7 @@ function applyTrophies() {
   playerTrophies = Math.max(0, Math.min(3000, val));
   document.getElementById('tr-input').value = playerTrophies;
   renderTR();
+  showTrophyArena(Math.max(1, Math.ceil(playerTrophies / 300)));
 }
 
 /* ════════════════════════════════ RENDER ══════════════ */
@@ -190,7 +159,7 @@ function renderTR() {
   /* progress bar */
   const pct = (playerTrophies / 3000) * 100;
   document.getElementById('tr-progress-fill').style.width = pct + '%';
-  document.getElementById('tr-progress-label').textContent = `${playerTrophies} / 3000 🏆`;
+  document.getElementById('tr-progress-label').textContent = `${playerTrophies} / 3000`;
 
   const inner = document.getElementById('tr-track-inner');
   inner.innerHTML = '';
@@ -213,10 +182,10 @@ function renderTR() {
     banner.innerHTML = `
       <div class="tr-ab-line"></div>
       <div class="tr-ab-pill">
-        <span class="tr-ab-icon">${isCompleted ? '✅' : isUnlocked ? '⚔️' : '🔒'}</span>
+        <span class="tr-ab-icon">${isCompleted ? '✓' : treasuryIcon(isUnlocked ? 'Trophy' : 'Lock')}</span>
         <span class="tr-ab-name">${arena.name}</span>
         <span class="tr-ab-sub">${arena.subtitle}</span>
-        <span class="tr-ab-range">${arena.minTrophy} – ${arena.maxTrophy} 🏆</span>
+        <span class="tr-ab-range">${arena.minTrophy} – ${arena.maxTrophy}</span>
       </div>
       <div class="tr-ab-line"></div>
     `;
@@ -238,7 +207,7 @@ function renderTR() {
       } else if (canClaim) {
         btnHTML = `<button class="tr-claim-btn tr-claimable" data-trophy="${step.trophy}">Götür</button>`;
       } else {
-        btnHTML = `<div class="tr-lock-icon">🔒</div>`;
+        btnHTML = `<div class="tr-lock-icon">${treasuryIcon('Lock')}</div>`;
       }
 
       const row = document.createElement('div');
@@ -248,17 +217,16 @@ function renderTR() {
         <div class="tr-row__left">
           <div class="tr-milestone">
             <div class="tr-milestone__dot"></div>
-            <div class="tr-milestone__trophy">🏆 ${step.trophy}</div>
+            <div class="tr-milestone__trophy">${treasuryIcon('Trophy')} ${step.trophy}</div>
           </div>
         </div>
         <div class="tr-row__line-col">
           <div class="tr-vline"></div>
-          <div class="tr-node">${trIco(step.type)}</div>
+          <div class="tr-node">${treasuryIcon(step.type)}</div>
           <div class="tr-vline"></div>
         </div>
         <div class="tr-row__right">
           <div class="tr-reward">
-            <span class="tr-reward__ico">${trIco(step.type)}</span>
             <span class="tr-reward__text">${step.amount}× ${step.type}</span>
             ${btnHTML}
           </div>
@@ -267,12 +235,10 @@ function renderTR() {
       stepsWrap.appendChild(row);
     });
 
-    inner.appendChild(stepsWrap);
-    inner.appendChild(banner);
 
-    /* wrap banner + steps in a single group for opacity control */
     const group = document.createElement('div');
     group.className = 'tr-arena-group';
+    group.dataset.arena = arena.id;
     group.style.setProperty('--ac', arena.color);
     group.appendChild(banner);
     group.appendChild(stepsWrap);

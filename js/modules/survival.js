@@ -585,17 +585,22 @@ function buildSurvivalPicker() {
     card.type = 'button';
     card.className = 'survival-char-card';
     card.style.setProperty('--char-color', ch.color);
-    card.innerHTML = `<span class="survival-char-avatar"><span>${ch.emoji}</span><img loading="lazy" alt="" src="${survivalEscape(getCardImg({ group: ch.cardGroup, name: ch.cardName }))}"></span>
-      <span class="survival-char-rarity">${survivalEscape(ch.rarity)} · ${survivalEscape(ch.role)}</span>
-      <span class="survival-char-name">${survivalEscape(ch.name)}</span>
+    const portrait = getCardImg({ id: ch.id, group: ch.cardGroup, name: ch.cardName });
+    card.innerHTML = `<span class="mode-portrait court-frame frame-${survivalEscape(ch.rarity)}"><span class="mode-monogram" aria-hidden="true">${survivalEscape(ch.name[0])}</span><img loading="lazy" alt="" src="${survivalEscape(portrait)}"></span>
+      <span class="mode-name">${survivalEscape(ch.name)}</span>
+      <span class="mode-rarity">${survivalEscape(ch.rarity)} · ${survivalEscape(ch.role)}</span>
       <span class="survival-char-desc">${survivalEscape(ch.desc)}</span>
-      <span class="survival-char-hp">❤ ${ch.stats.health} · 🛡 ${ch.stats.shield} · 💥 ${ch.stats.damage}</span>`;
+      <span class="mode-stats">
+        <span title="Can">${modalIcon('health')}${ch.stats.health}</span>
+        <span title="Qalxan">${modalIcon('shield')}${ch.stats.shield}</span>
+        <span title="Hasar">${modalIcon('damage')}${ch.stats.damage}</span>
+      </span>`;
     card.querySelector('img').addEventListener('error', event => { event.target.hidden = true; });
     card.addEventListener('click', () => startSurvivalRun(ch.id));
     grid.appendChild(card);
   });
   document.getElementById('survival-roster-count').textContent = `${characters.length} / ${Object.keys(SURVIVAL_CHARACTERS).length}`;
-  if (!characters.length) grid.textContent = 'Bu axtarışa uyğun xarakter yoxdur.';
+  if (!characters.length) grid.innerHTML = '<p class="survival-empty">Bu axtarışa uyğun xarakter yoxdur.</p>';
 }
 
 function survivalResetInput() {
@@ -693,6 +698,7 @@ function survivalExitRun() {
   document.getElementById('survival-game').style.display = 'none';
   document.getElementById('survival-gameover').style.display = 'none';
   document.getElementById('survival-picker').style.display = 'block';
+  window.scrollTo?.({ top: 0, behavior: 'instant' });
   document.querySelector('.survival-char-card')?.focus({ preventScroll: true });
 }
 function survivalCreateWeapon(id) { return { id, level: 1, cd: 0, shotsLeft: 0, shotCd: 0 }; }
@@ -714,7 +720,7 @@ function startSurvivalRun(charId) {
   };
   if (cfg.innate) survivalAddPassive(cfg.innate);
   const image = new Image();
-  image.src = getCardImg({ group: cfg.cardGroup, name: cfg.cardName });
+  image.src = getCardImg({ id: cfg.id, group: cfg.cardGroup, name: cfg.cardName });
   survivalImgCache[charId] = image;
   document.getElementById('survival-picker').style.display = 'none';
   document.getElementById('survival-gameover').style.display = 'none';
@@ -729,6 +735,7 @@ function startSurvivalRun(charId) {
   const ctx = canvas.getContext('2d');
   survivalUpdateLoadout();
   updateSurvivalHUD();
+  window.scrollTo?.({ top: 0, behavior: 'instant' });
   canvas.focus({ preventScroll: true });
   let last = performance.now();
   function loop(now) {
@@ -851,6 +858,7 @@ function survivalRenderChoices() {
   });
   document.getElementById('survival-levelup').hidden = false;
   document.getElementById('survival-pause-btn').disabled = true;
+  document.getElementById('survival-levelup').scrollTop = 0;
   survivalFocusChoice();
 }
 function survivalChooseUpgrade(index) {
@@ -1417,20 +1425,49 @@ function survivalText(x, y, text, color) {
 function survivalRing(x, y, color, radius, life) {
   if (survivalState.effects.length < 100) survivalState.effects.push({ kind: 'ring', x, y, color, radius, life, maxLife: life });
 }
+// Distinct silhouettes for the six enemy types, even when emoji fonts are unavailable.
+function survivalDrawEnemy(ctx, e) {
+  const bat = e.flying, wolf = !bat && e.species === 'Animal';
+  const rim = bat ? '#dcc2ff' : wolf ? '#ffd59e' : e.ranged ? '#ffb196' : e.chill ? '#a1f9ff' : e.shield > 0 ? '#a7beff' : '#aee3bc';
+  ctx.save();
+  ctx.translate(e.x, e.y);
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = rim;
+  ctx.fillStyle = '#281c38';
+  ctx.beginPath();
+  if (bat) {
+    ctx.moveTo(-6, -3); ctx.lineTo(-20, -13); ctx.lineTo(-15, 7);
+    ctx.lineTo(0, 3); ctx.lineTo(15, 7); ctx.lineTo(20, -13);
+    ctx.lineTo(6, -3);
+  } else if (wolf) {
+    ctx.moveTo(-12, 1); ctx.lineTo(-14, -15); ctx.lineTo(0, -5);
+    ctx.lineTo(14, -15); ctx.lineTo(12, 1);
+  } else {
+    ctx.moveTo(0, -15); ctx.lineTo(13, 11); ctx.lineTo(0, 16); ctx.lineTo(-13, 11);
+  }
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = rim;
+  ctx.beginPath();
+  ctx.moveTo(-7,-4); ctx.lineTo(-2,0); ctx.lineTo(-5,2); ctx.closePath();
+  ctx.moveTo(7,-4); ctx.lineTo(2,0); ctx.lineTo(5,2); ctx.closePath();
+  ctx.fill();
+  if (!bat && !wolf) {
+    ctx.font = 'bold 14px serif';
+    ctx.fillText(e.ranged ? '◉' : e.chill ? '✧' : e.shield > 0 ? '⬡' : '♦', 0, -12);
+  }
+  ctx.restore();
+}
+
 function survivalRender(ctx) {
   const st = survivalState, cfg = st.cfg, p = st.player;
   ctx.clearRect(0, 0, SURVIVAL_W, SURVIVAL_H);
   ctx.save();
   if (st.shake > 0 && !survivalReducedMotion && !survivalIsPaused()) ctx.translate((Math.random() - 0.5) * st.shake, (Math.random() - 0.5) * st.shake);
-  const gradient = ctx.createRadialGradient(p.x, p.y, 30, SURVIVAL_W / 2, SURVIVAL_H / 2, 650);
-  gradient.addColorStop(0, '#17213b'); gradient.addColorStop(1, '#080b18');
+  const gradient = ctx.createRadialGradient(p.x, p.y, 30, p.x, p.y, 230);
+  gradient.addColorStop(0, '#aedfcc2e'); gradient.addColorStop(1, '#8db4e000');
   ctx.fillStyle = gradient; ctx.fillRect(0, 0, SURVIVAL_W, SURVIVAL_H);
-  ctx.strokeStyle = 'rgba(120,145,210,0.09)'; ctx.lineWidth = 1;
-  ctx.beginPath();
-  for (let x = 0; x < SURVIVAL_W; x += 40) { ctx.moveTo(x, 0); ctx.lineTo(x, SURVIVAL_H); }
-  for (let y = 0; y < SURVIVAL_H; y += 40) { ctx.moveTo(0, y); ctx.lineTo(SURVIVAL_W, y); }
-  ctx.stroke();
-  ctx.strokeStyle = 'rgba(167,139,250,0.14)';
+  ctx.strokeStyle = 'rgba(255,221,154,0.42)'; ctx.lineWidth = 1;
   ctx.setLineDash([4, 8]);
   ctx.beginPath(); ctx.arc(p.x, p.y, survivalWeaponRange(st.weapons[0]), 0, Math.PI * 2); ctx.stroke();
   ctx.setLineDash([]);
@@ -1486,7 +1523,7 @@ function survivalRender(ctx) {
       const status = `${e.slowTime > 0 ? '❄' : ''}${e.poisonTime > 0 ? '☠' : ''}${e.burnTime > 0 ? '♨' : ''}`;
       ctx.fillStyle = '#fff'; ctx.fillText(status, e.x, e.y + 26);
     }
-    ctx.font = '28px serif'; ctx.fillText(e.flying ? '🦇' : e.species==='Animal' ? '🐺' : e.ranged ? '💀' : e.chill ? '🥶' : e.shield > 0 ? '🛡' : '🧟', e.x, e.y);
+    survivalDrawEnemy(ctx, e);
     if(e.blindTime>0||e.silenceTime>0||e.dots){ctx.font='11px serif';ctx.fillStyle='#c4b5fd';ctx.fillText(`${e.blindTime>0?'◉':''}${e.silenceTime>0?'⊘':''}${Object.values(e.dots||{}).some(d=>d.time>0)?'🩸':''}`,e.x,e.y+35);}
     if (e.flash > 0) { ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.arc(e.x, e.y, 14, 0, Math.PI * 2); ctx.fill(); }
     ctx.fillStyle = '#262435'; ctx.fillRect(e.x - 14, e.y - 28, 28, 4);
@@ -1538,7 +1575,7 @@ function updateSurvivalHUD() {
   document.getElementById('survival-mana-text').textContent = `${p.mana.toFixed(1)} / ${st.stats.mana}`;
   const manaButton = document.getElementById('survival-mana-btn');
   manaButton.disabled = survivalIsPaused() || p.mana < 3 || st.pulseCd > 0;
-  manaButton.textContent = st.manaBuff > 0 ? `✦ Gücləndirmə ${Math.ceil(st.manaBuff)}s · 3 💧` : '✦ Mana dalğası · 3 💧';
+  manaButton.textContent = st.manaBuff > 0 ? `✦ Gücləndirmə ${Math.ceil(st.manaBuff)}s · 3 ◈` : '✦ Mana dalğası · 3 ◈';
   const liveStats={...st.stats, criticalChance:survivalTraitCrit(), lifestealChance:survivalTraitLifestealChance(),
     damage:survivalTraitBaseDamage(null), speed:survivalTraitSpeed()*5, attackSpeed:survivalWeaponInterval(st.weapons[0])/1000};
   for(const [key,value] of Object.entries(liveStats)){

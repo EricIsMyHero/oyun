@@ -68,29 +68,49 @@ function powerColor(score) {
   return '#6b7280';                      /* grey  – weak */
 }
 
-/* Outline symbols match the card detail view. */
-function getRarityIcon(r) {
-  const key = {mundane:'entity', familiar:'healrecovery', arcane:'ability', relic:'levels',
-    ascendant:'speed', apex:'star', emergent:'forms', ethereal:'attackShape'}[(r || '').toLowerCase()];
-  return modalIcon(key || 'entity');
+/* ── Entry point called by navigation.js ── */
+let collectionRequest;
+async function loadCollection() {
+  collectionRequest ??= Promise.allSettled(RARITY_FILES.map(async rarity => {
+    const res = await fetch(`rarity/${rarity}.json`, {cache:'no-cache'});
+    if (!res.ok) throw new Error(`Could not load ${rarity}`);
+    return res.json();
+  })).then(results => {
+    const available = results.filter(item => item.status === 'fulfilled');
+    if (!available.length) throw results[0].reason;
+    // Keep working rarities available and retry on the next visit.
+    if (available.length < results.length) collectionRequest = null;
+    allCards = available.flatMap(item => item.value);
+    computeAllPowerScores(allCards);
+  }).catch(error => {
+    collectionRequest = null;
+    throw error;
+  });
+  return collectionRequest;
 }
 
-/* ── Entry point called by navigation.js ── */
+document.querySelectorAll('[data-feature]').forEach(button => {
+  button.addEventListener('click', async () => {
+    button.setAttribute('aria-busy', 'true');
+    try {
+      await loadCollection();
+      const card = allCards.find(item => item.id === button.dataset.feature);
+      if (currentSection === null) card ? openModal(card) : showPortal('cards');
+    } catch {
+      showPortal('cards');
+    } finally {
+      button.removeAttribute('aria-busy');
+    }
+  });
+});
+
 async function initCards() {
-  if (allCards.length === 0) {
+  if (!collectionRequest || allCards.length === 0) {
     const grid = document.getElementById('cards-grid');
     grid.innerHTML = '<div class="no-results">Loading entity registry…</div>';
 
     try {
-      const results = await Promise.all(
-        RARITY_FILES.map(r =>
-          fetch(`rarity/${r}.json`, { cache:'no-cache' })
-            .then(res => res.ok ? res.json() : [])
-            .catch(() => [])
-        )
-      );
-      allCards = results.flat();
-      computeAllPowerScores(allCards);
+      await loadCollection();
     } catch (e) {
       console.error('Card load error:', e);
       document.getElementById('cards-grid').innerHTML =
@@ -110,6 +130,11 @@ async function initCards() {
 /* ── Wire up filter buttons & search ── */
 function setupCardFilters() {
 
+  const toggle = document.querySelector('.filters-toggle');
+  toggle.onclick = () => {
+    const expanded = toggle.parentElement.classList.toggle('expanded');
+    toggle.setAttribute('aria-expanded', String(expanded));
+  };
   function bindGroup(attr, setter) {
     document.querySelectorAll(`.filter-btn[${attr}]`).forEach(btn => {
       btn.onclick = () => {
@@ -207,21 +232,19 @@ function createCardEl(card, idx) {
   el.tabIndex = 0;
   el.setAttribute('role', 'button');
   el.setAttribute('aria-haspopup', 'dialog');
-  el.style.animationDelay = `${idx * 0.04}s`;
+  el.style.animationDelay = `${Math.min(idx, 12) * 0.023}s`;
 
   el.innerHTML = `
     <div class="card-rarity-bar"></div>
-    <div class="card-img-wrap">
+    <div class="card-img-wrap court-frame frame-${rarity}">
       <img src="${imgUrl}" alt="${card.name}" loading="lazy"
-           onerror="this.style.display='none';
-                    this.parentElement.querySelector('.card-img-placeholder').style.display='flex';">
+           onerror="this.hidden=true">
       <div class="card-img-overlay"></div>
-      <div class="card-img-placeholder" style="display:none">${getRarityIcon(rarity)}</div>
       <div class="card-mana-badge">${mana}</div>
+      <div class="card-name">${modalEscape(card.name || 'Unknown')}</div>
     </div>
     <div class="card-body">
-      <div class="card-name">${card.name || 'Unknown'}</div>
-      <div class="card-group-tag">${card.group || 'Stagnantia'}</div>
+      <div class="card-group-tag">${modalEscape((card.group || 'Stagnantia').replaceAll('-', ' '))}</div>
       ${card.abilityName && card.abilityName !== '—' ? `<div class="card-ability-tag" lang="en">${modalIcon('ability')} ${modalEscape(card.abilityName)}</div>` : ''}
       <div class="card-mini-stats">
         ${stats.health !== undefined ? `<div class="mini-stat"><span class="mini-stat-icon">${modalIcon('health')}</span><span class="mini-stat-val">${stats.health}</span></div>` : ''}

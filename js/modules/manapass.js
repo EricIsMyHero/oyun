@@ -37,15 +37,17 @@ async function initManaPass() {
 function buildUI() {
   const sec = document.getElementById('manapass-section');
   sec.innerHTML = `
+    <div class="section-wrap">
     <div class="mp-hero">
-      <div class="mp-hero__orb"></div>
       <p class="section-eyebrow">Mövsüm Keçidi</p>
-      <h2 class="mp-hero__title">Mana Pass</h2>
+      <h2 class="mp-hero__title section-title">Mana Pass</h2>
       <p class="mp-hero__sub">Hər oyun, hər qələbə — daha çox Mana. 100 tier keç, ödüllərini topla.</p>
 
       <div class="mp-pass-selector" id="mp-pass-selector" role="group" aria-label="Mana Pass planları">
         ${Object.entries(MP_DATA.plans).map(([key, plan]) => `
-          <button type="button" class="mp-pass-btn mp-pass-btn--${key}" data-pass="${key}">${plan.name}
+          <button type="button" class="mp-pass-btn mp-pass-btn--${key}" data-pass="${key}" aria-label="${plan.name}">
+            <span class="court-treasure pass" aria-hidden="true"></span>
+            ${plan.name.replace('Mana Pass ', '')}
             <span class="mp-pass-price" ${plan.cents ? `data-shop-usd="${plan.cents}"` : ''}>${plan.cents ? shopDollarOffer(plan.cents) : 'Pulsuz'}</span>
           </button>
         `).join('')}
@@ -56,22 +58,25 @@ function buildUI() {
       </div>
 
       <div class="mp-info-bar">
-        <div class="mp-info-item"><span class="mp-info-icon">📅</span><span class="mp-info-label">Mövsüm</span><span class="mp-info-val">50 gün</span></div>
-        <div class="mp-info-item"><span class="mp-info-icon">⚡</span><span class="mp-info-label">Hər tier</span><span class="mp-info-val">500 MP</span></div>
-        <div class="mp-info-item"><span class="mp-info-icon">🏆</span><span class="mp-info-label">Gündəlik</span><span class="mp-info-val">5 tier</span></div>
-        <div class="mp-info-item"><span class="mp-info-icon">🎯</span><span class="mp-info-label">1. həftə</span><span class="mp-info-val">20. tier</span></div>
+        <div class="mp-info-item"><span class="mp-info-label">Mövsüm</span><span class="mp-info-val">50 gün</span></div>
+        <div class="mp-info-item"><span class="mp-info-label">Hər tier</span><span class="mp-info-val">500 MP</span></div>
+        <div class="mp-info-item"><span class="mp-info-label">Gündəlik</span><span class="mp-info-val">5 tier</span></div>
+        <div class="mp-info-item"><span class="mp-info-label">1. həftə</span><span class="mp-info-val">20. tier</span></div>
       </div>
 
+      <details class="mp-earning">
+      <summary>Mana xalları necə qazanılır?</summary>
       <div class="mp-earn-grid">
-        <div class="mp-earn-row"><span>⚔️ Qazanma</span><span class="mp-earn-pts">+250</span></div>
-        <div class="mp-earn-row"><span>💀 Uduzma</span><span class="mp-earn-pts">+125</span></div>
-        <div class="mp-earn-row"><span>🎮 3-5 oyun</span><span class="mp-earn-pts">+150</span></div>
-        <div class="mp-earn-row"><span>🎮 6-7 oyun</span><span class="mp-earn-pts">+175</span></div>
-        <div class="mp-earn-row"><span>🎮 8-9 oyun</span><span class="mp-earn-pts">+200</span></div>
-        <div class="mp-earn-row"><span>🎮 10+ oyun</span><span class="mp-earn-pts">+225</span></div>
-        <div class="mp-earn-row"><span>🃏 Qoşulma</span><span class="mp-earn-pts">+75</span></div>
-        <div class="mp-earn-row"><span>⬆️ Kart UP</span><span class="mp-earn-pts">+50</span></div>
+        <div class="mp-earn-row"><span>Qazanma</span><span class="mp-earn-pts">+250</span></div>
+        <div class="mp-earn-row"><span>Uduzma</span><span class="mp-earn-pts">+125</span></div>
+        <div class="mp-earn-row"><span>3-5 oyun</span><span class="mp-earn-pts">+150</span></div>
+        <div class="mp-earn-row"><span>6-7 oyun</span><span class="mp-earn-pts">+175</span></div>
+        <div class="mp-earn-row"><span>8-9 oyun</span><span class="mp-earn-pts">+200</span></div>
+        <div class="mp-earn-row"><span>10+ oyun</span><span class="mp-earn-pts">+225</span></div>
+        <div class="mp-earn-row"><span>Qoşulma</span><span class="mp-earn-pts">+75</span></div>
+        <div class="mp-earn-row"><span>Kart UP</span><span class="mp-earn-pts">+50</span></div>
       </div>
+    </details>
     </div>
 
     <!-- Progress -->
@@ -91,18 +96,22 @@ function buildUI() {
         </div>
       </div>
       <div class="mp-sim-btns" role="group" aria-label="Mana Pass simulyatoru">
-        <button class="mp-sim-btn" data-pts="250">⚔️ +250</button>
-        <button class="mp-sim-btn" data-pts="125">💀 +125</button>
-        <button class="mp-sim-btn" data-pts="175">🎮 +175</button>
-        <button class="mp-sim-btn" data-pts="150">🎮 +150</button>
-        <button class="mp-sim-btn" data-pts="50">⬆️ +50</button>
-        <button class="mp-sim-btn" data-pts="75">🃏 +75</button>
+        <button class="mp-sim-btn" data-pts="250">+250</button>
+        <button class="mp-sim-btn" data-pts="125">+125</button>
+        <button class="mp-sim-btn" data-pts="175">+175</button>
+        <button class="mp-sim-btn" data-pts="150">+150</button>
+        <button class="mp-sim-btn" data-pts="50">+50</button>
+        <button class="mp-sim-btn" data-pts="75">+75</button>
         <button type="button" class="mp-sim-btn mp-sim-btn--max" data-pts="${tierLimit() * MP_PER_TIER}">${tierLimit()}-cü səviyyəyə keç</button>
         <button class="mp-sim-btn mp-sim-btn--reset" id="mp-reset-btn">↺ Sıfırla</button>
       </div>
     </div>
 
-    <div class="mp-legend" id="mp-plan-track-label"></div>
+    <div class="mp-legend">
+      <button type="button" class="mp-shift" data-shift="-1" aria-label="Əvvəlki səviyyələr">←</button>
+      <span id="mp-plan-track-label"></span>
+      <button type="button" class="mp-shift" data-shift="1" aria-label="Sonrakı səviyyələr">→</button>
+    </div>
     <div class="mp-track-outer" id="mp-track-outer" tabindex="0" role="region" aria-labelledby="mp-plan-track-label">
       <div class="mp-track-scroll">
         <div class="mp-track-row-tier" id="mp-row-tier"></div>
@@ -116,6 +125,7 @@ function buildUI() {
       <h3 class="mp-totals-title mp-cosmetics-title" id="mp-cosmetics-title">Cosmetics</h3>
       <div class="mp-totals-grid" id="mp-cosmetics" aria-labelledby="mp-cosmetics-title"></div>
     </section>
+    </div>
   `;
 }
 
@@ -139,6 +149,14 @@ function bindEvents() {
     if (confirmed) rerender();
   });
   document.addEventListener('shop-offers-updated', rerender);
+
+  const track = document.getElementById('mp-track-outer');
+  document.querySelectorAll('.mp-shift').forEach(button => {
+    button.addEventListener('click', () => track.scrollBy({
+      left: Number(button.dataset.shift) * (track.clientWidth - 85),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    }));
+  });
 
   /* Sim buttons */
   document.querySelectorAll('.mp-sim-btn[data-pts]').forEach(btn => {
@@ -213,7 +231,7 @@ function renderTrack(tier, visiblePlans) {
       return `<div class="mp-cell mp-cell--reward ${classes} ${reached ? 'claimed' : ''}"
         title="${number} · ${quantity} ${modalEscape(reward.name)}${reached ? ' · Toplanıb' : ''}">
         ${reached ? '<div class="mp-check-sm" aria-hidden="true">✓</div>' : ''}
-        <span class="mp-rwd-icon" aria-hidden="true">${reward.icon}</span>
+        <span class="mp-rwd-icon" aria-hidden="true">${window.treasuryIcon?.(reward.name) || reward.icon}</span>
         <span class="mp-rwd-qty">${quantity}</span>
         <span class="mp-rwd-lbl">${modalEscape(reward.name)}</span>
       </div>`;
@@ -248,7 +266,7 @@ function renderCollectedRewards(tier, visiblePlans) {
   }
 
   const totalCard = (name, icon, quantity) => `<div class="mp-total-card" data-qty="${quantity}">
-    <span class="mp-total-icon" aria-hidden="true">${icon}</span>
+    <span class="mp-total-icon" aria-hidden="true">${window.treasuryIcon?.(name) || icon}</span>
     <span class="mp-total-qty">${quantity.toLocaleString()}</span>
     <span class="mp-total-name">${modalEscape(name)}</span>
   </div>`;
@@ -263,7 +281,7 @@ function renderCollectedRewards(tier, visiblePlans) {
   document.getElementById('mp-cosmetics-title').hidden = cosmetics.length === 0;
   document.getElementById('mp-cosmetics').innerHTML = cosmetics.map(item => `
     <div class="mp-total-card mp-cosmetic-card">
-      <span class="mp-total-icon" aria-hidden="true">${item.icon}</span>
+      <span class="mp-total-icon" aria-hidden="true">${window.treasuryIcon?.(item.name) || item.icon}</span>
       <div>
         <strong>${modalEscape(item.name)}</strong>
         <p>${modalEscape(item.kind)} · ${modalEscape(MP_DATA.plans[item.plan].name)} · Tier ${item.tier}</p>

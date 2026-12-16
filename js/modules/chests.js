@@ -303,6 +303,7 @@ function rollChest(chest) {
 
 /* ── Render chest grid ── */
 let chestsInitialized = false;
+let chestTrigger;
 
 function initChests() {
   if (chestsInitialized) return;
@@ -314,14 +315,14 @@ function initChests() {
   grid.innerHTML = CHEST_DEFS.map(c => `
     <div class="chest-card chest-card--${c.rarity}" data-chest-id="${c.id}">
       <div class="chest-card__bg-glow"></div>
-      <div class="chest-card__icon">${c.icon}</div>
+      <div class="chest-card__icon"><span class="court-treasure chest" aria-hidden="true"></span></div>
       <div class="chest-rarity-tag chest-rarity--${c.rarity}">${c.rarity.toUpperCase()}</div>
       <div class="chest-name">${c.name}</div>
       <p class="chest-desc">${c.desc}</p>
       <div class="chest-reward-preview">
         ${Object.entries(c.rewards).filter(([,v]) => v).map(([k, range]) => `
           <div class="chest-reward-row">
-            <span class="chest-reward-icon">${REWARD_META[k].icon}</span>
+            <span class="chest-reward-icon">${treasuryIcon(REWARD_META[k].label)}</span>
             <span class="chest-reward-label">${REWARD_META[k].label}</span>
             <span class="chest-reward-range">${range[0]}–${range[1]}</span>
           </div>
@@ -329,7 +330,7 @@ function initChests() {
       </div>
       <div class="chest-footer">
         <div class="chest-prices">
-          <span class="chest-price-ruby">💎 ${c.priceRuby}</span>
+          <span class="chest-price-ruby">${treasuryIcon('Ruby')} ${c.priceRuby}</span>
           <span class="chest-price-usd" data-shop-usd="${shopDollarCents(c.priceUSD)}">${shopDollarOffer(shopDollarCents(c.priceUSD))}</span>
         </div>
         <div class="chest-payment-actions">
@@ -348,6 +349,15 @@ function initChests() {
   });
 
   /* Close result overlay */
+  const result = document.getElementById('chest-result-overlay');
+  result.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeChestResult();
+    if (e.key !== 'Tab') return;
+    const close = document.getElementById('chest-result-close');
+    const again = document.getElementById('chest-open-again-btn');
+    e.preventDefault();
+    (document.activeElement === close ? again : close).focus();
+  });
   document.getElementById('chest-result-close').addEventListener('click', closeChestResult);
   document.getElementById('chest-result-overlay').addEventListener('click', (e) => {
     if (e.target === e.currentTarget) closeChestResult();
@@ -395,7 +405,7 @@ function openChest(chestId, payment = 'ruby', repeat = false) {
     if (isZero) return '';
     return `
       <div class="chest-result-reward-row ${isJackpot ? 'jackpot' : ''}">
-        <span class="chest-result-reward-icon">${meta.icon}</span>
+        <span class="chest-result-reward-icon">${treasuryIcon(meta.label)}</span>
         <span class="chest-result-reward-label">${meta.label}</span>
         <span class="chest-result-reward-val ${isJackpot ? 'jackpot-val' : ''}">
           ${val.toLocaleString()}${isJackpot ? ' 🎉' : ''}
@@ -408,7 +418,7 @@ function openChest(chestId, payment = 'ruby', repeat = false) {
   const overlay = document.getElementById('chest-result-overlay');
   overlay.dataset.lastChest = chestId;
   overlay.dataset.lastPayment = payment;
-  document.getElementById('chest-result-icon').textContent = chest.icon;
+  document.getElementById('chest-result-icon').innerHTML = treasuryIcon('Chest');
   document.getElementById('chest-result-chest-name').textContent = chest.name + ' Sandığı';
   document.getElementById('chest-result-rewards').innerHTML = rewardRows || '<p style="color:var(--muted);font-style:italic">Bu dəfə heç nə çıxmadı...</p>';
   const bonusLabel = document.getElementById('chest-result-bonus');
@@ -421,6 +431,8 @@ function openChest(chestId, payment = 'ruby', repeat = false) {
   const box = document.getElementById('chest-result-box');
   overlay.classList.add('active');
   if (!repeat) {
+    chestTrigger = document.activeElement;
+    document.getElementById('chest-result-close').focus({ preventScroll: true });
     box.style.animation = 'none';
     void box.offsetWidth;
     box.style.animation = 'chest-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) both';
@@ -438,6 +450,7 @@ function openChest(chestId, payment = 'ruby', repeat = false) {
 
 function closeChestResult() {
   document.getElementById('chest-result-overlay').classList.remove('active');
+  chestTrigger?.focus({ preventScroll: true });
 }
 
 window.initChests = initChests;

@@ -234,6 +234,9 @@ function applyModalRarity(rarity, name) {
   box.style.setProperty('--modal-color', color);
   const rarityLabel = aliases[requested] ? requested : safeKey;
   box.dataset.rarity = safeKey;
+  const art = document.getElementById('modal-img-col');
+  art.classList.remove('court-frame', ...allowed.map(r => 'frame-' + r));
+  if (modal.dataset.kind !== 'spell') art.classList.add('court-frame', 'frame-' + safeKey);
   // Screen readers retain the rarity information without a visible badge.
   (box.closest('.modal-frame') || box).setAttribute('aria-label', `${name || 'Card'} · ${rarityLabel}`);
   document.getElementById('modal-img-rarity').style.background = color;

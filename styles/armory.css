@@ -1,0 +1,457 @@
+/* Archive ledgers and seals. Keep all three views independent of card filters. */
+:is(#spells-section, #towerguns-section) .db-header {
+  text-align: center;
+  margin-bottom: clamp(20px, 2vw, 32px);
+}
+:is(#spells-section, #towerguns-section) .db-stats {
+  margin-top: 8px;
+  color: var(--court-soft);
+  font: 500 .88rem/1.4 var(--court-sans);
+  letter-spacing: .02em;
+}
+:is(#spells-section, #towerguns-section) .db-stats span { color: var(--court-mint); }
+
+#spells-section .db-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  width: fit-content;
+  margin: 20px auto 0;
+  padding: 12px 20px;
+  background: linear-gradient(110deg, #151938f5, #112d38ee);
+  border-block: 1px solid var(--court-line);
+  border-radius: 6px;
+  box-shadow: 0 8px 20px #09092140;
+}
+#spells-section .filter-row { gap: 7px; padding: 0; border: 0; }
+#spells-section .filter-label {
+  width: auto;
+  margin-right: 5px;
+  color: var(--court-gold);
+  font: 600 .72rem/1.2 var(--court-sans);
+  letter-spacing: .15em;
+}
+#spells-section .filter-btn { min-height: 36px; }
+
+/* Gilded card frame and charge display. */
+#spells-grid {
+  grid-template-columns: repeat(auto-fill,minmax(min(251px,100%),1fr));
+  gap: clamp(14px, 1.5vw, 24px);
+}
+.spell-item.spell-common { --gem: #95e6c7; }
+.spell-item.spell-epic { --gem: #d7b1ff; }
+.spell-item.spell-mystic { --gem: #ff9faa; }
+.spell-item.spell-legendary { --gem: #ffd280; }
+#spells-grid .spell-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 10px;
+  text-align: center;
+  border: 1px solid transparent;
+  border-radius: 22px 6px;
+  background:
+    linear-gradient(180deg,#27204b 0%,#181b3c 51%,#0e2330 100%) padding-box,
+    linear-gradient(125deg,#fff5be,#b48245 21%,#ffe698 38%,#9f7448 59%,#fff3bc 82%,#92603a) border-box;
+  box-shadow: 0 12px 25px #03061c66;
+  transition: box-shadow .25s, transform .25s;
+}
+#spells-grid .spell-item::before {
+  z-index: 1;
+  inset: 4px;
+  height: auto;
+  border-radius: 18px 4px;
+  border: 1px solid #ffdb9259;
+  background: transparent;
+  pointer-events: none;
+}
+#spells-grid .spell-item:is(:hover,:focus-visible) {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px #05071c88, 0 0 0 1px var(--gem);
+}
+#spells-grid .spell-top-left-badges { top: 10px; left: 11px; right: 11px; justify-content: space-between; align-items: start; }
+#spells-grid .spell-energy-pill {
+  min-height: 34px;
+  padding: 4px 9px 4px 7px;
+  border: 1px solid var(--court-gold);
+  border-radius: 13px 4px;
+  color: #d8ffff;
+  background: linear-gradient(160deg,#4982cc,#193979 52%,#1b2863);
+  box-shadow: inset 0 0 0 2px #15255877, 0 2px 4px #09092255;
+}
+#spells-grid .spell-energy-pill strong { color: white; font: 700 1.06rem/1 var(--court-sans); }
+#spells-grid .spell-charge-pill {
+  display: grid;
+  justify-items: center;
+  padding: 7px 8px 5px;
+  background: #101334bf;
+  border: 0;
+  border-radius: 4px 4px 10px 10px;
+}
+#spells-grid .spell-charge-dots { gap: 4px; }
+#spells-grid .spell-charge-dot { border-radius: 0; width: 6px; height: 6px; }
+#spells-grid .spell-charge-dot.filled { background: var(--court-ivory); border-color: #ffd47b; }
+#spells-grid .spell-charge-num {
+  color: var(--court-gold);
+  font: 600 .67rem/1.2 var(--court-sans);
+  letter-spacing: .02em;
+}
+
+/* Each seal sits on a colour-washed stretch of the court sky. */
+.spell-seal {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle, #100e2c66 0 21%,transparent 22%),
+    radial-gradient(ellipse, color-mix(in srgb,var(--enamel) 76%,transparent), transparent 70%),
+    linear-gradient(#1215338c 0%,#181b3c66 48%,#181b3c 100%),
+    url('../assets/court/realm.webp') center 28% / 150% auto no-repeat;
+  color: #ffe39a;
+}
+.spell-item:nth-child(3n+2) .spell-seal { background-position: center, center, center, left 38%; }
+.spell-item:nth-child(3n) .spell-seal { background-position: center, center, center, right 44%; }
+.spell-seal svg {
+  width: 114px;
+  margin: 17px 0 6px;
+  filter: drop-shadow(0 2px 3px #16102b);
+  transition: transform .3s;
+}
+.spell-symbol { fill: #fff6d6; filter: drop-shadow(0 0 4px var(--enamel)); }
+.spell-item:is(:hover,:focus-visible) .spell-seal svg { transform: scale(1.08); }
+#spells-grid .spell-top { margin: 5px 10px 8px; justify-content: center; }
+#spells-grid .spell-rarity-tag {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+  font: 700 .7rem/1.2 var(--court-sans);
+  color: var(--gem);
+  letter-spacing: .13em;
+}
+#spells-grid .spell-rarity-tag::before,
+#spells-grid .spell-rarity-tag::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: linear-gradient(135deg, #fff, var(--gem) 50%, #151832);
+  border: 1px solid #f2d592;
+  transform: rotate(45deg);
+}
+#spells-grid .spell-name {
+  justify-content: center;
+  font: 700 clamp(1rem,1.42vw,1.22rem)/1.2 var(--court-serif);
+  color: var(--court-ivory);
+  text-wrap: balance;
+}
+#spells-grid .spell-multi-badge { margin: 0; color: var(--court-mint); border-color: #82d8ad70; background: #12635336; }
+#spells-grid .spell-treat {
+  margin: 0 19px 12px;
+  font: 400 .88rem/1.45 var(--court-sans);
+  color: var(--court-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#spells-grid .spell-stats-row {
+  gap: 0;
+  justify-content: center;
+  margin: auto 12px 0;
+  padding: 11px 0 5px;
+  border-top: 1px solid var(--court-line);
+}
+#spells-grid .spell-stats-row:empty { display: none; }
+#spells-grid .spell-stat {
+  flex: 1 1 auto;
+  padding: 0 5px;
+  background: none;
+  border: none;
+}
+#spells-grid .spell-stat + .spell-stat { border-left: 1px solid #ece6ff25; }
+#spells-grid .spell-stat-label { color: var(--court-soft); font: 600 .65rem/1.4 var(--court-sans); letter-spacing: .11em; }
+#spells-grid .spell-stat-val { color: var(--court-mint); font: 700 .96rem/1.4 var(--court-sans); }
+
+/* Spell dialog */
+#modal-overlay[data-kind="spell"] .modal-frame { max-width: 1000px; }
+#modal-overlay[data-kind="spell"] .modal-box { height: min(570px,calc(100dvh - 56px)); }
+#modal-overlay[data-kind="spell"] .modal-img-col { height: 100%; }
+#modal-overlay[data-kind="spell"] #modal-placeholder { opacity: 1; background: #181b3c; }
+#modal-placeholder .spell-seal {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+}
+#modal-placeholder .spell-seal svg { width: min(60%,29dvh); margin-top: 72px; }
+#modal-overlay[data-kind="spell"] .modal-img-gradient {
+  background: linear-gradient(#10132fda, #10132f00 40%, transparent 70%, #10132faa);
+}
+#modal-overlay[data-kind="spell"] .spell-modal-badges { margin: 0 0 24px; gap: 8px; }
+#modal-overlay[data-kind="spell"] :is(.spell-modal-energy,.spell-modal-charge,.spell-form-btn) {
+  color: var(--court-gold);
+  border: 1px solid var(--court-line);
+  border-radius: 10px 4px;
+  padding: 8px 11px;
+  font: 600 .88rem/1.3 var(--court-sans);
+  letter-spacing: 0;
+}
+#modal-overlay[data-kind="spell"] .spell-modal-energy { color: #e2ddff; border-color: #bdbaff66; }
+#modal-overlay[data-kind="spell"] .stat-bar-row {
+  grid-template-columns: auto minmax(14px,1fr) auto;
+  gap: 12px;
+  margin-bottom: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #c8cfe71c;
+}
+#modal-overlay[data-kind="spell"] .stat-label-sm {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 .9rem/1.4 var(--court-sans);
+  color: var(--court-soft);
+  letter-spacing: 0;
+}
+#modal-overlay[data-kind="spell"] .stat-val-sm { color: var(--court-ivory); font: 700 1rem/1.4 var(--court-sans); }
+#modal-overlay[data-kind="spell"] .stat-bar-track { background: #c8cfe71f; height: 5px; }
+#modal-overlay[data-kind="spell"] .spell-form-btn { min-height: 42px; }
+#modal-overlay[data-kind="spell"] .spell-form-btn:is(:hover,.active) { color: var(--court-ivory); background: var(--court-green); }
+#modal-overlay[data-kind="spell"] .spell-modal-form-card { padding-inline: 0; background: none; border: none; }
+#modal-overlay[data-kind="spell"] .spell-modal-form-type { font: 600 .75rem/1.5 var(--court-sans); }
+
+/* Tower ledger. Only the table region scrolls horizontally on smaller screens. */
+#tg-grid {
+  align-items: start;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px 22px;
+}
+#tg-grid .tg-card, #powerups-section .pu-card {
+  padding: 0;
+  min-width: 0;
+  border-radius: 20px 6px;
+  border: 1px solid #d3ae6da8;
+  background: var(--court-panel);
+  box-shadow: inset 0 0 0 4px #131331, inset 0 0 0 5px #ebc88024, 0 10px 22px #09092266;
+}
+#tg-grid .tg-card::before { content: none; }
+#tg-grid .tg-card:hover { border-color: var(--court-gold); transform: none; }
+#tg-grid details { margin: 5px; border: none; border-radius: 15px 2px; overflow: hidden; background: transparent; }
+#tg-grid summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 21px;
+  background: linear-gradient(95deg, #14203955, #302855ef 46%, #191c3dfc), url('../assets/court/realm.webp') left 38% / cover;
+  color: var(--court-mint);
+  font: 600 .86rem/1.3 var(--court-sans);
+}
+#tg-grid .tg-card:nth-child(4n+2) summary, #tg-grid .tg-card:nth-child(4n+3) summary {
+  background: linear-gradient(95deg, #10443e44, #0f3c3bef 46%, #102639fc), url('../assets/court/realm.webp') right 45% / cover;
+}
+#tg-grid summary::-webkit-details-marker { display: none; }
+#tg-grid summary::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  margin: -5px 5px 0 0;
+  border-right: 2px solid var(--court-gold);
+  border-bottom: 2px solid var(--court-gold);
+  transform: rotate(45deg);
+}
+#tg-grid details[open] summary::after { transform: rotate(225deg); margin-top: 5px; }
+#tg-grid .tg-name {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex: 1;
+  color: var(--court-ivory);
+  font: 700 1.35rem/1.25 var(--court-serif);
+  text-shadow: 0 1px 5px #06051c;
+}
+#tg-grid .tg-crest, #powerups-section .pu-name-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  color: var(--court-ivory);
+  background: radial-gradient(ellipse at top,#397268,#103638 72%);
+  border: 1px solid var(--court-gold);
+  box-shadow: 0 3px 10px #090626a8,inset 0 0 0 3px #162735;
+  border-radius: 50%;
+}
+#tg-grid .tg-crest::before, #powerups-section .pu-name-icon::before {
+  content: '';
+  position: absolute;
+  inset: 5%;
+  transform: rotate(45deg);
+  border: 1px solid var(--court-gold);
+}
+#tg-grid .tg-crest svg { width: 26px; height: 26px; }
+#tg-grid .codex-table-scroll { scrollbar-width: thin; scrollbar-color: var(--court-gold) #0d1830; }
+#tg-grid :is(th,td) {
+  padding: 9px 11px;
+  text-align: center;
+  border-color: #c2bfde23;
+  font: 500 .87rem/1.25 var(--court-sans);
+  color: var(--court-soft);
+}
+#tg-grid thead th {
+  color: var(--court-gold);
+  font-size: .8rem;
+  background: #101731;
+}
+#tg-grid tbody :is(th,td) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#tg-grid tbody th { color: var(--court-mint); }
+#tg-grid tr th:first-child { position: sticky; left: 0; background: #101931; box-shadow: 2px 0 6px #0002; }
+#tg-grid tr:nth-child(even), #powerups-section .pu-row:nth-child(even) { background: #b5b9ff0a; }
+#tg-grid tbody tr:hover, #powerups-section .pu-row:hover { background: #83eebb0f; }
+
+/* Power Up comparison ledger */
+#powerups-section .codex-para { text-align: center; margin-inline: auto; max-width: 700px; color: var(--court-ivory); }
+#powerups-section .pu-table-scroll {
+  border: 1px solid var(--court-line);
+  border-radius: 14px;
+  overflow: visible;
+  background: var(--court-panel);
+  box-shadow: 0 12px 26px #04081f70;
+}
+#powerups-section .pu-table { min-width: 0; background: none; border-collapse: separate; border-spacing: 0; }
+#powerups-section .pu-table thead th {
+  top: var(--nav-h);
+  z-index: 1;
+  font: 700 .86rem/1.3 var(--court-sans);
+  color: var(--court-ivory);
+  padding: 16px 10px;
+  border-bottom: 1px solid var(--court-gold);
+  background: linear-gradient(#1e5a4e,#103837);
+  letter-spacing: .045em;
+  text-transform: none;
+}
+#powerups-section thead th:first-child { border-top-left-radius: 14px; }
+#powerups-section thead th:last-child { border-top-right-radius: 14px; }
+#powerups-section .pu-row :is(td,th) {
+  padding: 15px 10px;
+  min-width: 0;
+  vertical-align: middle;
+  border-bottom: 1px solid #d1c7eb2b;
+  color: #e2e6f4;
+  font: 400 .88rem/1.5 var(--court-sans);
+}
+#powerups-section .pu-row .pu-num { color: var(--court-soft); width: 32px; }
+#powerups-section .pu-row .pu-name {
+  display: table-cell;
+  white-space: normal;
+  width: 14%;
+  color: var(--court-ivory);
+  font: 700 .94rem/1.25 var(--court-serif);
+  text-wrap: balance;
+}
+#powerups-section .pu-name-icon { width: 36px; height: 36px; color: var(--court-gold); }
+#powerups-section .pu-row .pu-name-icon { display: grid; margin: 0 auto 11px; }
+#powerups-section .pu-table th:is(:first-child,:nth-child(2),:last-child) { text-align: center; }
+#powerups-section .pu-row td:nth-child(6), #powerups-section .pu-card-level:last-child { color: var(--court-mint); background: #3088721c; }
+#powerups-section .pu-row .pu-capacity { color: var(--court-gold); font-size: 1.05rem; font-weight: 700; }
+#powerups-section .pu-row:last-child > * { border-bottom: none; }
+
+@media (max-width: 1100px) {
+  #spells-section .db-controls { flex-direction: column; align-items: center; }
+  #spells-section .filter-label { width: 54px; text-align: left; }
+  #spells-section .filter-row { width: 100%; }
+  #tg-grid .tg-name { font-size: 1.12rem; gap: 15px; }
+  #tg-grid summary { padding-inline: 14px; gap: 10px; }
+}
+@media (max-width: 900px) {
+  #tg-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #tg-grid summary { padding: 12px 15px; }
+  #tg-grid .tg-crest { width: 40px; height: 40px; }
+  #tg-grid .tg-crest svg { width: 22px; height: 22px; }
+  #powerups-section .pu-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(345px,100%),1fr));
+    align-items: start;
+  }
+  #powerups-section .pu-card-head {
+    background: linear-gradient(120deg,#174c46ea,#14243bf2), url('../assets/court/realm.webp') center / cover;
+    margin: 5px;
+    border-bottom: 1px solid var(--court-line);
+    border-radius: 15px 4px 0 0;
+    padding: 14px 12px;
+    gap: 11px;
+  }
+  #powerups-section .pu-card-num { color: var(--court-soft); font: 500 .78rem var(--court-sans); }
+  #powerups-section .pu-card-name { font: 700 .98rem/1.3 var(--court-serif); color: var(--court-ivory); text-wrap: balance; }
+  #powerups-section .pu-card-capacity { font: 600 .83rem var(--court-sans); color: var(--court-gold); }
+  #powerups-section .pu-card-levels { padding: 0 6px 6px; }
+  #powerups-section .pu-card-level {
+    display: grid;
+    grid-template-columns: 62px minmax(0,1fr);
+    align-items: baseline;
+    padding: 13px 11px;
+    gap: 10px;
+  }
+  #powerups-section .pu-card-level .pu-level-tag {
+    margin: 0;
+    padding: 0;
+    color: var(--court-gold);
+    background: none;
+    font: 600 .82rem/1.3 var(--court-sans);
+    letter-spacing: .02em;
+    text-transform: none;
+  }
+  #powerups-section .pu-card-level p { color: inherit; font: 400 .9rem/1.45 var(--court-sans); }
+}
+@media (max-width: 760px) {
+  #modal-overlay[data-kind="spell"] .modal-box { height: auto; }
+  #modal-overlay[data-kind="spell"] .modal-img-col { height: clamp(225px,37dvh,300px); min-height: 0; }
+  #modal-overlay[data-kind="spell"] .modal-card-name { font-size: clamp(1.18rem,5.2vw,1.55rem); }
+  #modal-placeholder .spell-seal svg { width: clamp(98px,19dvh,145px); margin-top: 75px; }
+}
+@media (max-width: 630px) {
+  #spells-section .db-controls {
+    width: 100%;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 11px 7px;
+  }
+  #spells-section .filter-row { gap: 4px; justify-content: center; }
+  #spells-section .filter-label { width: auto; margin: 0 5px 0 3px; font-size: .66rem; }
+  #spells-section .filter-btn { flex: 1; padding: 7px 3px; min-height: 39px; font-size: .8rem; }
+  #spells-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  #spells-grid .spell-item { border-radius: 16px 6px; }
+  #spells-grid .spell-item::before { border-radius: 12px 4px; }
+  #spells-grid .spell-top-left-badges { left: 8px; right: 8px; top: 8px; }
+  #spells-grid .spell-energy-pill { min-height: 30px; padding: 2px 7px; gap: 2px; }
+  #spells-grid .spell-energy-pill strong { font-size: .95rem; }
+  #spells-grid .spell-charge-pill { padding: 8px; }
+  #spells-grid .spell-charge-num { position: absolute; clip-path: inset(50%); }
+  #spells-grid .spell-seal svg { width: clamp(80px,24vw,110px); margin: 27px 0 3px; }
+  #spells-grid .spell-top { margin: auto 10px; padding: 8px 0; }
+  #spells-grid .spell-name { font-size: clamp(.9rem,3.85vw,1.05rem); overflow-wrap: anywhere; }
+  #spells-grid .spell-rarity-tag { font-size: .62rem; letter-spacing: .05em; gap: 5px; }
+  #spells-grid .spell-treat, #spells-grid .spell-stats-row { display: none; }
+  #tg-grid summary { display: grid; grid-template-columns: 1fr auto; gap: 1px 10px; }
+  #tg-grid summary::after { grid-column: 2; grid-row: 1 / span 2; }
+  #tg-grid .tg-name { position: relative; padding-left: 56px; padding-right: 4px; }
+  #tg-grid .tg-crest { position: absolute; left: 0; top: 1px; }
+  #tg-grid summary { text-indent: 56px; font-size: .8rem; }
+  #tg-grid .tg-name { text-indent: 0; }
+  #tg-grid :is(th,td) { padding: 9px 7px; }
+  #tg-grid thead th { font-size: .76rem; }
+  #powerups-section .codex-para { text-align: left; }
+}
+@media (max-width: 450px) {
+  #spells-section .filter-row:first-child .filter-label { position: absolute; clip-path: inset(50%); }
+  #spells-section .filter-row:first-child .filter-btn { flex: 1 0 auto; font-size: clamp(.7rem,3.2vw,.82rem); }
+}
+@media (max-width: 365px) {
+  #spells-grid { gap: 8px; }
+  #spells-grid .spell-rarity-tag::before, #spells-grid .spell-rarity-tag::after { content: none; }
+  #powerups-section .pu-card-head { gap: 7px; padding: 11px 8px; }
+  #powerups-section .pu-card-level { grid-template-columns: 45px minmax(0,1fr); }
+  #powerups-section .pu-card-name { font-size: .83rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #spells-grid .spell-item, .spell-seal svg { animation: none; transition: none; }
+  #spells-grid .spell-item:is(:hover,:focus-visible) .spell-seal svg { transform: none; }
+}

@@ -900,7 +900,7 @@ async function minimapPixelAt(page,point) {
       const e=arenaApp.engine,{gloop,target}=gloopFixture;e.setPaused(false);e.damage(null,gloop,10000,{kind:'spell'});e.step(1/30);e.setPaused(true);
       return {hostAlive:gloop.alive,captive:!!target.engulfedBy,alive:target.alive,hp:target.hp};
     });
-    assert.equal(released.hostAlive,false);assert.equal(released.captive,false);assert.equal(released.alive,true);assert.equal(released.hp,840);
+    assert.equal(released.hostAlive,false);assert.equal(released.captive,false);assert.equal(released.alive,true);assert.equal(released.hp,engulfed.hp-150,'Gloop releases the captive before its 150 damage explosion');
     await page.evaluate(()=>{delete window.gloopFixture;arenaApp.startMatch();});await settleFrame(page);
 
     // Current vision is rendered, inspected and reported consistently. Freeze
@@ -1181,7 +1181,10 @@ async function minimapPixelAt(page,point) {
     await codex.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
     await codex.goto(`http://127.0.0.1:${server.address().port}${prefix}index.html`,{waitUntil:'domcontentloaded'});
     await codex.evaluate(()=>showPortal('info'));
-    await codex.waitForFunction(()=>document.querySelectorAll('#codex-content .codex-entry').length===11);
+    // Codex contains the authored sections plus Factions and Worlds.
+    const expectedEntries = require('../data/info.json').sections.length + 2;
+    await codex.waitForSelector('#codex-nav [data-entry="worlds"]', {state:'attached'});
+    assert.equal(await codex.locator('#codex-content .codex-entry').count(), expectedEntries);
     await codex.getByRole('button',{name:'Card Stats',exact:true}).click();
     assert.equal(await codex.locator('.codex-entry.visible li').count(),24);
     await codex.getByRole('button',{name:'How to Play',exact:true}).click();

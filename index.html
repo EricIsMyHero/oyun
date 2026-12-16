@@ -3,114 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CLASH-A-MANA - Official Codex</title>
+  <title>Clash-A-Mana · Stagnantia</title>
+  <link rel="icon" type="image/svg+xml" href="assets/court/crest.svg">
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#111432">
+  <link rel="stylesheet" href="styles/court-fonts.css?v=1">
+  <link rel="preload" href="assets/court/realm.webp" as="image" media="(orientation:landscape)">
+  <link rel="preload" href="assets/court/realm-mobile.webp" as="image" media="(orientation:portrait)">
 
   <!-- Font Awesome (group icons in Codex) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <!-- Main stylesheet -->
-  <link rel="stylesheet" href="styles/main.css?v=7">
-  <link rel="stylesheet" href="styles/card-modal.css?v=4">
-  <link rel="stylesheet" href="styles/battle.css">
-  <link rel="stylesheet" href="styles/survival.css">
-  <link rel="stylesheet" href="styles/nav.css?v=2">
-  <link rel="stylesheet" href="styles/towerguns.css">
-<link rel="stylesheet" href="styles/card-power.css?v=1">
+  <link rel="stylesheet" href="styles/main.css?v=80">
+  <link rel="stylesheet" href="styles/card-modal.css?v=80">
+  <link rel="stylesheet" href="styles/battle.css?v=80">
+  <link rel="stylesheet" href="styles/survival.css?v=80">
+  <link rel="stylesheet" href="styles/nav.css?v=80">
+  <link rel="stylesheet" href="styles/towerguns.css?v=80">
+  <link rel="stylesheet" href="styles/card-power.css?v=1">
+  <link rel="stylesheet" href="styles/court.css?v=1">
+  <link rel="stylesheet" href="styles/frames.css?v=1">
+  <link rel="stylesheet" href="styles/armory.css?v=1">
+  <link rel="stylesheet" href="styles/modes.css?v=1">
+  <link rel="stylesheet" href="styles/treasury.css?v=1">
 </head>
 <body>
 
 <!-- ═══ AMBIENT PARTICLES ═══ -->
 <canvas id="particle-canvas"></canvas>
 
-<!-- ═══════════════════════════════════════════════════════
-     INTRO / HERO SCREEN
-═══════════════════════════════════════════════════════ -->
-<section id="intro-screen">
-  <div class="intro-bg"></div>
-  <div class="intro-grid"></div>
-  <div class="intro-orb orb1"></div>
-  <div class="intro-orb orb2"></div>
-  <div class="intro-orb orb3"></div>
-
-  <div class="intro-content">
-    <p class="intro-eyebrow">Official Lore Codex &amp; Card Database</p>
-    <h1 class="intro-title">Clash-A-Mana</h1>
-    <div class="intro-divider"></div>
-    <p class="intro-subtitle">Stagnantia: The Tale of the Endless Cycle</p>
-
-    <div class="intro-story-preview">
-      <p>
-        The year is 2467. Humanity has reached the pinnacle of technological advancement —
-        yet is spiritually exhausted. To combat mass stagnation, a ruthless project was
-        launched. You are a card. You are a soldier. You are entertainment.
-      </p>
-    </div>
-
-    <div class="intro-cta-group">
-      <button class="btn-primary" id="explore-btn">Explore Cards</button>
-      <button class="btn-secondary" id="lore-btn">Read the Lore</button>
-    </div>
-    <nav class="intro-cta-group intro-game-links" aria-label="Game modes">
-      <a class="btn-secondary" href="arena/">Real-time Arena</a>
-      <a class="btn-secondary" href="crosslane/">Crosslane 3D</a>
-    </nav>
+<nav id="site-nav" aria-label="Main">
+  <button id="nav-logo" type="button" aria-label="Clash-A-Mana home">
+    <img src="assets/court/crest.svg" alt="" width="51" height="51">
+    <span>Clash-A-Mana</span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><button class="nav-btn" data-section="cards">Cards</button></li>
+    <li class="nav-group">
+      <button class="nav-group-btn" aria-expanded="false" aria-controls="play-links">Battle</button>
+      <ul class="nav-menu" id="play-links">
+        <li><a class="nav-btn" href="arena/">Real-time Arena</a></li>
+        <li><a class="nav-btn" href="crosslane/">Crosslane 3D</a></li>
+        <li><button class="nav-btn" data-section="battle">Battle Arena</button></li>
+        <li><button class="nav-btn" data-section="survival">Survival</button></li>
+      </ul>
+    </li>
+    <li class="nav-group">
+      <button class="nav-group-btn" aria-expanded="false" aria-controls="arsenal-links">Arsenal</button>
+      <ul class="nav-menu" id="arsenal-links">
+        <li><button class="nav-btn" data-section="spells">Spells</button></li>
+        <li><button class="nav-btn" data-section="towerguns">Tower Guns</button></li>
+        <li><button class="nav-btn" data-section="powerups">Power Up</button></li>
+      </ul>
+    </li>
+    <li><button class="nav-btn" data-section="shop">Shop</button></li>
+    <li class="nav-group">
+      <button class="nav-group-btn" aria-expanded="false" aria-controls="rewards-links">Rewards</button>
+      <ul class="nav-menu" id="rewards-links">
+        <li><button class="nav-btn" data-section="manapass">Mana Pass</button></li>
+        <li><button class="nav-btn" data-section="trophyroad">Trophy Road</button></li>
+      </ul>
+    </li>
+    <li class="nav-group">
+      <button class="nav-group-btn" aria-expanded="false" aria-controls="archive-links">Archive</button>
+      <ul class="nav-menu" id="archive-links">
+        <li><button class="nav-btn" data-section="lore">Lore</button></li>
+        <li><button class="nav-btn" data-section="info">Codex</button></li>
+        <li><button class="nav-btn" data-section="info" data-entry="groups">Factions</button></li>
+        <li><button class="nav-btn" data-section="info" data-entry="worlds">Worlds</button></li>
+      </ul>
+    </li>
+  </ul>
+  <div class="nav-tools">
+    <button id="sound-toggle" aria-label="Interface sounds" title="Interface sounds" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="off" d="m16 9 6 6m0-6-6 6"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+    </button>
+    <button id="screen-toggle" aria-label="Fullscreen" title="Fullscreen" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path class="off" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path class="on" d="M9 3v6H3m12-6v6h6m0 6h-6v6m-6 0v-6H3"/></svg>
+    </button>
+    <button id="menu-toggle" aria-label="Navigation" aria-expanded="false" aria-controls="nav-links">
+      <svg viewBox="0 0 24 24"><path class="off" d="M2 5h20M2 12h20M2 19h20"/><path class="on" d="M4 4l16 16M4 20 20 4"/></svg>
+    </button>
   </div>
-
-  <div class="intro-scroll-hint">
-    <div class="scroll-line"></div>
-    <span class="scroll-text">Scroll</span>
+</nav>
+<section id="intro-screen" aria-labelledby="intro-title">
+  <div class="intro-content">
+    <h1 id="intro-title">Clash-A-Mana</h1>
+    <div class="realm-divider"><span>Stagnantia</span></div>
+    <div class="showcase" aria-label="Featured cards">
+      <button class="court-frame frame-relic" data-feature="dark-necromancer" aria-haspopup="dialog" aria-label="View Dark Necromancer">
+        <img src="assets/court/dark-necromancer.webp" alt=""><span>Dark Necromancer</span>
+      </button>
+      <button class="court-frame frame-familiar" data-feature="nyra" aria-haspopup="dialog" aria-label="View Nyra">
+        <img src="assets/court/nyra.webp" alt=""><span>Nyra</span>
+      </button>
+      <button class="court-frame frame-arcane" data-feature="arcanyx" aria-haspopup="dialog" aria-label="View Arcanyx">
+        <img src="assets/court/arcanyx.webp" alt=""><span>Arcanyx</span>
+      </button>
+      <button class="court-frame frame-apex" data-feature="azrith" aria-haspopup="dialog" aria-label="View Azrith">
+        <img src="assets/court/azrith.webp" alt=""><span>Azrith</span>
+      </button>
+      <button class="court-frame frame-familiar" data-feature="frostmaw" aria-haspopup="dialog" aria-label="View Frostmaw">
+        <img src="assets/court/frostmaw.webp" alt=""><span>Frostmaw</span>
+      </button>
+    </div>
+    <div class="home-actions">
+      <a class="hero-action primary" href="arena/">
+        <svg viewBox="0 0 24 24"><path d="m3 3 5 1 11 12-3 3L4 8ZM14 20l6-6m-2 4 4 4M10 14l-4 4m-2-4 6 6m-4-2-4 4M14 8l3-4 5-1-1 5-4 4"/></svg>
+        Play Arena
+      </a>
+      <button class="hero-action" id="explore-btn">
+        <svg viewBox="0 0 24 24"><rect x="9" y="5" width="12" height="16" rx="2"/><path d="M6 18 2 5l10-3 1 3m2 4 3 4-3 4-3-4Z"/></svg>
+        Explore Cards
+      </button>
+    </div>
+    <div class="home-links">
+      <button id="lore-btn">Read the Lore</button>
+      <a href="crosslane/">Crosslane 3D</a>
+    </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     MAIN PORTAL
-═══════════════════════════════════════════════════════ -->
 <div id="main-portal">
-
-  <!-- Sticky navigation -->
-  <nav id="site-nav">
-    <div class="nav-logo" id="nav-logo">CAM</div>
-    <ul class="nav-links">
-
-      <!-- Package 1: reference / database -->
-      <li class="nav-group" data-group="archive">
-        <button class="nav-group-btn" type="button" aria-haspopup="true" aria-expanded="false">
-          <span class="nav-group-label">Archive</span><span class="nav-group-current"></span><span class="nav-caret">▾</span>
-        </button>
-        <ul class="nav-menu">
-          <li><button class="nav-btn" data-section="lore"       data-label="Lore">📜 Lore</button></li>
-          <li><button class="nav-btn" data-section="info"       data-label="Codex">📖 Codex</button></li>
-          <li><button class="nav-btn" data-section="cards"      data-label="Cards">🃏 Cards</button></li>
-          <li><button class="nav-btn" data-section="spells"     data-label="Spells">✨ Spells</button></li>
-          <li><button class="nav-btn" data-section="towerguns"  data-label="Tower Guns">🗼 Tower Guns</button></li>
-        </ul>
-      </li>
-
-      <!-- Package 2: game modes, progression, economy -->
-      <li class="nav-group" data-group="game">
-        <button class="nav-group-btn" type="button" aria-haspopup="true" aria-expanded="false">
-          <span class="nav-group-label">Game</span><span class="nav-group-current"></span><span class="nav-caret">▾</span>
-        </button>
-        <ul class="nav-menu">
-          <li><a class="nav-btn" href="arena/">Real-time Arena</a></li>
-          <li><a class="nav-btn" href="crosslane/">Crosslane 3D</a></li>
-          <li><button class="nav-btn nav-btn--powerup"  data-section="battle"     data-label="Battle Arena">⚔ Battle Arena</button></li>
-          <li><button class="nav-btn nav-btn--survival" data-section="survival"   data-label="Survival">🧟 Survival</button></li>
-          <li><button class="nav-btn nav-btn--powerup"  data-section="powerups"   data-label="Power Up">⚙ Power Up</button></li>
-          <li><button class="nav-btn nav-btn--shop"     data-section="shop"       data-label="Shop">⚡ Shop</button></li>
-          <li><button class="nav-btn nav-btn--pass"     data-section="manapass"   data-label="Mana Pass">🌀 Mana Pass</button></li>
-          <li><button class="nav-btn nav-btn--trophy"   data-section="trophyroad" data-label="Trophy Road">🏆 Trophy Road</button></li>
-        </ul>
-      </li>
-
-    </ul>
-  </nav>
-
   <!-- ── LORE ── -->
   <section id="lore-section">
     <div class="section-wrap">
@@ -185,13 +200,15 @@
 
       <div id="survival-picker">
         <p class="battle-picker-hint">Xarakter seç · Hərəkət et, sağ qal, öz quruluşunu yarat.</p>
-        <p class="survival-rules">Avtomatik hücum · WASD / ox düymələri və ya joystik<br>Hər səviyyədə 3 təklifdən 1-ni seç · Maksimum 4 silah + 4 passiv</p>
+        <details class="survival-guide"><summary>Oyun qaydaları</summary>
+          <p class="survival-rules">Avtomatik hücum · WASD / ox düymələri və ya joystik<br>Hər səviyyədə 3 təklifdən 1-ni seç · Maksimum 4 silah + 4 passiv</p>
+          <p class="survival-roster-note">Kartların statları arena üçün uyğunlaşdırılıb. Çoxformalı kart ilk forması ilə başlayır. Başlanğıc passiv də 4 yuvadan birini tutur.</p>
+        </details>
         <div class="survival-roster-toolbar">
           <label>Axtar <input id="survival-character-search" type="search" placeholder="Kartın adı…"></label>
           <label>Rarity <select id="survival-rarity-filter"><option value="all">Hamısı</option><option value="mundane">Mundane</option><option value="familiar">Familiar</option><option value="arcane">Arcane</option><option value="relic">Relic</option><option value="ascendant">Ascendant</option><option value="apex">Apex</option><option value="emergent">Emergent</option><option value="ethereal">Ethereal</option></select></label>
           <span id="survival-roster-count" aria-live="polite"></span>
         </div>
-        <p class="survival-roster-note">Kartların statları arena üçün uyğunlaşdırılıb. Çoxformalı kart ilk forması ilə başlayır. Başlanğıc passiv də 4 yuvadan birini tutur.</p>
         <p id="survival-roster-status" role="status"></p><button type="button" id="survival-roster-retry" class="btn-secondary" hidden>Yenidən yüklə</button>
         <div id="survival-picker-grid" class="survival-char-grid"></div>
       </div>
@@ -256,17 +273,18 @@
 
         <div class="db-header-top">
           <div>
-            <p class="section-eyebrow">Entity Registry</p>
-            <h2 class="section-title">Card Database</h2>
-            <div class="db-stats">Showing <span id="card-count">0</span> entities</div>
+            <p class="section-eyebrow">Collection</p>
+            <h2 class="section-title">Card Library</h2>
+            <div class="db-stats"><span id="card-count">0</span> cards</div>
           </div>
           <div class="search-box">
             <span class="search-icon">⌕</span>
-            <input type="text" id="card-search" placeholder="Search entities…">
+            <input type="text" id="card-search" placeholder="Search cards…" aria-label="Search cards">
           </div>
         </div>
 
         <div class="filter-panel">
+          <button type="button" class="filters-toggle" aria-expanded="false">Filters &amp; sorting</button>
 
           <div class="filter-row">
             <span class="filter-label">Rarity</span>
@@ -297,7 +315,7 @@
             </div>
           </div>
 
-          <div class="filter-row">
+          <div class="filter-row extra-filters">
             <span class="filter-label">Type</span>
             <div class="filter-chips">
               <button class="filter-btn active" data-ctype="all">All</button>
@@ -311,7 +329,7 @@
             </div>
           </div>
 
-          <div class="filter-row">
+          <div class="filter-row extra-filters">
             <span class="filter-label">Sort</span>
             <div class="filter-chips">
               <button class="filter-btn active" data-sort="default">Default</button>
@@ -909,8 +927,8 @@
 
           <!-- Open Result Modal -->
           <div class="chest-result-overlay" id="chest-result-overlay">
-            <div class="chest-result-box" id="chest-result-box">
-              <div class="chest-result-close" id="chest-result-close">✕</div>
+            <div class="chest-result-box" id="chest-result-box" role="dialog" aria-modal="true" aria-labelledby="chest-result-chest-name">
+              <button type="button" class="chest-result-close" id="chest-result-close" aria-label="Bağla">✕</button>
               <div class="chest-result-icon" id="chest-result-icon">📦</div>
               <div class="chest-result-chest-name" id="chest-result-chest-name">Mundane Chest</div>
               <h3 class="chest-result-title">Sandıq Açıldı!</h3>
@@ -993,23 +1011,23 @@
 <!-- ═══════════════════════════════════════════════════════
      SCRIPTS  (order matters — core first, then modules)
 ═══════════════════════════════════════════════════════ -->
-<script src="js/core/particles.js"></script>
-<script src="js/core/modal.js?v=15"></script>
-<script src="js/core/navigation.js?v=3"></script>
-<script src="js/core/passive-power.js?v=6"></script>
-<script src="js/core/card-power.js?v=2"></script>
-<script src="js/modules/cards.js?v=11"></script>
-<script src="js/modules/battle.js"></script>
-<script src="js/modules/survival-data.js?v=5"></script>
-<script src="js/modules/survival.js?v=3"></script>
-<script src="js/modules/spells.js?v=8"></script>
-<script src="js/modules/info.js?v=45"></script>
-<script src="js/modules/towerguns.js?v=3"></script>
-<script src="js/modules/powerups.js?v=2"></script>
-<script src="js/modules/shop.js?v=4"></script>
-<script src="js/modules/chests.js?v=2"></script>
-<script src="js/modules/manapass.js?v=5"></script>
-<script src="js/modules/trophyroad.js"></script>
+<script src="js/core/particles.js?v=80"></script>
+<script src="js/core/modal.js?v=80"></script>
+<script src="js/core/navigation.js?v=80"></script>
+<script src="js/core/passive-power.js?v=80"></script>
+<script src="js/core/card-power.js?v=80"></script>
+<script src="js/modules/cards.js?v=80"></script>
+<script src="js/modules/battle.js?v=80"></script>
+<script src="js/modules/survival-data.js?v=80"></script>
+<script src="js/modules/survival.js?v=80"></script>
+<script src="js/modules/spells.js?v=80"></script>
+<script src="js/modules/info.js?v=80"></script>
+<script src="js/modules/towerguns.js?v=80"></script>
+<script src="js/modules/powerups.js?v=80"></script>
+<script src="js/modules/shop.js?v=80"></script>
+<script src="js/modules/chests.js?v=80"></script>
+<script src="js/modules/manapass.js?v=80"></script>
+<script src="js/modules/trophyroad.js?v=80"></script>
 
 </body>
 </html>

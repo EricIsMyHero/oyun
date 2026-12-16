@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="metal" x2=".3" y2="1">
+      <stop stop-color="#ffe291"/><stop offset=".38" stop-color="#fff4c7"/><stop offset=".62" stop-color="#e1a439"/><stop offset="1" stop-color="#fff0ab"/>
+    </linearGradient>
+    <linearGradient id="jade" x2=".4" y2="1"><stop stop-color="#c1fff2"/><stop offset=".5" stop-color="#35f5b3"/><stop offset="1" stop-color="#006556"/></linearGradient>
+    <g id="wing" fill="url(#metal)">
+      <path d="M40 72C22 59 7 49 7 16q3 12 11 16L14 15l14 13-4 18Q11 38 11 32q1 18 29 40"/>
+      <path d="M32 67Q11 63 3 45l12 8-1-6q4 10 18 20"/>
+    </g>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(80)scale(-1 1)"/>
+  <path d="M40 3L46 21 60 34 40 76 20 34 34 21Z" fill="#162437" stroke="url(#metal)" stroke-width="3"/>
+  <path d="M40 16L54 35 40 62 26 35Z" fill="url(#jade)" stroke="#ffc35f" stroke-width="2"/>
+  <path d="M40 18V36L27 35Z" fill="#fffde4"/><path d="M40 36L53 35 40 60Z" fill="#027159"/>
+</svg>

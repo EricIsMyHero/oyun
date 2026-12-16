@@ -8,13 +8,20 @@ let towerGunsLoaded = false;
 
 /* Known stats get a nicer label; any other key inside "stats" is still shown. */
 const TG_STAT_LABELS = {
-  damage:      '💥 Damage',
-  range:       '🏹 Range',
-  attackSpeed: '⏳ Attack Speed',
-  sps:         '⚡ D.P.S.',
-  health:      '❤️ Health',
-  shield:      '🛡️ Shield',
-  cost:        '🔮 Cost',
+  damage:      'Damage',
+  range:       'Range',
+  attackSpeed: 'Attack Speed',
+  sps:         'D.P.S.',
+  health:      'Health',
+  shield:      'Shield',
+  cost:        'Cost',
+};
+
+const TG_CRESTS = {
+  'Top': 'shield', 'Ox Atar': 'flight', 'Sniper': 'criticalChance',
+  'Şok Topu': 'ability', 'Elektro': 'multiTarget', 'Cehennem ışını': 'sps',
+  'Minigun': 'attackSpeed', 'Rocket Atar': 'levels', 'Dark Light': 'vision',
+  'Spell Tower': 'attackShape',
 };
 
 function _tgEsc(v) {
@@ -68,7 +75,7 @@ function renderTowerGuns() {
 
     return `
       <article class="tg-card${rarity ? ' tg-card--' + _tgEsc(rarity) : ''}">
-        <div class="tg-name">${_tgEsc(g.name || 'Unnamed')}</div>
+        <span class="tg-name"><span class="tg-crest">${modalIcon(TG_CRESTS[g.name] || 'shield')}</span>${_tgEsc(g.name || 'Unnamed')}</span>
         ${rarity ? `<div class="tg-rarity">${_tgEsc(rarity)}</div>` : ''}
         ${g.trait ? `<p class="tg-trait">${_tgEsc(g.trait)}</p>` : ''}
         ${stats ? `<div class="tg-stats">${stats}</div>` : ''}
@@ -82,6 +89,11 @@ function renderTowerGuns() {
         ? `${value.toFixed(2)}s`
         : value
     ));
-    grid.children[index].appendChild(buildCodexTable({ ...levels, rows }));
+    const card = grid.children[index];
+    const panel = buildCodexTable({ ...levels, rows });
+    const heading = card.querySelector('.tg-name');
+    panel.querySelector('summary').prepend(heading);
+    panel.querySelector('[role="region"]').setAttribute('aria-label', heading.textContent + ' · ' + levels.title);
+    card.appendChild(panel);
   });
 }

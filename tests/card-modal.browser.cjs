@@ -34,6 +34,20 @@ const server = http.createServer(async (req, res) => {
     await page.goto(`http://127.0.0.1:${server.address().port}`);
     await page.evaluate(async () => { showPortal('cards'); await initCards(); });
     assert.equal(await page.locator('#cards-grid .card-item').count(), 186);
+    const frameRarities = await page.locator('#cards-grid .card-item').evaluateAll(items => {
+      const rarities = new Set();
+      for (const item of items) {
+        const art = item.querySelector('.court-frame');
+        const rarity = item.querySelector('.card-rarity-tag').textContent.trim().toLowerCase();
+        const frame = getComputedStyle(art, '::after');
+        if (!frame.backgroundImage.includes('/frames/' + rarity + '.svg') || frame.pointerEvents !== 'none') {
+          throw Error('Invalid frame for ' + rarity);
+        }
+        rarities.add(rarity);
+      }
+      return rarities.size;
+    });
+    assert.equal(frameRarities, 8);
     assert.doesNotMatch(await page.locator('#cards-grid').textContent(), /\p{Extended_Pictographic}|\p{Emoji_Presentation}/u);
     for(const[rarity,name]of[['mundane','Stormblade'],['arcane','Umbra']]){
       await page.locator(`.filter-btn[data-rarity="${rarity}"]`).click();assert.equal(await page.locator('#cards-grid .card-item').filter({has:page.getByText(name,{exact:true})}).count(),1);
@@ -100,6 +114,10 @@ const server = http.createServer(async (req, res) => {
       });
     });
     assert.ok(header, 'class and subclass sit beside the card name');
+    assert.ok(await page.locator('#modal-img-col').evaluate(art => {
+      const overlay = getComputedStyle(art, '::after');
+      return overlay.display !== 'none' && Math.abs(parseFloat(overlay.height) - art.clientHeight) < 1;
+    }), 'the rarity frame covers the entire portrait');
     assert.ok(await page.locator('#modal-img-col').evaluate(el=>el.contains(document.getElementById('modal-identity'))), 'identity lives on the artwork');
     assert.equal(await page.locator('#modal-content .modal-card-name').count(), 0);
     assert.ok(await page.locator('#modal-identity').evaluate(el=>{ const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect(); return a.top>=b.top && a.bottom<=b.bottom; }), 'identity is inside the portrait');

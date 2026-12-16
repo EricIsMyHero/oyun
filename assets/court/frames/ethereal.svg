@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="gold" x2=".45" y2="1">
+    <stop stop-color="#fff4ae"/><stop offset=".22" stop-color="#ce914b"/><stop offset=".45" stop-color="#fff4bf"/><stop offset=".71" stop-color="#a46727"/><stop offset=".88" stop-color="#ffda79"/><stop offset="1" stop-color="#ae6e2a"/>
+  </linearGradient>
+  <linearGradient id="gem"><stop stop-color="#fff0a4"/><stop offset="1" stop-color="#f6a2ff"/></linearGradient>
+  <path id="rim" d="M5 5H295V395H5Z"/>
+</defs>
+<use href="#rim" fill="none" stroke="#27172a" stroke-width="11"/>
+<use href="#rim" fill="none" stroke="url(#gold)" stroke-width="6"/>
+<use href="#rim" fill="none" stroke="#fff7c8" stroke-width="1.4"/>
+<path d="M5 395V342L58 395Z" fill="url(#gem)" stroke="#21162a" stroke-width="10"/>
+<path d="M5 395V342L58 395Z" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<path d="M295 395V342L242 395Z" fill="url(#gem)" stroke="#21162a" stroke-width="10"/>
+<path d="M295 395V342L242 395Z" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<path d="M5 5H132L5 48Z" fill="#fff0a4" stroke="#21162a" stroke-width="10"/>
+<path d="M5 5H132L5 48Z" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<path d="M295 5H168L295 48Z" fill="#f6a2ff" stroke="#21162a" stroke-width="10"/>
+<path d="M295 5H168L295 48Z" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<path d="M150 6Q155 31 181 37Q155 43 150 70Q145 43 119 37Q145 31 150 6Z" fill="url(#gem)" stroke="#21162a" stroke-width="10"/>
+<path d="M150 6Q155 31 181 37Q155 43 150 70Q145 43 119 37Q145 31 150 6Z" fill="none" stroke="url(#gold)" stroke-width="4"/>
+<path d="M12 383V360L35 383 17 376Z" fill="white" opacity=".5"/>
+</svg>

@@ -1,44 +1,48 @@
-/* ═══════════════════════════════════════════════════════
-   js/core/particles.js
-   Ambient floating particle background
-═══════════════════════════════════════════════════════ */
-(function () {
+/* Small motes for the title screen. Do not animate behind the play modes. */
+(() => {
   const canvas = document.getElementById('particle-canvas');
-  if (!canvas) return;
+  const intro = document.getElementById('intro-screen');
+  if (!canvas || !intro) return;
 
   const ctx = canvas.getContext('2d');
-  let W, H;
-
-  function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener('resize', resize);
-
-  const particles = Array.from({ length: 80 }, () => ({
-    x:   Math.random() * 1920,
-    y:   Math.random() * 1080,
-    r:   Math.random() * 1.5 + 0.3,
-    dx:  (Math.random() - 0.5) * 0.15,
-    dy:  -Math.random() * 0.2 - 0.05,
-    a:   Math.random() * 0.6 + 0.1,
-    hue: Math.random() < 0.6 ? 225 : (Math.random() < 0.5 ? 260 : 45),
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const particles = Array.from({length: 62}, () => ({
+    x: Math.random(), y: Math.random(),
+    radius: .6 + Math.random() * 1.4,
+    drift: (Math.random() - .5) * 10,
+    rise: 5 + Math.random() * 12,
+    color: Math.random() < .65 ? '#ffe499' : '#9effd5',
   }));
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    particles.forEach(p => {
+  let visible = false, frame = 0, last = 0;
+  function draw(now) {
+    frame = requestAnimationFrame(draw);
+    if (now - last < 1000 / 30) return;
+    const dt = Math.min((now - last) / 1000, .1);
+    last = now;
+    const {width, height} = canvas;
+    ctx.clearRect(0, 0, width, height);
+    for (const p of particles) {
+      p.x = (p.x + 1 + p.drift * dt / width) % 1;
+      p.y = (p.y + 1 - p.rise * dt / height) % 1;
       ctx.beginPath();
-      ctx.arc((p.x % W + W) % W, (p.y % H + H) % H, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(${p.hue}, 80%, 70%, ${p.a})`;
+      ctx.arc(p.x * width, p.y * height, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
       ctx.fill();
-      p.x += p.dx;
-      p.y += p.dy;
-      if (p.y < -5) p.y = H + 5;
-    });
-    requestAnimationFrame(draw);
+    }
   }
-
-  draw();
+  function update() {
+    cancelAnimationFrame(frame);
+    canvas.hidden = !visible || document.hidden || reduceMotion.matches;
+    if (canvas.hidden) return;
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+    frame = requestAnimationFrame(draw);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(intro);
+  window.addEventListener('resize', update);
+  document.addEventListener('visibilitychange', update);
+  reduceMotion.addEventListener('change', update);
 })();

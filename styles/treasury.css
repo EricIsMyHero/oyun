@@ -1,0 +1,344 @@
+/* Shared finishes for the shop, season pass and arena rewards. */
+:is(#shop-section,#manapass-section,#trophyroad-section) {
+  --gilt: linear-gradient(175deg,#fff5c0,#eab65b 55%,#b27229);
+  --jade: linear-gradient(170deg,#267963,#114439);
+  --night: linear-gradient(150deg,#383165ed,#161a3afa 60%,#102d37);
+  --marble: linear-gradient(145deg,#fff8e7,#ead8b2);
+  --etch: 0 6px 18px #06091d63, inset 0 0 0 3px #110e2945, inset 0 0 0 4px #ebc37e50;
+  --muted: var(--court-soft);
+  --text: var(--court-ivory);
+  --gold: var(--court-gold);
+  --border: var(--court-line);
+  --font-body: var(--court-sans);
+  --font-head: var(--court-serif);
+  background: transparent;
+  color: var(--court-ivory);
+}
+.treasury-icon { width: 1.35em; height: 1.35em; flex: none; vertical-align: middle; filter: drop-shadow(0 2px 2px #0d09243b); }
+:is(#shop-section,#manapass-section,#trophyroad-section) :focus-visible { outline: 2px solid #fff3ca; outline-offset: -3px; }
+#shop-section :is(.shop-buy-btn,.wallet-topup-btn,.chest-open-btn,.chest-open-again-btn),
+#trophyroad-section :is(.tr-set-btn,.tr-claimable) {
+  color: #361c0c;
+  background: var(--gilt);
+  border: 1px solid #ffe6a4;
+  box-shadow: inset 0 0 0 2px #8353176e, 0 3px 6px #01021650;
+  font: 700 .92rem var(--court-sans);
+  text-transform: none;
+  letter-spacing: .02em;
+  border-radius: 15px 4px;
+  padding: 8px 20px;
+  min-height: 42px;
+}
+#shop-section :is(.wallet-topup-btn,.chest-open-btn[data-chest-payment=usd],.currency-card:not([data-ruby-pack]) button,#shop-pass-link) {
+  background: var(--jade);
+  color: var(--court-ivory);
+}
+:is(#shop-section,#manapass-section,#trophyroad-section) button:hover:not(:disabled) { filter: brightness(1.13); }
+#shop-section button:disabled { background: #303751; color: var(--muted); border-color: var(--border); cursor: default; }
+#shop-toast { background: #122842; font: 600 .95rem var(--court-sans); letter-spacing: normal; }
+
+/* The wallet and shelf labels can be independently scrolled on smaller screens. */
+#shop-section .shop-tagline, #shop-section .section-divider { display: none; }
+#shop-section .section-wrap { padding-top: clamp(18px,2.4vw,36px); }
+#shop-section :is(.section-title,.section-eyebrow) { text-align: center; }
+#shop-section .reveal { opacity: 1; transform: none; }
+#shop-section :is(.wallet-bar,.shop-tabs) {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  padding: 6px;
+  gap: 1px;
+  margin-bottom: 14px;
+  background: var(--court-panel);
+  border: 1px solid var(--court-line);
+  border-radius: 14px;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #ae824d #17142f;
+  box-shadow: var(--etch);
+}
+#shop-section .wallet-item { flex: 1 0 auto; padding: 4px 8px; border: 0; border-right: 1px solid #d4b47736; white-space: nowrap; }
+#shop-section .wallet-label { font: 500 .74rem var(--court-sans); letter-spacing: 0; text-transform: none; }
+#shop-section .wallet-amount { color: var(--gold); font: bold 1rem var(--court-sans); font-variant-numeric: tabular-nums; }
+#shop-section .wallet-topup-btn { width: auto; flex: none; align-self: center; margin: 6px; padding-inline: 12px; }
+#shop-section .shop-tabs { background: linear-gradient(180deg,#172743,#12132c); }
+#shop-section .shop-tab {
+  flex: 1 0 auto;
+  font: 600 .94rem var(--court-sans);
+  color: var(--court-soft) !important;
+  letter-spacing: .01em;
+  border: 1px solid transparent;
+  border-radius: 10px 3px;
+  text-transform: none;
+  bottom: auto;
+}
+#shop-section .shop-tab.active, #shop-section .shop-tab:hover {
+  background: var(--jade);
+  color: var(--court-ivory) !important;
+  border-color: var(--court-gold);
+}
+#shop-section .shop-panel { animation: none; scroll-margin-top: calc(var(--nav-h) + 10px); }
+#shop-section .section-wrap:has(~ #shop-chests.active) { padding-bottom: 0; }
+#shop-section .shop-panel-desc, #manapass-section .mp-hero__sub {
+  font: 500 .95rem/1.5 var(--court-sans);
+  color: var(--court-ivory);
+  margin: 0 auto 16px;
+  max-width: 850px;
+  text-shadow: 0 1px 3px #09051c,0 1px 12px #09051c;
+  text-align: center;
+}
+#shop-section :is(.currency-grid,.cosm-grid,.bundles-grid,.chests-grid) { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }
+#shop-section .currency-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+#shop-section .currency-card { grid-column: span 2; }
+#shop-section :is(.currency-card,.chest-card,.pack-card,.bundle-card,.booster-row,.cosm-card,.shop-subscription-card,.chest-result-box),
+#manapass-section :is(.mp-pass-btn,.mp-progress-section,.mp-track-outer,.mp-totals-section),
+#trophyroad-section :is(.tr-topbar__right,.tr-arena-group) {
+  border: 1px solid #ebc37e;
+  box-shadow: var(--etch);
+  border-radius: 25px 7px;
+  background: radial-gradient(ellipse 60% 52% at 50% 14%,var(--aura,#a274e860),transparent),var(--night);
+  padding: 20px;
+}
+#shop-section :is(.currency-card,.chest-card,.pack-card,.bundle-card,.cosm-card,.shop-subscription-card) { text-align: center; gap: 6px; }
+#shop-section :is(.currency-card__glow,.chest-card__bg-glow,.pack-shimmer) { display: none; }
+#shop-section :is(.currency-name,.bundle-name,.cosm-name,.booster-name,.chest-name,.pack-name,.chest-result-title) {
+  color: var(--court-ivory);
+  font: 700 clamp(1rem,1.5vw,1.28rem)/1.25 var(--court-serif);
+  letter-spacing: .02em;
+}
+#shop-section :is(.chest-rarity-tag,.pack-rarity-tag,.cosm-type) {
+  color: var(--court-gold);
+  font: 700 .73rem var(--court-sans);
+  letter-spacing: .15em;
+  background: none;
+  border: none;
+  margin-inline: auto;
+}
+#shop-section .currency-badge {
+  z-index: 1;
+  background: var(--gilt);
+  font: bold .67rem var(--court-sans);
+  letter-spacing: .05em;
+  padding: 5px 10px;
+  color: #432408;
+  right: 3px;
+  border-radius: 10px 0 0 3px;
+}
+#shop-section :is(.currency-icon,.bundle-icon,.pack-icon,.chest-card__icon,.chest-result-icon) { line-height: 0; margin: -8px auto; }
+#shop-section .court-treasure {
+  width: 155px;
+  filter: var(--tint,brightness(1)) drop-shadow(0 6px 10px #110b2885);
+  transition: transform .35s ease;
+}
+#shop-section :is(.currency-card,.pack-card,.bundle-card):hover .court-treasure { transform: scale(1.08) rotate(3deg); }
+#shop-section :is(.chest-card,.pack-card,.bundle-card,.cosm-card):nth-child(4n+1) { --tint: sepia(.85); --aura: #e4974350; }
+#shop-section :is(.chest-card,.pack-card,.bundle-card,.cosm-card):nth-child(4n+2) { --tint: hue-rotate(-84deg); --aura: #46d7b84d; }
+#shop-section :is(.chest-card,.pack-card,.cosm-card):nth-child(4n) { --tint: hue-rotate(44deg); --aura: #e05d9a47; }
+
+/* Compact marble exchange offers above the ruby shelves. */
+#shop-section .currency-card:not([data-ruby-pack]) {
+  background: var(--marble);
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  text-align: left;
+  gap: 4px 14px;
+  padding: 16px 24px;
+}
+#shop-section .currency-card:not([data-ruby-pack]) .currency-icon { grid-row: span 2; font-size: 2.8rem; }
+#shop-section .currency-card:not([data-ruby-pack]) :is(.currency-name,.currency-amount,.currency-price) { color: #123d33; }
+#shop-section .currency-bonus:empty { display: none; }
+#shop-section .currency-price { font: 700 1.1rem var(--court-sans); margin: 4px 0; }
+#shop-section .currency-card:not([data-ruby-pack]) .currency-price { grid-row: 1; grid-column: 3; font-size: .9rem; margin: 0; text-align: center; }
+#shop-section .currency-bonus { min-height: 0; color: var(--court-mint); font: 500 .84rem/1.2 var(--court-sans); }
+#shop-section :is(.currency-card,.bundle-card,.cosm-card) button { min-width: 66%; }
+#shop-section .currency-card:not([data-ruby-pack]) button { min-height: 38px; }
+#shop-section :is(.pack-price,.cosm-price,.chest-price-ruby,.chest-price-usd,.bundle-timer,.booster-duration) {
+  font: 600 .92rem var(--court-sans);
+  letter-spacing: normal;
+  color: var(--gold);
+}
+#shop-section :is(.pack-price,.cosm-price) svg { margin-right: 4px; }
+#shop-section .pack-odds { justify-content: center; margin: 5px 0; }
+#shop-section .pack-odds span { font: .74rem var(--court-sans); letter-spacing: 0; }
+#shop-section :is(.cosm-preview,.booster-icon) { font-size: 2.3rem; border: 1px solid var(--court-line); }
+#shop-section .booster-row { padding: 18px 24px; gap: 16px; }
+#shop-section .booster-price-col { align-items: center; }
+#shop-section :is(.bundle-card,.cosm-card) button { margin: auto auto 0; }
+#shop-section .bundle-contents { text-align: left; }
+#shop-section .bundle-item::before { content: '✧ '; color: var(--gold); }
+#shop-section :is(.bundle-item,.bundle-save,.booster-tag,.cosm-owned-badge) { font: 600 .85rem var(--court-sans); letter-spacing: 0; }
+#shop-subscription .shop-subscription-card { max-width: 620px; margin: auto; }
+#shop-subscription .shop-subscription-card ul { text-align: left; }
+#shop-subscription .shop-subscription-actions { justify-content: center; }
+#shop-section .chest-reward-preview { margin: 8px 0; justify-content: center; background: #0c10265c; }
+#shop-section :is(.chest-reward-row,.chest-result-reward-label,.chest-result-reward-val,.chest-result-chest-name) { font: 500 .85rem/1.35 var(--court-sans); letter-spacing: normal; text-align: left; }
+#shop-section .chest-result-chest-name { text-align: center; }
+#shop-section .chest-footer { flex-direction: column; border: 0; padding: 0; }
+#shop-section :is(.chest-prices,.chest-payment-actions) { display: grid; width: 100%; grid-template-columns: 1fr 1fr; gap: 6px; }
+#shop-section .chest-open-btn { padding-inline: 4px; }
+#shop-section .chest-result-overlay:not(.active) { visibility: hidden; }
+#shop-section .chest-result-box { min-width: 0; max-height: 94dvh; overflow: auto; background-color: #13162c; overscroll-behavior: contain; }
+#shop-section .chest-result-close { width: 44px; height: 44px; z-index: 1; top: 4px; right: 4px; }
+#shop-section .chest-result-icon .court-treasure { width: min(134px,15dvh); }
+#shop-section .chest-result-title { margin-block: 6px; color: var(--gold); }
+
+/* Season pass */
+#manapass-section .mp-hero { padding: 0; border: none; overflow: visible; }
+#manapass-section .mp-hero__title, #trophyroad-section .tr-hero__title {
+  letter-spacing: .02em;
+  font-family: var(--court-serif);
+  color: var(--gold);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+#manapass-section .mp-pass-selector { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; max-width: 850px; margin: 0 auto 14px; border: 0; }
+#manapass-section .mp-pass-btn {
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 4px 17px;
+  font: 700 clamp(.9rem,2vw,1.4rem) var(--court-serif);
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--court-ivory);
+  border-color: #bda579;
+}
+#manapass-section .mp-pass-btn.active {
+  background: radial-gradient(ellipse at 50% 12%,#a0d69b61,transparent 65%),var(--jade);
+  box-shadow: var(--etch),inset 0 0 0 2px #ffdb90;
+}
+#manapass-section .mp-pass-btn .pass { width: clamp(86px,13vw,145px); transition: transform .3s; }
+#manapass-section .mp-pass-btn.active .pass { transform: translateY(-5px); }
+#manapass-section .mp-pass-btn--silver .pass { filter: grayscale(.9) brightness(1.2); }
+#manapass-section .mp-pass-btn--diamond .pass { filter: hue-rotate(175deg); }
+#manapass-section .mp-pass-price { font: 600 1rem var(--court-sans); opacity: 1; color: var(--gold); }
+#manapass-section .mp-info-bar { display: grid; grid-template-columns: repeat(4,1fr); background: var(--court-panel); max-width: 850px; margin-bottom: 0; }
+#manapass-section .mp-info-item { background: none; min-width: 0; padding: 8px 0; }
+#manapass-section :is(.mp-info-label,.mp-prog-label,.mp-prog-sub,.mp-earn-row,.mp-total-name,.mp-track-row-label) {
+  font: 500 .85rem var(--court-sans);
+  letter-spacing: normal;
+  text-transform: none;
+}
+#manapass-section .mp-info-val { font: 700 .95rem var(--court-sans); color: var(--court-mint); }
+.mp-earning summary { cursor: pointer; color: var(--court-ivory); text-shadow: 0 2px 3px #12143a; font: 600 .92rem var(--court-sans); padding: 12px; }
+#manapass-section .mp-earn-grid { max-width: 100%; margin-bottom: 14px; }
+#manapass-section .mp-earn-pts { color: var(--court-mint); }
+#manapass-section .mp-progress-section { padding: 14px 18px; --aura: #1c535541; }
+#manapass-section .mp-progress-inner { flex-direction: row; margin-bottom: 10px; }
+#manapass-section .mp-prog-tier { color: var(--gold); font: 700 1.25rem var(--court-serif); }
+#manapass-section .mp-prog-fill, #trophyroad-section .tr-progress-fill { background: linear-gradient(90deg,#105b51,#328365); }
+#manapass-section :is(.mp-sim-btn,.mp-shift), #trophyroad-section .tr-navigation button {
+  font: 600 .9rem var(--court-sans);
+  color: var(--court-ivory);
+  letter-spacing: normal;
+  text-transform: none;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--court-panel);
+  min-height: 40px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+#manapass-section :is(.mp-sim-btn:hover,.mp-shift:hover,.mp-sim-btn--max), #trophyroad-section .tr-navigation button:hover { background: var(--jade); border-color: var(--gold); }
+#manapass-section .mp-legend { display: flex; justify-content: center; align-items: center; gap: 16px; background: none; border: 0; font: bold 1.15rem var(--court-serif); text-shadow: 0 2px 6px #14122d; }
+#manapass-section .mp-shift { font-size: 1.25rem; }
+#manapass-section .mp-track-outer { padding: 6px; scrollbar-color: var(--gold) #181633; }
+#manapass-section .mp-track-scroll { padding: 0; }
+#manapass-section .mp-cell { width: 105px; border-color: #efce7b38; background: #1d1e3d99; }
+#manapass-section .mp-cell--reward { height: 110px; gap: 6px; }
+#manapass-section .mp-cell.claimed { background: #1b514ccc; }
+#manapass-section .mp-cell.current { background: #6854895e; border-color: var(--gold); }
+#manapass-section .mp-track-row-label { background: #1b2040; padding: 6px; }
+#manapass-section :is(.mp-tier-num,.mp-rwd-qty) { font-size: .95rem; color: var(--court-ivory); }
+#manapass-section :is(.mp-check,.mp-check-sm) { color: var(--court-mint); font-size: 1rem; }
+#manapass-section .mp-rwd-lbl { font: .78rem/1.1 var(--court-sans); white-space: normal; max-width: 100%; letter-spacing: normal; }
+#manapass-section .mp-totals-section { margin: 16px auto; }
+#manapass-section .mp-totals-title { color: var(--gold); font: 600 1.1rem var(--court-serif); text-transform: none; letter-spacing: .01em; }
+#manapass-section .court-treasure.chest, #trophyroad-section .court-treasure.chest { width: 36px; vertical-align: middle; }
+
+/* The arena list scrolls within the road so progress remains visible. */
+#trophyroad-section .section-wrap { max-width: 850px; }
+#trophyroad-section .tr-topbar { display: block; padding: 0; border: 0; text-align: center; background: none; }
+#trophyroad-section .tr-topbar__right { flex-direction: row; align-items: center; gap: 16px; padding: 14px 20px; min-width: 0; }
+.tr-trophy-input label { color: var(--gold); font: 600 1rem var(--court-sans); }
+#tr-input { height: 42px; font: 600 1rem var(--court-sans); width: 92px; }
+#trophyroad-section .tr-progress-bar { height: 26px; flex: 1; }
+#trophyroad-section .tr-progress-label { mix-blend-mode: normal; font: 700 .9rem var(--court-sans); }
+.tr-navigation { display: flex; justify-content: center; gap: 9px; margin: 12px 0; }
+#trophyroad-section .tr-navigation button { border-radius: 50%; padding: 0; width: 40px; border-color: var(--gold); }
+#trophyroad-section .tr-track { position: relative; height: clamp(310px,calc(100dvh - var(--nav-h) - 278px),540px); overflow: auto; padding: 0; scrollbar-width: thin; scrollbar-color: var(--gold) var(--court-panel); }
+#trophyroad-section .tr-track-inner { max-width: none; padding: 0; gap: 16px; }
+#trophyroad-section .tr-arena-group { overflow: hidden; padding: 0 0 8px; --aura: color-mix(in srgb,var(--ac) 25%,transparent); }
+#trophyroad-section .tr-arena-banner {
+  opacity: 1;
+  background: linear-gradient(90deg,#161527aa,#100d228c),url(../assets/court/realm.webp) center 46% / cover;
+  padding: 15px 8px;
+  border-bottom: 1px solid var(--gold);
+}
+#trophyroad-section .tr-ab-pill { background: var(--marble); box-shadow: var(--etch); border-color: var(--gold); justify-content: center; gap: 8px 16px; padding: 10px 22px; }
+#trophyroad-section :is(.tr-ab-name,.tr-ab-range,.tr-ab-sub) { color: #103d32; font: 600 .95rem var(--court-sans); opacity: 1; }
+#trophyroad-section .tr-ab-name { font: 700 1.18rem var(--court-serif); }
+#trophyroad-section .tr-row { opacity: 1; grid-template-columns: 23% 54px 1fr; padding-right: 9%; min-height: 72px; }
+#trophyroad-section .tr-milestone__dot { display: none; }
+#trophyroad-section .tr-milestone__trophy { font: 700 1.05rem var(--court-sans); }
+#trophyroad-section .tr-node { width: 46px; height: 46px; background: #191933; border: 1px solid var(--gold); box-shadow: var(--etch); font-size: 1.4rem; }
+#trophyroad-section .tr-vline { background: var(--gold); opacity: .65; }
+#trophyroad-section .tr-reward { flex-wrap: nowrap; min-height: 56px; padding: 6px 12px; border-bottom: 1px solid #bd96523d; }
+#trophyroad-section .tr-reward__text { font: 500 1rem var(--court-sans); }
+#trophyroad-section .tr-lock-icon { opacity: .8; font-size: 1rem; }
+#trophyroad-section .tr-row--unlocked .tr-node { background: var(--jade); }
+#trophyroad-section .tr-claimed { color: var(--court-mint); font: 600 .81rem var(--court-sans); }
+
+@media(max-width:960px) {
+  #shop-section :is(.cosm-grid,.bundles-grid,.chests-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #shop-section .currency-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #shop-section .currency-grid .currency-card { grid-column: auto; }
+  #shop-section .currency-card:not([data-ruby-pack]) { display: flex; padding: 18px; }
+  #shop-section .currency-card:not([data-ruby-pack]) .currency-icon { margin-bottom: 8px; }
+}
+@media(max-width:650px) {
+  #shop-section :is(.wallet-bar,.shop-tabs) { margin-bottom: 9px; }
+  #shop-section .wallet-item { padding: 2px 10px; gap: 1px; }
+  #shop-section .shop-tab { padding: 10px 13px; font-size: .86rem; }
+  #shop-section :is(.bundles-grid,.chests-grid,.packs-grid) { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  #shop-section :is(.cosm-grid,.currency-grid), #manapass-section .mp-pass-selector { gap: 9px; }
+  #shop-section :is(.currency-card,.currency-card:not([data-ruby-pack]),.cosm-card) { padding: 16px 8px; gap: 5px; text-align: center; }
+  #shop-section .currency-card:has(.currency-badge) .currency-icon { margin-top: 5px; }
+  #shop-section .currency-card .court-treasure { width: 114px; }
+  #shop-section .currency-bonus { font-size: .78rem; }
+  #shop-section .currency-price { margin-top: auto; }
+  #shop-section :is(.currency-name,.cosm-name,.currency-amount) { font-size: .94rem; }
+  #shop-section .booster-row { padding: 16px; gap: 10px; }
+  #shop-section .booster-price-col { width: 100%; justify-content: space-between; flex-direction: row; }
+  #shop-section .booster-name { flex-wrap: wrap; }
+  #shop-section .bundle-timer { text-align: left; font-size: .8rem; }
+  #shop-section .shop-panel-desc, #manapass-section .mp-hero__sub { font-size: .84rem; margin-bottom: 12px; }
+  #manapass-section .mp-pass-btn { border-radius: 17px 4px; min-width: 0; font-size: clamp(.72rem,3.55vw,.95rem); }
+  #manapass-section .mp-pass-price { font-size: .84rem; }
+  #manapass-section .mp-pass-btn .pass { max-width: 95%; }
+  #manapass-section .mp-progress-section { padding: 12px; }
+  #manapass-section :is(.mp-info-label,.mp-prog-sub) { font-size: .75rem; }
+  #manapass-section .mp-info-val { font-size: .84rem; }
+  #manapass-section .mp-sim-btns { display: grid; grid-template-columns: repeat(6,1fr); }
+  #manapass-section .mp-sim-btn { padding: 4px 2px; font-size: .8rem; }
+  #manapass-section .mp-sim-btn--max { grid-column: span 4; }
+  #manapass-section .mp-sim-btn--reset { grid-column: span 2; }
+  #manapass-section .mp-legend { font-size: .93rem; gap: 8px; padding: 10px 0; }
+  #trophyroad-section .tr-topbar__right { display: block; padding: 12px; }
+  #trophyroad-section .tr-trophy-input { justify-content: center; margin-bottom: 8px; }
+  #trophyroad-section .tr-set-btn { padding-inline: 10px; }
+  #tr-input { width: 76px; }
+  #trophyroad-section .tr-row { grid-template-columns: 60px 40px 1fr; padding-right: 7px; min-height: 64px; }
+  #trophyroad-section .tr-row__left { padding-right: 6px; }
+  #trophyroad-section .tr-node { width: 40px; height: 40px; font-size: 1.25rem; }
+  #trophyroad-section .tr-row__right { padding-left: 4px; }
+  #trophyroad-section .tr-reward { padding-inline: 3px; gap: 3px; }
+  #trophyroad-section :is(.tr-milestone__trophy,.tr-reward__text,.tr-ab-sub,.tr-ab-range) { font-size: .84rem; }
+  #trophyroad-section .tr-ab-line { display: none; }
+  #trophyroad-section .tr-ab-pill { width: 100%; border-radius: 14px; gap: 3px 8px; padding: 8px; }
+  #trophyroad-section .tr-ab-name { font-size: .95rem; }
+  #trophyroad-section .tr-ab-range { flex-basis: 100%; text-align: center; }
+  #trophyroad-section .tr-claim-btn { padding: 6px; font-size: .8rem; }
+  .tr-navigation { gap: 3px; }
+  #trophyroad-section .tr-navigation button { border-radius: 12px 3px; }
+}

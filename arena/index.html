@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b1718">
+  <meta name="theme-color" content="#111432">
+  <link rel="icon" type="image/svg+xml" href="../assets/court/crest.svg">
   <meta name="description" content="Command your Clash-A-Mana deck across five randomly chosen battlegrounds. Capture mana, cross waterfalls and survive the lava. Break the enemy citadel.">
   <title>Clash-A-Mana · The Arena</title>
-  <link rel="stylesheet" href="styles/arena.css?v=51">
+  <link rel="stylesheet" href="../styles/court-fonts.css?v=1">
+  <link rel="stylesheet" href="../styles/frames.css?v=1">
+  <link rel="stylesheet" href="styles/arena.css?v=52">
   <link rel="preload" as="image" href="assets/maps/verdant-basin.webp?v=51" fetchpriority="high">
   <link rel="preload" as="image" href="assets/sprites/arena-structures.webp">
   <script type="importmap">
     {"imports":{
-      "./js/app.mjs":"./js/app.mjs?v=56",
+      "./js/app.mjs":"./js/app.mjs?v=57",
       "./js/ascension.mjs":"./js/ascension.mjs?v=51",
       "./js/abilities.mjs":"./js/abilities.mjs?v=55",
       "./js/high-assassin-abilities.mjs":"./js/high-assassin-abilities.mjs?v=2",
@@ -39,18 +42,18 @@
       "./js/vision.mjs":"./js/vision.mjs?v=51"
     }}
   </script>
-  <script type="module" src="js/app.mjs?v=56"></script>
+  <script type="module" src="js/app.mjs?v=57"></script>
 <link rel="stylesheet" href="../styles/card-power.css?v=1">
 </head>
 <body data-mode="lobby">
   <header class="site-header">
-    <a class="brand" href="../index.html" aria-label="Clash-A-Mana Codex">
-      <svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2 29 9v17L16 34 3 26V9Z"/><path d="m8 12 8 5 8-5M16 17v10M8 12v9l8 5 8-5v-9M16 6v7"/></svg>
-      <span>CLASH<span class="brand-dash">—</span>A<span class="brand-dash">—</span>MANA<small>THE ARENA</small></span>
+    <a class="brand" href="../index.html" aria-label="Clash-A-Mana home">
+      <img src="../assets/court/crest.svg" alt="">
+      <span>Clash-A-Mana</span>
     </a>
     <nav class="header-actions" aria-label="Arena navigation">
       <span class="status-pill"><i></i> SINGLE PLAYER</span>
-      <button type="button" class="text-button" id="guide-button">Field guide <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></button>
+      <button type="button" class="text-button" id="guide-button"><svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5Q6 2 1 4V16Q6 14 10 17Q14 14 19 16V4Q14 2 10 5V17"/></svg> Field guide</button>
       <a class="text-button codex-link" href="../index.html">Codex <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
     </nav>
   </header>
@@ -61,12 +64,17 @@
 
     <div id="app-content" hidden>
       <section class="lobby-intro lobby-only">
-        <div><p class="eyebrow"><span class="fine-line"></span> THE STAGNANTIA BATTLEGROUNDS</p><h1>Five worlds.<br><span>One crown.</span></h1></div>
-        <div class="intro-copy"><p>Raise your deck. Adapt to the battleground.<br>Bring the enemy citadel to its knees.</p><div class="intro-facts"><span>8-CARD DECK</span><i></i><span>5 RANDOM ARENAS</span><i></i><span>1 CITADEL</span></div><a class="text-button" href="../crosslane/">Play Crosslane 3D <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-5-5 5 5-5 5"/></svg></a></div>
+        <p class="eyebrow">Stagnantia Battlegrounds</p>
+        <h1>The Arena</h1>
+        <p>Build your deck and bring down the enemy citadel.</p>
+        <div class="intro-actions">
+          <a class="primary-button" href="#deck-panel">Build your deck <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
+          <a class="secondary-button" href="../crosslane/">Crosslane 3D <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-5-5 5 5-5 5"/></svg></a>
+        </div>
       </section>
 
       <nav class="arena-previews lobby-only" aria-label="Preview battlegrounds">
-        <span class="preview-caption">EXPLORE THE ARENAS<small>Each battle chooses randomly</small></span>
+        <span class="preview-caption">Battlegrounds<small>Each match draws a random map</small></span>
         <button type="button" data-preview-arena="verdant" aria-pressed="true"><span>01</span><strong>Verdant Basin<small>Three routes · Mana wells</small></strong></button>
         <button type="button" data-preview-arena="waterfall" aria-pressed="false"><span>02</span><strong>Cascade Hollow<small>Two routes · Waterfall</small></strong></button>
         <button type="button" data-preview-arena="lava" aria-pressed="false"><span>03</span><strong>Ember Rift<small>One route · Lava &amp; mana orb</small></strong></button>
@@ -81,7 +89,7 @@
         </div>
         <div id="arena-stage" class="arena-stage">
           <canvas id="arena-canvas" tabindex="0" aria-label="Battlefield camera. Drag or swipe to explore; arrow keys or WASD move the view. Home or Space returns to your citadel. Tap to place a selected card; dragging the map never deploys it. Fog hides enemies outside allied vision. Keys 1 to 4 select a card; Q selects a spell."></canvas>
-          <div class="map-title lobby-only"><span id="preview-arena-number" class="micro-label">ARENA 01</span><h2 id="preview-arena-name">Verdant Basin</h2><span id="preview-arena-theme">THE MANA FRONTIER</span></div>
+          <div class="map-title lobby-only" aria-live="polite"><span id="preview-arena-number" class="micro-label">ARENA 01</span><h2 id="preview-arena-name">Verdant Basin</h2><span id="preview-arena-theme">THE MANA FRONTIER</span></div>
           <div id="node-hud" class="node-hud battle-only" hidden aria-label="Mana well ownership"></div>
           <div id="arena-condition" class="arena-condition battle-only" hidden></div>
           <div class="camera-hint battle-only" hidden>DRAG TO EXPLORE <span>· WASD / ARROWS</span></div>
@@ -113,19 +121,19 @@
       </section>
 
       <section id="deck-panel" class="deck-panel lobby-only" aria-labelledby="deck-title">
-        <div class="section-heading"><div><p class="eyebrow">YOUR COMMAND</p><h2 id="deck-title">Assemble the vanguard.</h2><p>Eight units. One spell cycle. Every choice matters.</p></div><div class="deck-actions"><button type="button" class="secondary-button" id="quick-build"><svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg> Quick build</button><button type="button" class="text-button" id="clear-deck">Clear</button></div></div>
+        <div class="section-heading"><div><p class="eyebrow">Battle preparation</p><h2 id="deck-title">Your deck</h2><p>Your first four units form your opening hand.</p></div><div class="deck-actions"><button type="button" class="secondary-button" id="quick-build"><svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg> Quick build</button><button type="button" class="text-button" id="clear-deck">Clear</button></div></div>
         <div class="deck-summary"><span>UNIT DECK <strong id="deck-count">0 / 8</strong></span><span>AVERAGE MANA <strong id="average-mana">—</strong></span></div>
         <div id="selected-deck" class="selected-deck" aria-label="Selected unit deck"></div>
         <div class="spell-loadout"><div class="spell-loadout-label"><span class="micro-label">SPELL CYCLE</span><strong id="spell-load">0 / 5 charge</strong><span>One active spell.<br>Cast to cycle.</span></div><div id="selected-spells" class="selected-spells" aria-label="Selected spell cycle"></div><div class="deploy-action"><button type="button" id="start-match" class="primary-button" disabled>Enter the arena <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-5-5 5 5-5 5"/></svg></button><span id="start-hint">Choose 8 units and at least 1 spell.</span></div></div>
       </section>
 
       <section id="library" class="library lobby-only" aria-labelledby="library-title">
-        <div class="section-heading"><div><p class="eyebrow">THE ENTITY REGISTRY</p><h2 id="library-title">Choose your allegiance.</h2></div><p id="roster-summary" class="roster-summary"></p></div>
+        <div class="section-heading"><div><p class="eyebrow">Deck builder</p><h2 id="library-title">Unit &amp; spell registry</h2></div><p id="roster-summary" class="roster-summary"></p></div>
         <div class="library-controls"><div class="library-tabs" role="tablist" aria-label="Catalog type"><button type="button" id="troop-tab" role="tab" aria-selected="true" aria-controls="catalog-grid">Units <span id="troop-total">186</span></button><button type="button" id="spell-tab" role="tab" aria-selected="false" aria-controls="catalog-grid">Spells <span id="spell-total">26</span></button></div><label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" id="card-search" placeholder="Search names, roles, types…" aria-label="Search the catalog"></label><label class="filter-label"><span class="sr-only">Readiness</span><select id="readiness-filter"><option value="all">All entries</option><option value="ready">Battle-ready</option><option value="locked">Needs data</option></select></label><label class="filter-label"><span class="sr-only">Rarity</span><select id="rarity-filter"><option value="all">All rarities</option></select></label><label class="filter-label"><span class="sr-only">Class</span><select id="class-filter"><option value="all">All roles</option></select></label></div>
-        <div class="library-caption"><p id="catalog-summary" role="status"></p><span><i class="small-lock" aria-hidden="true"></i> Unfinished Codex entries stay locked. No invented stats.</span></div>
+        <div class="library-caption"><p id="catalog-summary" role="status"></p><span><i class="small-lock" aria-hidden="true"></i> Locked entries are missing battle data.</span></div>
         <div id="catalog-grid" class="catalog-grid" role="tabpanel" aria-labelledby="troop-tab"></div>
       </section>
-      <footer class="site-footer lobby-only"><span>CLASH-A-MANA <i>·</i> THE STAGNANTIA PROJECT</span><span>Built from the Codex. Fought in real time.</span><a href="../index.html">Return to the archive <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></footer>
+      <footer class="site-footer lobby-only"><span>CLASH-A-MANA <i>·</i> THE STAGNANTIA PROJECT</span><span>Built from the Codex. Fought in real time.</span><a href="#deck-panel">Back to your deck <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></footer>
     </div>
   </main>
 
