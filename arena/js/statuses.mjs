@@ -26,7 +26,16 @@ export const statusesAt=(u,kind,time)=>(u?.statuses||[]).filter(s=>s.kind===kind
 export const hasStatus=(u,kind,time)=>statusesAt(u,kind,time).length>0;
 export const bonusMultiplier=(u,time)=>hasStatus(u,'absoluteWeakness',time)?.7:1;
 export const canApplyStatuses=(u,time)=>!hasStatus(u,'absoluteWeakness',time);
-export const statusMagnitude=(u,kind,time)=>Math.max(0,...statusesAt(u,kind,time).map(s=>num(s.magnitude)))*(BONUS_STATUSES.has(kind)?bonusMultiplier(u,time):1);
+export function statusMagnitude(u,kind,time){
+  const entries=statusesAt(u,kind,time);
+  let value=Math.max(0,...entries.map(s=>num(s.magnitude)));
+  if(kind==='slow'){
+    // Each bullet expires independently. Regular slows still use strongest wins.
+    const bullets=entries.filter(s=>s.nortex).length;
+    value=Math.max(value,Math.min(.30,bullets*.02));
+  }
+  return value*(BONUS_STATUSES.has(kind)?bonusMultiplier(u,time):1);
+}
 
 export function effectDefinition(name,{area=false}={}) {
   const kind=statusKind(name),base=kind==='movementSlow'?'slow':kind;
@@ -83,7 +92,7 @@ export function transferCriticalChance(source,target,amount,time) {
 
 export function statusParameters(kind,magnitude,extra={}) {
   const params={...extra};
-  if(kind==='slow')magnitude=clamp(num(magnitude),.1,.95);
+  if(kind==='slow')magnitude=extra.nortex ? .02 : clamp(num(magnitude),.1,.95);
   if(kind==='blind')magnitude=clamp(num(magnitude),.125,1);
   if(kind==='misfortune')magnitude=clamp(num(magnitude),.1,1);
   if(kind==='curse')magnitude=Math.max(.25,num(magnitude));

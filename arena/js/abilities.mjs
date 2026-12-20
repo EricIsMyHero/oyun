@@ -20,9 +20,9 @@ const reacherMode=(ctx,u,target=null)=>{
   if(u.memory.combatMode!==index){u.burstIndex=0;u.burstTargetId=null;u.memory.combatMode=index;}
   Object.assign(u.stats,{damage:mode.damage,attackSpeed:mode.interval,delay:mode.delay,range:mode.range});
 };
-const poisonHit=(ctx,u,t,result,count,amount)=>{
+const poisonHit=(ctx,u,t,result,count,amount,options={})=>{
   if(!damageEvent(result)||t.isCastle)return;
-  ctx.status(t,'poison',count*STATUS_INTERVALS.poison,0,u,{amount,stack:true});
+  ctx.status(t,'poison',count*STATUS_INTERVALS.poison,0,u,{amount,stack:true,...options});
   ctx.fx('poison',t.x,t.y,{side:u.side,duration:.5});
 };
 const allies = (ctx,u,r=radius(u,ctx),self=false) => ctx.near(u,r,t=>t.side===u.side&&(self||t!==u));
@@ -245,11 +245,34 @@ export const ABILITIES = {
       else if(step===2)ctx.status(target,'stun',up?1.25:.75,0,u);
     },
   },
-  hammies:{spawn(ctx,u){ctx.status(u,'speedBonus',12,.2,u);}},
+  hammies:{
+    spawn(ctx,u){ctx.status(u,'speedBonus',12,.2,u);},
+    attack(ctx,u,t,hit){
+      if(u.def.starLevel===4&&!u.memory.starStrike&&hasStatus(u,'speedBonus',ctx.time)){
+        hit.damage*=1.5;
+        hit.starStrike=true;
+      }
+    },
+    hit(ctx,u,t,r,hit){if(hit?.starStrike&&damageEvent(r))u.memory.starStrike=true;},
+  },
   'b-b':{incoming(ctx,u,s,hit){if(animal(s))hit.damage*=.4;}},
   scrapy:{attack(ctx,u,t,hit){hit.bypassShield=true;if(ctx.random()<.25)hit.damage*=1.5;}},
-  nitrox:{tick(ctx,u){aura(ctx,u,'attackHaste',.12);}},
-  nortex:{attack(ctx,u,t,hit){hit.damage*=1+.4*hit.burstIndex;}},
+  nitrox:{
+    tick(ctx,u){aura(ctx,u,'attackHaste',.12);},
+    death(ctx,u){
+      if(u.def.starLevel!==4)return;
+      const r=radius(u,ctx);
+      ctx.fx('wave',u.x,u.y,{side:u.side,radius:r,angle:360,duration:.5});
+      for(const t of enemies(ctx,u,r))ctx.damage(u,t,42,{kind:'ability',secondary:true});
+    },
+  },
+  nortex:{
+    attack(ctx,u,t,hit){hit.damage*=1+.4*hit.burstIndex;},
+    hit(ctx,u,t,r){
+      if(u.def.starLevel===4&&damageEvent(r)&&!t.isCastle&&!t.isBuilding)
+        ctx.status(t,'slow',3,.02,u,{stack:true,nortex:true});
+    },
+  },
   fen:{hit(ctx,u,t,result){
     if(damageEvent(result)&&!t.isCastle&&!t.isBuilding)ctx.status(t,'blind',7,.125,u);
   }},
@@ -287,8 +310,8 @@ export const ABILITIES = {
     },
     death(ctx,u){enemies(ctx,u).forEach(t=>ctx.damage(u,t,150,{kind:'ability',secondary:true}));ctx.fx('explosion',u.x,u.y,{radius:radius(u,ctx),side:u.side});},
   },
-  henry:{attack(ctx,u,t,hit){if(animal(t))hit.damage*=1.4;}},
-  venomora:{hit(ctx,u,t,result){if(damageEvent(result)&&!t.isCastle)ctx.status(t,'slow',2,.25,u);}},
+  henry:{attack(ctx,u,t,hit){if(animal(t))hit.damage*=u.def.starLevel===4?1.6:1.4;}},
+  venomora:{hit(ctx,u,t,result){if(!t.isBuilding)poisonHit(ctx,u,t,result,4,2,{movementSlow:false,canCrit:u.def.starLevel===4});}},
   blocker:{
     incoming(ctx,u,s,hit){if(s&&hit.kind==='attack'&&front(ctx,u,s))hit.damage*=.7;},
     tick(ctx,u){aura(ctx,u,'spellProtection',.2);},

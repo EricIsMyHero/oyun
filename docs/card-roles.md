@@ -1,8 +1,8 @@
 # Card class and subclass audit
 
-All **176 root cards and 241 definitions** were reviewed individually against
-current native ability prose, base stats and authored attack profiles. **157
-class/subclass pairs changed**; 84 existing pairs were retained after review.
+All **186 root cards and 255 definitions** were reviewed individually against
+current native ability prose, base stats and authored attack profiles. **172
+class/subclass pairs changed** and 83 existing pairs were retained after review.
 Previously, 57 records had no class and 73 had no subclass. Invalid placeholders
 such as `Suicide Assassin`, `Ölü` and `-` are removed from current role fields.
 Creature type remains a separate property.
@@ -39,7 +39,7 @@ The Codex's Card Roles page explains the seven primary roles.
 
 Only `class` and `subclass` change inside card definitions. All other source
 fields, native abilities, stats, combat profiles, forms and Power values remain
-identical. There are still 138 battle-ready roots and 38 roots with incomplete
+identical. There are now 148 battle-ready roots and 38 roots with incomplete
 battle data. Filling role labels does not invent combat facts or unlock those
 cards automatically. Imported cards receive editorial roles based on the
 available source mechanics, while missing combat geometry remains unspecified.
@@ -372,7 +372,7 @@ Distinct deployment, summoning, copying, transformation or expendable-unit mecha
 | nortex | Nortex | Marksman / Stacker | Marksman / Burst | Updated |
 | gloop | Gloop | Tank / Pure | Tank / Warden | Updated |
 | henry | Henry | Fighter / Berserker | Fighter / Slayer | Updated |
-| venomora | Venomora | Mage / Controller | Mage / Controller | Retained |
+| venomora | Venomora | Mage / Controller | Marksman / Poisoner | Changed |
 | blocker | Blocker | Tank / Protector | Tank / Protector | Retained |
 | fen | Fen | Fighter / Blinder | Marksman / Debuffer | Updated |
 | ben | Ben | Fighter / Bleeder | Marksman / Bleeder | Updated |

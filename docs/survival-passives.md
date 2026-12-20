@@ -12,7 +12,7 @@ Korluq rəqibin nişanlı atışını dayandırır, yolunu çaşdırır və təm
 
 | Passiv | Səviyyə limiti | Sv. 1 effekti |
 |---|---:|---|
-| Venomora (venomora) | 5 | Vuruşlar rəqibi 2 saniyə 25% yavaşladır. |
+| Venomora (venomora) | 5 | Hər vuruş ayrıca 4 dəfə zəhər hasarı verir (0,75 saniyə ara ilə). Səviyyələr üzrə hasar 2/3/4/4/5-dir. 4-cü səviyyədən etibarən zəhər kritik vura bilər. |
 | Toxic (toxic) | 5 | Vuruşlar 3 saniyə ərzində hər saniyə 2 zəhər hasarı verir. Müddət yenilənir, üst-üstə yığılmır. |
 | Magmara (magmara) | 5 | Vuruşlar 2 saniyə ərzində hər saniyə 3 yanma hasarı verir. Müddət yenilənir, üst-üstə yığılmır. |
 | Aeralis (aeralis) | 5 | Vuruşlar rəqibi 12 piksel geri itələyir. |

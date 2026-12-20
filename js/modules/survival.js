@@ -1071,8 +1071,8 @@ function survivalDamageEnemy(enemy, amount, color, onHit = true, quiet = false) 
   }
   if (!onHit) return actual;
   if (hpLoss > 0 && Math.random() * 100 < survivalTraitLifestealChance()) { survivalHeal(hpLoss * stats.lifesteal / 100); survivalTraitLifesteal(); }
-  const slow = survivalPassiveLevel('venomora');
-  if (slow) { enemy.slowTime = 2; enemy.slowAmount = (25 + (slow - 1) * 5) / 100; }
+  const venom = survivalPassiveLevel('venomora');
+  if (venom) (enemy.venom ||= []).push({level:venom, ticks:4, next:0.75});
   const poison = survivalPassiveLevel('toxic');
   if (poison) { enemy.poisonTime = 3; enemy.poisonDps = 2 * poison; }
   const burn = survivalPassiveLevel('magmara');
@@ -1334,6 +1334,18 @@ function survivalUpdate(dt) {
   st.enemies.forEach(e => {
     if (e.hp <= 0) return;
     e.flash = Math.max(0, (e.flash || 0) - dt);
+    if (e.venom?.length) {
+      for (const dose of e.venom) {
+        dose.next -= dt;
+        while (dose.ticks && dose.next <= 1e-8 && e.hp > 0) {
+          const critical = dose.level >= 4 && Math.random() * 100 < survivalTraitCrit();
+          survivalDamageEnemy(e, survivalVenomDamage(dose.level) * (critical ? st.stats.criticDamage : 1), '#a3e635', false);
+          dose.ticks--;
+          dose.next += 0.75;
+        }
+      }
+      e.venom = e.venom.filter(dose => dose.ticks);
+    }
     for (const [timer, dps, color] of [['poisonTime', 'poisonDps', '#a3e635'], ['burnTime', 'burnDps', '#fb923c']]) {
       const active = Math.min(dt, e[timer] || 0);
       if (active > 0) {
@@ -1516,11 +1528,12 @@ function survivalRender(ctx) {
   });
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   st.enemies.forEach(e => {
-    if (e.slowTime > 0 || e.poisonTime > 0 || e.burnTime > 0) {
-      ctx.strokeStyle = e.slowTime > 0 ? '#67e8f9' : e.poisonTime > 0 ? '#a3e635' : '#fb923c';
+    const poisoned = e.poisonTime > 0 || e.venom?.length;
+    if (e.slowTime > 0 || poisoned || e.burnTime > 0) {
+      ctx.strokeStyle = e.slowTime > 0 ? '#67e8f9' : poisoned ? '#a3e635' : '#fb923c';
       ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, e.radius + 3, 0, Math.PI * 2); ctx.stroke();
       ctx.font = '11px sans-serif';
-      const status = `${e.slowTime > 0 ? '❄' : ''}${e.poisonTime > 0 ? '☠' : ''}${e.burnTime > 0 ? '♨' : ''}`;
+      const status = `${e.slowTime > 0 ? '❄' : ''}${poisoned ? '☠' : ''}${e.burnTime > 0 ? '♨' : ''}`;
       ctx.fillStyle = '#fff'; ctx.fillText(status, e.x, e.y + 26);
     }
     survivalDrawEnemy(ctx, e);

@@ -36,7 +36,10 @@ function restoreHistoricalAbilityNames(card){
  return out;
 }
 // Keep import and role-audit snapshots anchored to their original balance.
+const previousLevels=require('./fixtures/pre-four-star-levels.json');
 const preBalance={
+ henry:{stats:{sps:'50',attackSpeed:'0.90s'}},
+ venomora:{trait:'Atışları rəqibləri <b>2</b> saniyəlik <b>25%</b> yavaşladar',effects:[{type:'slow',percentage:25,duration:2}]},
  nightfang:{stats:{damage:'2',sps:'20',attackSpeed:'0.10s'},additionalStats:{range:'12000',criticalChance:'10%'}},
  maapp:{
   stats:{sps:'8',attackSpeed:'0.30s',mana:'4'},
@@ -54,8 +57,12 @@ const preBalance={
 };
 function restorePreBalance(card){
  const previous=preBalance[card.id];
- if(!previous)return card;
  const restored=structuredClone(card);
+ visitDefinitions(restored,card.id,(form,key)=>{
+  if(Object.hasOwn(previousLevels,key))form.showlevels=structuredClone(previousLevels[key]);
+  else delete form.showlevels;
+ });
+ if(!previous)return restored;
  function restore(form,fields){
   for(const [key,value] of Object.entries(fields)){
    if(value&&typeof value==='object'&&!Array.isArray(value))restore(form[key],value);

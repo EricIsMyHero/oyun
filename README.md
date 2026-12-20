@@ -22,6 +22,27 @@ Run the Node.js regression suite from the same directory.
 node --test tests/*.test.cjs
 ```
 
+## Four-star cards
+
+In the Codex, open **Star Levels** on a card or form to see its upgrades.
+In Arena, choose **Star level for both teams** under **Your deck** before starting.
+Base is the default. Each star includes all earlier upgrades.
+
+| Stars | Upgrade |
+| --- | --- |
+| 1 | One base stat |
+| 2 | One base or additional stat |
+| 3 | One additional or extra stat |
+| 4 | A new or enhanced passive |
+
+The selected level also applies to summons, partner upgrades and alternate forms.
+Power scores describe the base card. Cards with incomplete combat data still
+show their upgrades in the Codex. Survival keeps its own progression.
+
+After changing card stats, roles or the rules in `arena/js/stars.mjs`, run
+`node scripts/star-levels.mjs` to refresh the Azerbaijani descriptions in
+`rarity/`, then `node --test tests/card-stars.test.cjs` to verify them.
+
 ## Real-time Arena
 
 Open [arena/index.html](arena/index.html) through the same HTTP server as the

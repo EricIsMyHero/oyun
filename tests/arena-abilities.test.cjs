@@ -118,7 +118,7 @@ const cases={
   nitrox:({ctx,u,t,rule,records})=>{t.side=0;rule.tick(ctx,u);assert.equal(records.statuses[0].kind,'attackHaste');close(records.statuses[0].magnitude,.12);},
   gloop:({ctx,u,rule,records})=>{assert.equal(u.stats.life,100);assert.deepEqual(rule.lifeDecay,{fraction:.01,interval:1});assert.equal(rule.contactAttack,true);rule.death(ctx,u);assert.equal(records.damage[0].amount,150);},
   henry:({ctx,u,t,rule,hit})=>{t.def={...t.def,type:['Animal']};rule.attack(ctx,u,t,hit);close(hit.damage,14);},
-  venomora:({ctx,u,t,rule,result,records})=>{rule.hit(ctx,u,t,result);assert.equal(records.statuses[0].duration,2);close(records.statuses[0].magnitude,.25);},
+  venomora:({ctx,u,t,rule,result,records})=>{rule.hit(ctx,u,t,result);const s=records.statuses[0];assert.equal(s.kind,'poison');assert.equal(s.duration,3);assert.equal(s.amount,2);},
   blocker:({ctx,u,t,rule,hit,records})=>{rule.incoming(ctx,u,t,hit);close(hit.damage,7);t.side=0;rule.tick(ctx,u);assert.equal(records.statuses[0].kind,'spellProtection');},
   ben:({ctx,u,t,rule,result,records})=>{for(let i=0;i<4;i++)rule.hit(ctx,u,t,result);assert.equal(records.statuses.length,1);assert.equal(records.statuses[0].duration,2);assert.equal(records.statuses[0].amount,10);},
   freak:({ctx,u,rule,records})=>{u.hp-=10;rule.tick(ctx,u,1);assert.equal(u.hp,u.maxHp-9);rule.death(ctx,u);assert.equal(records.spawn[0].options.count,2);},

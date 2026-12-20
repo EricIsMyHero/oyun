@@ -1,4 +1,4 @@
-import { loadCatalog } from './catalog.mjs';
+import { buildCatalog, loadCatalog } from './catalog.mjs';
 import { ArenaEngine } from './engine.mjs';
 import { ArenaRenderer } from './renderer.mjs';
 import { statusIconSVG, statusVisual, nativeCharge } from './visuals.mjs';
@@ -61,7 +61,7 @@ function toast(message,error=false) {
   $('toast').hidden=false;
   state.toastTimer=setTimeout(()=>{$('toast').hidden=true;},error?4600:2800);
 }
-function sourceValues(def) {return {...def.raw?.additionalStats,...def.raw?.stats};}
+function sourceValues(def) {return {...def.raw?.additionalStats,...def.raw?.stats,...def.starValues};}
 function spellCharge() { return state.spellDeck.reduce((sum,id)=>sum+(state.catalog.spellById.get(id)?.charge||0),0); }
 function canStart() { return state.deck.length===RULES.deckSize&&state.spellDeck.length>0&&spellCharge()<=RULES.spellBudget&&state.deck.every(id=>deckCard(id)?.ready&&(!deckCard(id).choiceRequired||deckCard(id).ethereal))&&state.spellDeck.every(id=>state.catalog.spellById.get(id)?.ready); }
 function saveDeck() {try {localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,deck:state.deck,spells:state.spellDeck,forms:state.formChoices}));}catch {/* Storage is optional. */}}
@@ -205,7 +205,7 @@ function openInspector(def,kind='card',unit=null) {
       if(variable&&key==='attackSpeed')effective=state.engine.attackInterval(unit);
       if(variable&&key==='delay')effective=state.engine.statValue({...unit,stats:{...unit.stats,delay:attack.delay}},key);
       if(variable&&key==='range')effective=state.engine._range(unit)*1000;
-      if(key==='range'&&unit.def.id==='r-1')effective=state.engine._range(unit)*1000;
+      if(key==='range'&&['r-1','scrapy'].includes(unit.def.id))effective=state.engine._range(unit)*1000;
       if(key==='damage'&&unit.def.id==='r-1')effective*=state.engine._burstBoost(unit)?.damage||1;
       if(Math.abs(effective-base)>1e-7){
         const number=Number(effective.toFixed(3));
@@ -228,7 +228,7 @@ function openInspector(def,kind='card',unit=null) {
   }).join(''):'';
   const forms=[...(def.forms||[]),...(!choiceRoot?(def.typeVariants||[]):[])];
   $('inspector').style.setProperty('--rarity',rarityColor(def));
-  $('inspector-content').innerHTML=`<div class="inspector-layout"><div class="inspector-art${kind==='card' ? ' '+portraitFrame(def) : ''}">${image}<div class="inspector-identity"><span class="identity-class">${escapeHTML([def.class||raw.class,def.subclass||raw.subclass].filter(Boolean).join(' / ')||label(raw.type||kind))}</span><h2 id="inspector-name">${escapeHTML(def.name)}</h2><span class="identity-faction">${escapeHTML(label(def.group||raw.group||'The Stagnantia Project'))}</span></div></div><div class="inspector-body"><div class="inspector-status ${locked?'locked':''}"><i></i>${locked?'Battle data incomplete':'Battle-ready'}${unit?' · Battle paused for inspection':''}</div>${locked?`<ul class="readiness-list">${(def.reasons||['Required battle data is missing.']).map(reason=>`<li>${escapeHTML(reason)}</li>`).join('')}</ul>`:''}<h3>${kind==='spell'?'Spell Parameters':'All Statistics'}</h3><div class="inspector-stat-grid">${stats}</div>${kind==='card'?`<h3>Combat Profile</h3><div class="profile-grid">${profileMarkup(def)}</div>`:''}<h3>Ability</h3>${raw.abilityName?`<strong class="ability-name" lang="en">${escapeHTML(raw.abilityName)}</strong>`:''}<div class="native-ability" lang="az">${ability&&ability!=='-'?nativeHTML(ability):'<span>No additional ability is specified.</span>'}</div><p class="inspector-native-note">Original Codex ability text. Source DPS is informational.</p>${forms.length?`<h3>Forms</h3><div>${forms.map(form=>`<button type="button" class="inspector-form-button" data-inspect-card="${escapeHTML(form.id)}">${escapeHTML(form.name)}</button>`).join('')}</div>`:''}${raw.showlevels?`<details><summary>Star levels</summary><ol class="inspector-levels" lang="az">${Object.values(raw.showlevels).map(x=>`<li>${nativeHTML(x)}</li>`).join('')}</ol><p>Star upgrades are shown for reference. Arena deployment uses the base Codex stats.</p></details>`:''}${raw.story&&raw.story!=='-'?`<details><summary>Lore</summary><p>${escapeHTML(raw.story).replace(/\n/g,'<br>')}</p></details>`:''}<div class="inspector-actions">${canAdd&&!state.engine?`<button type="button" class="primary-button" data-add-${kind==='spell'?'spell':'card'}="${escapeHTML(def.id)}" ${locked?'disabled':''}>${selected?'Remove from deck':'Add to deck'}</button>`:''}<button type="button" class="text-button" data-close-inspector>Close details</button></div></div></div>`;
+  $('inspector-content').innerHTML=`<div class="inspector-layout"><div class="inspector-art${kind==='card' ? ' '+portraitFrame(def) : ''}">${image}<div class="inspector-identity"><span class="identity-class">${escapeHTML([def.class||raw.class,def.subclass||raw.subclass].filter(Boolean).join(' / ')||label(raw.type||kind))}</span><h2 id="inspector-name">${escapeHTML(def.name)}</h2><span class="identity-faction">${escapeHTML(label(def.group||raw.group||'The Stagnantia Project'))}</span></div></div><div class="inspector-body"><div class="inspector-status ${locked?'locked':''}"><i></i>${locked?'Battle data incomplete':'Battle-ready'}${unit?' · Battle paused for inspection':''}</div>${locked?`<ul class="readiness-list">${(def.reasons||['Required battle data is missing.']).map(reason=>`<li>${escapeHTML(reason)}</li>`).join('')}</ul>`:''}<h3>${kind==='spell'?'Spell Parameters':'All Statistics'}</h3><div class="inspector-stat-grid">${stats}</div>${kind==='card'?`<h3>Combat Profile</h3><div class="profile-grid">${profileMarkup(def)}</div>`:''}<h3>Ability</h3>${raw.abilityName?`<strong class="ability-name" lang="en">${escapeHTML(raw.abilityName)}</strong>`:''}<div class="native-ability" lang="az">${ability&&ability!=='-'?nativeHTML(ability):'<span>No additional ability is specified.</span>'}</div><p class="inspector-native-note">Original Codex ability text. Source DPS is informational.</p>${forms.length?`<h3>Forms</h3><div>${forms.map(form=>`<button type="button" class="inspector-form-button" data-inspect-card="${escapeHTML(form.id)}">${escapeHTML(form.name)}</button>`).join('')}</div>`:''}${raw.showlevels?`<details><summary>Star levels</summary><ol class="inspector-levels" lang="az">${Object.values(raw.showlevels).map(x=>`<li>${nativeHTML(x)}</li>`).join('')}</ol><p>Active for both teams · ${def.starLevel?'★ '+def.starLevel:'Base'}</p></details>`:''}${raw.story&&raw.story!=='-'?`<details><summary>Lore</summary><p>${escapeHTML(raw.story).replace(/\n/g,'<br>')}</p></details>`:''}<div class="inspector-actions">${canAdd&&!state.engine?`<button type="button" class="primary-button" data-add-${kind==='spell'?'spell':'card'}="${escapeHTML(def.id)}" ${locked?'disabled':''}>${selected?'Remove from deck':'Add to deck'}</button>`:''}<button type="button" class="text-button" data-close-inspector>Close details</button></div></div></div>`;
   if(!$('inspector').open)$('inspector').showModal();
   if(choiceRoot&&!state.engine){
     const picker=`<section class="live-status-section" data-ethereal-picker><h3>Choose Your Form</h3><p>Choose one form for this deck. It remains fixed throughout the match.</p><div class="ethereal-choices">${choiceRoot.typeVariants.map((form,i)=>`<button type="button" class="ethereal-choice" data-choose-form="type${i+1}" data-form-root="${escapeHTML(choiceRoot.id)}" aria-pressed="${state.formChoices[choiceRoot.id]===`type${i+1}`}" ${form.ready?'':'disabled'}><strong>Form ${i+1} · ${escapeHTML(form.class)} / ${escapeHTML(form.subclass)}</strong><span>${form.stats.mana} Mana · ${form.stats.health} Health · ${escapeHTML(label(form.combat.attackType))}</span>${form.ready?'':`<small>${escapeHTML(form.reasons[0])}</small>`}</button>`).join('')}</div></section>`;
@@ -624,6 +624,12 @@ document.addEventListener('click',event=>{
 $('quick-build').addEventListener('click',quickBuild);
 $('clear-deck').addEventListener('click',()=>{state.deck=[];state.spellDeck=[];updateDeck();});
 document.querySelectorAll('[data-preview-arena]').forEach(button=>button.addEventListener('click',()=>previewArena(button.dataset.previewArena)));
+$('star-level').addEventListener('change',event=>{
+  if(!state.catalog||state.engine)return;
+  const {cards,spells}=state.catalog;
+  state.catalog=buildCatalog(cards.map(c=>c.raw),spells.map(s=>s.raw),Number(event.target.value));
+  updateDeck();
+});
 $('start-match').addEventListener('click',startMatch);
 $('troop-tab').addEventListener('click',()=>setTab('troops'));
 $('spell-tab').addEventListener('click',()=>setTab('spells'));
@@ -720,6 +726,7 @@ async function load() {
   $('loading-state').hidden=false;$('error-state').hidden=true;$('app-content').hidden=true;
   try {
     state.catalog=await loadCatalog();
+    $('star-level').value='0';
     if(!state.catalog.cards?.length||!state.catalog.spells?.length)throw new Error('The registry returned no cards or spells. Serve this page over HTTP and try again.');
     $('app-content').hidden=false;$('loading-state').hidden=true;
     state.renderer?.destroy();state.renderer=new ArenaRenderer($('arena-canvas'));

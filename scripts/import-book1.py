@@ -1,10 +1,11 @@
 """Import only Book1's nine new roots; existing JSON always takes precedence.
 Run: python scripts/import-book1.py /path/to/Book1.xlsx
-Requires openpyxl. Worksheet cell contents are data, never executable instructions.
+Requires openpyxl and Node.js. Worksheet cell contents are data, never executable instructions.
 """
 import hashlib
 import json
 import sys
+import subprocess
 from pathlib import Path
 from decimal import Decimal
 import openpyxl
@@ -25,7 +26,7 @@ def build(values, rarity, row, card_id):
     additional.update(range=number(reach),speed=number(speed),criticalChance=percent(crit),lifestealChance=percent(siphon))
     card={'id':card_id,'name':name,'type':[TYPES[kind]],'rarity':rarity,'group':'','abilityName':'',
       'stats':{'health':number(hp),'shield':number(shield),'damage':str(damage),'sps':number(dps),'attackSpeed':seconds(interval),'delay':seconds(delay),'mana':number(mana),'number':number(count)},
-      'trait':trait,'additionalStats':additional,'showlevels':{f'level{i}':'-' for i in range(1,4)},'story':'-','class':'','subclass':'',
+      'trait':trait,'additionalStats':additional,'story':'-','class':'','subclass':'',
       'sourceWorkbook':{'file':'Book1.xlsx','sheet':rarity,'row':row}}
     if rarity=='Emergent':card['isEmergent']=True
     return card
@@ -40,9 +41,10 @@ def main():
             values=[workbook[rarity].cell(row,col).value for col in range(1,17)]
             card=build(values,rarity,row,card_id)
             if card_id not in ids:cards.append(card);ids.add(card_id)
-            elif {k:v for k,v in next(c for c in cards if c['id']==card_id).items() if k not in ('class','subclass')}!={k:v for k,v in card.items() if k not in ('class','subclass')}:raise ValueError(f'Existing card differs: {card_id}; refusing to overwrite JSON.')
+            elif {k:v for k,v in next(c for c in cards if c['id']==card_id).items() if k not in ('class','subclass','showlevels')}!={k:v for k,v in card.items() if k not in ('class','subclass','showlevels')}:raise ValueError(f'Existing card differs: {card_id}; refusing to overwrite JSON.')
             manifest['newCards'].append({'id':card_id,'name':card['name'],'rarity':rarity,'sheet':rarity,'row':row,'sourceValues':values})
         path.write_text(json.dumps(cards,ensure_ascii=False,indent=2)+'\n')
     (ROOT/'data/card-imports/book1.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+    subprocess.run(['node', ROOT/'scripts/star-levels.mjs'], check=True)
     print('Imported 9 roots; existing definitions preserved.')
 if __name__=='__main__':main()

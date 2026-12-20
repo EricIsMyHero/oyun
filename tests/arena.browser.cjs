@@ -92,6 +92,10 @@ async function minimapPixelAt(page,point) {
     await page.goto(`http://127.0.0.1:${server.address().port}${prefix}arena/?arena=verdant`,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>window.arenaApp?.catalog?.cards?.length===186);
     assert.equal(await page.locator('#start-match').isDisabled(),true,'an empty deck cannot start');
+    await page.selectOption('#star-level','4');
+    assert.equal(await page.evaluate(()=>arenaApp.catalog.byId.get('venomora').stats.criticalChance),10);
+    await page.selectOption('#star-level','0');
+    assert.equal(await page.evaluate(()=>arenaApp.catalog.byId.get('venomora').stats.criticalChance),5);
     const coverage=await page.evaluate(()=>({cards:arenaApp.catalog.cards.length,ready:arenaApp.catalog.cards.filter(c=>c.ready).length,spells:arenaApp.catalog.spells.length,locked:arenaApp.catalog.cards.find(c=>!c.ready),lockedSpell:arenaApp.catalog.spells.find(c=>!c.ready)}));
     assert.equal(coverage.cards,186);
     assert.equal(coverage.spells,26);

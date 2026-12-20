@@ -603,3 +603,6 @@ dialog::backdrop{background:#0a0c26bf;backdrop-filter:blur(5px)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+.star-choice {display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin:1rem 0;font-size:.875rem}
+.star-choice select {background:#142437;color:#ffdb8b;border:1px solid #465369;border-radius:6px;padding:.45rem .7rem;font:inherit}

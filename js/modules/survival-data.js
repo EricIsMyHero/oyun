@@ -50,8 +50,9 @@ const SURVIVAL_WEAPONS = {
   nova: { name: 'Alov halqası', icon: '🔥', color: '#fb923c', kind: 'nova', damage: 10, interval: 2600, range: 120 },
   lightning: { name: 'Zəncir şimşək', icon: 'ϟ', color: '#67e8f9', kind: 'chain', damage: 8, interval: 2200, range: 350 },
 };
+function survivalVenomDamage(level) { return [0,2,3,4,4,5][level]; }
 const SURVIVAL_PASSIVES = {
-  venomora: { name: 'Venomora', icon: '❄', color: '#67e8f9', desc: l => `Vuruşlar rəqibi 2 saniyə ${25 + (l - 1) * 5}% yavaşladır.` },
+  venomora: { name: 'Venomora', icon: '☠', color: '#a3e635', desc: l => `Hər vuruş 4×${survivalVenomDamage(l)} zəhər hasarı verir.${l>=4?' Zəhər kritik vura bilər.':''}` },
   toxic: { name: 'Toxic', icon: '☠', color: '#a3e635', desc: l => `Vuruşlar 3 saniyə ərzində hər saniyə ${2 * l} zəhər hasarı verir. Müddət yenilənir, üst-üstə yığılmır.` },
   magmara: { name: 'Magmara', icon: '♨', color: '#fb923c', desc: l => `Vuruşlar 2 saniyə ərzində hər saniyə ${3 * l} yanma hasarı verir. Müddət yenilənir, üst-üstə yığılmır.` },
   aeralis: { name: 'Aeralis', icon: '≋', color: '#c4b5fd', desc: l => `Vuruşlar rəqibi ${12 + (l - 1) * 5} piksel geri itələyir.` },
@@ -95,6 +96,7 @@ const SURVIVAL_STARTING_WEAPONS = {
 };
 // These established fallback loadouts are independent of editorial role labels.
 const SURVIVAL_RANGED_DEFAULTS = {
+  "venomora": "wand",
   "mixela": "wand",
   "mystic-magician": "rifle",
   "maapp": "rifle",
@@ -161,5 +163,5 @@ function survivalCardConfig(card) {
 // with the repository data. Form cards use their first form, not invented stats.
 const SURVIVAL_CHARACTERS = Object.fromEntries([
   { id:'soldier', name:'Soldier', group:'mission-1', rarity:'Mundane', class:'Marksman', stats:{health:140,shield:120,damage:5,attackSpeed:2,mana:9}, additionalStats:{range:4000,speed:1050} },
-  { id:'henry', name:'Henry', group:'twisted-farm', rarity:'Mundane', class:'Fighter', stats:{health:440,damage:45,attackSpeed:0.9,mana:9}, additionalStats:{range:1200,speed:800} },
+  { id:'henry', name:'Henry', group:'twisted-farm', rarity:'Mundane', class:'Fighter', stats:{health:440,damage:45,attackSpeed:1.15,mana:9}, additionalStats:{range:1200,speed:800} },
 ].map(card => [card.id, survivalCardConfig(card)]));

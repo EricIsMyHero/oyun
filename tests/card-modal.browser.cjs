@@ -135,7 +135,7 @@ const server = http.createServer(async (req, res) => {
     assert.ok(await page.locator('#card-section-ability .modal-trait-box').isVisible());
     assert.equal(await page.locator('#card-section-stats').isVisible(), false);
     await page.keyboard.press('ArrowDown');
-    assert.equal(await page.locator('#card-section-levels .star-level-row').count(), 3);
+    assert.equal(await page.locator('#card-section-levels .star-level-row').count(), 4);
     assert.ok(await page.locator('#card-section-levels').isVisible());
     await page.keyboard.press('ArrowDown');
     assert.ok(await page.locator('#card-section-lore .modal-lore-copy').isVisible());

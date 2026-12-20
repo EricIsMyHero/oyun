@@ -22,7 +22,7 @@ below the image on phones:
 | --- | --- |
 | Stats | All 24 numeric stats and the combat profile, arranged into three numbered pages |
 | Ability | The passive description, ability name and Emergent turn controls |
-| Star Levels | All three upgrade descriptions and before/after values |
+| Star Levels | Three cumulative stat changes with before/after values and a fourth-star passive |
 | Lore | The complete story, read inside the modal |
 
 Arrow keys move between sections, and between numbered Stats pages. Section and

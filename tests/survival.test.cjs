@@ -130,23 +130,18 @@ test('full progression still gives 3 selectable, distinct supplies', () => {
   assert.equal(g.state().player.contactCd, 8000);
 });
 
-test('Venomora slows by 25% for exactly 2 seconds and refreshes without stacking', () => {
-  const g = game(); quiet(g); const e = enemy(g);
-  offer(g, 'passive:venomora');
-  g.run("survivalDamageEnemy(survivalState.enemies[0], 1, '#fff')");
-  assert.equal(e.slowTime, 2); assert.equal(e.slowAmount, 0.25);
-  const initialX = e.x;
-  g.run('survivalUpdate(0.05)');
-  const expected = (70 + 0.05 * 0.6) * 0.05 * 0.75;
-  assert.ok(Math.abs(initialX - e.x - expected) < 1e-9);
-  g.run("survivalDamageEnemy(survivalState.enemies[0], 1, '#fff')");
-  assert.equal(e.slowTime, 2); assert.equal(e.slowAmount, 0.25);
-  // No player contact; expiry and partial-frame movement can be checked safely.
-  e.x = 900; e.slowTime = 0.02;
-  const x = e.x;
-  g.run('survivalUpdate(0.05)');
-  assert.equal(e.slowTime, 0);
-  assert.ok(Math.abs(x - e.x - (70 + 0.1 * 0.6) * (0.05 - 0.02 * 0.25)) < 1e-9);
+test('Venomora poisons independently per hit and can crit from level four', () => {
+  for(const level of [1,4]){
+    const g=game(); quiet(g); const e=enemy(g,'x:900');
+    for(let i=0;i<level;i++)offer(g,'passive:venomora');
+    g.run("survivalDamageEnemy(survivalState.enemies[0],1,'#fff');survivalDamageEnemy(survivalState.enemies[0],1,'#fff')");
+    g.run('survivalState.stats.criticalChance=100; survivalState.stats.criticDamage=2');
+    const hp=e.hp;
+    for(let i=0;i<65;i++)g.run('survivalUpdate(0.05)');
+    assert.equal(hp-e.hp,2*4*(level===1?2:8));
+    assert.equal(e.venom.length,0);
+    assert.ok(!e.slowTime);
+  }
 });
 
 test('poison and burn apply their exact totals, refresh, then expire', () => {
@@ -592,7 +587,7 @@ test('scythe deals 28 damage all around the player while spear hits a longer nar
 
 test('new melee weapons work with passives and respect the four weapon slots', () => {
   const g=equipmentGame('king'); enemy(g); offer(g,'passive:venomora');
-  g.run('survivalAttack(survivalState.weapons[0])'); assert.equal(g.state().enemies[0].slowTime,2);
+  g.run('survivalAttack(survivalState.weapons[0])'); assert.equal(g.state().enemies[0].venom[0].ticks,4);
   for(const id of ['dualSwords','scythe','spear'])offer(g,`weapon:${id}`);
   assert.equal(g.state().weapons.length,4);
   assert.ok(!g.run('survivalUpgradePool()').some(c=>c.key==='weapon:rifle'));

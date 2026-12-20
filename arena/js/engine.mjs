@@ -1,3 +1,4 @@
+import { starHook } from './stars.mjs';
 import { RULES, clamp, num, burst, energyForMana, RAY_CHARGE, addCharge } from './rules.mjs';
 import { arenaFor, bindMap, portalJump, objectiveFor, routeLength, distance, projectSegment } from './map.mjs';
 import { gateBlocked, tickTopology, topologyWaypoint, gateTravelBlocked } from './topology.mjs';
@@ -97,11 +98,15 @@ export class ArenaEngine {
     if(!['spawn','targetChanged'].includes(name)&&(has(u,'silence',this.time)||has(u,'imprisonment',this.time)))return;
     if(u.engulfedBy&&['tick','move','attack','hit','lifesteal'].includes(name))return;
     if(['tick','move','attack'].includes(name)&&(has(u,'airborne',this.time)||has(u,'frozen',this.time)))return;
-    const fn=this.ability(u)?.[name];if(!fn)return;
+    const fn=this.ability(u)?.[name],star=starHook(u,name);if(!fn&&!star)return;
     const chance=strongest(u,'misfortune',this.time),triggered=['incoming','damaged','death','unitDeath','lifesteal','intercept','negativeStatus'].includes(name);
     if(triggered&&chance&&this.random()<chance)return;
     const previous=this.abilityContext;this.abilityContext={source:u,name,missed:triggered?false:null};
-    try{return fn(this,u,...args);}finally{this.abilityContext=previous;}
+    try{
+      const result=fn?.(this,u,...args);
+      star?.(this,u,...args);
+      return result;
+    }finally{this.abilityContext=previous;}
   }
   statValue(u,key,fallback=0){return statValue(u,key,this.time,num(u?.stats?.[key],fallback));}
   _pool(u){return this.vitalPools.get(u?.sharedVitalsId)||null;}
@@ -854,7 +859,9 @@ export class ArenaEngine {
     const decay=u.lifeDecay;if(!decay)return;
     while(u.alive&&decay.next<=Math.min(this.time,u.expiresAt)+EPS){
       // Ageing is health loss, independent of shields and combat immunities.
-      const amount=this.maxHealth(u)*decay.fraction;u.hp=Math.max(0,u.hp-amount);decay.next+=decay.interval;
+      // Spread the same total loss over Gloop's upgraded lifetime.
+      const fraction=u.def.starValues?.life ? decay.interval/u.stats.life : decay.fraction;
+      const amount=this.maxHealth(u)*fraction;u.hp=Math.max(0,u.hp-amount);decay.next+=decay.interval;
       this.fx('lifeLoss',u.x,u.y,{amount,side:u.side,color:'#ff747d',cause:'lifetime'});
       if(u.hp<=EPS)this.killUnit(u);
     }
@@ -1017,10 +1024,15 @@ export class ArenaEngine {
     targets.sort((a,b)=>distance(u,a)-distance(u,b)||a.id.localeCompare(b.id));
     return targets[0]||null;
   }
+  _scrapyReady(u){
+    return u.def?.id==='scrapy'&&u.def.starLevel===4&&!u.passiveDisabled&&!u.def.passiveDisabled
+      &&!has(u,'silence',this.time)&&!has(u,'imprisonment',this.time)
+      &&this.time+EPS>=(u.memory.starShotAt??u.born+10);
+  }
   _range(u){
     const blind=strongest(u,'blind',this.time);
     const attack=u.def?this._attackDefinition(u):{},modeRange=u.memory.envyWeapon&&!has(u,'silence',this.time)&&!has(u,'imprisonment',this.time)?attack.range:u.def?.attack?.modes?Math.max(...u.def.attack.modes.map(m=>m.range)):attack.range;
-    const range=(modeRange!=null?statValue(u,'range',this.time,modeRange):this.statValue(u,'range'))/1000*(1-blind)*(this._burstBoost(u)?.range||1);
+    const range=(modeRange!=null?statValue(u,'range',this.time,modeRange):this.statValue(u,'range'))/1000*(1-blind)*(this._burstBoost(u)?.range||1)*(this._scrapyReady(u)?1.5:1);
     const authored=u.def?.raw?.additionalStats?.vision;
     const vision=this.statValue(u,'vision')/1000*(1-blind);
     return authored!=null&&!/^[-—–]$/.test(String(authored).trim())?Math.min(range,vision):range;
@@ -1250,6 +1262,8 @@ export class ArenaEngine {
         else this.fx(p.instantArea?'wave':'slash',u.x,u.y,{side:u.side,radius:this._reach(u,p),angle:p.attackAngle||0,dx:target.x-u.x,dy:target.y-u.y,duration:p.instantArea?.5:.24});
       }
     }else this.fx('miss',target.x,target.y,{side:u.side});
+    // Consume after launch so projectile travel includes the extra reach.
+    if(this._scrapyReady(u))u.memory.starShotAt=this.time+10;
     const interval=Math.max(.01,this.attackInterval(u,hit.haste||0)*num(hit.intervalScale,1));
     const returning=hit.returning&&this.state.projectiles.find(shot=>shot.id===u.memory.returningShotId);
     if(returning)returning.recovery=interval;
@@ -1421,7 +1435,11 @@ export class ArenaEngine {
       }
       while(s.nextTick<=Math.min(this.time,s.until)+EPS){
         if(s.kind==='bleed')this.damage(this._sourceFor(s),u,this.maxHealth(u)*.01,{kind:'dot',secondary:true});
-        else if(s.kind==='poison'||s.kind==='burn')this.damage(this._sourceFor(s),u,s.amount||0,{kind:'dot',secondary:true,bypassShield:!!s.bypassShield});
+        else if(s.kind==='poison'||s.kind==='burn'){
+          const source=this._sourceFor(s);
+          const critical=!!s.canCrit&&!!source&&this.random()<this.statValue(source,'criticalChance')/100;
+          this.damage(source,u,s.amount||0,{kind:'dot',secondary:true,critical,bypassShield:!!s.bypassShield});
+        }
         else if(s.kind==='regen')this.heal(u,s.amount??s.magnitude,null);
         s.nextTick+=s.interval||1;
       }

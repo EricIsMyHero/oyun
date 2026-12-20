@@ -1,3 +1,4 @@
+import { applyStars } from './stars.mjs';
 import { STAT_KEYS, num, burst } from './rules.mjs';
 import { ABILITIES, abilityReadiness, SPELL_RULES, SPELL_GAPS } from './abilities.mjs';
 import { createPowerScorer } from './power.mjs';
@@ -110,13 +111,21 @@ function normalizeSpell(raw) {
   if(kind==='building'&&!(num(stats.health)>0&&num(stats.lifetime)>0))reasons.push('Building Health and lifetime must be authored.');
   return {id,name:raw.name,raw,rarity:raw.rarity||'Common',image:imageFor(raw),kind,energy,charge,range,damage:burst(stats.damageToCard)||{count:1,damage:0},castleDamage:burst(stats.damageToCastle)||{count:1,damage:0},interval:num(stats.timeBetweenDamage||stats.attackSpeed),health:num(stats.health),lifetime:num(stats.lifetime),rule:SPELL_RULES[id]||null,ready:reasons.length===0,reasons};
 }
-export function buildCatalog(rawCards,rawSpells) {
+export function buildCatalog(rawCards,rawSpells,level=0) {
+  if(!Number.isInteger(level)||level<0||level>4)throw RangeError('Invalid star level');
   const cards=rawCards.map(raw=>normalizeCard(raw));
   const forms=[];
   function walk(def){forms.push(def);def.forms.forEach(walk);def.typeVariants.forEach(walk);if(def.ascended)walk(def.ascended);}
   cards.forEach(walk);
   const power=createPowerScorer(rawCards);
-  for(const def of forms)def.power=power(def.raw);
+  for(const def of forms){
+    def.power=power(def.raw);
+    applyStars(def,level);
+  }
+  for(const def of cards.filter(c=>c.choiceRequired)){
+    const preview=def.typeVariants.find(c=>c.ready)||def.typeVariants[0];
+    if(preview)def.stats={...preview.stats,mana:def.stats.mana};
+  }
   const spells=rawSpells.map(normalizeSpell);
   return {cards,spells,forms,byId:new Map(forms.map(c=>[c.id,c])),spellById:new Map(spells.map(s=>[s.id,s]))};
 }

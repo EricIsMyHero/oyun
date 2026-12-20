@@ -1218,7 +1218,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "venomora",
     "name": "Venomora",
     "score": 75,
-    "signature": "[\"venomora\",\"Venomora\",\"Atışları rəqibləri <b>2</b> saniyəlik <b>25%</b> yavaşladar\"]",
+    "signature": "[\"venomora\",\"Venomora\",\"Atışları rəqib kartları zəhərləyər və <b>4×2</b> hasar verər.\"]",
     "derived": false
   },
   {

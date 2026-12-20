@@ -436,6 +436,7 @@ function buildStarLevels(levels) {
     { key: 'level1', number: '01', label: 'Level 1', color: '#facc15' },
     { key: 'level2', number: '02', label: 'Level 2', color: '#f97316' },
     { key: 'level3', number: '03', label: 'Level 3', color: '#a855f7' },
+    { key: 'level4', number: '04', label: 'Level 4 · Passive', color: '#22d3ee' },
   ];
   return stars.map(s => {
     const text = levels[s.key];
