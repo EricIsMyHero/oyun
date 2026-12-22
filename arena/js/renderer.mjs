@@ -2,6 +2,7 @@ import { MAP, bindMap, courtyardFor, distance, projectSegment } from './map.mjs'
 import { RULES, clamp, num } from './rules.mjs';
 import { visibilitySources, isPointVisible, isEntityVisible } from './vision.mjs';
 import { groundAffected, isArenaNight, waterContains } from './environment.mjs';
+import { paintLandscape } from './landscape.mjs';
 import { paintBiome, paintEnvironment } from './biomes.mjs';
 import { projectPoint, projectDirection, unprojectPoint, transformWorld, atlasView } from './projection.mjs';
 import { SCENES, STRUCTURES, LAVA_SURFACE, paintScene, paintStructure, paintPreviewBackdrop } from './scene-art.mjs';
@@ -1212,6 +1213,7 @@ export class ArenaRenderer {
     this.sightSources=sources;
     const pointVisible=p=>ui.spectator||!state||isPointVisible(state,viewerSide,p,sources);
     const entityVisible=entity=>ui.spectator?visibleInReplay(entity):!state||isEntityVisible(state,viewerSide,entity,sources);
+    if(this.image(SCENES[this.map.id].url))paintLandscape(ctx,this.map,this.view,time,state,entityVisible);
     paintEnvironment(this,ctx,state,this.view);
     if(state?.teams?.[viewerSide]?.deck?.includes('blade-of-the-crimson-moon')){
       if(isArenaNight(time)){
@@ -1221,7 +1223,7 @@ export class ArenaRenderer {
       for(const zone of this.map.shadowZones||[])this.groundField(ctx,{...zone,kind:'moon-shade',until:Infinity,
         shape:{shape:'circle',radius:zone.radius}},time,pointVisible(zone));
     }
-    // Slow river glints and fireflies make an idle preview feel alive.
+    // River glints for the procedural fallback.
     for(let i=0;this.map.theme==='forest'&&!this.image(SCENES.verdant.url)&&i<12;i++) {
       const p=pathPoint(this.river,((time*.3+i*2.3)%pathLength(this.river))),q=this.screenAt(p);
       if(this.map.bases.some((_,side)=>this.isCourtyard(p,side)))continue;
@@ -1248,12 +1250,6 @@ export class ArenaRenderer {
     }
     for(const b of state?.projectiles||[])if(pointVisible(b))this.projectile(ctx,b,state);
     for(const e of state?.effects||[])if(pointVisible(e)&&(!e.unitId||visibleUnitIds.has(e.unitId)))this.effect(ctx,e,time);
-    for(let i=0;i<13;i++) {
-      const px=4+((i*7.37)%(this.map.width-8)),py=1+((i*4.61)%(this.map.height-3)),p=this.screenAt(px,py);
-      if(!pointVisible({x:px,y:py}))continue;
-      const alpha=.15+(Math.sin(time*.8+i*1.7)+1)*.15;
-      ctx.globalAlpha=alpha;ellipse(ctx,p.x+Math.sin(time*.5+i)*s*.35,p.y-s*(.4+Math.cos(time*.4+i)*.15),1.2,1.2,'#a9ffd4');
-    }
     ctx.globalAlpha=1;
     if(this.shotTimes.size>400) {
       const alive=new Set((state?.units||[]).map(u=>u.id));
