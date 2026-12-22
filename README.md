@@ -22,6 +22,12 @@ Run the Node.js regression suite from the same directory.
 node --test tests/*.test.cjs
 ```
 
+## Combat Intelligence
+
+Run `node scripts/combat-intelligence.mjs --probe --runs 10` for a mirrored
+fourth-star comparison on five maps. See the [experiment guide and sample results](docs/combat-intelligence.md)
+for team comparisons, full-roster runs and report interpretation.
+
 ## Four-star cards
 
 In the Codex, open **Star Levels** on a card or form to see its upgrades.
