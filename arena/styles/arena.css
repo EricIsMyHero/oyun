@@ -604,5 +604,11 @@ dialog::backdrop{background:#0a0c26bf;backdrop-filter:blur(5px)}
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
 
-.star-choice {display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;margin:1rem 0;font-size:.875rem}
+.match-options {display:flex;align-items:center;flex-wrap:wrap;gap:10px 26px;margin:18px 0 22px}
+.star-choice {display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;font-size:.875rem}
+#bot-hint {flex-basis:100%;margin:0;color:#b6c6dc;font-size:.84rem;line-height:1.5}
+@media(max-width:700px){
+  .star-choice {width:100%;justify-content:space-between}
+  .star-choice select {min-width:min(155px,100%);max-width:100%}
+}
 .star-choice select {background:#142437;color:#ffdb8b;border:1px solid #465369;border-radius:6px;padding:.45rem .7rem;font:inherit}

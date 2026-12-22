@@ -1,6 +1,6 @@
 import { RULES, num, clamp } from './rules.mjs';
 import { objectiveFor, distance } from './map.mjs';
-import { visibilitySources, isEntityVisible } from './vision.mjs';
+import { visibilitySources, isEntityVisible, isPointVisible } from './vision.mjs';
 
 const airTarget = def => ['air','both'].includes(def.combat?.targets);
 const ranged = def => ['ranged','mixed'].includes(def.combat?.attackType);
@@ -46,8 +46,20 @@ export function buildBotLoadout(cards,spells,random) {
   return {deck:deck.map(c=>c.id),spellDeck:spellIds,formChoices};
 }
 
-export function createBotState(engine) {
-  return {nextDeployAt:2+engine.random()*1.5,nextSpellAt:0,lastDeployAt:-Infinity,plan:null};
+// The reserve is a planning threshold. Only ArenaEngine spends mana.
+export const BOT_STYLES = {
+  balanced: {name:'Balanced',reserve:4,gap:3.5,hint:'Balances pushes, ranged support and castle defense.'},
+  aggressor: {name:'Aggressor',reserve:0,gap:2,hint:'Commits mana early and reinforces a single push.'},
+  guardian: {name:'Guardian',reserve:7,gap:4,hint:'Keeps mana for interceptions and guards the citadel.'},
+  economist: {name:'Economist',reserve:9,gap:4,hint:'Banks mana and sends efficient units to claim wells.'},
+  controller: {name:'Controller',reserve:3,gap:3,hint:'Spreads units across objectives and contests enemy wells.'},
+  countermaster: {name:'Countermaster',reserve:5,gap:3.5,hint:'Matches visible threats with anti-air, area damage and range.'},
+  adaptive: {name:'Adaptive',hint:'Changes tactics as it observes your attacks and lane choices.'},
+};
+
+export function createBotState(engine,style='balanced') {
+  if(!Object.hasOwn(BOT_STYLES,style))throw RangeError('Unknown bot style: '+style);
+  return {style,tactic:style==='adaptive'?'balanced':style,observations:[],nextDeployAt:2+engine.random()*1.5,nextSpellAt:0,lastDeployAt:-Infinity,plan:null};
 }
 
 function power(stats,attack,hp=stats.health,shield=stats.shield) {
@@ -69,19 +81,78 @@ function situation(engine) {
     const threat=approaching.reduce((n,u)=>n+unitPower(u),0),defense=defenders.reduce((n,u)=>n+unitPower(u),0);
     const nearest=Math.min(Infinity,...approaching.map(u=>distance(u,castle)));
     const deficit=Math.max(0,threat-defense*.85);
-    return {lane,army,foes,approaching,nearest,deficit,defense,threat,
+    const objective=objectiveFor(engine.map,lane);
+    const node=engine.state.nodes.find(n=>n.id===objective.id);
+    const owner=node&&isPointVisible(engine.state,side,node,sources)?node.owner:null;
+    return {lane,army,foes,approaching,nearest,deficit,defense,threat,owner,hasWell:!!node,
       danger:approaching.length&&deficit>.4?deficit*(nearest<=7.5?2:1):0,
       investment:army.filter(u=>!u.isBuilding).reduce((n,u)=>n+num(u.def.stats.mana)/Math.max(1,num(u.def.stats.number,1)),0)};
   });
   return {side,castle,allies,enemies,lanes};
 }
 
+// Remember only recent sightings, never references to units that can move in fog.
+function adapt(ai,view,time) {
+  ai.observations=ai.observations.filter(o=>time-o.time<20);
+  for(const u of view.enemies){
+    if(u.isBuilding)continue;
+    let seen=ai.observations.find(o=>o.id===u.id);
+    if(!seen){seen={id:u.id};ai.observations.push(seen);}
+    Object.assign(seen,{time,lane:u.lane,air:u.def.combat.movementType==='flying'});
+  }
+  const recent=ai.observations;
+  let next='balanced';
+  if(view.lanes.some(l=>l.danger>0&&l.nearest<=RULES.castleRange))next='guardian';
+  else if(recent.some(o=>o.air)||view.lanes.some(l=>recent.filter(o=>o.lane===l.lane).length>=3))next='countermaster';
+  else if(new Set(recent.map(o=>o.lane)).size>1)next='controller';
+  else if(!recent.length&&time>=12)next='aggressor';
+  else if(recent.length===1)next='economist';
+  if(next!==ai.tactic){ai.tactic=next;ai.plan=null;}
+}
+
+function laneBonus(style,lane){
+  switch(style){
+    case 'aggressor':return Math.min(12,lane.investment)*.85;
+    case 'guardian':return lane.threat*2-lane.defense;
+    case 'economist':return lane.hasWell&&lane.owner!==1?5-lane.foes.length*2:0;
+    case 'controller':return (lane.owner===0?7:0)+(lane.hasWell?3:0)-lane.army.length*3;
+    case 'countermaster':return lane.foes.length*4;
+    default:return 0;
+  }
+}
+
+function cardBonus(style,def,lane,ai){
+  const cost=Math.max(1,num(def.stats.mana));
+  const speed=num(def.stats.speed)/1000;
+  switch(style){
+    case 'aggressor':return speed*2+Math.max(0,8-cost)*.65;
+    case 'guardian':return (frontline(def)?4:0)+(def.class==='Tank'?2:0)+num(def.stats.shield)/150;
+    case 'economist':return cardPower(def)/cost*3+Math.max(0,8-cost)*.8;
+    case 'controller':return speed*2+(def.combat.multiTarget?3:0)+Math.min(4,num(def.stats.number))*.5;
+    case 'countermaster':{
+      const targets=lane.foes.filter(t=>canHit(def,t));
+      let bonus=ai.observations.some(o=>o.air)&&airTarget(def)?3:0;
+      if(lane.foes.length&&!targets.length)return -20;
+      if(targets.length>=2&&def.combat.multiTarget)bonus+=6;
+      for(const t of targets){
+        if(!canHit(t.def,{def}))bonus+=3;
+        if(num(def.stats.range)>num(t.stats.range))bonus+=1;
+        if(frontline(t.def))bonus+=Math.min(4,num(def.stats.damage)/Math.max(.1,num(def.stats.attackSpeed,1))/12);
+        if(ranged(t.def)&&def.class==='Assassin')bonus+=3;
+      }
+      return bonus;
+    }
+    default:return 0;
+  }
+}
+
 function choosePlan(engine,view) {
+  const ai=engine.botState,style=ai.tactic;
   const team=engine.teams[view.side],danger=[...view.lanes].sort((a,b)=>b.danger-a.danger)[0];
   const defending=danger.danger>0;
   const lane=defending?danger:view.lanes.map(report=>{
     const needsSupport=report.army.some(u=>frontline(u.def)&&!u.isBuilding)&&!report.army.some(u=>ranged(u.def)&&!u.isBuilding);
-    return {...report,priority:(engine.state.nodes.find(n=>n.id===objectiveFor(engine.map,report.lane).id)?.owner!==view.side?6:1)-report.investment*.45+(needsSupport?1.5:0)-report.foes.reduce((n,u)=>n+unitPower(u),0)*.2+engine.random()*.8};
+    return {...report,priority:laneBonus(style,report)+(report.owner!==view.side?6:1)-report.investment*.45+(needsSupport?1.5:0)-report.foes.reduce((n,u)=>n+unitPower(u),0)*.2+engine.random()*.8};
   }).sort((a,b)=>b.priority-a.priority)[0];
   const urgent=defending&&lane.nearest<=7.5;
   const mode=defending?'defend':lane.army.some(u=>frontline(u.def)&&!u.isBuilding)?'support':'advance';
@@ -91,14 +162,18 @@ function choosePlan(engine,view) {
     if(counters.length)candidates=counters;else return null;
     if(urgent&&candidates.some(def=>def.stats.mana<=team.mana))candidates=candidates.filter(def=>def.stats.mana<=team.mana);
   }
-  if(mode==='support'){
+  if(style==='aggressor'&&!defending){
+    const affordable=candidates.filter(def=>def.stats.mana<=team.mana);
+    if(affordable.length)candidates=affordable;
+  }
+  if(mode==='support'&&style!=='countermaster'){
     const backline=candidates.filter(ranged);if(backline.length)candidates=backline;
   }
   const previous=engine.botState.plan;
-  if(previous&&previous.mode===mode&&previous.lane===lane.lane&&previous.until>engine.time&&candidates.some(def=>def.id===previous.cardId))return {...previous,urgent,report:lane};
+  if(style!=='countermaster'&&previous&&previous.mode===mode&&previous.lane===lane.lane&&previous.until>engine.time&&candidates.some(def=>def.id===previous.cardId))return {...previous,urgent,report:lane};
   const scored=candidates.map(def=>{
     const cost=num(def.stats.mana);
-    let score=cardPower(def)/Math.max(2,cost)*3+engine.random()*.35;
+    let score=cardBonus(style,def,lane,ai)+cardPower(def)/Math.max(2,cost)*3+engine.random()*.35;
     if(mode==='advance')score+=(frontline(def)?1.5:0)+Math.max(0,7-cost)*.3+num(def.stats.speed)/1500;
     if(mode==='support')score+=(ranged(def)?2.5:0)+(['Support','Mage'].includes(def.class)?1:0);
     if(defending){
@@ -117,18 +192,21 @@ function choosePlan(engine,view) {
 function deployPlan(engine,view,plan) {
   if(!plan)return false;
   const ai=engine.botState,team=engine.teams[view.side],def=engine.cardFor(view.side,plan.cardId),cost=num(def.stats.mana);
-  const minimumGap=plan.urgent?1.25:3.5;
+  const policy=BOT_STYLES[ai.tactic];
+  const minimumGap=plan.urgent?1.25:policy.gap;
   if(engine.time-ai.lastDeployAt<minimumGap)return false;
   if(!plan.urgent&&engine.time<ai.nextDeployAt)return false;
-  const reserve=plan.urgent?0:Math.min(plan.mode==='defend'?2:4,RULES.maxMana-cost);
+  const reserve=plan.urgent?0:Math.min(plan.mode==='defend'?Math.min(2,policy.reserve):policy.reserve,RULES.maxMana-cost);
   if(team.mana+1e-7<cost+reserve)return false;
   // An adequate marching force can finish its job while mana is banked.
-  if(!plan.urgent&&plan.mode!=='defend'&&plan.report.investment>=12&&team.mana<18)return false;
+  if(ai.tactic!=='aggressor'&&!plan.urgent&&plan.mode!=='defend'&&plan.report.investment>=12&&team.mana<18)return false;
   let goal=objectiveFor(engine.map,plan.lane);
   const target=[...plan.report.approaching].sort((a,b)=>distance(a,view.castle)-distance(b,view.castle))[0];
   if(target){
     const length=distance(view.castle,target)||1,back=ranged(def)?clamp(num(def.stats.range)/1000*.7,1.3,3):.8;
     goal={x:target.x+(view.castle.x-target.x)/length*back,y:target.y+(view.castle.y-target.y)/length*back};
+  }else if(ai.tactic==='guardian'&&plan.mode==='advance'){
+    goal=engine.pointOnRoute(plan.lane,view.side,3);
   }else if(plan.mode==='support'){
     const tank=plan.report.army.filter(u=>frontline(u.def)&&!u.isBuilding).sort((a,b)=>distance(a,view.castle)-distance(b,view.castle))[0];
     if(tank){const length=distance(tank,view.castle)||1;goal={x:tank.x+(view.castle.x-tank.x)/length*1.5,y:tank.y+(view.castle.y-tank.y)/length*1.5};}
@@ -136,7 +214,7 @@ function deployPlan(engine,view,plan) {
   const index=team.hand.indexOf(plan.cardId);
   for(const point of engine._deploymentCandidates(view.side,plan.lane,goal).slice(0,32)){
     if(!engine.deploy(view.side,index,point).ok)continue;
-    ai.lastDeployAt=engine.time;ai.nextDeployAt=engine.time+(plan.urgent?1.5+engine.random():3.5+engine.random()*2.5);ai.plan=null;
+    ai.lastDeployAt=engine.time;ai.nextDeployAt=engine.time+(plan.urgent?1.5+engine.random():policy.gap+engine.random()*2.5);ai.plan=null;
     return true;
   }
   return false;
@@ -179,7 +257,9 @@ export function tickBot(engine,dt) {
   if(!engine.bot||engine.state.paused||engine.state.phase==='ended')return;
   engine.botClock-=dt;if(engine.botClock>0)return;
   engine.botClock=.55+engine.random()*.35;
-  const view=situation(engine),plan=choosePlan(engine,view);
+  const view=situation(engine);
+  if(engine.botState.style==='adaptive')adapt(engine.botState,view,engine.time);
+  const plan=choosePlan(engine,view);
   engine.botState.plan=plan?{cardId:plan.cardId,lane:plan.lane,mode:plan.mode,until:plan.until}:null;
   deployPlan(engine,view,plan);
   castUsefulSpell(engine,view,plan);

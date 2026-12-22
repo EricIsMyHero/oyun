@@ -1,4 +1,5 @@
 import { buildCatalog, loadCatalog } from './catalog.mjs';
+import { BOT_STYLES } from './bot.mjs';
 import { ArenaEngine } from './engine.mjs';
 import { ArenaRenderer } from './renderer.mjs';
 import { statusIconSVG, statusVisual, nativeCharge } from './visuals.mjs';
@@ -64,11 +65,12 @@ function toast(message,error=false) {
 function sourceValues(def) {return {...def.raw?.additionalStats,...def.raw?.stats,...def.starValues};}
 function spellCharge() { return state.spellDeck.reduce((sum,id)=>sum+(state.catalog.spellById.get(id)?.charge||0),0); }
 function canStart() { return state.deck.length===RULES.deckSize&&state.spellDeck.length>0&&spellCharge()<=RULES.spellBudget&&state.deck.every(id=>deckCard(id)?.ready&&(!deckCard(id).choiceRequired||deckCard(id).ethereal))&&state.spellDeck.every(id=>state.catalog.spellById.get(id)?.ready); }
-function saveDeck() {try {localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,deck:state.deck,spells:state.spellDeck,forms:state.formChoices}));}catch {/* Storage is optional. */}}
+function saveDeck() {try {localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,deck:state.deck,spells:state.spellDeck,forms:state.formChoices,botStyle:$('bot-style').value}));}catch {/* Storage is optional. */}}
 function restoreDeck() {
   try {
     const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
     if (!saved||saved.version!==1||!Array.isArray(saved.deck)||!Array.isArray(saved.spells)) return;
+    if(Object.hasOwn(BOT_STYLES,saved.botStyle))$('bot-style').value=saved.botStyle;
     state.formChoices={};
     for(const [id,key] of Object.entries(saved.forms||{}))if(state.catalog.byId.get(id)?.typeVariants.some(form=>form.ready&&form.id===`${id}/${key}`))state.formChoices[id]=key;
     state.deck=[...new Set(saved.deck.filter(id=>typeof id==='string'&&state.catalog.cards.some(c=>c.id===id&&c.ready)))].slice(0,8);
@@ -380,7 +382,8 @@ function startMatch(options={}) {
   try {
     if($('inspector').open)closeInspector();
     state.pauseReasons.clear();
-    state.engine=new ArenaEngine({cards:state.catalog.cards,spells:state.catalog.spells,deck:[...state.deck],spellDeck:[...state.spellDeck],formChoices:{...state.formChoices},seed:state.seed++,bot:true,arenaId:options.arenaId||new URLSearchParams(location.search).get('arena')||'random'});
+    state.engine=new ArenaEngine({cards:state.catalog.cards,spells:state.catalog.spells,deck:[...state.deck],spellDeck:[...state.spellDeck],formChoices:{...state.formChoices},seed:state.seed++,bot:true,botStyle:$('bot-style').value,arenaId:options.arenaId||new URLSearchParams(location.search).get('arena')||'random'});
+    $('bot-label').textContent=BOT_STYLES[state.engine.botState.style].name.toUpperCase()+' · BOT';
     state.renderer.setMap(state.engine.map);
     state.renderer.shotTimes.clear();
     state.selection=null;state.pointer=null;state.drag=null;state.selectedUnitId=null;state.resultShown=false;state.handSignature='';state.spellSignature='';state.lastHUD=0;
@@ -624,6 +627,12 @@ document.addEventListener('click',event=>{
 $('quick-build').addEventListener('click',quickBuild);
 $('clear-deck').addEventListener('click',()=>{state.deck=[];state.spellDeck=[];updateDeck();});
 document.querySelectorAll('[data-preview-arena]').forEach(button=>button.addEventListener('click',()=>previewArena(button.dataset.previewArena)));
+const botSelect=$('bot-style');
+for(const [id,style] of Object.entries(BOT_STYLES))botSelect.add(new Option(style.name,id));
+function showBotHint(){
+  $('bot-hint').textContent=BOT_STYLES[botSelect.value].hint;
+}
+botSelect.addEventListener('change',()=>{showBotHint();saveDeck();});
 $('star-level').addEventListener('change',event=>{
   if(!state.catalog||state.engine)return;
   const {cards,spells}=state.catalog;
@@ -734,7 +743,7 @@ async function load() {
     $('troop-total').textContent=state.catalog.cards.length;$('spell-total').textContent=state.catalog.spells.length;
     const ready=state.catalog.cards.filter(c=>c.ready).length;
     $('roster-summary').textContent=`${state.catalog.cards.length} Codex units. ${ready} ready for battle. Complete data comes first.`;
-    restoreDeck();populateFilters();updateDeck();
+    restoreDeck();showBotHint();populateFilters();updateDeck();
     if(!state.frame)state.frame=requestAnimationFrame(animationFrame);
   } catch(error) {
     console.error('Arena registry load failed:',error);

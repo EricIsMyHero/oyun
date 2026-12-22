@@ -19,7 +19,7 @@ const EPS = 1e-7;
 
 /** Pure fixed-step simulation. Render/UI modules never own combat timers. */
 export class ArenaEngine {
-  constructor({cards=[],spells=[],deck=[],spellDeck=[],formChoices={},seed=1,bot=true,arenaId='verdant'}={}) {
+  constructor({cards=[],spells=[],deck=[],spellDeck=[],formChoices={},seed=1,bot=true,botStyle='balanced',arenaId='verdant'}={}) {
     this.cards = new Map();
     const add = c => { this.cards.set(c.id,c); for(const f of [...(c.forms||[]),...(c.typeVariants||[])]) add(f);if(c.ascended)add(c.ascended); };
     cards.forEach(add);
@@ -50,7 +50,7 @@ export class ArenaEngine {
       nodes:this.map.nodes.map(n=>({...n,owner:null,capturing:null,progress:0})),
       units:[],projectiles:[],effects:[],events:[],fields:[],trails:[],sharedVitals:[],spawnStreams:[],
     };
-    this.botState=this.bot?createBotState(this):null;
+    this.botState=this.bot?createBotState(this,botStyle):null;
   }
   get time(){return this.state.time;}
   get units(){return this.state.units;}
@@ -1673,7 +1673,9 @@ export class ArenaEngine {
     });
   }
   _deploymentCandidates(side,lane,goal=objectiveFor(this.map,lane),building=false){
-    const route=this.routeFor(lane,side),buildings=this.units.filter(u=>u.alive&&u.isBuilding);
+    const sources=visibilitySources(this.state,side);
+    const visible=this.units.filter(u=>isEntityVisible(this.state,side,u,sources));
+    const route=this.routeFor(lane,side),buildings=visible.filter(u=>u.isBuilding);
     const candidates=[],seen=new Set();
     for(let i=1;i<route.length;i++){
       const a=route[i-1],b=route[i],length=distance(a,b),steps=Math.max(1,Math.ceil(length/.4));
@@ -1682,7 +1684,7 @@ export class ArenaEngine {
         const fraction=step/steps,point={x:a.x+(b.x-a.x)*fraction+nx*offset,y:a.y+(b.y-a.y)*fraction+ny*offset};
         const key=`${point.x.toFixed(4)},${point.y.toFixed(4)}`;
         if(seen.has(key)||!this.isDeployable(point,side,buildings))continue;
-        if(building&&this.units.some(u=>u.alive&&!u.engulfedBy&&u.def.combat?.movementType!=='flying'&&distance(u,point)<u.radius+.5))continue;
+        if(building&&visible.some(u=>u.alive&&!u.engulfedBy&&u.def.combat?.movementType!=='flying'&&distance(u,point)<u.radius+.5))continue;
         seen.add(key);candidates.push(point);
       }
     }

@@ -6,9 +6,9 @@ const root=path.resolve(__dirname,'..');
 const modules=Promise.all([import('../arena/js/engine.mjs'),import('../arena/js/catalog.mjs'),import('../arena/js/map.mjs')]);
 const catalogPromise=modules.then(([, {buildCatalog}])=>buildCatalog(fs.readdirSync(path.join(root,'rarity')).filter(f=>f.endsWith('.json')).flatMap(f=>JSON.parse(fs.readFileSync(path.join(root,'rarity',f)))),JSON.parse(fs.readFileSync(path.join(root,'data/spells.json')))));
 const playerDeck=['hammies','b-b','scrapy','venomora','ben','freak','bethe','soldier'];
-async function fixture(seed=12,deck=playerDeck){
+async function fixture(seed=12,deck=playerDeck,botStyle){
   const [{ArenaEngine},,{isDeployable,distance}]=await modules,catalog=await catalogPromise;
-  const e=new ArenaEngine({cards:catalog.cards,spells:catalog.spells,deck,spellDeck:['healing-light'],seed,bot:true});
+  const e=new ArenaEngine({cards:catalog.cards,spells:catalog.spells,deck,spellDeck:['healing-light'],seed,bot:true,botStyle});
   const spawn=(id,side,point,stats={})=>{
     const def=structuredClone(catalog.byId.get(id));Object.assign(def.stats,stats);
     return e.spawn(def,side,point,1,{count:1})[0];
@@ -134,4 +134,86 @@ test('paused games freeze bot decisions and their saved plan',async()=>{
   const {e}=await fixture();e.step(1);e.setPaused(true);
   const before=JSON.stringify({state:e.state,bot:e.botState,clock:e.botClock,seed:e.seed});e.step(30);e._bot(30);
   assert.equal(JSON.stringify({state:e.state,bot:e.botState,clock:e.botClock,seed:e.seed}),before);
+});
+
+const styles=['aggressor','guardian','economist','controller','countermaster','adaptive'];
+test('each style obeys the mana budget and never consults the player hand or hidden army',async()=>{
+  for(const style of styles){
+    const a=await fixture(12,playerDeck,style),b=await fixture(12,playerDeck,style);
+    b.spawn('henry',0,{x:7,y:14});
+    b.e.teams[0].hand=[]; b.e.teams[0].mana=0;
+    for(const f of [a,b]){
+      f.hand(['hammies','scrapy','nitrox','henry']);
+      const team=f.e.teams[1];
+      team.mana=0;f.turn();
+      assert.equal(team.deployed,0,style);
+      team.mana=20;f.turn(8);
+      assert.equal(team.deployed,1,style);
+      const deployed=f.e.units.find(u=>u.side===1);
+      assert.equal(20-team.mana,deployed.def.stats.mana,style);
+    }
+    assert.deepEqual(a.e.botState,b.e.botState,style);
+    assert.deepEqual(a.e.teams[1],b.e.teams[1],style);
+    assert.deepEqual(a.e.units.filter(u=>u.side===1).map(u=>u.lane),b.e.units.filter(u=>u.side===1).map(u=>u.lane),style);
+  }
+});
+
+test('aggressor spends immediately while economist banks and guardian screens its castle',async()=>{
+  for(const style of ['aggressor','economist','guardian']){
+    const {e,hand,turn,center,distance}=await fixture(12,playerDeck,style);
+    center();hand(['hammies','scrapy','nitrox','henry']);
+    e.teams[1].mana=5;turn();
+    if(style==='aggressor'){assert.equal(e.teams[1].deployed,1);continue;}
+    assert.equal(e.teams[1].deployed,0);
+    e.teams[1].mana=20;turn(10);
+    assert.equal(e.teams[1].deployed,1);
+    if(style==='guardian')assert.ok(distance(e.units[0],e.castles[1])<4);
+    else assert.ok(e.teams[1].mana>=9);
+  }
+});
+
+test('controller prioritizes a visible enemy well and ignores its hidden ownership',async()=>{
+  const {e,spawn,turn}=await fixture(12,playerDeck,'controller');
+  e.teams[1].mana=0;
+  turn(5);
+  const lane=(e.botState.plan.lane+1)%3;
+  const node=e.state.nodes[lane];node.owner=0;
+  e.botState.plan=null;e.random=()=>.5;
+  turn(6);const hidden=e.botState.plan.lane;
+  node.owner=null;e.botState.plan=null;turn(7);
+  assert.equal(e.botState.plan.lane,hidden);
+  node.owner=0;spawn('hammies',1,{x:node.x,y:node.y},{mana:0}).lane=lane;
+  turn(8);assert.equal(e.botState.plan.lane,lane);
+});
+
+test('countermaster changes a planned melee advance to answer a visible flyer',async()=>{
+  const {e,spawn,turn,hand,center}=await fixture(12,playerDeck,'countermaster');
+  center();hand(['gloop','fire-archer','hammies','slasherx']);
+  e.teams[1].mana=4;
+  e.botState.plan={cardId:'gloop',mode:'advance',lane:1,until:100};
+  spawn('hornets',0,{x:35,y:14});turn();
+  assert.equal(e.units.find(u=>u.side===1).def.id,'fire-archer');
+});
+
+test('adaptive forgets stale sightings and cannot track movements behind fog',async()=>{
+  const {e,spawn,turn}=await fixture(12,playerDeck,'adaptive');
+  e.teams[1].mana=0;turn(13);
+  assert.equal(e.botState.tactic,'aggressor');
+  const air=spawn('hornets',0,{x:35,y:14});
+  turn(14);assert.equal(e.botState.tactic,'guardian');
+  air.x=7;air.lane=0;turn(16);
+  assert.equal(e.botState.tactic,'countermaster');
+  assert.deepEqual(e.botState.observations,[{id:air.id,lane:1,time:14,air:true}]);
+  turn(35);assert.equal(e.botState.tactic,'aggressor');
+  assert.deepEqual(e.botState.observations,[]);
+});
+
+test('invisible occupants do not change bot placement suggestions',async()=>{
+  const {e,spawn}=await fixture();
+  const points=()=>e._deploymentCandidates(1,1,undefined,true);
+  const before=points(),hidden=spawn('henry',0,before[0]);
+  e.status(hidden,'invisible',10,1,hidden);
+  assert.deepEqual(points(),before);
+  e.state.time=11;
+  assert.notDeepEqual(points(),before);
 });

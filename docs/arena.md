@@ -1191,13 +1191,31 @@ avoiding repeated kill credit or reflection loops.
 
 ## Opponent decisions
 
+Choose an **Opponent** under **Your deck**. The selected style is saved with
+your deck. Each match starts with fresh observations. All styles use normal
+paid deployments and spell costs, with no access to the opposing hand or mana.
+
+| Style | Decisions |
+| --- | --- |
+| Balanced | The original bot mixes defense, pushes and ranged support. |
+| Aggressor | Reinforces an existing push and spends without a mana reserve. |
+| Guardian | Keeps seven mana for defense and starts frontliners near its castle. |
+| Economist | Favors low costs and uncontested wells, reserving up to nine mana. |
+| Controller | Spreads across routes and prioritizes visible enemy wells. |
+| Countermaster | Reassesses attack layers, range, frontline strength and groups on every decision. |
+| Adaptive | Responds to recent sightings. It defends immediate threats, counters flying units and crowds, contests split pushes and attacks after a quiet period. |
+
+Adaptive remembers the lane and flight status of each visible enemy for up to
+20 seconds after last sighting. Hidden enemies cannot update these observations.
+Urgent threats can override every style's mana reserve.
+
 Each match draws the bot's own eight-card deck from playable root cards, plus an
 independent spell cycle within the five-charge budget. The draw mixes affordable
 cards, a frontline, ranged support and an answer to flying targets when available;
 it does not copy or inspect the player's selected deck. A different match seed
 draws a different combination; identical seeds reproduce the same decisions.
 
-The bot saves mana for a chosen deployment instead of automatically cycling any
+The Balanced bot saves mana for a chosen deployment instead of automatically cycling any
 affordable card. Ordinary attacks keep up to four mana in reserve and leave at
 least 3.5 seconds between deployments. Existing forces can finish capturing a
 well while the bot banks mana. It adds ranged support behind a tank and chooses
