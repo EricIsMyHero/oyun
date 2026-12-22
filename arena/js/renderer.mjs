@@ -1171,7 +1171,7 @@ export class ArenaRenderer {
     return unprojectPoint(this.minimapView(canvas),clientX-bounds.left,clientY-bounds.top);
   }
 
-  drawMinimap(canvas,state,side=0) {
+  drawMinimap(canvas,state,side=0,spectator=false) {
     if(!canvas||!state||this.destroyed)return;
     const view=this.minimapView(canvas),{width,height,dpr,scale,ox,oy}=view;
     const w=Math.round(width*dpr),h=Math.round(height*dpr);
@@ -1182,16 +1182,16 @@ export class ArenaRenderer {
     const project=p=>projectPoint(view,p);
     const sources=visibilitySources(state,side);
     const key=`${side}:${width}:${height}:${dpr}:`+sources.map(source=>`${source.x},${source.y},${source.radius}`).join('|');
-    if(key!==this.minimapFogKey){paintFog(this.minimapFog,view,sources);this.minimapFogKey=key;}
-    ctx.drawImage(this.minimapFog,0,0,w,h,0,0,width,height);
-    for(const node of state.nodes||[])if(isPointVisible(state,side,node,sources)) {
+    if(!spectator&&key!==this.minimapFogKey){paintFog(this.minimapFog,view,sources);this.minimapFogKey=key;}
+    if(!spectator)ctx.drawImage(this.minimapFog,0,0,w,h,0,0,width,height);
+    for(const node of state.nodes||[])if(spectator||isPointVisible(state,side,node,sources)) {
       const p=project(node),color=node.owner===0?TEAM[0]:node.owner===1?TEAM[1]:'#b6b69b';
       polygon(ctx,[{x:p.x,y:p.y-3},{x:p.x+3,y:p.y},{x:p.x,y:p.y+3},{x:p.x-3,y:p.y}],color);
     }
-    for(const castle of state.castles||[])if(isEntityVisible(state,side,castle,sources)) {
+    for(const castle of state.castles||[])if(spectator?visibleInReplay(castle):isEntityVisible(state,side,castle,sources)) {
       const p=project(castle);ctx.fillStyle=TEAM[castle.side];ctx.fillRect(p.x-3,p.y-3,6,6);
     }
-    for(const unit of state.units||[])if(isEntityVisible(state,side,unit,sources)) {
+    for(const unit of state.units||[])if(spectator?visibleInReplay(unit):isEntityVisible(state,side,unit,sources)) {
       const p=project(unit);ellipse(ctx,p.x,p.y,1.8,1.8,TEAM[unit.side]);
     }
     const points=[[0,0],[this.view.width,0],[this.view.width,this.view.height],[0,this.view.height]].map(([x,y])=>project(this.camera.worldAt(x,y)));
@@ -1210,8 +1210,8 @@ export class ArenaRenderer {
     const viewerSide=ui.viewerSide===1?1:0;
     const sources=state?visibilitySources(state,viewerSide):[];
     this.sightSources=sources;
-    const pointVisible=p=>!state||isPointVisible(state,viewerSide,p,sources);
-    const entityVisible=entity=>!state||isEntityVisible(state,viewerSide,entity,sources);
+    const pointVisible=p=>ui.spectator||!state||isPointVisible(state,viewerSide,p,sources);
+    const entityVisible=entity=>ui.spectator?visibleInReplay(entity):!state||isEntityVisible(state,viewerSide,entity,sources);
     paintEnvironment(this,ctx,state,this.view);
     if(state?.teams?.[viewerSide]?.deck?.includes('blade-of-the-crimson-moon')){
       if(isArenaNight(time)){
@@ -1262,6 +1262,10 @@ export class ArenaRenderer {
     // Delicate edge lines keep the artwork integrated with its surrounding HUD.
     const border=ctx.createLinearGradient(0,0,w,0);border.addColorStop(0,'#a8d6c000');border.addColorStop(.5,'#adddc425');border.addColorStop(1,'#a8d6c000');
     ctx.strokeStyle=border;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(w*.08,h-1);ctx.lineTo(w*.92,h-1);ctx.stroke();
-    this.applyFog(state,viewerSide,sources);
+    if(!ui.spectator)this.applyFog(state,viewerSide,sources);
   }
+}
+
+function visibleInReplay(u){
+  return u.alive!==false&&!u.engulfedBy&&!u.banished&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto;
 }

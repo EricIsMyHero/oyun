@@ -1,6 +1,6 @@
 import { buildCatalog, loadCatalog } from './catalog.mjs';
 import { BOT_STYLES } from './bot.mjs';
-import { ArenaEngine } from './engine.mjs';
+import { recordMatch, Playback } from './replay.mjs';
 import { ArenaRenderer } from './renderer.mjs';
 import { statusIconSVG, statusVisual, nativeCharge } from './visuals.mjs';
 import { RULES, STAT_KEYS, num, RAY_CHARGE } from './rules.mjs';
@@ -360,6 +360,13 @@ function setPause(reason,on) {
 }
 function resumeMatch() {setPause('manual',false);setPause('visibility',false);}
 function togglePause() {
+  if(playback){
+    if(playback.finished){setPause('playback',false);seekReplay(0);return;}
+    if(state.pauseReasons.has('visibility'))resumeMatch();
+    else setPause('playback',!state.pauseReasons.has('playback'));
+    replayHUD();
+    return;
+  }
   if(!state.engine||state.engine.state.phase==='ended')return;
   if(state.pauseReasons.has('manual')||state.pauseReasons.has('visibility'))resumeMatch();else setPause('manual',true);
 }
@@ -382,7 +389,112 @@ function startMatch(options={}) {
   try {
     if($('inspector').open)closeInspector();
     state.pauseReasons.clear();
-    state.engine=new ArenaEngine({cards:state.catalog.cards,spells:state.catalog.spells,deck:[...state.deck],spellDeck:[...state.spellDeck],formChoices:{...state.formChoices},seed:state.seed++,bot:true,botStyle:$('bot-style').value,arenaId:options.arenaId||new URLSearchParams(location.search).get('arena')||'random'});
+    playback=null;
+    state.engine=recordMatch({cards:state.catalog.cards,spells:state.catalog.spells,deck:[...state.deck],spellDeck:[...state.spellDeck],formChoices:{...state.formChoices},seed:state.seed++,bot:true,botStyle:$('bot-style').value,arenaId:options.arenaId||new URLSearchParams(location.search).get('arena')||'random'});
+    beginBattle();
+    return true;
+  } catch (error) {toast(`Unable to start this deck: ${error.message}`,true);return false;}
+}
+// The last completed battle stays available until this page is closed.
+let lastBattle=null,playback=null;
+function stamp(time){
+  const seconds=Math.floor(time+1e-7);
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+const teamName=side=>side===0?'Azure':'Crimson';
+const teamTag=side=>`<strong class="${side===0?'azure':'crimson'}">${teamName(side)}</strong>`;
+
+function showReport(){
+  if(!lastBattle)return;
+  const {mana,stats,mvp,totals,actions,moments,duration}=lastBattle;
+  const graph=totals.map((_,side)=>{
+    const points=mana.map(m=>[1000*m.time/Math.max(.01,duration),100-5*m.values[side]].join(',')).join(' ');
+    return `<polyline fill="none" stroke="${side?'#ffa1a8':'#89d9ff'}" stroke-width="2" vector-effect="non-scaling-stroke" points="${points}"/>`;
+  }).join('');
+  const timeline=items=>`<ol class="report-scroll">${items.map(item=>`<li><button class="jump-replay" data-jump="${item.time}" title="Watch from this moment">${stamp(item.time)}</button>${item.content}</li>`).join('')}</ol>`;
+  $('report-content').innerHTML=`
+    <p>${stamp(duration)} · ${lastBattle.winner==='draw'?'Draw':teamName(lastBattle.winner)+' won'} · ${lastBattle.hp.map(n=>Math.ceil(n)).join(' – ')} HP</p>
+    <h3>${mvp?'MVP · '+escapeHTML(mvp.name)+' · '+teamName(mvp.side):'Card performance'}</h3>
+    <div class="report-scroll"><table><thead><tr><th>Card / form</th><th>Plays</th><th>Damage</th><th>Citadel</th><th>Healing</th><th>Kills</th><th>Score</th></tr></thead>
+    <tbody>${stats.map(r=>`<tr><td>${teamTag(r.side)} · ${escapeHTML(r.name)}</td>${[r.plays,r.damage,r.castle,r.healing,r.kills,r.score].map(n=>'<td>'+Math.round(n)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>
+    <p>Score counts damage and direct healing, double credit for citadel damage and 25 points per unit kill.</p>
+    <h3>Mana history · 0–20</h3>
+    <p>${totals.map((t,i)=>teamTag(i)+' · '+t.spent+' mana spent · '+t.plays+' plays').join(' &nbsp; ')}</p>
+    <svg role="img" aria-label="Available mana for both teams by second" viewBox="0 0 1000 100" preserveAspectRatio="none">${graph}</svg>
+    <div class="replay-row">0:00 — ${stamp(duration)}</div>
+    <h3>Turning points</h3>
+    ${timeline(moments.map(m=>({time:m.time,content:escapeHTML(m.text)})))}
+    <h3>Deployments &amp; spells</h3>
+    ${timeline(actions.map(a=>({time:a.tick*RULES.fixedStep,content:teamTag(a.side)+' · '+(a.kind==='cast'?'Cast ':'')+escapeHTML(a.name)})))}`;
+  setPause('report',true);
+  $('report-dialog').showModal();
+  $('report-dialog').scrollTop=0;
+}
+
+function replayHUD(){
+  const e=playback.engine;
+  $('replay-toggle').textContent=playback.finished?'Replay':e.state.paused?'Play':'Pause';
+  $('replay-time').textContent=(playback.seeking?'Seeking · ':'')+stamp(e.time)+' / '+stamp(lastBattle.duration);
+  $('replay-mana').innerHTML=e.teams.map((t,i)=>teamTag(i)+' '+t.mana.toFixed(1)).join(' · ')+' mana';
+  if(!scrubbing){
+    $('replay-seek').value=e.time;
+    $('replay-seek').setAttribute('aria-valuetext',stamp(e.time));
+  }
+  const action=lastBattle.actions.findLast(a=>a.tick<=playback.position);
+  if(action===playback.lastAction)return;
+  playback.lastAction=action;
+  if(action)stageMessage(stamp(action.tick*RULES.fixedStep)+' · '+teamName(action.side)+(action.kind==='cast'?' cast ':' deployed ')+action.name);
+  else stageMessage('Replay · Drag to explore the entire battlefield.');
+}
+
+let scrubbing=false;
+function watchReplay(){
+  if(!lastBattle)return;
+  playback=new Playback(lastBattle);
+  state.engine=playback.engine;
+  state.pauseReasons.clear();
+  scrubbing=false;
+  $('replay-speed').value='1';
+  $('replay-seek').max=lastBattle.duration;
+  beginBattle();
+}
+
+function seekReplay(seconds){
+  playback.seek(seconds);
+  playback.lastAction=null;
+  state.engine=playback.engine;
+  state.engine.setPaused(state.pauseReasons.size>0);
+  state.renderer.shotTimes.clear();
+  state.lastHUD=-1;
+  updateHUD(true);
+}
+$('replay-seek').addEventListener('input',event=>{
+  scrubbing=true;
+  $('replay-time').textContent=stamp(+event.target.value)+' / '+stamp(lastBattle.duration);
+});
+$('replay-seek').addEventListener('change',event=>{
+  scrubbing=false;
+  seekReplay(+event.target.value);
+});
+$('replay-speed').addEventListener('change',event=>{playback.speed=Number(event.target.value);});
+$('replay-toggle').addEventListener('click',togglePause);
+$('replay-exit').addEventListener('click',returnToLobby);
+for(const id of ['match-report','replay-report'])$(id).addEventListener('click',showReport);
+$('report-dialog').addEventListener('close',()=>setPause('report',false));
+$('report-content').addEventListener('click',event=>{
+  const jump=event.target.closest('[data-jump]');
+  if(!jump)return;
+  $('report-dialog').close();
+  if(!playback)watchReplay();
+  setPause('playback',false);
+  seekReplay(Math.max(0,Number(jump.dataset.jump)-2));
+  $('arena-canvas').focus({preventScroll:true});
+});
+for(const id of ['watch-replay','last-replay'])$(id).addEventListener('click',watchReplay);
+
+function beginBattle(){
+    document.body.toggleAttribute('data-replay',!!playback);
+    $('replay-console').hidden=!playback;
     $('bot-label').textContent=BOT_STYLES[state.engine.botState.style].name.toUpperCase()+' · BOT';
     state.renderer.setMap(state.engine.map);
     state.renderer.shotTimes.clear();
@@ -390,7 +502,7 @@ function startMatch(options={}) {
     document.body.dataset.mode='battle';
     document.querySelectorAll('.battle-only').forEach(el=>{el.hidden=false;});
     $('pause-overlay').hidden=true;$('result-overlay').hidden=true;
-    $('stage-message').textContent='Choose a road or courtyard within 7.5 tiles of your citadel.';
+    $('stage-message').textContent=playback?'Replay · Drag to explore the entire battlefield.':'Choose a road or courtyard within 7.5 tiles of your citadel.';
     $('stage-message').classList.remove('warning');
     cameraKeys.clear();cancelDrag();
     state.renderer.setBattleView(true);
@@ -399,10 +511,11 @@ function startMatch(options={}) {
     updateHUD(true);
     window.scrollTo({top:0,behavior:'instant'});
     $('arena-canvas').focus({preventScroll:true});
-    return true;
-  } catch (error) {toast(`Unable to start this deck: ${error.message}`,true);return false;}
 }
 function returnToLobby() {
+  playback=null;
+  document.body.removeAttribute('data-replay');
+  $('replay-console').hidden=true;
   cameraKeys.clear();cancelDrag();
   if(state.engine)state.engine.setPaused(true);
   state.engine=null;state.selection=null;state.pointer=null;state.pauseReasons.clear();state.selectedUnitId=null;state.drag=null;
@@ -419,6 +532,7 @@ function selectedDefinition() {
   return state.selection.kind==='spell'?state.catalog.spellById.get(team.spellIds[team.spellIndex]):state.engine.cardFor(0,team.hand[state.selection.handIndex]);
 }
 function selectHand(index) {
+  if(playback)return;
   if(!state.engine||state.engine.state.phase==='ended'||state.engine.state.paused)return;
   if(!state.engine.state.teams[0].hand[index])return;
   state.selection={kind:'card',handIndex:index};
@@ -428,6 +542,7 @@ function selectHand(index) {
   state.handSignature='';updateHUD(true);
 }
 function selectSpell() {
+  if(playback)return;
   if(!state.engine||state.engine.state.phase==='ended'||state.engine.state.paused)return;
   state.selection={kind:'spell'};state.pointer=null;
   const def=selectedDefinition();
@@ -476,6 +591,7 @@ function isValidPlacement(point) {
   return point.x>=0&&point.x<=state.engine.map.width&&point.y>=0&&point.y<=state.engine.map.height;
 }
 function commitPlacement(point) {
+  if(playback)return;
   if(!state.engine||state.engine.state.paused||state.engine.state.phase==='ended')return;
   if(!state.selection){inspectAt(point);return;}
   const def=selectedDefinition();
@@ -499,8 +615,8 @@ function inspectAt(point) {
 function updateHUD(force=false) {
   if(!state.engine)return;
   const s=state.engine.state,team=s.teams[0];
-  if(s.phase==='ended'&&!state.resultShown)force=true;
-  if(!force&&s.time-state.lastHUD<.09)return;
+  if(!playback&&s.phase==='ended'&&!state.resultShown)force=true;
+  if(!force&&s.time-state.lastHUD<.09&&!(playback?.finished&&state.lastHUD!==s.time))return;
   state.lastHUD=s.time;
   const mana=Math.max(0,team.mana),energy=Math.max(0,team.energy);
   $('mana-value').innerHTML=`${Math.floor(mana)}<span>/20</span>`;
@@ -523,7 +639,7 @@ function updateHUD(force=false) {
   $('match-phase').parentElement.classList.toggle('overtime',s.phase==='overtime');
   for(const [side,prefix] of [[0,'player'],[1,'enemy']]){
     const castle=s.castles.find(c=>c.side===side)||s.castles[side];
-    const visible=side===0||s.phase==='ended'||!!castle&&isEntityVisible(s,0,castle);
+    const visible=!!playback||side===0||s.phase==='ended'||!!castle&&isEntityVisible(s,0,castle);
     const element=$(`${prefix}-castle-hp`);
     element.textContent=visible?Math.ceil(Math.max(0,castle?.hp||0)).toLocaleString('en-US'):'?';
     element.setAttribute('aria-label',visible?`${prefix==='player'?'Your':'Enemy'} citadel: ${Math.ceil(Math.max(0,castle?.hp||0))} health`:'Enemy citadel health is hidden in the fog');
@@ -531,15 +647,16 @@ function updateHUD(force=false) {
     $(`${prefix}-castle-bar`).style.width=visible?`${Math.max(0,(castle?.hp||0)/1000*100)}%`:'0%';
   }
   $('node-hud').innerHTML=(s.nodes||MAP.nodes).map(n=>{
-    const visible=s.phase==='ended'||isPointVisible(s,0,n);
+    const visible=!!playback||s.phase==='ended'||isPointVisible(s,0,n);
     const owner=visible?(n.owner===0?'0':n.owner===1?'1':'neutral'):'unknown';
     return `<span class="node-indicator ${visible?(n.owner===0?'azure':n.owner===1?'crimson':''):'unknown'}" data-owner="${owner}" aria-label="${escapeHTML(n.name||n.id)}: ${visible?(n.owner===0?'Azure Core':n.owner===1?'Crimson Crown':'Neutral'):'Unseen'}"><i></i><span>${escapeHTML((n.name||n.id).toUpperCase())}</span><b style="width:${visible?Math.max(0,Math.min(100,(n.progress||0)/5*100)):0}%"></b></span>`;
   }).join('');
   if(arena.orb){
-    const orb=arena.orb,remaining=Math.max(0,Math.ceil((orb.respawnAt||0)-s.time-1e-7)),visible=s.phase==='ended'||orb.pickedBy===0||isPointVisible(s,0,orb);
+    const orb=arena.orb,remaining=Math.max(0,Math.ceil((orb.respawnAt||0)-s.time-1e-7)),visible=!!playback||s.phase==='ended'||orb.pickedBy===0||isPointVisible(s,0,orb);
     $('node-hud').innerHTML+=`<span class="node-indicator orb-indicator"><i></i><span>${orb.gateSuppressed?'ORB SEALED':!visible?'MANA ORB · UNSEEN':orb.available?'MANA ORB · +5 MANA':`ORB RETURNS IN ${remaining}s`}</span></span>`;
     $('node-hud').setAttribute('aria-label','Mana objectives');
   }else $('node-hud').setAttribute('aria-label','Mana well ownership');
+  if(playback){replayHUD();return;}
   const handKey=JSON.stringify([team.hand,team.hand.map(id=>mana>=(state.engine.cardFor(0,id)?.stats.mana||0)),state.selection]);
   if(force||handKey!==state.handSignature){
     state.handSignature=handKey;
@@ -559,6 +676,8 @@ function updateHUD(force=false) {
   if(s.phase==='ended'&&!state.resultShown)showResult();
 }
 function showResult() {
+  lastBattle=state.engine.recorder.finish();
+  $('last-replay').hidden=false;
   state.resultShown=true;state.selection=null;state.drag=null;state.pointer=null;
   const s=state.engine.state,winner=s.winner;
   const result=winner===0?'victory':winner===1?'defeat':'draw';
@@ -575,7 +694,13 @@ function animationFrame(now) {
   const dt=state.lastFrame?Math.min(.1,(now-state.lastFrame)/1000):0;
   state.lastFrame=now;
   if(state.engine){
-    if(!state.engine.state.paused&&state.engine.state.phase!=='ended')state.engine.step(dt);
+    if(playback){
+      if(!state.engine.state.paused||playback.seeking){
+        try{playback.advance(dt,10);}
+        catch(error){returnToLobby();toast(error.message,true);}
+      }
+    }else if(!state.engine.state.paused&&state.engine.state.phase!=='ended')state.engine.step(dt);
+    if(!state.engine){state.frame=requestAnimationFrame(animationFrame);return;}
     const battle=state.engine.state;
     if(state.selectedUnitId&&battle.phase!=='ended') {
       const selected=[...battle.units,...battle.castles].find(unit=>unit.id===state.selectedUnitId);
@@ -595,8 +720,8 @@ function animationFrame(now) {
     }
     const def=selectedDefinition();
     $('arena-canvas').dataset.placing=String(!!state.selection);
-    state.renderer.draw(state.engine?.state||null,{placement:state.pointer&&state.selection?{...state.pointer,valid:isValidPlacement(state.pointer)}:null,selectedCard:def,selectedUnitId:state.selectedUnitId,spellSelected:state.selection?.kind==='spell'});
-    if(state.engine)state.renderer.drawMinimap($('arena-minimap'),state.engine.state);
+    state.renderer.draw(state.engine?.state||null,{spectator:!!playback,placement:state.pointer&&state.selection?{...state.pointer,valid:isValidPlacement(state.pointer)}:null,selectedCard:def,selectedUnitId:state.selectedUnitId,spellSelected:state.selection?.kind==='spell'});
+    if(state.engine)state.renderer.drawMinimap($('arena-minimap'),state.engine.state,0,!!playback);
   }
   state.frame=requestAnimationFrame(animationFrame);
 }
@@ -659,7 +784,7 @@ function closeGuide(){$('guide-dialog').close();setPause('guide',false);}
 $('guide-close').addEventListener('click',closeGuide);$('guide-done').addEventListener('click',closeGuide);$('guide-dialog').addEventListener('cancel',event=>{event.preventDefault();closeGuide();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.engine&&state.engine.state.phase!=='ended')setPause('visibility',true);});
 document.addEventListener('keydown',event=>{
-  if(['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName)||event.target.isContentEditable||event.ctrlKey||event.metaKey||event.altKey||$('inspector').open||$('guide-dialog').open)return;
+  if($('report-dialog').open||['INPUT','SELECT','TEXTAREA'].includes(event.target.tagName)||event.target.isContentEditable||event.ctrlKey||event.metaKey||event.altKey||$('inspector').open||$('guide-dialog').open)return;
   if(!state.engine)return;
   const key=event.key.toLowerCase();
   if(cameraDirections.has(key)){event.preventDefault();cameraKeys.add(key);}
@@ -674,7 +799,7 @@ document.addEventListener('keydown',event=>{
 window.addEventListener('keyup',event=>cameraKeys.delete(event.key.toLowerCase()));
 window.addEventListener('blur',()=>{cameraKeys.clear();cancelDrag();});
 document.addEventListener('pointerdown',event=>{
-  if(!state.engine||state.engine.state.phase==='ended'||$('inspector').open||$('guide-dialog').open||state.drag&&state.drag.pointerId!==event.pointerId)return;
+  if(!state.engine||(!playback&&state.engine.state.phase==='ended')||$('report-dialog').open||$('inspector').open||$('guide-dialog').open||state.drag&&state.drag.pointerId!==event.pointerId)return;
   const canvas=$('arena-canvas'),minimap=$('arena-minimap');
   if(event.target===minimap) {
     if(event.button!==0)return;
@@ -719,7 +844,7 @@ $('arena-canvas').addEventListener('lostpointercapture',event=>{if(state.drag?.p
 $('arena-minimap').addEventListener('lostpointercapture',event=>{if(state.drag?.pointerId===event.pointerId)cancelDrag();});
 $('arena-canvas').addEventListener('contextmenu',event=>{if(state.engine)event.preventDefault();});
 $('arena-canvas').addEventListener('wheel',event=>{
-  if(!state.engine||$('inspector').open||$('guide-dialog').open)return;
+  if(!state.engine||$('inspector').open||$('guide-dialog').open||$('report-dialog').open)return;
   event.preventDefault();cancelDrag();
   const rect=$('arena-canvas').getBoundingClientRect();
   if(event.ctrlKey||event.metaKey)zoomCamera(-Math.sign(event.deltaY),{x:event.clientX-rect.left,y:event.clientY-rect.top});

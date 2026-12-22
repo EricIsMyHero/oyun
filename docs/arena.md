@@ -1189,6 +1189,32 @@ Card-only execution, possession and copying do not target castles or crystal
 wells. Deaths and secondary effects resolve through the simulation event order,
 avoiding repeated kill credit or reflection loops.
 
+## Battle replay and report
+
+After a match, select **Watch replay** or **Battle report** on the result screen.
+**Watch last battle** in the lobby recalls the most recent completed match in
+the current page. Reloading or closing the page clears the recording.
+
+- Drag the field, use the minimap, or pan and zoom with the usual camera controls.
+  The replay reveals both teams to the spectator. Live play and the simulated
+  bot still use their own fog of war.
+- Pause with **P** or the playback button. Select 0.25×, 0.5×, 1×, 2× or 4×
+  speed, or drag the timeline. Seeking can take a moment on long matches.
+- Open **Report** for both sides' mana history sampled each second, final
+  citadel health, deployments, spells and turning points. Select a timestamp
+  to watch from two seconds before the event.
+- The MVP is the highest scoring card or form across both sides. Each point
+  of enemy damage (including shield loss) or direct healing earns one point.
+  Citadel damage earns one extra point per damage and unit kills earn 25.
+  Summons score under their own names. Spells, buildings and citadels do not
+  compete for MVP. Control and scouting are not included in the score.
+
+Playback reuses the starting catalog, form choices, seed, map request and bot
+strategy. The engine consumes successful player actions at their original
+simulation ticks and recomputes bot actions. Playback checks the winner and
+both final citadel health values. Run `node --test tests/arena-replay.test.cjs`
+and `node tests/arena-replay.browser.cjs` to verify the simulation and controls.
+
 ## Opponent decisions
 
 Choose an **Opponent** under **Your deck**. The selected style is saved with

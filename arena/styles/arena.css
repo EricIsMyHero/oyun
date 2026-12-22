@@ -612,3 +612,34 @@ dialog::backdrop{background:#0a0c26bf;backdrop-filter:blur(5px)}
   .star-choice select {min-width:min(155px,100%);max-width:100%}
 }
 .star-choice select {background:#142437;color:#ffdb8b;border:1px solid #465369;border-radius:6px;padding:.45rem .7rem;font:inherit}
+
+/* The replay shares the battle camera and occupies the hand's grid cell. */
+body[data-replay] #battle-hud > :not(.replay-console),
+body[data-replay] #battle-controls {display:none}
+.replay-actions,.replay-row {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.replay-actions {justify-content:center;margin:10px 0}
+.replay-console {width:100%;align-self:center;padding:4px 10px;font-size:13px;font-variant-numeric:tabular-nums}
+.replay-row {justify-content:center}
+.replay-row .micro-label,#report-dialog h3 {color:var(--gold)}
+#replay-seek {width:100%;accent-color:var(--gold);cursor:pointer;margin:10px 0}
+#replay-speed {background:#142437;color:var(--paper);padding:6px;border-radius:6px}
+#report-dialog {width:min(740px,94vw);max-height:88dvh;overflow:auto;padding:clamp(16px,4vw,32px);color:var(--paper)}
+#report-dialog h3 {margin:24px 0 8px;font-size:17px}
+#report-content {font-size:14px;line-height:1.55;font-variant-numeric:tabular-nums}
+#report-content p {margin:8px 0}
+#report-content svg {width:100%;height:110px;background:repeating-linear-gradient(#91a9da22 0 1px,transparent 1px 25%)}
+#report-content .azure,#replay-mana .azure {color:#89d9ff}
+#report-content .crimson,#replay-mana .crimson {color:#ffa1a8}
+.report-scroll {overflow:auto;max-height:260px}
+.report-scroll table {width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}
+.report-scroll th,.report-scroll td {padding:6px 9px;border-bottom:1px solid var(--line)}
+.report-scroll th:first-child,.report-scroll td:first-child {text-align:left}
+#report-content ol {list-style:none;padding:0;margin:0}
+#report-content .jump-replay {min-width:54px;margin-right:8px;padding:6px;border:0;background:transparent;color:var(--gold);text-decoration:underline;text-underline-offset:3px;font:inherit}
+@media(max-width:600px),(max-height:550px){
+  .replay-console {padding:0;font-size:11px}
+  .replay-row {gap:5px}
+  .replay-row button,.replay-actions button {min-height:32px;padding:5px 8px;font-size:12px}
+  #replay-seek {margin:4px 0}
+  .result-overlay .overlay-panel {margin:auto}
+}

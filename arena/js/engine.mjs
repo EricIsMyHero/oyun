@@ -60,6 +60,7 @@ export class ArenaEngine {
   random(){let x=this.seed;x^=x<<13;x^=x>>>17;x^=x<<5;this.seed=x>>>0;return this.seed/4294967296;}
   setPaused(paused){this.state.paused=!!paused;return this.state.paused;}
   log(type,text,extra={}){
+    this.recorder?.event(type,text);
     this.state.events.push({time:this.time,type,text,...extra});
     if(this.state.events.length>160)this.state.events.splice(0,this.state.events.length-160);
   }
@@ -481,6 +482,7 @@ export class ArenaEngine {
     const played=team.hand[handIndex];team.hand[handIndex]=team.queue.shift();team.queue.push(played);
     const deploymentNumber=(team.cardDeployments[played]||0)+1;team.cardDeployments[played]=deploymentNumber;
     const units=this.spawn(def,side,point,lane,{positions:formation,deploymentNumber});
+    this.recorder?.action(side,'deploy',def,point,handIndex);
     this.log('deploy',`${side?'Crimson':'Azure'} deployed ${def.name}.`,{side,cardId:def.id});
     return {ok:true,units};
   }
@@ -603,6 +605,7 @@ export class ArenaEngine {
     team.energy=Math.max(0,Math.round((team.energy-cost)*1e9)/1e9);
     team.spellIndex=(team.spellIndex+1)%team.spellIds.length;
     this._applySpell(side,spell,point,id);
+    this.recorder?.action(side,'cast',spell,point);
     this.log('spell',`${side?'Crimson':'Azure'} cast ${spell.name}.`,{side,spellId:spell.id});
     return {ok:true,spell};
   }
@@ -879,6 +882,7 @@ export class ArenaEngine {
     const burn=has(target,'burn',this.time)?.8:1;
     const value=Math.min(this.maxHealth(target)-target.hp,amount*(1+this.statValue(target,'healBonus')/100)*burn);
     if(value<=0)return 0;
+    this.recorder?.heal(source,value);
     target.hp+=value;this.fx('heal',target.x,target.y,{amount:value,side:target.side});return value;
   }
   loseHealth(target,amount){
@@ -966,6 +970,7 @@ export class ArenaEngine {
     const result={healthDamage:Math.max(0,beforeHp-target.hp),shieldDamage:Math.max(0,beforeShield-target.shield),total:0,killed:target.hp<=0};
     result.total=result.healthDamage+result.shieldDamage;
     if(result.total>0){
+      this.recorder?.damage(source,target,result);
       target.statuses=target.statuses.filter(s=>s.kind!=='invisible'||s.persistsOnDamage);
       target.memory.lastDamageReceived=this.time;
       this.fx('hit',target.x,target.y,{amount:result.total,side:target.side,critical:hit.critical,color:hit.kind==='dot'?'#b9db72':undefined});
@@ -1638,6 +1643,7 @@ export class ArenaEngine {
     while(this.deaths.length&&processed++<2048){
       const {u,killer,deathBlast}=this.deaths.shift();if(u.memory.deathResolved)continue;u.memory.deathResolved=true;
       if(u.isCastle){this.fx('explosion',u.x,u.y,{side:u.side,radius:2,duration:1.8});continue;}
+      this.recorder?.kill(killer,u);
       crystalDeath(this,u);
       if(!u.isBuilding)for(const observer of [...this.units])if(observer.alive&&observer!==u&&this.ability(observer)?.unitDeath)this._hook('unitDeath',observer,u,killer);
       // Release is structural: Silence cannot leave survivors trapped forever.
@@ -1761,7 +1767,7 @@ export class ArenaEngine {
     // No wall-clock work while paused; callers can simulate long matches in tests.
     let ticks=0;
     while(this.accumulator+EPS>=RULES.fixedStep&&this.state.phase!=='ended'){
-      this.accumulator-=RULES.fixedStep;this._tick(RULES.fixedStep);
+      this.accumulator-=RULES.fixedStep;this._tick(RULES.fixedStep);this.recorder?.sample();
       if(++ticks>=30000){this.accumulator=0;break;}
     }
     return this.state;
