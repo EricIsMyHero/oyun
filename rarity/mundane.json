@@ -38,9 +38,9 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +16%  |  45 » 52.2",
-      "level2": "Hasar +10%  |  8 » 8.8",
-      "level3": "Hərəkət sürəti +10%  |  1500 » 1650",
+      "level1": "Health +16%  |  45 » 52",
+      "level2": "Damage +10%  |  8 » 9",
+      "level3": "Speed +5%  |  1500 » 1575",
       "level4": "Sürət bonusu aktiv olduğu müddətdə hər Hammie-nin ilk vuruşu +50% hasar verər."
     },
     "story": "Long before a plow cut the first furrow in Stagnantia, the Hammies lived in a grassland where a single ear of grain could feed a family through the rains. Getting it home was the difficult part. The earth shook when the grazing herds came down from the fern forests. Between the first tremor and the arrival of a foot big enough to seal a burrow there were usually twelve seconds.\n\nThe little rodents made a game of those seconds. One youngster would thump a root with both hind feet and the whole litter would come pouring out, each trying to carry something more absurd than the last. A seed case. A feather. A sleeping brother. The adults looked on with bright, curious eyes until a youngster dropped its prize, at which point six pairs of jaws would seize it and race away together. That was how a Hammie learned to run with the horde.\n\nOne summer the roots began to hum. A circle of golden light tore through the long grass, drawing in the seed heads, then the soil, then half a hillside of squeaking, furious animals. Through the opening they could see something quite wonderful. A wooden building stood on the other side, piled to the rafters with grain.\n\nThe quartermaster of the arena was enjoying a late breakfast when a round amber creature climbed out of her porridge. It sat on the rim, washed its whiskers and took a bite out of the spoon. She had just decided to keep it when the granary wall fell in.\n\nThousands of Hammies flooded the yard. They rolled under carts, leaped across broken wheel spokes and swarmed over one another to reach the upper bins. A company of guards dropped their shields edge to edge across the gate. From the roof the quartermaster watched the line tilt, ripple and come apart as a hundred tiny sets of teeth went to work on the leather straps. For an instant the rising dust framed a distant forest of enormous ferns. Then the portal folded shut.\n\nThe survivors dug a warren beneath the practice field. Each spring the groundskeepers find a few more of the giant seed heads sprouting along the rail. Something of that other world must have made the crossing in a great many stuffed cheeks.\n\nToday the arena calls them the Golden Horde. They sleep in warm heaps until the opening signal travels down through the roots. Then a dazzling wave of gold and amber sweeps across the lane, every little body running at the speed that once carried it clear of a giant’s tread. Twelve seconds later they settle into a brisk, destructive trot. By then the clever ones have already found the enemy’s provisions, and the quartermaster has learned to eat breakfast with a wooden spoon she can afford to lose.",
@@ -93,7 +93,7 @@
       "damageminimiser": "0%",
       "dodge": "10%",
       "vision": "8000",
-      "healBonus": "0%",
+      "healBonus": "20%",
       "healrecovery": "0/s",
       "shieldrecovery": "0/s",
       "criticdamageminimiser": "0%",
@@ -102,10 +102,10 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  325 » 357.5",
-      "level2": "Hasar +10%  |  20 » 22",
-      "level3": "Hasarın azaldılması +5 faiz bəndi  |  0% » 5%",
-      "level4": "İlk 5 saniyədə 20% daha az hasar alar."
+      "level1": "Health +5%  |  325 » 341",
+      "level2": "Damage +10%  |  20 » 22",
+      "level3": "Damage Reduction +5%  |  0% » 5%",
+      "level4": "Canı hər 3% azaldıqda 1 qəzəb yükü qazanar (Max:25 yük). Hər 5 yükdə ekstra +10% Hasar bonusu qazanar "
     },
     "story": "The first thing B-B forgot was the way back to the river. For a long time afterward he could still remember the taste of the blackberries that grew on the bank. He remembered the soft resistance of a rotten log under his paws and a great warm flank against his face. The men who stole the white cub from the forest took him so far away that even the seasons smelled different.\n\nAt The Amazing Circus they painted two big letters on his wagon and taught him to stand when the band played. A boy in a red cap brushed his snow-white coat each morning. A man with a silver watch made him stand until his hind legs shook. By the time B-B had grown tall enough to look over the wagon roof, he knew the music of seven acts, the sound of every keeper’s step and the precise weight of a chain pulled taut.\n\nThe bills called him the Caged Giant. They showed a merry bear in gold braid tipping his hat to a girl on a pony. In the ring the braid had worn through at the shoulders. The sleeves split every time he raised his paws. Children sometimes grew quiet when they saw the deep crimson of his eyes, and he would lean down as far as the chains allowed to catch the smell of berries on their breath.\n\nOn the last night of the autumn circuit a storm brought down the animal tent. A frightened mare came bucking through the canvas, the splintered shaft of her cart sweeping the ground behind her. B-B could see the boy in the red cap on his knees trying to crawl out from under a bench.\n\nHe stepped between them. Years spent sharing a narrow enclosure with frightened animals had taught him how a creature gathers itself to strike. He turned just enough to take the mare’s weight across his shoulder. One iron fastening tore free. He braced for the second blow and felt another length of chain fall loose. By the time the keepers found him, he was standing in the rain with the boy tucked safely between his forelegs.\n\nThere was a gap in the fence beyond the fallen tent. For the first time in years he could smell wet bark. He took three steps toward it. Behind him, something small and miserable began to cry in a cage.\n\nThe circus travels the arena circuit now. B-B goes with it, scraps of faded gold still clinging to his coat and the broken links knocking together at his wrists. The ringmaster claims he can turn the fiercest beast aside with scarcely a scratch. Hailey has seen him do it. She has also seen him make his rounds at dusk, testing each cage door with one enormous paw. On nights when the wind comes out of the woods he stops by the last wagon and lifts his nose. The river is somewhere out there. He means to take the others with him.",
     "class": "Tank",
@@ -151,7 +151,7 @@
       "range": "2500",
       "speed": "1000",
       "criticalChance": "5%",
-      "criticDamage": "1.5x",
+      "criticDamage": "1.75x",
       "lifestealChance": "0%",
       "lifesteal": "25%",
       "damageminimiser": "0%",
@@ -166,10 +166,10 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Hasar +10%  |  16 » 17.6",
-      "level2": "Can +8%  |  160 » 172.8",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  5% » 10%",
-      "level4": "Hər 10 saniyədən sonra ilk atışının mənzili 50% artar."
+      "level1": "Damage +12%  |  16 » 18",
+      "level2": "Critic Damage +0.25x  |  1.75x » 2x",
+      "level3": "Critical Chance +10%  |  5% » 15%",
+      "level4": "Hər 10 saniyə bir, bir sonraki ilk atışının mənzili +50% artar."
     },
     "story": "Before the arena had a name, a dozen little construction robots rolled along the chalk lines of its foundations. Scrapy was the last one off the lift each morning. Its single wheel had a flat spot, and the other machines liked to hear it coming down the ramp with a noise like a carpenter knocking on a door.\n\nThe masons gave it the jobs that required a light touch. It could hold a sun-warmed tile against a wall for an hour while the mortar set, or fish a bent nail out of a drain with two delicate fingers. When the west stand went up, the forewoman let Scrapy press its hand into the wet cement beside her own. For years every spectator who bought a seat in the cheap section walked over those two prints.\n\nAfter the opening ceremony the builders went home. Scrapy stayed on to mend the damage between matches. At night it gathered broken buckles, splinters of brass and the little metal stars that fell off ceremonial uniforms. It stored them in neat rows under the benches. The forewoman had promised to come back one day and teach it how to make a mosaic. She had shown it a sketch of the finished picture, a night sky over the city, each window picked out in a different kind of metal. Scrapy had been saving a tiny square of copper for her house.\n\nOne night a crack appeared in the floor beneath the west stand. Something dark was moving in the mana conduit below. Scrapy reached in to lift out what looked like a strip of black cloth. The cloth passed through its fingers, ran up the wiring of its left arm and settled behind its eyes.\n\nBy morning the machine had a new sense of what a finished job looked like. A whole wall made its head ache. A heap of loose stone brought immediate relief. It spent a blissful hour taking apart a drinking fountain before the watch arrived. When they raised their shields, the metal collector fused to its arm gave a violent cough. A cloud of little brass stars sailed straight through the shimmering wards and buried itself in the timber beyond.\n\nThe Constructs have tried to call Scrapy back to the workshops below the arena. It answers every summons with a drawing of the building, each day a little more of the plan rubbed away. The dark glitch has spread into its stores of salvaged metal. Every so often a fragment leaves its arm carrying the force of a falling beam.\n\nThese days the sound of that uneven wheel can empty a crowded passage in moments. Scrapy rolls happily through the ruins of its own best work, rust flaking from its shell, looking for the next straight line to break. One square of cement travels with it in a basket over the wheel. There is room on the square for a small metal hand and the palm of a woman who once promised to return.",
     "class": "Marksman",
@@ -230,9 +230,9 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Qalxan +15%  |  40 » 46",
-      "level2": "Can +8%  |  120 » 129.6",
-      "level3": "Hasarın azaldılması +5 faiz bəndi  |  0% » 5%",
+      "level1": "Shield +25%  |  40 » 50",
+      "level2": "Health +8%  |  120 » 130",
+      "level3": "Flexibility +25%  |  0% » 25%",
       "level4": "Öldükdə son dəfə 360° dönərək mənzilindəki rəqiblərə 42 hasar verər."
     },
     "story": "On the coldest morning in the history of the Steam Alliance, the factory hands at Nine Chimneys came to work to find their tea frozen solid in the pot. The furnaces had gone out during the night. In the casting hall a new combat automaton stood between two idle cranes, its fiery orange eyes shining through a veil of frost. Somebody set the pot on its shoulder. Within a minute the water was boiling.\n\nThat was the first useful thing Nitrox ever did. It earned the machine a blue enamel pot of its own, with a crooked handle and a white stripe around the middle. The engineers had expected an entirely different sort of reception.\n\nThe engineers had built the Volatile Inferno around an experimental combustion chamber. Pressurized fuel coursed through weathered copper pipes beneath a coat of dark forged steel. Its two great iron-rimmed wheels could carry it across a foundry floor faster than a runaway ladle. The trouble was getting it to stand still. Even at rest the needles on its gauges trembled against the red paint, and a small shower of sparks fell from its elbows whenever it turned its head.\n\nFor weeks the assembly crew argued about whether to take it apart. Meanwhile the night shift discovered that the old stamping presses ran a little faster when Nitrox was nearby. The riveters kept time with the beat of its engine. A woman who had spent thirty years punching holes in boiler plates went home early for the first time in her working life.\n\nThen the ironworks came under siege. The attackers cut the railway at both ends and drove the Alliance crews back toward the central furnaces. A shell struck the roof of the casting hall. Through the roar of falling glass the foreman heard a thin whistle rising steadily in pitch. He knew what it meant. Every worker in the building had been taught to run at that sound.\n\nThe woman from the boiler shop stayed long enough to lift the chocks from the wheels.\n\nNitrox shot out into the yard. Fire streamed from both forearms, turning the smoke above the rails a brilliant orange. Its suspension bucked over the broken track. The engine hammered so hard the bolts danced in their trays. Behind it the surviving presses began to move, first one, then another, until the whole length of the assembly line was beating in time. The defenders felt the same quickening in their arms. By the time the last wagon of wounded cleared the yard, they had driven the besiegers back across the river.\n\nThe Alliance sent Nitrox to Stagnantia with the next industrial delegation. The city wanted an exhibition of steam power. It got a scorched parade ground, two melted weathercocks and a petition from the arena captains to keep the machine in service.\n\nNitrox still lives a fraction of a turn from disaster. Heat shimmers over the copper fittings of its back, and the occasional spark catches in the seams of its armor. Fighters gather near its wheels to borrow the fierce rhythm of the foundry. When the match is over and the needles begin their slow descent, a battered enamel pot appears on one broad shoulder. There is always enough for the night shift.",
@@ -268,9 +268,9 @@
       "health": "110",
       "shield": "50",
       "damage": "3x5",
-      "sps": "15",
+      "sps": "21",
       "attackSpeed": "0.30s",
-      "delay": "1.10s",
+      "delay": "1.15s",
       "mana": "8",
       "number": "1"
     },
@@ -289,15 +289,15 @@
       "healrecovery": "0/s",
       "shieldrecovery": "0/s",
       "criticdamageminimiser": "0%",
-      "flexibility": "0%",
+      "flexibility": "10%",
       "shieldtakendamage": "70%",
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  110 » 121",
-      "level2": "Qalxan +12%  |  50 » 56",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  5% » 10%",
-      "level4": "Hər güllə rəqib kartı 3 saniyəlik 2% yavaşladar. Təsirlər 30%-ə qədər toplanar."
+      "level1": "Health +10%  |  110 » 121",
+      "level2": "Shield +16%  |  50 » 58",
+      "level3": "Range +8%  |  3000 » 3240",
+      "level4": "Hər güllə rəqib kartı 3 saniyəlik 2% yavaşladar (Max:30%)"
     },
     "story": "At the northern pole of the Light Layer, children learned the age of the ice by listening to it. Young ice sang in a high, clear voice. Old ice had so much weight behind it that a note struck on one shore of a lake could make the cups rattle on the other. Nortex grew up in a house cut deep into a glacier, where his mother could tell him the hour by the changing pitch of the walls.\n\nShe tended the frozen waterfalls that carried meltwater down to the forests. Each spring she would lay a palm against the blue crystal and let the current wake a little at a time. Nortex tried to imitate her. The first year he froze his hand to the cliff. The second he brought down enough snow to bury the family sled. In the third he coaxed a stream no wider than his thumb out of a solid wall of ice and kept it running all winter.\n\nBy the time the crystalline horns had swept back from his temples, he could call the cold up through the soles of his feet. Frost branched across his pale blue skin. The arctic minerals of his home grew around his shoulders and forearms in translucent plates that moved with him like a second set of muscles. He enlisted in the Light Guardians at the start of the southern campaign.\n\nThe war that gave their world the name of the Binary Divide had reached the polar road. Below the pass, a column of families was making its way across a frozen lake. Ahead of them an army of the Dark Layer had turned the eastern shore to steam. Every new crack in the ice sounded through the soles of Nortex’s boots.\n\nHe remembered the cups rattling on the shelf.\n\nThe first crystal he cast across the water struck a high, sweet note. The second picked up the vibration of the first and carried it farther. By the third the whole lake was singing, the broken floes knitting together in a spreading pattern of white stars. A ridge of blue ice rose under the advancing enemy. Nortex spent the rest of the night walking backward across the lake, sending out crystals in groups of three. The last family to reach the north shore brought him a cup of hot water. A small boy tore a strip from the lining of his coat to wrap around the cup, a precaution Nortex found immensely touching in a country where even infants could sleep happily on a bed of snow. His hands shook so hard he spilled it down his chest.\n\nThe Guardians chose him to lead them the following spring. When a wound opened in the aurora over the pass and began drawing the floating ice peaks into an unfamiliar sky, he took a small company through to see where the mountains were falling. They found one of the peaks embedded in a field outside the arena of Stagnantia. In its shadow lay the unmistakable tracks of the Nether-Flux.\n\nNortex commands the Stellar Alliance’s watch on this side of the divide. His companions call him the Arctic Sentinel. He walks the line before each battle, touching the ground with one bare hand, listening for weakness beneath the feet of those he has sworn to bring home. Where his crystals strike, each succeeding blow carries a deeper note and a greater weight of winter. Sometimes, in the quiet after the third, he can hear his mother moving about in the house under the glacier.",
     "class": "Marksman",
@@ -338,7 +338,7 @@
       "mana": "10",
       "number": "1"
     },
-    "trait": "Gloop toxunduğu bütün uyğun rəqib kartları öz yapışqan kütləsinin içinə çəkərək onları hərəkətsiz qoyar, hücum etmələrinə mane olar və davamlı hasar verər. Onun döyüş meydanında 100 saniyəlik məhdud ömrü var və hər saniyə maksimum canının 1%-ni itirər. Ömrü başa çatdıqda və ya məhv edildikdə içindəki sağ qalan kartlar azad olar, daxili enerjisi isə partlayaraq ətrafındakı bütün rəqiblərə 150 hasar yetirər.",
+    "trait": "Gloop toxunduğu bütün uyğun rəqib kartları öz yapışqan kütləsinin içinə çəkərək onları hərəkətsiz qoyar, hücum etmələrinə mane olar və davamlı hasar verər. Ömrü başa çatdıqda və ya məhv edildikdə içindəki sağ qalan kartlar azad olar.",
     "additionalStats": {
       "range": "800",
       "speed": "750",
@@ -358,10 +358,10 @@
       "life": "100s"
     },
     "showlevels": {
-      "level1": "Hasar +10%  |  8 » 8.8",
-      "level2": "Hərəkət sürəti +8%  |  750 » 810",
-      "level3": "Ömür +20%  |  100s » 120s",
-      "level4": "İlk 5 saniyədə 20% daha az hasar alar."
+      "level1": "Damage +10%  |  8 » 9",
+      "level2": "Critic Damage Reduction +25%  |  0% » 25%",
+      "level3": "Life +15%  |  100s » 115s",
+      "level4": "Ömrü başa çatdıqda və ya məhv edildikdə daxili enerjisi partlayaraq ətrafındakı bütün rəqiblərə 80 hasar verər."
     },
     "story": "When the first huts went up on stilts above the Dreadful Swamp, the people who lived in them kept a peculiar rule. A child could swim in black water, brown water or water bright with the yellow dust of the marsh lilies. Green water meant a day indoors. Even the dogs knew to leave a green pool alone.\n\nTheir grandparents had seen the thing arrive. A hot stone fell out of the sky one night and cracked open in the shallows. A spoonful of green jelly oozed from the split. At dawn it was the size of a boot. By evening it had swallowed the boot, the pole used to fish it out and a stretch of the bank where the owner had been standing.\n\nIn the years that followed, the slime spread through the bottom mud. Whatever brushed its surface sank into a thick, clinging mass. A water bird could beat its wings once before the green closed over them. A traveler might stand upright for several minutes, plainly visible to friends on shore, quite unable to lift a finger. The last sound the people heard as the surface settled gave the creature its name.\n\nThe potters tried to trap it in jars. They sold a dozen to the chief of the watch, who meant to spread it across the road in case of invasion. In the morning he found a clean circular hole in the bottom of every jar and a newly green pond in the courtyard below.\n\nGloop might have stayed in the deep pools forever if the surveyors of Stagnantia had taken the old ferry route. They chose instead to cut a straight channel from the swamp to the river that supplied the arena. A green film appeared on the wheel of the waterworks. Then a great shining mound rose through a drain in the middle of a match.\n\nThe grandstand had a fine view of the three armored champions caught inside. The timekeeper, too frightened to leave his post, kept tapping out the seconds. With every beat the mound shrank a little. At a hundred the skin of it went white and burst. The blast knocked a row of guards off their feet. Two of the champions crawled out through the mess and lived to dispute the old claim that nobody ever came back from a green pool.\n\nWhat rises onto dry land is only a portion of the vast creature in the mud. It spends its own substance to keep moving, thinning away with every passing second. Break it open early and the pressure escapes all at once, flinging its surviving captives into the open and scalding the ground around them.\n\nThe ferrymen still argue over whether Gloop remembers the sky it fell from. It has given little evidence of having a thought of any kind. Yet on clear summer nights the entire surface of the swamp sometimes swells toward a particular star. In the arena, miles away, a single green bubble rises out of the drain and holds the same small point of light until morning.",
     "class": "Tank",
@@ -393,18 +393,18 @@
     "group": "twisted-farm",
     "abilityName": "Butcher’s Authority",
     "stats": {
-      "health": "440",
-      "shield": "0",
-      "damage": "45",
-      "sps": "39",
-      "attackSpeed": "1.15s",
+      "health": "425",
+      "shield": "65",
+      "damage": "42",
+      "sps": "31",
+      "attackSpeed": "1.35s",
       "delay": "-",
       "mana": "9",
       "number": "1"
     },
-    "trait": "Fermadakı dəhşətlərin yaradıcısı olan Henry, öz yaratdıqlarını və digər vəhşi heyvanları necə idarə edəcəyini yaxşı bilir. O, \"Heyvan\" tipli bütün rəqib kartlara qarşı əlavə +40% hasar verər. Bu xüsusiyyət onu heyvan mənşəli varlıqlara qarşı ən qorxulu ovçuya çevirir.",
+    "trait": "Fermadakı dəhşətlərin yaradıcısı olan Henry, öz yaratdıqlarını və digər vəhşi heyvanları necə idarə edəcəyini yaxşı bilir. O, \"Heyvan\" və \"Varlıq\" tipli bütün rəqib kartlara qarşı ekstra +40% Hasar verər. Bu xüsusiyyət onu heyvan mənşəli varlıqlara qarşı ən qorxulu ovçuya çevirir.",
     "additionalStats": {
-      "range": "1200",
+      "range": "1250",
       "speed": "800",
       "criticalChance": "5%",
       "criticDamage": "1.5x",
@@ -422,10 +422,10 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  440 » 484",
-      "level2": "Hasar +10%  |  45 » 49.5",
-      "level3": "Hərəkət sürəti +10%  |  800 » 880",
-      "level4": "Heyvanlara qarşı əlavə hasar 40%-dən 60%-ə yüksələr."
+      "level1": "Attack Speeed +10%  |  1.35s » 1.215s",
+      "level2": "Damage +10%  |  42 » 46",
+      "level3": "Attack Width +15%  |  1100 » 1265",
+      "level4": "Heyvanlara və Varlıqlara qarşı ekstra hasar 40%-dən 60%-ə yüksələr."
     },
     "story": "Henry’s first prize was a silver medal for teaching a calf to walk again. He had spent a winter sleeping beside its stall at the college farm, waking every few hours to lift the little animal onto its feet. On presentation day it followed him into the lecture hall and ate the flowers off the dean’s table. The students laughed until they cried. Henry kept the photograph on his desk throughout his career.\n\nSuccess came easily to him in those days. He had a gift for seeing how a creature carried its weight, where it hurt, how far it could be pushed. The last question began to occupy more and more of his time. He filled whole notebooks with drawings of animals that could run through a fire or carry a loaded cart up a sheer bank. He wanted to know what a living body could be persuaded to become.\n\nHis first public trial ended with six empty stalls and a man in the infirmary. Two more failures cost him the use of the college grounds. Henry packed his notebooks, his silver medal and the photograph into a traveling case and bought a secluded farm at the end of a crooked road.\n\nHe grew a thick orange beard. He learned the names of his neighbors’ children and gave them jars of honey at harvest. Visitors usually found him leaning on a pitchfork, ready to talk about the weather. Few noticed that the windows of the dairy had been bricked up from the inside.\n\nBehind those windows Henry set to work again. A white chicken crossed the yard so quickly that its shadow seemed to lag behind it. An armadillo stolen from the savanna woke to find its shell heavy with metal. The bees turned on their keeper, and Henry spent a feverish afternoon recording how long each one lived after it struck. When the pages grew too stained to read, he copied them out in a fine, even hand. He bound the copies in green cloth and sent one to his old college every year. Every year it came back with the string around it still tied in his own peculiar knot.\n\nA livestock buyer from the arena came looking for draft animals. Henry offered him a demonstration. By sunset half the paddock lay flat and the buyer had signed an agreement that would bring the terrors of the Twisted Farm to Stagnantia. There was one condition. Henry had to accompany every shipment. Nobody else could get the animals back into their pens.\n\nHe takes considerable pleasure in the work. A twitch of an ear or a change in the set of a shoulder tells him exactly where a beast is vulnerable. Even wild creatures he has never seen before seem terribly familiar to him. In his coat pocket he carries the old photograph, folded down the middle from years of handling. Occasionally he shows it to a new assistant and asks, quite seriously, how fast they think that calf could have run.",
     "class": "Fighter",
@@ -435,7 +435,7 @@
       "multiTarget": false,
       "maxTargets": 1,
       "attackShape": "single",
-      "attackWidth": 1200,
+      "attackWidth": 1100,
       "weight": "heavy",
       "targets": "ground",
       "attackDistance": 1250,
@@ -470,7 +470,7 @@
     "additionalStats": {
       "range": "4000",
       "speed": "1000",
-      "criticalChance": "5%",
+      "criticalChance": "10%",
       "criticDamage": "1.5x",
       "lifestealChance": "0%",
       "lifesteal": "25%",
@@ -494,10 +494,10 @@
       }
     ],
     "showlevels": {
-      "level1": "Can +10%  |  250 » 275",
-      "level2": "Hərəkət sürəti +8%  |  1000 » 1080",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  5% » 10%",
-      "level4": "Zəhərin hər hasar vuruşu kritik ola bilər."
+      "level1": "Delay +11%  |  1.45s » 1.29s",
+      "level2": "Speed +8%  |  1000 » 1080",
+      "level3": "Flexibility +25%  |  0% » 25%",
+      "level4": "Zəhər kritik hasar verə bilər."
     },
     "story": "In the low forests of the Dark Layer, even a whisper could set the trees feeding. Their black branches hung over the paths like long, jointed fingers. At the first hint of a voice they closed around the sound. Venomora hatched high in one of those trees, in a nest lined with the luminous skins of dead fungi. She learned to cross a branch without disturbing the emerald dust on its bark.\n\nThe other young hunters of the Binary Divide measured their skill by the size of the prey they brought home. Venomora liked to bring hers back alive. She could slip a single shining drop from the glands along her jaw onto the tip of a claw and stop a running animal halfway through a stride. By the time its legs remembered how to move, she would be perched overhead, watching the muscles gather under its skin.\n\nHer people gave her to the court of the Dark Layer as tribute. In the service of the Nether-Flux she became the Silent Venom. The green veins beneath her obsidian shell dimmed at will, and a ripple passed over her body that bent the light of the forest around her. A chamber of clear crystal at the tip of her segmented tail held enough venom to still a giant. She never spoke. Orders reached her on strips of living bark that curled up and died when she touched them.\n\nOne strip bore a drawing of a pale seed with three black roots. A courier of the Light Layer had carried it across the border into the swamps. She was to take the seed and leave the courier where the trees would find him.\n\nFor two nights she followed the faint bruises his boots left in the moss. On the third she found him waist-deep in a pool, trying to push the seed back into a split in the water. Through that split she could see another marsh under a single yellow moon. A dozen young trees already grew along its banks. Their black branches were reaching toward a boat full of singing people.\n\nVenomora struck. The courier went rigid. She took the seed in both claws and passed through the water after its roots.\n\nThe people in the boat saw a green mist spread over the bank. Then every black tree folded up as neatly as a hand closing around a coin. The youngest boatman swore he saw a pair of glowing eyes blink in the middle of an empty patch of air. Nobody believed him until the same eyes appeared outside his window three nights later.\n\nVenomora has made a hunting ground of Stagnantia’s Dreadful Swamp. The seed lies buried somewhere beneath it, sending up fresh shoots whenever the roots find a little warmth. She patrols the channels that lead from the swamp to the arena, slowing intruders with glistening darts of venom and following them at leisure through the reeds. The court still sends its orders. On a branch above the deepest pool hangs a long, green fringe of living bark, every strip quite untouched.",
     "class": "Marksman",
@@ -530,7 +530,7 @@
     "abilityName": "Ballistic Suppression",
     "stats": {
       "health": "250",
-      "shield": "90",
+      "shield": "125",
       "damage": "45",
       "sps": "38",
       "attackSpeed": "1.20s",
@@ -538,7 +538,7 @@
       "mana": "10",
       "number": "1"
     },
-    "trait": "Müasir ağır qalxan və zirehlə təchiz olunmuş Blocker qarşıdan gələn bütün birbaşa hasarları -30% azaldar. Onun yaratdığı texnoloji maneə yaxınlıqdakı dost kartları qoruyaraq, büyülərdən -20% daha az hasar almalarını təmin edər.",
+    "trait": "Müasir ağır qalxan və zirehlə təchiz olunmuş Blocker qarşıdan gələn bütün birbaşa hasarları -30% azaldar.",
     "additionalStats": {
       "range": "1100",
       "speed": "1000",
@@ -549,19 +549,19 @@
       "damageminimiser": "0%",
       "dodge": "0%",
       "vision": "8000",
-      "healBonus": "0%",
+      "healBonus": "40%",
       "healrecovery": "0/s",
       "shieldrecovery": "0/s",
-      "criticdamageminimiser": "0%",
+      "criticdamageminimiser": "20%",
       "flexibility": "0%",
-      "shieldtakendamage": "70%",
+      "shieldtakendamage": "100%",
       "life": "-"
     },
     "showlevels": {
-      "level1": "Qalxan +15%  |  90 » 103.5",
-      "level2": "Can +8%  |  250 » 270",
-      "level3": "Hasarın azaldılması +5 faiz bəndi  |  0% » 5%",
-      "level4": "Döyüşə girəndə 3 xana daxilindəki digər müttəfiqlər 6 saniyəlik sehrlərdən 25% az hasar alar."
+      "level1": "Shield +16%  |  125 » 145",
+      "level2": "Heal Recovery +1  |  0/s » 1/s",
+      "level3": "Shield Recovery +2  |  0/s » 2/s",
+      "level4": "3.5 xana daxilindəki digər dost kartlar sehrlərdən 25% daha az hasar alar."
     },
     "story": "Blocker learned his first joke in the back room of his mother’s supper club. It involved a duck, a borrowed coat and a very long pause. The pause was the difficult part. As a boy he would rush straight through it every time, desperate to hear the kitchen staff laugh. His mother made him practice on the sacks of flour until he could keep a straight face through a slow count of five.\n\nA good joke, she told him, was an act of hospitality. You had to make sure the shy fellow at the back was with you before you got to the end. Otherwise you were giving everybody in the room a good time at the expense of the one who needed it most.\n\nBy the time he grew into his broad shoulders he could get a laugh out of a room full of strangers. He worked the door on crowded nights, found seats for late arrivals and walked the musicians home through the rough streets by the canal. The regulars took to calling him Blocker after he spent an entire evening holding a broken door shut against a winter gale while the band played on.\n\nYears later, on his first rescue detail, he found himself holding another door. The roof of a transit hall had come down. A dozen people were waiting to crawl through a gap under a buckled shutter, and a frightened little boy at the front of the line had frozen in place. Blocker could feel the metal settling against his back. He began to tell the story of the duck.\n\nThe boy crawled closer to hear the ending. By the time Blocker got to the coat there was a line of children sitting safely out on the pavement, all yelling suggestions about what the duck should do next. A young officer named Soldier helped haul him free. A year later that same officer came looking for him with a place on Mission 1.\n\nTheir first crossing into Stagnantia put them in the path of a storm of blue fire. Blocker raised his heavy riot shield. A wave of heat curled around the edges and caught the squad behind him. He heard Bethe swear, then felt her small hands working at the back of the shield. A faint lattice of light spread over their heads. The next spell broke against it like rain on an awning.\n\n“Table for how many?” he asked, and the laughter told him exactly who was still on their feet.\n\nAt thirty, Blocker is the heart of Mission 1. A broad Black man with a grin his mother insists belongs on the stage, he takes the worst of the direct blows on his shield while Bethe’s barrier softens the spells that reach his friends. He knows the sound of every laugh in the squad, down to the tiny puff of air that passes for amusement with Deadscope. If a voice goes missing, Blocker turns back. There is always room behind the shield for one more, and he can stretch that pause for as long as it takes.",
     "class": "Tank",
@@ -629,10 +629,10 @@
       }
     ],
     "showlevels": {
-      "level1": "Can +10%  |  200 » 220",
-      "level2": "Qalxan +12%  |  35 » 39.2",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  5% » 10%",
-      "level4": "Hər üçüncü uğurlu vuruş rəqib kartı 2 saniyəlik 20% yavaşladar."
+      "level1": "Health +10%  |  200 » 220",
+      "level2": "Shield +34%  |  35 » 47",
+      "level3": "Range +10%  |  3600 » 3960",
+      "level4": "Atış zamanı 3% şansla 3.25 xana daxilində bir partlayış törədər. Bu partlayış rəqib kartlara 20+(Rəqib kartın maksimum canının 40%-i qədər) hasar verər, amma növbəti 5 saniyə ərzində -75% daha az hasar verər."
     },
     "story": "Fen was nine when he discovered that the air above a salon chair had a shape. He was sweeping up after his older brother Ben, and the loose hair kept drifting into a neat crescent under the window. He moved a chair. The crescent became a spiral. By closing time he had rearranged half the shop and buried the toes of a very patient customer under a small, perfectly round hill.\n\nClara, the eldest of the three, made him put everything back. Then she showed him how to lift a curl on a stream of warm air and let it settle over her finger. For the rest of the summer Fen practiced on anyone willing to sit still. The neighbors learned to take the long way home if they were in a hurry.\n\nAt nineteen he bought a professional dryer from a traveling inventor. It had a little blue stone inside the casing and a dial with most of the numbers worn away. The inventor said a previous owner had used it to dry sails. Fen tried it on a wet towel in the yard. Two streets over, a baker opened his oven and found the towel wrapped around a loaf of rye.\n\nLearning to control that extraordinary current made Fen the quickest pair of hands at Barber Brothers. He could send a ribbon sailing from one end of the room to the other, tuck it into a finished braid and still have enough wind left to sweep the floor. On busy Saturdays people crowded around the windows to watch him work.\n\nAmong the spectators one afternoon was a woman with a bandage over one eye. She managed the dressing rooms at the arena of Stagnantia. A duelist had put a spark through her best mirror, three stylists had quit, and there was a royal exhibition in two days. Could the family take the job?\n\nThey arrived to find the dressing rooms open to the fighting floor. A protective screen had failed. Splinters of glass were still raining down over the chairs when Fen stepped between the mirrors and a row of terrified apprentices. He rolled up his sleeves, set the blue stone humming and caught the whole glittering shower in a column of wind. The duelist on the far side of it stumbled backward, blinking furiously. For several precious seconds he could scarcely see beyond the end of his own arm.\n\nAt twenty-three Fen divides his week between the family shop and the arena. His vest is always immaculate, his hair a small triumph of balance and nerve. The crowd calls him the Hurricane Stylist and cheers loudest when he draws a spinning veil of dust across an enemy line. He still takes particular pride in the delicate work. Yesterday he carried a single loose eyelash out through the dressing-room window on a current of air so gentle the woman in the chair never opened her eyes.",
     "class": "Marksman",
@@ -673,7 +673,7 @@
       "mana": "6",
       "number": "1"
     },
-    "trait": "Atışları rəqib kartları yaralayar, hər 4-cü yarada 2 saniyəlik qanama effekti verər",
+    "trait": "Atışları rəqib kartları yaralayar, hər 4-cü yarada 3 saniyəlik qanama effekti verər",
     "additionalStats": {
       "range": "3400",
       "speed": "1000",
@@ -694,16 +694,15 @@
     },
     "effects": [
       {
-        "type": "poison",
-        "chance": 5,
-        "duration": 2
+        "type": "bleeding",
+        "duration": 3
       }
     ],
     "showlevels": {
-      "level1": "Can +10%  |  200 » 220",
-      "level2": "Qalxan +12%  |  35 » 39.2",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  5% » 10%",
-      "level4": "Hər üçüncü hücum 25% əlavə hasar verər."
+      "level1": "Delay +10%  |  1.00s » 0.90s",
+      "level2": "Lifesteal Chance +20%  |  0% » 20%",
+      "level3": "Range +10%  |  3400 » 3740",
+      "level4": "Atışları 33% şansla rəqib kartların içindən keçər."
     },
     "story": "As a boy Ben kept a box of crooked things under his bed. It held a bent pin, a bent key, three spoons, a little brass hinge and the first pair of scissors his sister Clara had trusted him to use. Every Saturday he took one thing out and tried to put it right. The spoons took a month. The scissors took him the better part of a year.\n\nWhen at last the blades met cleanly along their entire length, he cut a lock of his own hair and carried it downstairs on a saucer. Clara held it up to the window. “You missed one,” she said. Ben could see the single long hair catching the light. He burst out laughing. His younger brother Fen still tells people about the occasion as if it were an eclipse he had been lucky enough to witness.\n\nThe quiet middle child grew into the most exacting barber on the avenue. He had a particular gift for working around scars. Men who had spent years hiding an old injury under a cap would find themselves sitting in his chair, describing the way they had worn their hair before the accident. He listened carefully. By the time he took the cape away, they usually had something else to talk about.\n\nA customer once paid him with a pair of silver shears from a guild of court stylists. With each cut a thin arc of light traveled a little way beyond the blades. The first three arcs left hairline marks in the varnish of his station. At the fourth, a bead of red sap welled up from the seasoned wood. Ben closed the shears and spent the rest of the evening examining the marks through a watchmaker’s glass.\n\nHe brought them along when the family accepted a commission at the arena. They came in handy sooner than he expected. During the royal exhibition a duelist forced his way past the broken screen into the dressing rooms. Fen’s wind blinded him for a few seconds. Ben saw a gap in the man’s guard, opened the shears and made four quick cuts in the air. The duelist stared at the narrow red line opening across his wrist. His fingers went slack. Clara kicked the fallen blade under a chair.\n\nThe incident earned Barber Brothers a permanent place in the quarter behind the stands. At twenty-five Ben is known there as the Razor Edge. The polished shears still send their silver crescents across the fighting floor, and every fourth wound bleeds long enough to trouble even a seasoned opponent. He wears gloves in the ring, keeps his waistcoat buttoned and rarely offers a word of advice unless asked.\n\nIn a drawer at his station lies a pair of thoroughly ordinary scissors, a little stiff at the hinge. He uses them for the first haircut of every child who comes through the door. On Saturdays, when the shop is full of noise, he sometimes finds a single long hair waiting for him on a saucer.",
     "class": "Marksman",
@@ -753,11 +752,11 @@
       "criticDamage": "1.5x",
       "lifestealChance": "0%",
       "lifesteal": "25%",
-      "damageminimiser": "0%",
+      "damageminimiser": "10%",
       "dodge": "0%",
       "vision": "8000",
       "healBonus": "0%",
-      "healrecovery": "0/s",
+      "healrecovery": "1/s",
       "shieldrecovery": "0/s",
       "criticdamageminimiser": "0%",
       "flexibility": "0%",
@@ -765,31 +764,31 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  240 » 264",
-      "level2": "Hasar +10%  |  18 » 19.8",
-      "level3": "Hərəkət sürəti +10%  |  850 » 935",
-      "level4": "İlk 5 saniyədə 20% daha az hasar alar."
+      "level1": "Attack Speed +10%  |  1.00s » 0.90s",
+      "level2": "Damage Reduction +10%  |  0% » 20%",
+      "level3": "Speed +10%  |  850 » 935",
+      "level4": "Öldükdə artıq 3 Mini Freak çıxardar."
     },
     "story": "The oldest burial ground in Stagnantia was a shallow sea. Before the water withdrew, soft creatures lived there in such numbers that their bodies formed a trembling carpet over the sand. Anything that fell to the bottom was taken apart and shared among them. A dead fish might feed a thousand mouths. A wounded patch of the carpet closed again before the tide turned.\n\nOne small part of it discovered the pleasure of keeping things.\n\nIt began with a bright eye from a silver fish. Through it the creature saw the sun breaking into a hundred pieces overhead. Next came a fin, then a jaw, then the delicate frill of an animal that tasted the water with its skin. The creature learned to crawl. When the last pools dried up it dragged itself into a fissure in the salt and waited, nursing its collection through the long dark.\n\nCenturies later a company of knights came down the fissure in search of a missing standard. The first man to reach the bottom called back that he had found an ancient shrine. He could see rows of little white hands folded in prayer, a crown of horns and hundreds of round, bright jewels. Then one of the jewels blinked.\n\nThe survivor who staggered up into the light could get only a single word out. The name Freak stuck, and in time the keepers of the old histories gave him a place among the Ancients. They sent a delegation to ask what he remembered of the sea. He sent back a perfect imitation of the chief historian’s laugh from somewhere far below their feet.\n\nExcavations for the arena eventually opened a passage into the salt beds. Freak followed the sounds of battle up through the foundations. There were so many marvelous things lying around after a match. A tooth with a little gold flower set into it. A length of hair braided in a pattern he had never seen. A hand that still remembered how to play the flute.\n\nHe takes a terrible delight in trying out each new acquisition. His body knits around it almost as quickly as an opponent can cut him, growing a little stranger every time. Knights who stood firm against the fiercest beasts have fled at the sight of a familiar face peering out of that shifting mass.\n\nOnce the arena guard brought him down in full view of the stands. The two halves lay still just long enough for the captain to lift his visor. Then each half opened an eye and went scuttling off in a different direction.\n\nFreak has become a connoisseur of that brief, exquisite silence before a crowd begins to scream. Sometimes, when business is slow, he sits by the old passage and plays a few uncertain notes on a reed. Deep in the salt another pair of hands taps out the tune.",
     "forms": [
       {
         "name": "Mini Freaks",
         "type": [
-          "Uzaylı"
+          "Alien"
         ],
         "rarity": "Mundane",
         "abilityName": "Volatile Remnants",
         "stats": {
-          "health": "100",
+          "health": "80",
           "shield": "0",
-          "damage": "10",
-          "sps": "12",
+          "damage": "8",
+          "sps": "10",
           "attackSpeed": "0.80s",
           "delay": "-",
           "mana": "-",
           "number": "2"
         },
-        "trait": "Freak-in parçalanmasından yaranan bu kiçik varlıqlar olduqca aqressiv və qeyri-sabitdir. Onlar döyüş meydanında məhv edildiyi an partlayar və yaxınlıqdakı rəqib kartlara birbaşa 50 hasar verərlər.",
+        "trait": "Freak-in parçalanmasından yaranan bu kiçik varlıqlar olduqca aqressiv və qeyri-sabitdir. Onlar döyüş meydanında məhv edildiyi an partlayar və yaxınlıqdakı rəqib kartlara birbaşa 25 hasar verərlər.",
         "additionalStats": {
           "range": "1000",
           "speed": "1000",
@@ -801,9 +800,9 @@
           "dodge": "-"
         },
         "showlevels": {
-          "level1": "Can +10%  |  100 » 110",
-          "level2": "Hasar +10%  |  10 » 11",
-          "level3": "Hərəkət sürəti +10%  |  1000 » 1100",
+          "level1": "Health +10%  |  80 » 88",
+          "level2": "Damage +11%  |  8 » 9",
+          "level3": "Speed +10%  |  1000 » 1100",
           "level4": "Öldükdə 2 xana daxilindəki rəqibləri 3 saniyəlik 25% yavaşladar."
         },
         "story": "For most of their long existence the two creatures that would become the Mini Freaks shared a single skin. One lived close to the surface, where the light came through in rosy patches. The other curled around a pocket of salt water in the dark. They knew each other by the little shiver that passed between them whenever Freak found something new to swallow.\n\nThe outer one collected sounds. It could make the noise of boots on gravel, the squeal of a cartwheel and the high, thin whistle of a kettle coming to the boil. The inner one had never heard a kettle. It kept the memory of a sea that had dried up ages ago, and when its companion grew restless it would rock the water gently against the walls of its little chamber.\n\nThen came the day a captain of the arena guard split their enormous host in two.\n\nThe first thing the outer creature did with its freedom was laugh in the captain’s voice. The first thing the inner creature did was run. It had never seen the sun. The heat of it struck straight through the thin film holding its body together, and the precious water inside began to fizz.\n\nThey found each other beneath the steps of the west stand. Each had inherited an absurd assortment of limbs and a share of their parent’s ravenous appetite. Between them they managed to catch a rat. Before either could take a bite, the rat wriggled free and escaped through a crack. The little creatures promptly tried to eat the crack. By evening they had undermined an entire flight of steps. They turned up a gold coin in the rubble and spent a happy hour passing it between them, each trying to swallow it before the other could pull it back out.\n\nThe guard came looking for them with nets. A young recruit cornered the noisy one in a drain and struck it a hard blow. For an instant its whole body swelled like a soap bubble. Then the drain cover went sailing over the roof of the ticket office. Every shield in the passage came out of the blast pitted with salt. From the far end of the drain came the sound of a kettle, answered a moment later by the soft wash of a tide.\n\nThe keepers have since learned that every time Freak falls, the same two quarrelsome appetites emerge. Somewhere in the old creature’s endlessly mending flesh there must be a memory of how to make them again. Each new pair goes straight for the nearest moving thing, frantic to feed before the fragile walls of its body give way. A blow that destroys one releases everything pent up inside it in a single violent burst.\n\nUnder the stands, the cleaners listen for an echo before they lift a drain cover. A whistle on its own might be a loose pipe. A whistle answered by the sea means the two little horrors have found each other again.",
@@ -815,7 +814,7 @@
           "maxTargets": null,
           "attackShape": "circle",
           "attackWidth": 500,
-          "weight": "heavy",
+          "weight": "medium",
           "targets": "ground",
           "multiTargetCondition": "Öldükdə.",
           "attackDistance": 500,
@@ -881,15 +880,15 @@
       "healrecovery": "0/s",
       "shieldrecovery": "0/s",
       "criticdamageminimiser": "0%",
-      "flexibility": "0%",
+      "flexibility": "25%",
       "shieldtakendamage": "70%",
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  160 » 176",
-      "level2": "Hasar +10%  |  38 » 41.8",
-      "level3": "Yayınma şansı +5 faiz bəndi  |  0% » 5%",
-      "level4": "Canı 80%-dən çox olan hədəflərə 20% əlavə hasar verər."
+      "level1": "Attack Speed +10%  |  1.40s » 1.26s",
+      "level2": "Damage +10%  |  38 » 42",
+      "level3": "Flexibility  |  25% » 50%",
+      "level4": "Canı 75%-dən çox olan hədəflərə ekstra +26% hasar verər."
     },
     "story": "In the old days the Shadow Syndicate paid children a copper for every unlucky thing they saw. A horse losing a shoe on a bridge was worth a copper. Two brides arriving at the same chapel in the same dress were worth three. A girl who lived above the public baths earned enough in a single summer to buy herself a pair of fine black boots.\n\nShe had a theory about bad luck. Watch a man long enough and you could see it coming. A loose thread caught on the buckle of his coat. A purse hung open while he hurried for a ferry. The moment his attention slipped, the world seemed to lean a little closer, eager to help him make a mistake.\n\nThe Syndicate took her indoors that winter. In a cellar lit by a single candle, an old woman taught her how to give the world a push. The lesson began with a tower of cards and a long, uncomfortable hour of keeping her hands in her pockets while the tower swayed in the draft.\n\nFor years she earned her supper slipping through the houses of Stagnantia. A magistrate reached for a seal and sent a bottle of ink tumbling over a death warrant. A collector opened a strongbox and found a nest of very angry wasps. By the time the Syndicate began sending her after living targets, the name Nightprowler had spread well beyond the district where she grew up.\n\nHer last contract for them was a lamplighter who kept the passages under the arena bright. She followed him down a stair, stepped into his shadow and lifted her hand. He turned so suddenly that she caught her sleeve on a nail. For two heartbeats they stood quite still. Then the lamplighter looked straight through her and went on with his work.\n\nThere was a woman sitting on the bottom step. The candle in her hand cast the only shadow in the passage. “I wondered how long it would take you,” said her old teacher.\n\nThat night Nightprowler learned why the Syndicate had paid so handsomely for reports of accidents. An order called the Unseen was buying them, searching for people who could notice the tiny lapses in the world through which a human being might disappear. The lamplighter was one of their oldest members. He gave her a copper for the nail.\n\nShe works for the Unseen now, moving through the arena in the brief intervals when nobody has managed to hurt her and her own hands are clean. Give her two quiet seconds and the eye loses its hold on her. The first blow that brings her back into view leaves a patch of spectacularly bad luck clinging to its victim. An incantation slips the mind. A perfect stroke goes wide.\n\nSome evenings a pair of fine black boots comes to rest on the roof of the public baths. The neighborhood children gather below to tell the empty air about their day. The best stories still earn a copper.",
     "class": "Assassin",
