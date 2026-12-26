@@ -1,0 +1,25 @@
+.charm-room.section-wrap{max-width:1170px;margin:auto;text-align:center;color:#fff5db;font:600 16px/1.5 var(--court-sans)}
+.charm-room p:not(.section-eyebrow){margin:8px auto;text-shadow:0 1px 4px #060922,0 0 10px #060922}
+.charm-slots,.charm-types{display:flex;justify-content:center;gap:8px;margin:16px auto}
+.charm-room button,.charm-slots a{font:inherit;color:inherit;cursor:pointer;border:1px solid #d5b47880;background:#101531ec;padding:10px 16px;border-radius:6px;text-decoration:none}
+.charm-slots a{flex:1;max-width:360px;color:#ffdb90}
+.charm-slots span{display:block;font-size:14px;color:#f2f5ff}
+.charm-room :is(a,button):hover{border-color:#ffdc9d}
+.charm-room :focus-visible{outline:3px solid white;outline-offset:2px}
+.charm-types button[aria-pressed=true]{background:#ffdc98;color:#291b26}
+.charm-grid{display:flex;justify-content:center;gap:16px;margin:20px auto 24px;flex-wrap:wrap}
+.charm-grid article{flex:1;max-width:280px;padding:0 12px 15px;background:radial-gradient(ellipse at 50% 23%,color-mix(in srgb,var(--shade) 36%,transparent),transparent 50%),linear-gradient(#141b39f5,#0b0e25fa);box-shadow:inset 0 0 0 4px #10152b, inset 0 0 0 5px #b8914e52,0 8px 22px #04082077;border:1px solid #c1a074;border-radius:10px}
+.charm-grid svg{width:min(100%,200px);display:block;margin:auto;filter:drop-shadow(0 5px 4px #030419)}
+.charm-grid h3{font:700 24px var(--court-serif);color:var(--jewel);margin:4px auto 14px}
+.charm-grid button{display:block;width:100%;margin-top:6px;padding:7px 2px;background:#242944}
+.charm-grid button[aria-pressed=true]{border-color:var(--jewel);background:color-mix(in srgb,var(--shade) 24%,#14152a)}
+.charm-grid small{display:block;color:#dadff6}
+.charm-grid button[aria-pressed=true] small,.charm-grid strong{color:var(--jewel)}
+.charm-grid button:disabled{opacity:.55;cursor:default}
+@media(max-width:800px){
+ .charm-grid{gap:8px}
+ .charm-grid article{flex:0 0 calc(50% - 4px);padding:0 7px 10px}
+ .charm-room.section-wrap{font-size:14px}
+ .charm-types button,.charm-slots a{padding:7px 4px;flex:1}
+ .charm-grid h3{font-size:19px;margin-bottom:6px}
+}

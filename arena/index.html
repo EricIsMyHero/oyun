@@ -14,7 +14,7 @@
   <link rel="preload" as="image" href="assets/sprites/arena-structures.webp">
   <script type="importmap">
     {"imports":{
-      "./js/app.mjs":"./js/app.mjs?v=60",
+      "./js/app.mjs":"./js/app.mjs?v=61",
       "./js/ascension.mjs":"./js/ascension.mjs?v=51",
       "./js/abilities.mjs":"./js/abilities.mjs?v=56",
       "./js/high-assassin-abilities.mjs":"./js/high-assassin-abilities.mjs?v=2",
@@ -45,7 +45,8 @@
       "./js/vision.mjs":"./js/vision.mjs?v=51"
     }}
   </script>
-  <script type="module" src="js/app.mjs?v=60"></script>
+  <script src="../js/core/charms.js?v=1"></script>
+  <script type="module" src="js/app.mjs?v=61"></script>
 <link rel="stylesheet" href="../styles/card-power.css?v=1">
 </head>
 <body data-mode="lobby">
@@ -69,7 +70,7 @@
       <section class="lobby-intro lobby-only">
         <p class="eyebrow">Stagnantia Battlegrounds</p>
         <h1>The Arena</h1>
-        <p>Build your deck and bring down the enemy citadel.</p>
+        <p><a class="text-button" href="../index.html#charms" id="arena-charms">Charms</a></p>
         <div class="intro-actions">
           <a class="primary-button" href="#deck-panel">Build your deck <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></a>
           <a class="secondary-button" href="../crosslane/">Crosslane 3D <svg class="inline-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-5-5 5 5-5 5"/></svg></a>

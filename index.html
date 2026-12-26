@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="styles/armory.css?v=1">
   <link rel="stylesheet" href="styles/modes.css?v=1">
   <link rel="stylesheet" href="styles/treasury.css?v=1">
+  <link rel="stylesheet" href="styles/charms.css?v=1">
 </head>
 <body>
 
@@ -62,6 +63,7 @@
       <button class="nav-group-btn" aria-expanded="false" aria-controls="rewards-links">Rewards</button>
       <ul class="nav-menu" id="rewards-links">
         <li><button class="nav-btn" data-section="manapass">Mana Pass</button></li>
+        <li><button class="nav-btn" data-section="charms">Tılsımlar</button></li>
         <li><button class="nav-btn" data-section="trophyroad">Trophy Road</button></li>
       </ul>
     </li>
@@ -950,6 +952,7 @@
     <!-- initManaPass() bütün HTML-i buraya inject edir -->
   </section>
 
+  <section id="charms-section" lang="az" style="display:none"></section>
   <section id="trophyroad-section" style="display:none">
     <!-- initTrophyRoad() bütün HTML-i buraya inject edir -->
   </section>
@@ -1013,7 +1016,9 @@
 ═══════════════════════════════════════════════════════ -->
 <script src="js/core/particles.js?v=80"></script>
 <script src="js/core/modal.js?v=81"></script>
-<script src="js/core/navigation.js?v=80"></script>
+<script src="js/core/charms.js?v=1"></script>
+<script src="js/modules/charms.js?v=1"></script>
+<script src="js/core/navigation.js?v=81"></script>
 <script src="js/core/passive-power.js?v=81"></script>
 <script src="js/core/card-power.js?v=80"></script>
 <script src="js/modules/cards.js?v=80"></script>
@@ -1025,9 +1030,9 @@
 <script src="js/modules/towerguns.js?v=80"></script>
 <script src="js/modules/powerups.js?v=80"></script>
 <script src="js/modules/shop.js?v=80"></script>
-<script src="js/modules/chests.js?v=80"></script>
+<script src="js/modules/chests.js?v=81"></script>
 <script src="js/modules/manapass.js?v=80"></script>
-<script src="js/modules/trophyroad.js?v=80"></script>
+<script src="js/modules/trophyroad.js?v=81"></script>
 
 </body>
 </html>

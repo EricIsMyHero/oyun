@@ -18,6 +18,7 @@ const sections = {
   shop:     document.getElementById('shop-section'),
   chests:   document.getElementById('shop-section'),
   manapass: document.getElementById('manapass-section'),
+  charms: document.getElementById('charms-section'),
   trophyroad: document.getElementById('trophyroad-section'),
 };
 
@@ -59,6 +60,7 @@ function switchSection(name, entry) {
   if (name === 'shop' || name === 'chests') initShop();
   if (name === 'chests') document.querySelector('[data-shop-tab="chests"]').click();
   if (name === 'manapass') initManaPass();
+  if (name === 'charms') charmHall();
   if (name === 'trophyroad') initTrophyRoad();
 
   if (entry !== 'arrivals') window.scrollTo({ top: 0, behavior: 'instant' });

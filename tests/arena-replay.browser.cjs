@@ -16,11 +16,17 @@ const server=http.createServer(async(req,res)=>{try{const p=new URL(req.url,'htt
     await page.selectOption('#star-level','4');
     await page.selectOption('#bot-style','adaptive');
     await page.evaluate(()=>{
+      Charms.toggle('gain-3-3');
       arenaApp.startMatch({arenaId:'lava'});
       const e=arenaApp.engine;
       e.deploy(0,0,e.pointOnRoute(0,0,5));
       e.step(421);
     });
+    await page.locator('#result-overlay').waitFor();
+    const progress=await page.evaluate(()=>Charms.read());
+    assert.equal(progress.matches,1);
+    assert.equal(progress.stock['gain-3-3'],2);
+    assert.equal(progress.trophies,await page.evaluate(()=>arenaApp.engine.state.winner===0?30:0));
     await page.click('#match-report');
     assert.equal(await page.locator('#report-content polyline').count(),2);
     assert.ok(await page.locator('#report-content tbody tr').count()>0);
@@ -56,6 +62,7 @@ const server=http.createServer(async(req,res)=>{try{const p=new URL(req.url,'htt
     await page.click('#replay-exit');
     await page.click('#last-replay');
     await page.click('#replay-exit');
+    assert.deepEqual(await page.evaluate(()=>Charms.read()),progress);
     await page.click('#start-match');
     assert.ok(await page.locator('#hand-cards').isVisible());
     assert.equal(await page.textContent('#enemy-castle-hp'),'?');

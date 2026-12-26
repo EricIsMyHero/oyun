@@ -375,9 +375,10 @@ function openChest(chestId, payment = 'ruby', repeat = false) {
   if (!chest) return;
 
   const bonus = shopRubyBonus();
-  let rewards;
+  let rewards, charm;
   function grantRewards() {
     rewards = rollChest(chest);
+    charm = Charms.chest(rewards);
     for (const [key, value] of Object.entries(rewards)) {
       wallet[REWARD_META[key].walletKey] += value;
     }
@@ -400,7 +401,7 @@ function openChest(chestId, payment = 'ruby', repeat = false) {
   /* Build result HTML */
   const rewardRows = Object.entries(rewards).map(([key, val]) => {
     const meta = REWARD_META[key];
-    const isJackpot = chest.rewards[key] && val >= chest.rewards[key][1];
+    const isJackpot = chest.rewards[key] && val - (charm.extra[key] || 0) >= chest.rewards[key][1];
     const isZero = val === 0;
     if (isZero) return '';
     return `
@@ -408,7 +409,7 @@ function openChest(chestId, payment = 'ruby', repeat = false) {
         <span class="chest-result-reward-icon">${treasuryIcon(meta.label)}</span>
         <span class="chest-result-reward-label">${meta.label}</span>
         <span class="chest-result-reward-val ${isJackpot ? 'jackpot-val' : ''}">
-          ${val.toLocaleString()}${isJackpot ? ' 🎉' : ''}
+          ${val.toLocaleString()}${charm.extra[key] ? ' (+' + charm.extra[key] + ')' : ''}${isJackpot ? ' 🎉' : ''}
         </span>
       </div>
     `;
@@ -422,8 +423,11 @@ function openChest(chestId, payment = 'ruby', repeat = false) {
   document.getElementById('chest-result-chest-name').textContent = chest.name + ' Sandığı';
   document.getElementById('chest-result-rewards').innerHTML = rewardRows || '<p style="color:var(--muted);font-style:italic">Bu dəfə heç nə çıxmadı...</p>';
   const bonusLabel = document.getElementById('chest-result-bonus');
-  bonusLabel.textContent = bonus ? `Abunəlik bonusu · +${bonus} Ruby` : '';
-  bonusLabel.hidden = !bonus;
+  bonusLabel.textContent = [
+    bonus && `Abunəlik bonusu · +${bonus} Ruby`,
+    charm.item && `${charm.item.rarity} tılsım · +${charm.item.percent}% · ${charm.remaining} sandıq qaldı`
+  ].filter(Boolean).join(' · ');
+  bonusLabel.hidden = !bonusLabel.textContent;
   const cost = payment === 'usd' ? shopDollarPrice(shopCheckoutCents(shopDollarCents(chest.priceUSD), true)) : `${chest.priceRuby} Ruby`;
   document.getElementById('chest-open-again-btn').textContent = `Yenidən aç · ${cost}`;
 

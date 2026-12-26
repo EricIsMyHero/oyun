@@ -492,7 +492,17 @@ $('report-content').addEventListener('click',event=>{
 });
 for(const id of ['watch-replay','last-replay'])$(id).addEventListener('click',watchReplay);
 
+function updateCharmLabel(){
+  const data=Charms.read(),item=Charms.items.find(i=>i.id===data.battle);
+  $('arena-charms').textContent=data.trophies+' trophies · '+(item
+    ? item.rarity+' '+(item.type==='gain'?'+'+item.percent+'% gain':'−'+item.percent+'% loss')+' · '+data.stock[item.id]+' left'
+    : 'Equip charms ›');
+}
+updateCharmLabel();
+window.addEventListener('pageshow',updateCharmLabel);
+window.addEventListener('storage',updateCharmLabel);
 function beginBattle(){
+    if(!playback)state.battleCharm=Charms.read().battle;
     document.body.toggleAttribute('data-replay',!!playback);
     $('replay-console').hidden=!playback;
     $('bot-label').textContent=BOT_STYLES[state.engine.botState.style].name.toUpperCase()+' · BOT';
@@ -673,7 +683,7 @@ function updateHUD(force=false) {
     const next=state.catalog.spellById.get(team.spellIds[(team.spellIndex+1)%team.spellIds.length]);
     $('spell-command').innerHTML=spell?`<span class="micro-label">ACTIVE SPELL <kbd>Q</kbd></span><button type="button" id="active-spell" class="spell-button ${energy<spell.energy?'unaffordable':''} ${state.selection?.kind==='spell'?'selected':''}" aria-pressed="${state.selection?.kind==='spell'}" aria-label="${escapeHTML(spell.name)}, ${spell.energy} energy"><strong>${escapeHTML(spell.name)}</strong><span>${spell.energy} ENERGY · ${spell.charge} CHARGE</span></button><span>${team.spellIds.length>1?`NEXT: ${escapeHTML(next?.name||'')}`:'CAST TO REUSE'}</span>`:'';
   }
-  if(s.phase==='ended'&&!state.resultShown)showResult();
+  if(!playback&&s.phase==='ended'&&!state.resultShown)showResult();
 }
 function showResult() {
   lastBattle=state.engine.recorder.finish();
@@ -684,7 +694,13 @@ function showResult() {
   $('result-overlay').dataset.result=result;
   $('result-title').textContent=result==='victory'?'The crown is yours.':result==='defeat'?'A citadel has fallen.':'Neither crown yields.';
   $('result-eyebrow').textContent=result==='victory'?'AZURE CORE VICTORY':result==='defeat'?'CRIMSON CROWN VICTORY':'DRAW';
-  $('result-summary').textContent=result==='victory'?'Your command held. The enemy citadel is broken or outlasted.':result==='defeat'?'The Crimson Crown prevailed. Rework your deck and reclaim the paths.':'The battle ended with equal citadel health. The frontier remains contested.';
+  const reward=Charms.battle(winner,state.battleCharm);
+  updateCharmLabel();
+  $('result-summary').textContent=[
+    (reward.delta>0?'+':'')+reward.delta+' trophies ('+reward.total+' total)',
+    reward.item&&reward.item.rarity+' charm · '+reward.remaining+' uses left',
+    reward.drop&&'Earned '+reward.drop.rarity+' '+({gain:'trophy gain',guard:'protection',loot:'chest'})[reward.drop.type]+' charm'
+  ].filter(Boolean).join(' · ');
   $('result-player-hp').textContent=Math.ceil(Math.max(0,s.castles.find(c=>c.side===0)?.hp||0));
   $('result-enemy-hp').textContent=Math.ceil(Math.max(0,s.castles.find(c=>c.side===1)?.hp||0));
   $('pause-overlay').hidden=true;$('result-overlay').hidden=false;

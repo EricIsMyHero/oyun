@@ -87,13 +87,19 @@ let claimedSteps   = new Set();
 
 /* ════════════════════════════════ INIT ════════════════ */
 function initTrophyRoad() {
-  if (trInitialized) return;
+  playerTrophies = Math.min(3000, Charms.read().trophies);
+  if (trInitialized) {
+    document.getElementById('tr-input').value = playerTrophies;
+    renderTR();
+    showTrophyArena(Math.max(1, Math.ceil(playerTrophies / 300)));
+    return;
+  }
   trInitialized = true;
   buildTRUI();
   bindTREvents();
   renderTR();
 
-  showTrophyArena(1);
+  showTrophyArena(Math.max(1, Math.ceil(playerTrophies / 300)));
 }
 
 function showTrophyArena(id) {
@@ -115,8 +121,8 @@ function buildTRUI() {
       <div class="tr-topbar__right">
         <div class="tr-trophy-input">
           <label for="tr-input">${treasuryIcon('Trophy')} Kupa</label>
-          <input type="number" id="tr-input" class="tr-input" value="0" min="0" max="3000" step="50" placeholder="Kupa..." />
-          <button class="tr-set-btn" id="tr-set-btn">Tətbiq et</button>
+          <input type="number" id="tr-input" class="tr-input" value="${playerTrophies}" min="0" max="3000" step="50" placeholder="Kupa..." />
+          <button class="tr-set-btn" id="tr-set-btn">Önizlə</button>
         </div>
         <div class="tr-progress-bar">
           <div class="tr-progress-fill" id="tr-progress-fill"></div>
