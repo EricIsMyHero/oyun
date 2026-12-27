@@ -922,14 +922,14 @@
     "stats": {
       "health": "60",
       "shield": "25",
-      "damage": "21",
-      "sps": "23",
-      "attackSpeed": "0.90s",
+      "damage": "24",
+      "sps": "10",
+      "attackSpeed": "2.40s",
       "delay": "-",
       "mana": "7",
       "number": "2"
     },
-    "trait": "Biri ölərsə digəri <b>+150%</b> Can və <b>+100%</b> Hasar bonusu qazanar",
+    "trait": "Biri ölərsə digəri <b>+175%</b> Can və <b>+75%</b> Hasar bonusu qazanar",
     "additionalStats": {
       "range": "3200",
       "speed": "1150",
@@ -949,10 +949,10 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  60 » 66",
-      "level2": "Qalxan +12%  |  25 » 28",
-      "level3": "Hərəkət sürəti +10%  |  1150 » 1265",
-      "level4": "Canı yarıdan az olduqda hücumları 20% əlavə hasar verər."
+      "level1": "Health +17%  |  60 » 70",
+      "level2": "Shield +44%  |  25 » 36",
+      "level3": "Speed +10%  |  1150 » 1265",
+      "level4": "Artıq <b>+275%</b> Can və <b>+175%</b> Hasar bonusu qazanar"
     },
     "story": "The twins were born eight minutes apart in the room above the assay office. Their father put two stones on the windowsill to mark the hour, a piece of river quartz for Nell and a flat, gray stone from the mine for June. He had meant to buy them silver bracelets when the next wagon of ore came in. By the time it arrived the girls had developed such an attachment to the stones that he spent the money on a little red wagon instead.\n\nThe streets of the mining town ran downhill from the saloon to the dry creek. Every afternoon the girls would load the wagon with rocks, climb in and hurtle down the slope. They wore matching cotton dresses and had precisely the same solemn expression when hauled before the sheriff. He could tell them apart only by the stone each kept in her pocket.\n\nIn the last prosperous year of the town, their father found a seam of dark crystal that weighed almost nothing in the hand. He carried a sample home in a leather pack. By morning the pack had gone through the floorboards and was hanging from a beam in the office below. He warned the mine owners to leave the seam alone. They ordered a second shift.\n\nThe night the town went quiet, the twins woke to the sound of the little red wagon rolling uphill.\n\nThey ran downstairs. In every doorway stood a neighbor with a bundle on their back. The bundles grew heavier with each step toward the mine. At the corner the girls saw their father down on one knee, both hands braced against the earth. They slipped under the straps on either side of him. For a moment the load lifted. He stood up, turned to look at his daughters and came apart like breath on a cold window.\n\nNobody has ever found a living soul who remembers the rest of that walk.\n\nYears afterward a coach bound for the arena lost a wheel outside the abandoned saloon. The driver saw two small figures in faded dresses crossing the street in perfect step. Moonlight shone through the edges of their pale faces. Each held a heavy stone against her chest. Enormous slabs of rock hung from their backs on cracked leather straps, forcing them to lean forward as they walked. A passenger reached down to lift a strap from one narrow shoulder. The coach sank to its axles in the dust.\n\nThe travelers left on foot. At dawn they found two sets of small footprints keeping pace with their own all the way to Stagnantia. The girls had followed the wagon bell. Its thin, uneven chime was the very sound their father used to make with a spoon against a cup when supper was ready.\n\nIn the arena the Twins walk as they always have, side by side, pausing together as though listening to the same distant voice. When an enemy scatters one spirit, both burdens pass to the sister who remains. She straightens under the terrible weight. Her faint outline grows solid, her strength doubles, and the blows that would have broken her a moment before scarcely leave a mark. The stones she casts strike the ground with the force of a falling roof.\n\nAfter the fighting, a little girl waits by the gate. She sets a piece of quartz beside a flat gray stone and watches the road back to the Ghost Town. Somewhere along it a second figure will appear, leaning forward under a familiar load. The first girl always starts walking before the other reaches her. They meet exactly halfway.\n\nPeople still leave silver bracelets on the old windowsill. In the dust beneath it, two narrow wheel tracks run uphill toward the mine, and two more run back down again.",
     "class": "Fighter",
@@ -960,12 +960,12 @@
     "combatStats": {
       "attackType": "ranged",
       "multiTarget": true,
-      "maxTargets": 1,
+      "maxTargets": null,
       "attackShape": "line",
       "attackWidth": 1100,
       "weight": "medium",
       "targets": "ground",
-      "attackDistance": 3200,
+      "attackDistance": 2700,
       "attackDistanceMatchesRange": false,
       "attackAngle": null,
       "impactSize": null,
@@ -984,22 +984,22 @@
     "group": "mission-1",
     "abilityName": "Overdrive Harvest",
     "stats": {
-      "health": "130",
-      "shield": "30",
-      "damage": "2x20",
-      "sps": "40",
+      "health": "100",
+      "shield": "65",
+      "damage": "2x18",
+      "sps": "36",
       "attackSpeed": "0.45s",
-      "delay": "0.75s",
+      "delay": "0.85s",
       "mana": "8",
       "number": "1"
     },
-    "trait": "Texnoloji dahi olan Bethe döyüş meydanında məhv edilən hər bir rəqib kartın enerjisini öz sisteminə inteqrasiya edir. Öldürdüyü hər bir rəqib kartdan sonra 10 saniyəlik +5% kritik hasar şansı qazanar. Bu effekt üst-üstə yığıla bildiyi üçün, kütləvi döyüşlərdə Bethe getdikcə daha ölümcül bir qüvvəyə çevrilir.",
+    "trait": "Texnoloji dahi olan Bethe döyüş meydanında məhv edilən hər bir rəqib kartın enerjisini öz sisteminə inteqrasiya edir. Öldürdüyü hər bir rəqib kartdan sonra +5% Kritik hasar şansı qazanar (Max:75%)",
     "additionalStats": {
-      "range": "1100",
+      "range": "1150",
       "speed": "1000",
-      "criticalChance": "10%",
-      "criticDamage": "1.5x",
-      "lifestealChance": "0%",
+      "criticalChance": "25%",
+      "criticDamage": "2x",
+      "lifestealChance": "10%",
       "lifesteal": "25%",
       "damageminimiser": "0%",
       "dodge": "5%",
@@ -1009,18 +1009,18 @@
       "shieldrecovery": "0/s",
       "criticdamageminimiser": "0%",
       "flexibility": "0%",
-      "shieldtakendamage": "70%",
+      "shieldtakendamage": "80%",
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  130 » 143",
-      "level2": "Qalxan +12%  |  30 » 33.6",
-      "level3": "Hərəkət sürəti +10%  |  1000 » 1100",
-      "level4": "Canı yarıdan az olduqda hücumları 20% əlavə hasar verər."
+      "level1": "Delay +10%  |  0.85s » 0.765s",
+      "level2": "Shield +17%  |  65 » 76",
+      "level3": "Speed +10%  |  1000 » 1100",
+      "level4": "Qalxanı qırıldıqda atışları qalxandan keçər."
     },
     "story": "Bethe spent her childhood surrounded by mechanical sounds. Her family lived over a repair shop where a faulty lift rang a little bell on every floor except the one it stopped at. She could tell who was coming to dinner by the rhythm of the missing notes. At nine she fixed the lift. At ten, after a year of relatives arriving unannounced, she put the fault back in.\n\nThe first machine she built entirely for herself was a glove that could hold a cup steady on a moving train. She kept adding to it through her school years. The glove became an arm, the arm gained a shoulder, and by the time she took her final examinations there was a complete mechanical frame hanging above the workbench. It moved with the smallest tightening of her muscles. She called it her Bio Mech.\n\nHer teachers wanted her to demonstrate it at a trade fair. Bethe took it to a half-collapsed transit hall instead. A young officer was trying to lift a shutter off a man who had somehow managed to keep a crowd of frightened children laughing. She got her steel fingers under the rim. The officer looked up at her through a thick coating of plaster dust and asked if she happened to have a free hand.\n\nShe did. They shook on it.\n\nBy the time Soldier came to offer her a place on Mission 1, she had built an autonomous guard and worn out three sets of stairs testing it. She accepted on the condition that both machines came along. The first crossing into Stagnantia gave her plenty of work for all three pairs of hands.\n\nHere, a defeated foe left a little knot of energy hanging in the air. Bethe felt the first one travel through the frame like a snatch of music. For a few seconds she could see exactly where the next opponent would turn, where a plate would lift, where the smallest effort would have the greatest effect. A second victory brought another clear note. In a crowded fight the notes ran together until she could almost hear the shape of the next ten seconds.\n\nIt was easy to get carried away. Once she followed that bright rising scale so far down a lane that she lost sight of the squad. When the last note faded, Soldier was standing beside her, out of breath and carrying a piece of her shoulder casing. He waited until they were safely back at camp to ask her for that free hand again.\n\nAt twenty-three Bethe is the engineer who keeps Mission 1 moving. She stands close to its leader in battle, making small, astonishing adjustments to the odds. The squad has its theories about the two of them. Blocker claims to know the truth. All he has ever managed to prove is that the lift in Bethe’s workshop now plays a particular little tune for exactly one visitor.",
     "class": "Fighter",
-    "subclass": "Snowballer",
+    "subclass": "Damage Dealer",
     "combatStats": {
       "attackType": "melee",
       "multiTarget": false,
@@ -1029,7 +1029,7 @@
       "attackWidth": 1250,
       "weight": "medium",
       "targets": "ground",
-      "attackDistance": 1100,
+      "attackDistance": 1250,
       "attackDistanceMatchesRange": false,
       "attackAngle": 75,
       "impactSize": null,
@@ -1048,27 +1048,27 @@
     "group": "beasts",
     "abilityName": "Piercing Venom",
     "stats": {
-      "health": "80",
+      "health": "85",
       "shield": "0",
-      "damage": "15",
-      "sps": "17",
+      "damage": "14",
+      "sps": "16",
       "attackSpeed": "0.90s",
       "delay": "-",
       "mana": "4",
       "number": "2"
     },
-    "trait": "Vuruşları qalxandan keçər, vuruşları ekstra <b>2x4</b> Zəhər Hasarı verər",
+    "trait": "Vuruşları rəqib kartlara ekstra <b>2x4</b> Zəhər Hasarı verər.",
     "additionalStats": {
       "range": "950",
       "speed": "1100",
-      "criticalChance": "5%",
+      "criticalChance": "0%",
       "criticDamage": "1.5x",
-      "lifestealChance": "0%",
+      "lifestealChance": "40%",
       "lifesteal": "25%",
       "damageminimiser": "0%",
       "dodge": "10%",
       "vision": "8000",
-      "healBonus": "0%",
+      "healBonus": "20%",
       "healrecovery": "0/s",
       "shieldrecovery": "0/s",
       "criticdamageminimiser": "0%",
@@ -1084,10 +1084,10 @@
       }
     ],
     "showlevels": {
-      "level1": "Can +10%  |  80 » 88",
-      "level2": "Hasar +10%  |  15 » 16.5",
-      "level3": "Hərəkət sürəti +10%  |  1100 » 1210",
-      "level4": "Hər üçüncü uğurlu vuruş rəqib kartı 2 saniyəlik 20% yavaşladar."
+      "level1": "Number +1  |  2 » 3",
+      "level2": "Damage +7%  |  14 » 15",
+      "level3": "Speed +10%  |  1100 » 1210",
+      "level4": "Öldükdə bir rəqibə yapışaraq son bir dəfə daha hasar verərlər."
     },
     "story": "There was once a swamp so old that entire generations of trees grew out of the crowns of their drowned ancestors. In the warm tangle of roots below the surface, small serpents laid their eggs in a common nest. Each mother coiled around a neighbor’s clutch. Each hatchling, on breaking its shell, found itself inside a living wall of scales.\n\nFor most of the year the serpents hunted alone. In the season of deep water they gathered again around the oldest tree. Some had grown little horns over their eyes. Others wore ridges of black scales or the pale scars of a close encounter with a marsh bird. They wound themselves together until the rising water could lift the whole brood into the upper branches. From there they watched enormous shapes pass through the mist beneath them.\n\nOne flood carried a strange new current. It smelled of hot metal. The water began to circle the tree, faster and faster, and a hole opened in the air among the highest ferns. Through it came a burst of dry wind and the sound of a crowd. The tree went first, roots trailing mud across the sky. The serpents followed, clinging desperately to one another.\n\nThey landed in a flooded ditch outside the arena. When the water cleared, fine lines of light ran from one emerald back to the next. A head at one end of the tangle tasted a warm scent on the air. At the other end a dozen pairs of eyes turned toward it. The mana that had carried them across the divide had given the entire brood a single appetite.\n\nA court naturalist made the mistake of trying to count them. He brought a polished shield to keep the striking heads at bay and a long sheet of paper on which to record the markings of each animal. The first serpent tested the bright surface with its tongue. The second slipped around the rim, the third between the loops of the strap. A pair of tiny punctures appeared in the naturalist’s glove. He made it as far as the infirmary before the second wave of venom took the strength out of his knees.\n\nHis daughter, who had been watching from the bank, supplied the name that stuck. “All the Snaykies went together,” she told the astonished keepers. “Even the one that was asleep.”\n\nThe Slithering Brood spends its days knotted around the fallen tree in the ditch. At dusk it unwinds into the lanes, dozens of heads rising at different heights, tongues flickering in every direction. A fighter can turn a shield toward any one of them. Somewhere in the dark, another has already felt the turn. The naturalist still comes to sketch them from a high window. These days he uses a single sheet for the whole magnificent animal.",
     "class": "Fighter",
@@ -1120,7 +1120,7 @@
     "abilityName": "Anti-Air Caliber",
     "stats": {
       "health": "140",
-      "shield": "120",
+      "shield": "140",
       "damage": "15x3",
       "sps": "15",
       "attackSpeed": "0.20s",
@@ -1128,12 +1128,12 @@
       "mana": "9",
       "number": "1"
     },
-    "trait": "Soldier döyüş meydanındakı hava təhlükələrini zərərsizləşdirmək üçün xüsusi sursatdan istifadə edir. Göydə uçan bütün rəqib kartlara qarşı əlavə +33% hasar verər.",
+    "trait": "Soldier döyüş meydanındakı hava təhlükələrini zərərsizləşdirmək üçün xüsusi sursatdan istifadə edir. Uçan bütün rəqib kartlara qarşı əlavə +34% hasar verər.",
     "additionalStats": {
-      "range": "4000",
+      "range": "4275",
       "speed": "1050",
       "criticalChance": "10%",
-      "criticDamage": "1.5x",
+      "criticDamage": "1.75x",
       "lifestealChance": "0%",
       "lifesteal": "25%",
       "damageminimiser": "0%",
@@ -1141,17 +1141,17 @@
       "vision": "8000",
       "healBonus": "0%",
       "healrecovery": "0/s",
-      "shieldrecovery": "0/s",
+      "shieldrecovery": "1/s",
       "criticdamageminimiser": "0%",
       "flexibility": "0%",
-      "shieldtakendamage": "70%",
+      "shieldtakendamage": "75%",
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  140 » 154",
-      "level2": "Qalxan +12%  |  120 » 134.4",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  10% » 15%",
-      "level4": "Döyüşə girdikdən sonra ilk 6 saniyədə hücum sürəti 20% artar."
+      "level1": "Attack Speed +25%  |  0.20s » 0.15s",
+      "level2": "Shield +20%  |  140 » 168",
+      "level3": "Critical Chance +10%  |  10% » 20%",
+      "level4": "Hər 5-ci atış 100% şansla kritik hasar verər."
     },
     "story": "As a boy Soldier liked to watch his father pack for the front. Every object had a place in the old canvas bag. A pair of socks went inside a tin cup, a photograph slipped between the pages of a book, and the last thing in was always a little blue pencil. His father used it to mark the places he meant to show his son when the war was over.\n\nThe boy wanted to see them sooner. He drew maps of the campaigns on the kitchen floor and gave stirring speeches to a regiment of wooden figures. On the day he was old enough to enlist he arrived at the recruiting office an hour before it opened. His father sat down on the step beside him, handed him the blue pencil and made him promise to write home even when there was nothing worth saying.\n\nHis first letter ran to six pages. His second took him three weeks to finish. There were things he had seen that he could find no place for in a letter to his mother. In the end he drew her a picture of a bird that nested in the wheel of an abandoned cart. She sent back a list of questions about the bird. He answered every one. On his next leave he found the drawing framed beside the kitchen door. His mother had written the bird’s name underneath it in blue pencil, in the careful hand she reserved for births and marriages in the family book.\n\nBy the time he came home on leave he had learned to look up at the slightest change in the sound of wings. That habit saved a column of travelers on the eastern road. Later it earned him a place beside Deadscope, a veteran who could spend an entire afternoon watching a stretch of empty sky and tell you afterward exactly how much of it had been empty.\n\nThe offer of a command came while Soldier was helping clear a ruined transit hall. He had spent the day taking directions from a man pinned under a shutter and a young engineer in a machine of her own invention. His first act as leader of Mission 1 was to ask them both to come with him.\n\nTheir orders carried them through a breach into Stagnantia. Winged shapes wheeled over the arena, casting shadows across the road the squad had to travel. Soldier took the front position. By nightfall the party had reached shelter under the stone stands, and he had acquired a reputation among the local guards for making the air above his friends a dangerous place to fly.\n\nAt twenty-five he has seen enough campaigns to fill a shelf of his father’s old books. Mission 1 is the first for which he must put his own name at the foot of every order. He still writes home. On the back of his latest letter is a map of Stagnantia with a small blue cross beside the workshop where Bethe keeps her machines. There is a nest in the rafters, and the first of the eggs has just begun to crack.",
     "class": "Marksman",
@@ -1192,7 +1192,7 @@
       "mana": "3",
       "number": "5"
     },
-    "trait": "Bu mutasiya olunmuş arı sürüsü intihar hücumu həyata keçirir. Onların ilk vuruşu rəqib kartı dərhal zəhərləyər və əlavə 8x2 hasar verər. Lakin bu ölümcül zərbədən sonra arılar özləri də tələf olurlar. Bu kart rəqib kartların ən güclü döyüşçülərini zəiflətmək üçün strateji bir \"fəda\" kartıdır.",
+    "trait": "Bu mutasiya olunmuş arı sürüsü intihar hücumu həyata keçirir. Onların ilk vuruşu rəqib kartı dərhal zəhərləyər və ekstra 6x2 hasar verər. Lakin bu ölümcül zərbədən sonra arılar özləri də tələf olurlar.",
     "additionalStats": {
       "range": "800",
       "speed": "1100",
@@ -1215,14 +1215,14 @@
       {
         "type": "poison",
         "damagePerSecond": 2,
-        "duration": 8
+        "duration": 6
       }
     ],
     "showlevels": {
-      "level1": "Can +10%  |  35 » 38.5",
-      "level2": "Hasar +10%  |  36 » 39.6",
-      "level3": "Hərəkət sürəti +10%  |  1100 » 1210",
-      "level4": "Öldükdə 2 xana daxilindəki rəqibləri 3 saniyəlik 25% yavaşladar."
+      "level1": "Number +1  |  5 » 6",
+      "level2": "Damage +11%  |  36 » 40",
+      "level3": "Dodge Chance +10%  |  20% » 30%",
+      "level4": "Artıq zəhər ekstra 7x2 hasar verər."
     },
     "story": "Before Henry came to the farm, the old orchard hummed from the first apple blossom to the last warm afternoon of autumn. The Bees lived in a hollow pear tree by the gate. Children chewed the wax that fell from its split trunk, and every year the farmer left the finest pear on the highest branch for the little creatures that had put it there.\n\nHenry liked the custom. When he bought the place he left the pear hanging and built a row of white hives under the tree. He spent long mornings watching the returning workers dance on the comb. The angle of a turn could send a whole company out across the fields to a patch of flowering clover. A quick little tremor could tell them where a fox had disturbed the grass.\n\nIt delighted him that so much life could be directed by so small a movement.\n\nThe beekeeper from the next valley came once to watch. She recognized the old warning dance and asked Henry what danger the workers had found so close to home. He turned a page in his book. The dance began again, pointing directly at him.\n\nIn the bricked-up dairy he began his work on a new generation. By midsummer a worker could drive a sheep from the meadow with one sting. By harvest the flock would huddle against the fence at the sound of a single pair of wings. The neighbors remarked on the excellent honey. Henry had taken the precaution of buying it from a village three valleys away.\n\nThere was one result he could never change. Every bee that struck an enemy died. He gave the hives fresh paint, kept them warm through the winter and spent his nights bent over the still little bodies on his desk. In the margins of his notebooks the word “again” appeared so often that it wore a groove in the paper.\n\nThe first swarm to leave the Twisted Farm traveled beneath the floor of a wagon bound for the arena. A jolting wheel opened a crack in the boards. One worker emerged to find an enormous field of trampled earth, bright moving shapes and a single buttercup growing out of a stone joint. She flew back into the dark to tell the others.\n\nHenry was waiting with the signal that sent them to war.\n\nThe stands heard a deep rising hum. A champion in polished armor stumbled as the swarm swept over him. Long after the last bee fell, the venom went on working through his limbs in painful little waves. The crowd cheered the farmer’s ingenuity. He collected the empty traveling hive and went home to begin again.\n\nIn the orchard today the new workers still dance for one another. A turn for the clover. A tremor for danger. Sometimes, in the gap between one message and the next, a worker describes a journey longer than any of the others have ever made. Somewhere beyond the hills, in a field of beaten earth, a small yellow flower is waiting for them.",
     "class": "Specialist",
@@ -1283,10 +1283,10 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  270 » 297",
-      "level2": "Qalxan +12%  |  80 » 89.6",
-      "level3": "Hərəkət sürəti +10%  |  900 » 990",
-      "level4": "Canı yarıdan az olduqda hücumları 20% əlavə hasar verər."
+      "level1": "Health +10%  |  270 » 297",
+      "level2": "Range +15%  |  1100 » 1265",
+      "level3": "Speed +10%  |  900 » 990",
+      "level4": "Canı 30%-dən aşağı düşdükdə ətrafında 4 saniyə ərzində dayanmadan dönər. Bu müddətdə hər 0.50 saniyədə bir rəqib kartlara 12 hasar verər."
     },
     "story": "Hailey grew up under the boards of a traveling stage. Her mother made costumes for The Amazing Circus, and the space beneath the ring was the only place high enough to hang a giant’s trousers without folding them. From there Hailey could recognize every act by its footfalls. The acrobats landed in pairs. The white bear dragged a loose chain. The mime had a way of crossing the whole stage without disturbing a single thread of dust.\n\nShe wanted a sound of her own. At seven she tied a handful of brass buttons to each sleeve and spun until the hems of the hanging costumes rose in a circle around her. At twelve she could turn so quickly that the buttons made one clear, continuous note. Her mother sewed them onto a pair of bright cuffs and sent her upstairs to try her luck.\n\nThe ringmaster gave her the interval between the animal acts. She began with ribbons, graduated to silver hoops and finally took up a pair of curved blades that had belonged to a retired dancer. As the edge of each blade swept past a row of candles, she snipped a little smoke from the top of every flame. The children in the front row held their breath until the very last wick was still burning. One night PhewPhew joined her for the finish. He cupped the air above the candles and handed her a perfectly round wreath of smoke. She wore it down to the wardrobe room to show her mother.\n\nThen a winter engagement brought the circus to Stagnantia. On opening night a wind came howling down the arena steps and tore a line of lanterns loose from the rigging. One fell into the straw by the animal wagons. Hailey saw a keeper run for water while the flames climbed a canvas wall. Behind it she heard the slow, familiar scrape of a chain.\n\nShe cut a circle in the canvas. Through the opening came a flood of hot air and the broad white head of B-B. The bear could have gone straight through her. Instead he bent low, allowing the smaller animals to scramble over his back. She stayed there turning, clearing the burning ropes as they fell, each sweep a little surer than the last. When the fire was out she found a single brass button pressed deep into the palm of her hand.\n\nThe arena master offered her a place in the next exhibition. She asked for the use of an empty stable beyond the walls in place of her fee. It had a good roof and a door wide enough to admit a giant.\n\nToday Hailey fights in a bright, dangerous circle. The longer she keeps her rhythm, the more precisely her blades find the fleeting gaps in an opponent’s guard. Between bouts she works on the old stable, fixing the windows and clearing a path to the woods. B-B knows the sound of her approach. Two quick steps, a turn and the happy ringing of brass.",
     "class": "Fighter",
@@ -1327,11 +1327,11 @@
       "mana": "8",
       "number": "10"
     },
-    "trait": "Cəmi 10 mələk yaranar. İlk mələk dərhal, ikinci 0,40 saniyə sonra yaranar; hər sonrakı mələk üçün fasilə 0,05 saniyə artar: 0,40 → 0,45 → 0,50 saniyə və s. Onuncu mələkdən sonra axın dayanar. Meydandakı hər bir Angels vahidi məhv edildikdə, meydanda sağ qalan digər dost Angels vahidləri daimi +2 hasar qazanar.",
+    "trait": "Cəmi 10 mələk yaranar. İlk mələk dərhal, ikinci 0.40 saniyə sonra yaranar; hər sonrakı mələk üçün fasilə 0.05 saniyə artar. Onuncu mələkdən sonra axın dayanar. Meydandakı hər bir Angels vahidi məhv edildikdə, meydanda sağ qalan digər dost Angels vahidləri daimi +1 hasar qazanar.",
     "additionalStats": {
       "range": "900",
       "speed": "1100",
-      "criticalChance": "5%",
+      "criticalChance": "0%",
       "criticDamage": "1.5x",
       "lifestealChance": "0%",
       "lifesteal": "25%",
@@ -1347,9 +1347,9 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  20 » 22",
-      "level2": "Hasar +10%  |  6 » 6.6",
-      "level3": "Hərəkət sürəti +10%  |  1100 » 1210",
+      "level1": "Number +2  |  10 » 12",
+      "level2": "Dodge Chance +10%  |  0 » 10%",
+      "level3": "Speed +10%  |  1100 » 1210",
       "level4": "Öldükdə 2 xana daxilindəki rəqibləri 3 saniyəlik 25% yavaşladar."
     },
     "story": "In the first years of the kingdom, ten noble houses kept the keys to the royal nursery. A child of the throne spent a month in each of their homes, learning the country by the taste of its bread, the sound of its rivers and the particular songs people sang when they wanted a baby to sleep. By the time a young sovereign could read, there were ten families ready to argue over who had taught the first word.\n\nThe custom lasted until the winter of the black frost. That year a sickness traveled up the river, staining the snow where it touched the bank. People who breathed the mist forgot the faces of their children. At the palace the queen woke to find a small stranger asleep beside her and called for the guard.\n\nThe ten keepers came running. Each recognized something of their own household in the frightened child. A way of knotting a blanket. A little cough before speaking. The last verse of a lullaby from the salt coast. They wrapped the heir in a white cloak and carried her out through the garden gate.\n\nBeyond the city stood a hill where the air was clear. The mist followed them up the slope. One by one the nobles fell behind, each pausing long enough to pass a memory of the child to the next. The last reached the summit at dawn with the whole of a little life burning inside him. He set the girl down in the sunshine and told her every word of it before the frost took him too.\n\nShe grew up to be a queen with an extraordinary memory for names. At her first audience she greeted a fisherman from the coast by the pet name his mother had used when the two of them shared a cradle. The fisherman sat down on the steps of the throne and wept. At her coronation ten pale figures appeared over the heads of the assembly. The first came at the opening note of the choir. The second followed almost at once. Then the spaces between them grew a little longer, as though each traveler had a greater distance to cross. When the tenth arrived, the queen rose from her throne and sang the last verse of the salt coast lullaby.\n\nThe Angels have accompanied the Royal Blood ever since. War brought the royal standard to the arena of Stagnantia, and the old keepers came with it, their white robes stirring in the air above the field. When one spirit falls in battle the others grow stronger, carrying forward the strength entrusted to them on that long climb through the frost. The last can strike with the gathered force of ten ancient houses.\n\nAt the palace a small room still stands ready for their return. There are ten pegs beside the door and ten little keys on a length of blue silk. On cold nights a child sleeping there will sometimes wake to the sound of several voices disagreeing fondly over the words of a song.",
@@ -1397,7 +1397,7 @@
       "speed": "1000",
       "criticalChance": "5%",
       "criticDamage": "1.5x",
-      "lifestealChance": "5%",
+      "lifestealChance": "10%",
       "lifesteal": "50%",
       "damageminimiser": "0%",
       "dodge": "0%",
@@ -1411,10 +1411,10 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Hasar +10%  |  14 » 15.4",
-      "level2": "Can +8%  |  140 » 151.2",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  5% » 10%",
-      "level4": "Hər üçüncü hücum 25% əlavə hasar verər."
+      "level1": "Hasar +9%  |  14 » 15",
+      "level2": "Lifesteal chance +10%  |  10% » 20%",
+      "level3": "Lifesteal +25%  |  50% » 75%",
+      "level4": "Artıq silah havada olduqda 40% daha az hasar alar."
     },
     "story": "The Chrono Mechanics kept a workshop at the far end of yesterday. Anything left there overnight would be waiting on the bench the previous morning, which made it an excellent place to find lost tools and a thoroughly confusing place to serve an apprenticeship. Boomix was built to keep track of the deliveries.\n\nHe had one hand for receiving parcels, one for returning them and a small round clock in his chest. A parcel that arrived early went on the left shelf. A parcel that had already been delivered went on the right. Sometimes an apprentice would come to the counter to collect a birthday present from a grandmother who had yet to be born. Boomix handled these transactions with exquisite courtesy.\n\nOne afternoon a flat brass disc rolled in under the door. He picked it up. His own name was engraved around the rim, along with an address in Stagnantia and a date so far ahead that the calendar ran out of paper. He set it on the left shelf. A moment later it was in his hand again.\n\nFor the first time in his career, Boomix left the counter. He carried the disc down a stair that grew a little older with every step and emerged into the blazing sunshine of an arena. A cheer went up. Across the field a row of armored figures was bearing down on a very small man holding a parcel.\n\nBoomix threw the disc. It struck the leading figure, flashed once and began to retrace its own history. On the return journey it caught a second rank that had stepped into its path. Around the robot a curved sheet of wavering air appeared. Blows that should have dented his casing lost some of their force in the long, slow passage through it. Then the disc settled neatly into his waiting palm and the air snapped clear.\n\nThe small man took off his cap. He was an apprentice from the workshop, sixty years older than Boomix remembered him. He had spent most of those years trying to deliver a package to the one friend who had never received anything across the counter.\n\nInside was a spare spring for the little clock in his chest. Pinned to the wrapping was a note asking him to stay for the afternoon.\n\nThe afternoon has stretched into a promising career. Boomix is the Temporal Ricochet of the Chrono Mechanics, a familiar sight at the front of the arena line. He sends the disc spinning out into danger and waits, protected by the brief fold in time, until it has made its second devastating pass. However long the journey takes, he keeps one hand open for its return.\n\nOn the other side of yesterday the left shelf is empty. A handwritten sign above the counter promises that the clerk will be back a few minutes ago.",
     "class": "Marksman",
@@ -1448,37 +1448,37 @@
     "stats": {
       "health": "210",
       "shield": "55",
-      "damage": "2x8",
-      "sps": "16",
+      "damage": "2x9",
+      "sps": "18",
       "attackSpeed": "0.50s",
-      "delay": "0.25s",
+      "delay": "0.50s",
       "mana": "6",
       "number": "1"
     },
-    "trait": "Qalxana ekstra <b>+100%</b> Hasar bonusu verər",
+    "trait": "Qalxana ekstra <b>+66%</b> Hasar bonusu verər",
     "additionalStats": {
-      "range": "2700",
+      "range": "2650",
       "speed": "1100",
       "criticalChance": "5%",
       "criticDamage": "1.5x",
       "lifestealChance": "0%",
       "lifesteal": "25%",
       "damageminimiser": "0%",
-      "dodge": "0%",
+      "dodge": "10%",
       "vision": "8000",
-      "healBonus": "0%",
+      "healBonus": "10%",
       "healrecovery": "0/s",
       "shieldrecovery": "0/s",
-      "criticdamageminimiser": "0%",
+      "criticdamageminimiser": "10%",
       "flexibility": "0%",
-      "shieldtakendamage": "70%",
+      "shieldtakendamage": "50%",
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  210 » 231",
-      "level2": "Qalxan +12%  |  55 » 61.6",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  5% » 10%",
-      "level4": "Qalxanı olan hədəflərə 25% əlavə hasar verər."
+      "level1": "Shield +46%  |  55 » 80",
+      "level2": "Delay +20%  |  0.50s » 0.40s",
+      "level3": "Critical Chance +10%  |  5% » 15%",
+      "level4": "Artıq qalxanı olan hədəflərə ekstra +100% hasar verər."
     },
     "story": "PhewPhew’s first audience was a row of pigeons on a station roof. He was a small boy then, waiting with his aunt for a train that had been delayed by the snow. He held out an imaginary loaf, cut it into imaginary slices and began to scatter crumbs across the platform. One pigeon flew down. Then another. By the time the train came in, the birds were jostling around his shoes for the last of the feast.\n\nHis aunt was accustomed to the eloquence of his hands. He had never been able to speak, and between them they had invented signs for everything from a toothache to the particular sort of rain that might clear up in time for a picnic. What she could never explain was the little trail of footprints the pigeons had left six inches above the snow.\n\nHe joined The Amazing Circus as a young man. The wardrobe mistress fitted him with a black coat, white gloves and a row of exquisite pearl buttons. He painted his face by the light of a single lamp. On the first night he stepped into the ring, pressed his hands against an invisible wall and spent five minutes trying to find a door. The audience laughed so loudly that the bear in the next tent woke up.\n\nA girl in the front row tossed him a flower. It struck the wall, slid slowly down the empty air and came to rest at his feet.\n\nFor years the ringmaster offered a prize to anyone who could discover the trick. People came with strings and magnets, buckets of colored water and elaborate theories about mirrors. PhewPhew received them all with the same grave courtesy. Sometimes he hung their hats on a peg in the middle of the air while they examined the floor.\n\nAn invitation to perform at the arena of Stagnantia brought a new sort of visitor. A champion came backstage carrying a shield that had turned aside every spell in the royal trials. Could the mime tell him why it rang like a bell whenever he passed the circus tent?\n\nPhewPhew put one palm flat against the shield. With the other hand he opened a small, invisible window. The champion watched a crack spread in a perfect rectangle through the enchanted metal. A moment later a neatly cut section fell out onto the carpet.\n\nThe Silent Echo works both sides of the curtain now. In the ring he leans against walls only he can see, dust gathering along their edges in silver lines. On the fighting floor his unseen blows fall with particular force on anyone who trusts a shield to keep him out. He collects the little pieces of broken enchantment after each match and carries them up to the roof of the stands. The pigeons of Stagnantia have developed a remarkable taste for them.",
     "class": "Marksman",
@@ -1519,7 +1519,7 @@
       "mana": "11",
       "number": "1"
     },
-    "trait": "Chrono Mage zamanın axınını manipulyasiya edərək hər beçinci atışında bir dalğa yaradar. Bu dalğa dost kartlar üçün zamanı sürətləndirərək onlara 5 saniyəlik +25% sürət və hücum bonusu verər, rəqiblər üçün isə zamanı ağırlaşdıraraq onları 8 saniyəlik -25% yavaşladar.",
+    "trait": "Chrono Mage zamanın axınını manipulyasiya edərək hər beçinci atışında 8 xanalıq bir dalğa yaradar. Bu dalğa dost kartlar üçün zamanı sürətləndirərək onlara 5 saniyəlik +25% sürət və hücum sürəti verər, rəqiblər üçün isə zamanı ağırlaşdıraraq onları 5 saniyəlik -25% yavaşladar.",
     "additionalStats": {
       "range": "4000",
       "speed": "900",
@@ -1542,14 +1542,14 @@
       {
         "type": "slow",
         "percentage": 25,
-        "duration": 8
+        "duration": 5
       }
     ],
     "showlevels": {
-      "level1": "Can +10%  |  335 » 368.5",
-      "level2": "Hasar +10%  |  41 » 45.1",
-      "level3": "Hasarın azaldılması +5 faiz bəndi  |  0% » 5%",
-      "level4": "Döyüşə girəndə 3 xana daxilindəki digər müttəfiqlərin hasarını 5 saniyəlik 15% artırar."
+      "level1": "Health +11%  |  335 » 369",
+      "level2": "Damage +10%  |  41 » 45",
+      "level3": "Damage Reduction +5%  |  0% » 5%",
+      "level4": "Döyüşə girəndə 6 xana daxilindəki digər müttəfiqlərin hasarını 5 saniyəlik +33% artırar."
     },
     "story": "Before he could see the future, the Chrono Mage earned a modest living setting the clocks of Stagnantia. He carried a ladder over one shoulder and a bag of small, stubborn springs over the other. People trusted him with the hours of their weddings, the openings of their shops and the exact minute at which a condemned man might still receive a pardon.\n\nOne morning he climbed the tower above the court and found a girl sitting inside the clock. She was holding two ends of a broken spring together. Through the open face he could see the market square below, a cart suspended in the middle of a turn, a flock of birds fixed against the sky. The girl said her name was Laura. She had been waiting a very long time for somebody to come up the ladder.\n\nHe took the spring from her hands. The world lurched forward. For a terrible moment he saw every market day that had ever passed beneath the tower and every one that might yet come. He saw Laura as an old woman bending over a wounded traveler. He saw himself climbing the same steps, young and frightened, an infinite number of times.\n\nWhen he came down with the child in his arms, the court clock was five seconds slow.\n\nThe scholars of the Spellbound took them in. He spent years learning to move through the little intervals between events. Laura grew up among his books, using the long, quiet spaces he could make for her to study the mending of living things. Once she asked why he never told her which of her patients would recover. He drew five possible endings to a single line on a page. She added a sixth in her own hand. Years later, sorting through her belongings, he found the sheet folded into the cover of a medical journal. The sixth line ran right over the edge of the paper and onto the leather binding.\n\nHer work eventually carried her to the arena infirmary. He followed when he noticed that certain battles there were ending before they had begun. A fracture in the current of time ran straight beneath the field. Each ordinary stroke of his staff sounded against it like the tap of a tuning fork. The fifth sent a wave rolling across the ground, hurrying some feet and holding others back as though the air had turned to honey.\n\nThe Chrono Mage keeps watch at the fracture today. He lends his strange rhythm to whichever company must cross it to keep the course of history intact. Kings have offered him fortunes for a glimpse of the outcome. He gives them the same five lines he once drew for Laura.\n\nAt sunset he takes his ladder down to the market. There are still clocks to set, a lesson to prepare for his ward and a stubborn discrepancy in the tower above the court. He has seen what happens in the square when those five seconds are restored. He leaves them where they are.",
     "class": "Support",
