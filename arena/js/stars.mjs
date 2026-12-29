@@ -18,7 +18,32 @@ function upgrade(card,key,amount) {
   return {key,after,value,text};
 }
 
+// Mundane's displayed endpoints include hand rounding and flat additions.
+const mundaneKeys = {
+  health:'health', can:'health', shield:'shield', qalxan:'shield', damage:'damage', hasar:'damage',
+  'attack speed':'attackSpeed', 'attack speeed':'attackSpeed', delay:'delay', number:'number',
+  'attack width':'attackWidth', speed:'speed', 'hərəkət sürəti':'speed', range:'range',
+  'critical chance':'criticalChance', 'critic damage':'criticDamage', 'dodge chance':'dodge',
+  'lifesteal chance':'lifestealChance', lifesteal:'lifesteal', 'life steal':'lifesteal',
+  'damage reduction':'damageminimiser', 'hasarın azaldılması':'damageminimiser',
+  'critic damage reduction':'criticdamageminimiser', flexibility:'flexibility', life:'life',
+  'heal bonus':'healBonus', 'heal recovery':'healrecovery', 'shield recovery':'shieldrecovery',
+};
+const authored = card => card.rarity==='Mundane' && card.showlevels;
+function mundaneUpgrade(card,level){
+  const text=card.showlevels['level'+level];
+  const label=text.split(/[+|]/)[0].trim().toLowerCase();
+  // Stormblade starts with 10% chance and already heals 25% of damage.
+  const key=card.id==='stormblade'&&label==='life steal'?'lifestealChance':mundaneKeys[label];
+  let after=text.split('»')[1]?.trim();
+  if(!key||!Number.isFinite(parseFloat(after)))throw Error('Invalid Mundane upgrade '+card.name+' '+text);
+  // Srail's authoring uses percentage points (313.2%), combat uses a multiplier.
+  if(key==='criticDamage'&&!after.endsWith('x'))after=Number((parseFloat(after)/100).toFixed(6))+'x';
+  return {key,after,value:parseFloat(after),text};
+}
+
 export function starStats(card) {
+  if(authored(card))return [1,2,3].map(level=>mundaneUpgrade(card,level));
   const s=card.stats, a=card.additionalStats;
   const up=(key,n)=>upgrade(card,key,n);
   const role=card.class;
@@ -155,6 +180,7 @@ function passiveKey(card){
 }
 
 export function starDescriptions(card){
+  if(authored(card))return {...card.showlevels};
   if(card.isDual){
     const a=starDescriptions(card.type1),b=starDescriptions(card.type2);
     return Object.fromEntries(Object.keys(a).map(key=>[key,a[key]===b[key]?a[key]:
@@ -167,11 +193,13 @@ export function starDescriptions(card){
 export function applyStars(def,level){
   def.starLevel=level;
   if(!level||def.raw.isDual)return;
-  if(level===4&&!specific[def.raw.id])def.starPassive=passiveKey(def.raw);
+  if(level===4&&!authored(def.raw)&&!specific[def.raw.id])def.starPassive=passiveKey(def.raw);
   def.starValues={};
   for(const {key,after,value} of starStats(def.raw).slice(0,level)){
     def.starValues[key]=after;
     def.stats[key]=value;
+    if(key==='attackWidth'&&def.combat)def.combat.attackWidth=value;
+    if(key==='delay')def.attack.delay=value;
     if(key==='damage')def.attack.damage=def.stats.damage;
     if(key==='attackSpeed')def.attack.interval=def.stats.attackSpeed;
   }

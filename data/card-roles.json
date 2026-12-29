@@ -169,6 +169,14 @@
         {
           "name": "Vampire",
           "description": "Sustains itself through lifesteal or turns successful healing into offensive growth."
+        },
+        {
+          "name": "Control",
+          "description": "Controls space through attacks that cover a line of enemies."
+        },
+        {
+          "name": "Damage Dealer",
+          "description": "Builds direct damage pressure through critical hits."
         }
       ]
     },

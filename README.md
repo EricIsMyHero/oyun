@@ -47,9 +47,10 @@ The selected level also applies to summons, partner upgrades and alternate forms
 Power scores describe the base card. Cards with incomplete combat data still
 show their upgrades in the Codex. Survival keeps its own progression.
 
-After changing card stats, roles or the rules in `arena/js/stars.mjs`, run
-`node scripts/star-levels.mjs` to refresh the Azerbaijani descriptions in
-`rarity/`, then `node --test tests/card-stars.test.cjs` to verify them.
+Mundane upgrades use the final values after `»` in `rarity/mundane.json`.
+Run `node scripts/audit-mundane.mjs` to compare them with Arena. The generator
+`node scripts/star-levels.mjs` only refreshes the other rarities. Verify all
+rarities with `node --test tests/card-stars.test.cjs`.
 
 ## Real-time Arena
 

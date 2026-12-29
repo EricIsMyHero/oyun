@@ -1,7 +1,7 @@
 {
   "baseCommit": "196afcbc247922d94e960fb762f967e94991b2e7",
   "reviewed": 255,
-  "changed": 172,
+  "changed": 173,
   "records": [
     {
       "key": "azrith",
@@ -2607,10 +2607,10 @@
       },
       "after": {
         "class": "Fighter",
-        "subclass": "Berserker"
+        "subclass": "Control"
       },
-      "changed": false,
-      "reason": "Fighter / Berserker: Gains offensive power when Health or Shield is lost or a combat partner falls. Existing role retained after review."
+      "changed": true,
+      "reason": "Fighter / Control as explicitly assigned in the Mundane balance update."
     },
     {
       "key": "bethe",
@@ -2621,10 +2621,10 @@
       },
       "after": {
         "class": "Fighter",
-        "subclass": "Snowballer"
+        "subclass": "Damage Dealer"
       },
       "changed": true,
-      "reason": "Fighter / Snowballer: Accumulates offensive bonuses through time, repeated success or kills. Filled or corrected the role label."
+      "reason": "Fighter / Damage Dealer as explicitly assigned in the Mundane balance update."
     },
     {
       "key": "snaykies",

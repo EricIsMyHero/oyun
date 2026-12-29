@@ -55,7 +55,19 @@ const preBalance={
  deadscope:{stats:{sps:'23.81'}},
  naar:{stats:{sps:'25.6'}},
 };
+const oldMundane=require('./fixtures/pre-mundane-balance.json');
+function restoreMundane(card){
+ const copy=structuredClone(card);
+ visitDefinitions(copy,card.id,(form,key)=>{
+  for(const [field,value] of Object.entries(oldMundane[key]||{})){
+   if(['stats','additionalStats','combatStats'].includes(field))Object.assign(form[field],value);
+   else form[field]=structuredClone(value);
+  }
+ });
+ return copy;
+}
 function restorePreBalance(card){
+ card=restoreMundane(card);
  const previous=preBalance[card.id];
  const restored=structuredClone(card);
  visitDefinitions(restored,card.id,(form,key)=>{
@@ -72,10 +84,10 @@ function restorePreBalance(card){
  restore(restored,previous);
  return restored;
 }
-const rebalancedPower={nightfang:336,maapp:410,'maapp/upgradedsecondForm':428,gloop:463};
+const rebalancedPower={nightfang:336,maapp:410,'maapp/upgradedsecondForm':428,"hammies":262,"b-b":316,"scrapy":345,"nitrox":324,"nortex":312,"gloop":463,"henry":303,"venomora":322,"blocker":375,"fen":362,"ben":319,"freak":360,"freak/forms/0":297,"nightprowler":371,"twins":395,"bethe":322,"snaykies":335,"soldier":300,"bees":339,"hailey":385,"angels":385,"boomix":347,"phewphew":325,"chrono-mage":367,"aegis-guard":322,"ironjaw":339,"m-manager":378,"srail":342,"cryon":417,"cow":322,"trainer":299,"burglar":305,"stormblade":393,"erica":372,"venom-needle":359};
 const previousGroups={gloop:'ancients',venomora:'the-nether-flux',witch:'',plauge:'',toxic:'the-nether-flux'};
 function restorePreFaction(card){
  if(!Object.hasOwn(previousGroups,card.id))return card;
  return {...card,group:previousGroups[card.id]};
 }
-module.exports={restoreHistoricalStories,restoreHistoricalRoles,restoreHistoricalAbilityNames,restorePreBalance,restorePreFaction,rebalancedPower};
+module.exports={restoreMundane,restoreHistoricalStories,restoreHistoricalRoles,restoreHistoricalAbilityNames,restorePreBalance,restorePreFaction,rebalancedPower};

@@ -1251,6 +1251,7 @@ export class ArenaEngine {
     const missed=!hit.undodgeable&&this.random()<strongest(u,'misfortune',this.time);
     if(!missed)this._hook('attack',u,target,hit);
     if(hit.targetId){const selected=this.units.find(t=>t.id===hit.targetId);if(this._legalTarget(u,selected)&&distance(u,selected)<=this._attackReach(u,profile)+selected.radius)target=selected;}
+    if(u.memory.fenPenalty>this.time)hit.damage*=.25;
     hit.damage*=1+strongest(u,'damageBonus',this.time);
     hit.critical=!this.ability(u)?.cannotCrit&&(hit.critical||(!has(u,'suppression',this.time)&&this.random()<clamp(this.statValue(u,'criticalChance'),0,100)/100));
     const p={...profile,...hit.combat};
@@ -1293,6 +1294,7 @@ export class ArenaEngine {
       }
     }
   }
+  manaCap(side){return RULES.maxMana+(this.teams[side].manaCapUntil>this.time?2:0);}
   attackInterval(u,extraHaste=0){
     const attack=this._attackDefinition(u),haste=strongest(u,'attackHaste',this.time)+extraHaste,slow=Math.max(strongest(u,'slow',this.time),strongest(u,'ink',this.time));
     const base=u.attackMode||u.def.attack?.sequence||u.def.attack?.modes?statValue(u,'attackSpeed',this.time,attack.interval):this.statValue(u,'attackSpeed',attack.interval);
@@ -1708,9 +1710,17 @@ export class ArenaEngine {
     this.state.time+=dt;this.state.remaining-=dt;
     tickTopology(this);tickEnvironment(this,dt);
     this._syncPossessions();this._syncParasites();this._syncRayFusions();
+    for(const team of this.teams)team.managerBonus=0;
+    for(const u of this.units){
+      if(!u.alive||u.def.id!=='m-manager'||!this.ability(u)||u.banished||u.engulfedBy||
+         has(u,'silence',this.time)||has(u,'imprisonment',this.time))continue;
+      const miss=strongest(u,'misfortune',this.time);
+      if(!miss||this.random()>=miss)this.teams[u.side].managerBonus+=2;
+    }
     for(let side=0;side<2;side++){
-      const owned=this.state.nodes.filter(n=>n.owner===side).length;
-      this.teams[side].mana=Math.min(RULES.maxMana,this.teams[side].mana+dt/RULES.manaInterval*(1+owned*RULES.nodeBonus+(this.state.arena.orb?.bonusUntil[side]>this.time? .02:0))*(this.state.phase==='overtime'?2:1));
+      const team=this.teams[side],owned=this.state.nodes.filter(n=>n.owner===side).length;
+      const rate=1+team.managerBonus/100+owned*RULES.nodeBonus+(this.state.arena.orb?.bonusUntil[side]>this.time?.02:0);
+      team.mana=Math.min(this.manaCap(side),team.mana+dt/RULES.manaInterval*rate*(this.state.phase==='overtime'?2:1));
     }
     this._fields(dt);this._trails(dt);
     this._syncCaptives();

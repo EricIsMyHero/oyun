@@ -26,7 +26,7 @@ async function fixture(){
 test('Nortex, Fen and Nightprowler unlock with unchanged base stats and faithful combat geometry',async()=>{
   const {catalog}=await fixture();assert.equal(catalog.cards.filter(c=>c.ready).length,148);
   for(const id of ['nortex','fen','nightprowler']){const def=catalog.byId.get(id);assert.equal(def.ready,true,id);assert.deepEqual(def.reasons,[]);}
-  assert.deepEqual(catalog.byId.get('nortex').attack,{count:3,damage:5,interval:.3,delay:1.1});assert.equal(catalog.byId.get('nortex').stats.sps,15);
+  assert.deepEqual(catalog.byId.get('nortex').attack,{count:3,damage:5,interval:.3,delay:1.15});assert.equal(catalog.byId.get('nortex').stats.sps,21);
   assert.equal(catalog.byId.get('fen').attack.count,12);assert.equal(catalog.byId.get('fen').attack.damage,4);
   assert.equal(catalog.byId.get('nightprowler').stats.damage,38);assert.equal(catalog.byId.get('nightprowler').combat.attackAngle,75);
 });
@@ -156,13 +156,13 @@ test('Angel stream survives the first body death or control effects and pauses w
   e.cleanse(first);assert.ok(first.statuses.some(s=>s.kind==='imprisonment'));e.status(first,'predominance',.1);kill(first);e.step(.4);assert.equal(e.units.length,1);assert.equal(e.units[0].def.id,'angels');e.step(5);assert.equal(e.units.length,9);assert.equal(e.state.spawnStreams.length,0);
 });
 
-test('each friendly Angel death grants two permanent Damage to living Angels across groups, without affecting future arrivals',async()=>{
+test('each friendly Angel death grants one permanent Damage to living Angels across groups, without affecting future arrivals',async()=>{
   const {e,catalog,spawn,kill}=await fixture(),a=spawn('angels'),b=spawn('angels',0,{x:16,y:14}),enemy=spawn('angels',1,{x:25,y:14});
   const def=structuredClone(catalog.byId.get('angels'));def.stats.speed=0;const [first]=e.spawn(def,0,{x:17,y:14},1);
-  kill(a);close(b.stats.damage,8);close(first.stats.damage,8);close(enemy.stats.damage,6);assert.equal(b.memory.angelDeaths,1);
-  e.deaths.push({u:a,killer:null});e._drainDeaths();close(b.stats.damage,8);
-  e.step(.4);const newest=e.units.at(-1);close(newest.stats.damage,6);kill(first);close(b.stats.damage,10);close(newest.stats.damage,8);
-  kill(enemy);close(b.stats.damage,10);assert.equal(b.def.stats.damage,6);
+  kill(a);close(b.stats.damage,7);close(first.stats.damage,7);close(enemy.stats.damage,6);assert.equal(b.memory.angelDeaths,1);
+  e.deaths.push({u:a,killer:null});e._drainDeaths();close(b.stats.damage,7);
+  e.step(.4);const newest=e.units.at(-1);close(newest.stats.damage,6);kill(first);close(b.stats.damage,8);close(newest.stats.damage,7);
+  kill(enemy);close(b.stats.damage,8);assert.equal(b.def.stats.damage,6);
 });
 
 test('Boomix reaches its target point, hits once on each leg, and catches without a stale flight lock',async()=>{

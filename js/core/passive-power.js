@@ -1204,14 +1204,14 @@ root.ClashPassivePower=Object.freeze([
     "key": "gloop",
     "name": "Gloop",
     "score": 175,
-    "signature": "[\"gloop\",\"Gloop\",\"Gloop toxunduğu bütün uyğun rəqib kartları öz yapışqan kütləsinin içinə çəkərək onları hərəkətsiz qoyar, hücum etmələrinə mane olar və davamlı hasar verər. Onun döyüş meydanında 100 saniyəlik məhdud ömrü var və hər saniyə maksimum canının 1%-ni itirər. Ömrü başa çatdıqda və ya məhv edildikdə içindəki sağ qalan kartlar azad olar, daxili enerjisi isə partlayaraq ətrafındakı bütün rəqiblərə 150 hasar yetirər.\"]",
+    "signature": "[\"gloop\",\"Gloop\",\"Gloop toxunduğu bütün uyğun rəqib kartları öz yapışqan kütləsinin içinə çəkərək onları hərəkətsiz qoyar, hücum etmələrinə mane olar və davamlı hasar verər. Ömrü başa çatdıqda və ya məhv edildikdə içindəki sağ qalan kartlar azad olar.\"]",
     "derived": false
   },
   {
     "key": "henry",
     "name": "Henry",
     "score": 50,
-    "signature": "[\"henry\",\"Henry\",\"Fermadakı dəhşətlərin yaradıcısı olan Henry, öz yaratdıqlarını və digər vəhşi heyvanları necə idarə edəcəyini yaxşı bilir. O, \\\"Heyvan\\\" tipli bütün rəqib kartlara qarşı əlavə +40% hasar verər. Bu xüsusiyyət onu heyvan mənşəli varlıqlara qarşı ən qorxulu ovçuya çevirir.\"]",
+    "signature": "[\"henry\",\"Henry\",\"Fermadakı dəhşətlərin yaradıcısı olan Henry, öz yaratdıqlarını və digər vəhşi heyvanları necə idarə edəcəyini yaxşı bilir. O, \\\"Heyvan\\\" və \\\"Varlıq\\\" tipli bütün rəqib kartlara qarşı ekstra +40% Hasar verər. Bu xüsusiyyət onu heyvan mənşəli varlıqlara qarşı ən qorxulu ovçuya çevirir.\"]",
     "derived": false
   },
   {
@@ -1225,7 +1225,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "blocker",
     "name": "Blocker",
     "score": 125,
-    "signature": "[\"blocker\",\"Blocker\",\"Müasir ağır qalxan və zirehlə təchiz olunmuş Blocker qarşıdan gələn bütün birbaşa hasarları -30% azaldar. Onun yaratdığı texnoloji maneə yaxınlıqdakı dost kartları qoruyaraq, büyülərdən -20% daha az hasar almalarını təmin edər.\"]",
+    "signature": "[\"blocker\",\"Blocker\",\"Müasir ağır qalxan və zirehlə təchiz olunmuş Blocker qarşıdan gələn bütün birbaşa hasarları -30% azaldar.\"]",
     "derived": false
   },
   {
@@ -1239,7 +1239,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "ben",
     "name": "Ben",
     "score": 75,
-    "signature": "[\"ben\",\"Ben\",\"Atışları rəqib kartları yaralayar, hər 4-cü yarada 2 saniyəlik qanama effekti verər\"]",
+    "signature": "[\"ben\",\"Ben\",\"Atışları rəqib kartları yaralayar, hər 4-cü yarada 3 saniyəlik qanama effekti verər\"]",
     "derived": false
   },
   {
@@ -1253,7 +1253,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "freak/forms/0",
     "name": "Mini Freaks",
     "score": 75,
-    "signature": "[\"\",\"Mini Freaks\",\"Freak-in parçalanmasından yaranan bu kiçik varlıqlar olduqca aqressiv və qeyri-sabitdir. Onlar döyüş meydanında məhv edildiyi an partlayar və yaxınlıqdakı rəqib kartlara birbaşa 50 hasar verərlər.\"]",
+    "signature": "[\"\",\"Mini Freaks\",\"Freak-in parçalanmasından yaranan bu kiçik varlıqlar olduqca aqressiv və qeyri-sabitdir. Onlar döyüş meydanında məhv edildiyi an partlayar və yaxınlıqdakı rəqib kartlara birbaşa 25 hasar verərlər.\"]",
     "derived": false
   },
   {
@@ -1267,35 +1267,35 @@ root.ClashPassivePower=Object.freeze([
     "key": "twins",
     "name": "Twins",
     "score": 125,
-    "signature": "[\"twins\",\"Twins\",\"Biri ölərsə digəri <b>+200%</b> Can və <b>+100%</b> Hasar bonusu qazanar\"]",
+    "signature": "[\"twins\",\"Twins\",\"Biri ölərsə digəri <b>+175%</b> Can və <b>+75%</b> Hasar bonusu qazanar\"]",
     "derived": false
   },
   {
     "key": "bethe",
     "name": "Bethe",
     "score": 75,
-    "signature": "[\"bethe\",\"Bethe\",\"Texnoloji dahi olan Bethe döyüş meydanında məhv edilən hər bir rəqib kartın enerjisini öz sisteminə inteqrasiya edir. Öldürdüyü hər bir rəqib kartdan sonra 10 saniyəlik +5% kritik hasar şansı qazanar. Bu effekt üst-üstə yığıla bildiyi üçün, kütləvi döyüşlərdə Bethe getdikcə daha ölümcül bir qüvvəyə çevrilir.\"]",
+    "signature": "[\"bethe\",\"Bethe\",\"Texnoloji dahi olan Bethe döyüş meydanında məhv edilən hər bir rəqib kartın enerjisini öz sisteminə inteqrasiya edir. Öldürdüyü hər bir rəqib kartdan sonra +5% Kritik hasar şansı qazanar (Max:75%)\"]",
     "derived": false
   },
   {
     "key": "snaykies",
     "name": "Snaykies",
     "score": 100,
-    "signature": "[\"snaykies\",\"Snaykies\",\"Vuruşları qalxandan keçər, vuruşları ekstra <b>2x4</b> Zəhər Hasarı verər\"]",
+    "signature": "[\"snaykies\",\"Snaykies\",\"Vuruşları rəqib kartlara ekstra <b>2x4</b> Zəhər Hasarı verər.\"]",
     "derived": false
   },
   {
     "key": "soldier",
     "name": "Soldier",
     "score": 50,
-    "signature": "[\"soldier\",\"Soldier\",\"Soldier döyüş meydanındakı hava təhlükələrini zərərsizləşdirmək üçün xüsusi sursatdan istifadə edir. Göydə uçan bütün rəqib kartlara qarşı əlavə +33% hasar verər.\"]",
+    "signature": "[\"soldier\",\"Soldier\",\"Soldier döyüş meydanındakı hava təhlükələrini zərərsizləşdirmək üçün xüsusi sursatdan istifadə edir. Uçan bütün rəqib kartlara qarşı əlavə +34% hasar verər.\"]",
     "derived": false
   },
   {
     "key": "bees",
     "name": "Bees",
     "score": 75,
-    "signature": "[\"bees\",\"Bees\",\"Bu mutasiya olunmuş arı sürüsü intihar hücumu həyata keçirir. Onların ilk vuruşu rəqib kartı dərhal zəhərləyər və əlavə 8x2 hasar verər. Lakin bu ölümcül zərbədən sonra arılar özləri də tələf olurlar. Bu kart rəqib kartların ən güclü döyüşçülərini zəiflətmək üçün strateji bir \\\"fəda\\\" kartıdır.\"]",
+    "signature": "[\"bees\",\"Bees\",\"Bu mutasiya olunmuş arı sürüsü intihar hücumu həyata keçirir. Onların ilk vuruşu rəqib kartı dərhal zəhərləyər və ekstra 6x2 hasar verər. Lakin bu ölümcül zərbədən sonra arılar özləri də tələf olurlar.\"]",
     "derived": false
   },
   {
@@ -1309,7 +1309,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "angels",
     "name": "Angels",
     "score": 125,
-    "signature": "[\"angels\",\"Angels\",\"Cəmi 10 mələk yaranar. İlk mələk dərhal, ikinci 0,40 saniyə sonra yaranar; hər sonrakı mələk üçün fasilə 0,05 saniyə artar: 0,40 → 0,45 → 0,50 saniyə və s. Onuncu mələkdən sonra axın dayanar. Meydandakı hər bir Angels vahidi məhv edildikdə, meydanda sağ qalan digər dost Angels vahidləri daimi +2 hasar qazanar.\"]",
+    "signature": "[\"angels\",\"Angels\",\"Cəmi 10 mələk yaranar. İlk mələk dərhal, ikinci 0.40 saniyə sonra yaranar; hər sonrakı mələk üçün fasilə 0.05 saniyə artar. Onuncu mələkdən sonra axın dayanar. Meydandakı hər bir Angels vahidi məhv edildikdə, meydanda sağ qalan digər dost Angels vahidləri daimi +1 hasar qazanar.\"]",
     "derived": false
   },
   {
@@ -1323,14 +1323,14 @@ root.ClashPassivePower=Object.freeze([
     "key": "phewphew",
     "name": "PhewPhew",
     "score": 75,
-    "signature": "[\"phewphew\",\"PhewPhew\",\"Qalxana ekstra <b>+100%</b> Hasar bonusu verər\"]",
+    "signature": "[\"phewphew\",\"PhewPhew\",\"Qalxana ekstra <b>+66%</b> Hasar bonusu verər\"]",
     "derived": false
   },
   {
     "key": "chrono-mage",
     "name": "Chrono Mage",
     "score": 125,
-    "signature": "[\"chrono-mage\",\"Chrono Mage\",\"Chrono Mage zamanın axınını manipulyasiya edərək hər beçinci atışında bir dalğa yaradar. Bu dalğa dost kartlar üçün zamanı sürətləndirərək onlara 5 saniyəlik +25% sürət və hücum bonusu verər, rəqiblər üçün isə zamanı ağırlaşdıraraq onları 8 saniyəlik -25% yavaşladar.\"]",
+    "signature": "[\"chrono-mage\",\"Chrono Mage\",\"Chrono Mage zamanın axınını manipulyasiya edərək hər beçinci atışında 8 xanalıq bir dalğa yaradar. Bu dalğa dost kartlar üçün zamanı sürətləndirərək onlara 5 saniyəlik +25% sürət və hücum sürəti verər, rəqiblər üçün isə zamanı ağırlaşdıraraq onları 5 saniyəlik -25% yavaşladar.\"]",
     "derived": false
   },
   {
@@ -1344,14 +1344,14 @@ root.ClashPassivePower=Object.freeze([
     "key": "ironjaw",
     "name": "Ironjaw",
     "score": 100,
-    "signature": "[\"ironjaw\",\"Ironjaw\",\"Hər uğurlu vuruşda Can Çalma Şansı +0,5% artar. Əlavə bonus maksimum +25%-dir; başlanğıc 25% ilə ümumi şans 50%-ə çatar.\"]",
+    "signature": "[\"ironjaw\",\"Ironjaw\",\"Hər uğurlu vuruşda Can Çalma Şansı +0.5% artar (Max:50%).\"]",
     "derived": false
   },
   {
     "key": "m-manager",
     "name": "M-Manager",
     "score": 100,
-    "signature": "[\"m-manager\",\"M-Manager\",\"Həyatda qaldığı hər <b>9</b> saniyə üçün <b>+1</b> Mana verər\"]",
+    "signature": "[\"m-manager\",\"M-Manager\",\"Həyatda qaldığı müddətcə mana sürətini +2% artırar.\"]",
     "derived": false
   },
   {
@@ -1365,7 +1365,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "cryon",
     "name": "Cryon",
     "score": 150,
-    "signature": "[\"cryon\",\"Cryon\",\"Canı 20%-in altına düşdükdə masqasını çıxarar və yaxınında olan bütün kartları 12 saniyəlik sərsəmlədər\"]",
+    "signature": "[\"cryon\",\"Cryon\",\"Canı 25%-in altına düşdükdə masqasını çıxarar və 4.25 xana yaxınında olan bütün rəqib kartları kartları 12 saniyəlik sərsəmlədər\"]",
     "derived": false
   },
   {
@@ -1386,14 +1386,14 @@ root.ClashPassivePower=Object.freeze([
     "key": "burglar",
     "name": "Burglar",
     "score": 75,
-    "signature": "[\"burglar\",\"Burglar\",\"Rəqib kartın üstünə bir siçan atar. Bu siçan rəqib karta ekstra 2 hasar verər və onu 2 saniyəlik zəhərləyərək hər saniyə 6 hasar verər, 10% Şansla siçanın zəhər müddəti +150% artar\"]",
+    "signature": "[\"burglar\",\"Burglar\",\"Rəqib kartın üstünə bir siçan atar. Bu siçan rəqib karta ekstra 2 hasar verər və onu 2 saniyəlik zəhərləyərək 2x6 hasar verər, 10% Şansla siçanın zəhər müddəti +150% artar\"]",
     "derived": false
   },
   {
     "key": "stormblade",
     "name": "Stormblade",
     "score": 125,
-    "signature": "[\"stormblade\",\"Stormblade\",\"Əsas hədəfdən 3 karo məsafədə maksimum 3 əlavə rəqibə hasar sıçrayar. Sıçrayan hasar əsas hasarın 50%-idir; cəmi maksimum 4 rəqibə hasar verər.\"]",
+    "signature": "[\"stormblade\",\"Stormblade\",\"Əsas hədəfdən 3 karo məsafədə maksimum 3 əlavə rəqib karta qədər hasar sıçrayar. Sıçrayan hasar əsas hasarın 50%-dir\"]",
     "derived": false
   },
   {
@@ -1687,7 +1687,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "erica",
     "name": "Erica",
     "score": 150,
-    "signature": "[\"erica\",\"Erica\",\"Saqqızlar hər rəqib karta dəydikdə rəqib hər saqqız üçün 10 yük qazanar. 100 yükdə rəqib kart 8 saniyəlik həbs olunar.\"]",
+    "signature": "[\"erica\",\"Erica\",\"Saqqızlar rəqib karta dəydikdə rəqib hər saqqız üçün 10 yük qazanar. 100 yükdə rəqib kart 8 saniyəlik həbs olunar.\"]",
     "derived": false
   },
   {
@@ -1701,7 +1701,7 @@ root.ClashPassivePower=Object.freeze([
     "key": "venom-needle",
     "name": "Venom Needle",
     "score": 110,
-    "signature": "[\"venom-needle\",\"Venom Needle\",\"Qalxanı qalmayan rəqibə hər uğurlu vuruş 3.00s ərzində saniyədə 3 zəhər hasarı tətbiq edir və hücum sürətini 20% azaldır. Eyni hədəfə ardıcıl üçüncü zərbə onun üzərindəki öz zəhərinin qalan hasarını dərhal vurur.\"]",
+    "signature": "[\"venom-needle\",\"Venom Needle\",\"Qalxanı qalmayan rəqib karta hər uğurlu vuruş 3 saniyə ərzində 3x3 zəhər hasarı verər və hücum sürətini 20% azaldar. Eyni hədəfə ardıcıl üçüncü zərbə onun üzərindəki öz zəhərinin qalan hasarını dərhal vurur.\"]",
     "derived": false
   },
   {

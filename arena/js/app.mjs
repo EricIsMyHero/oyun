@@ -180,7 +180,7 @@ function renderCatalog() {
 function profileMarkup(def) {
   const p=def.raw?.combatStats||def.combat||{},distanceValue=p.attackDistanceMatchesRange?num(def.raw?.additionalStats?.range):p.attackDistance;
   const shapeLabel=shape=>shape==='square'?'Area':shape==='single'?'Single target':label(shape)||'—';
-  const pairs=[['Attack Distance',formatValue('range',distanceValue)],['Projectile Width',formatValue('range',p.attackWidth??(p.multiTarget===false?500:null))],['Attack Arc',p.attackSequence?p.attackSequence.map(x=>x.attackAngle?`${x.attackAngle}°`:'—').join(' / '):p.attackAngle!=null?`${p.attackAngle}°`:'—'],['Attack Shape',p.attackSequence?p.attackSequence.map(hit=>shapeLabel(hit.attackShape)).join(' / '):shapeLabel(p.attackShape)],['Attack Type',label(p.attackType)||'—'],['Multiple Targets',p.attackSequence?'Conditional':p.multiTarget?(p.maxTargets?`Up to ${p.maxTargets}`:'Targets in area'):'Single target'],['Targets',p.targets==='both'?'Ground & air':label(p.targets)||'—'],['Movement',label(p.movementType)||'—'],['Ground Effect Immunity',p.groundEffectImmune?'Yes':'No'],['Weight',label(p.weight)||'—'],['Creature Type',(Array.isArray(def.type)?def.type:[def.type||'']).join(' / ')||'—'],['Impact Area',p.attackSequence?p.attackSequence.map(hit=>hit.impactSize||'—').join(' / '):p.impactSize||'—'],['End of Attack',p.projectileEndEffect==='explode'?'Explodes':'—']];
+  const pairs=[['Attack Distance',formatValue('range',distanceValue)],['Projectile Width',formatValue('range',def.starValues?.attackWidth??p.attackWidth??(p.multiTarget===false?500:null))],['Attack Arc',p.attackSequence?p.attackSequence.map(x=>x.attackAngle?`${x.attackAngle}°`:'—').join(' / '):p.attackAngle!=null?`${p.attackAngle}°`:'—'],['Attack Shape',p.attackSequence?p.attackSequence.map(hit=>shapeLabel(hit.attackShape)).join(' / '):shapeLabel(p.attackShape)],['Attack Type',label(p.attackType)||'—'],['Multiple Targets',p.attackSequence?'Conditional':p.multiTarget?(p.maxTargets?`Up to ${p.maxTargets}`:'Targets in area'):'Single target'],['Targets',p.targets==='both'?'Ground & air':label(p.targets)||'—'],['Movement',label(p.movementType)||'—'],['Ground Effect Immunity',p.groundEffectImmune?'Yes':'No'],['Weight',label(p.weight)||'—'],['Creature Type',(Array.isArray(def.type)?def.type:[def.type||'']).join(' / ')||'—'],['Impact Area',p.attackSequence?p.attackSequence.map(hit=>hit.impactSize||'—').join(' / '):p.impactSize||'—'],['End of Attack',p.projectileEndEffect==='explode'?'Explodes':'—']];
   return pairs.map(([name,value])=>`<div class="profile-item"><span>${name}</span><strong>${escapeHTML(value)}</strong>${name==='Attack Distance'&&p.refreshStatsOnTransform?'<small data-copy-stats-note>Base form. Stats and combat profile refresh from the copied enemy after transformation.</small>':''}</div>`).join('');
 }
 function openInspector(def,kind='card',unit=null) {
@@ -293,10 +293,10 @@ function openInspector(def,kind='card',unit=null) {
     if(unit.def.id==='magma')notes.push('<section class="live-status-section" data-magma-trail><h3>Flame Trail</h3><p>1.5 tiles wide · Lasts 10 seconds · 3 damage each second. Affects grounded enemies.</p></section>');
     if(unit.def.id==='angels'){
       const stream=state.engine.state.spawnStreams.find(s=>s.id===unit.memory.spawnStreamId),total=unit.memory.spawnTotal||1;
-      const emitted=stream?.emitted??total,bonus=(unit.memory.angelDeaths||0)*2;
+      const emitted=stream?.emitted??total,bonus=unit.memory.angelDeaths||0;
       notes.push(`<section class="live-status-section" data-angel-stream="${emitted}"><h3>Reinforcements · ${emitted} / ${total}</h3><p>${stream?`Next Angel in ${Math.max(0,stream.nextAt-state.engine.time).toFixed(2)}s. Each interval grows by 0.05s.`:'All scheduled Angels have arrived.'}</p><p>Death Rally: +${bonus} damage from fallen allies.</p></section>`);
     }
-    if(unit.def.id==='boomix')notes.push(`<section class="live-status-section" data-boomix-flight="${!!unit.memory.returningShotId}"><h3>${unit.memory.returningShotId?'Weapon in Flight':'Weapon Ready'}</h3><p>${unit.memory.returningShotId?'Flight protection: 20% less incoming damage.':'The weapon damages one target on each leg.'} Attack interval starts at launch; the weapon must return before another throw.</p></section>`);
+    if(unit.def.id==='boomix')notes.push(`<section class="live-status-section" data-boomix-flight="${!!unit.memory.returningShotId}"><h3>${unit.memory.returningShotId?'Weapon in Flight':'Weapon Ready'}</h3><p>${unit.memory.returningShotId?(unit.def.starLevel===4?'Flight protection: 40% less incoming damage.':'Flight protection: 20% less incoming damage.'):'The weapon damages one target on each leg.'} Attack interval starts at launch; the weapon must return before another throw.</p></section>`);
     if(unit.def.id==='albert')notes.push(`<section class="live-status-section" data-albert-growth="${unit.memory.albertGrowth||0}"><h3>Target Bonus · +${unit.memory.albertGrowth||0} / +3</h3><p>Damage: ${Number(state.engine.statValue(unit,'damage').toFixed(3))} · Base: ${unit.def.stats.damage}</p></section>`);
     if(unit.def.id==='chicken')notes.push('<section class="live-status-section" data-chicken-detonation><h3>Explosion Parameters</h3><p>100 damage · 2 × 2 tiles<br>80%: 500 damage · 3.5 × 3.5 tiles</p></section>');
     if(unit.def.id==='corsair-crew'){
@@ -407,8 +407,9 @@ const teamTag=side=>`<strong class="${side===0?'azure':'crimson'}">${teamName(si
 function showReport(){
   if(!lastBattle)return;
   const {mana,stats,mvp,totals,actions,moments,duration}=lastBattle;
+  const scale=Math.max(20,...mana.flatMap(sample=>sample.values).map(Math.ceil));
   const graph=totals.map((_,side)=>{
-    const points=mana.map(m=>[1000*m.time/Math.max(.01,duration),100-5*m.values[side]].join(',')).join(' ');
+    const points=mana.map(m=>[1000*m.time/Math.max(.01,duration),100-100*m.values[side]/scale].join(',')).join(' ');
     return `<polyline fill="none" stroke="${side?'#ffa1a8':'#89d9ff'}" stroke-width="2" vector-effect="non-scaling-stroke" points="${points}"/>`;
   }).join('');
   const timeline=items=>`<ol class="report-scroll">${items.map(item=>`<li><button class="jump-replay" data-jump="${item.time}" title="Watch from this moment">${stamp(item.time)}</button>${item.content}</li>`).join('')}</ol>`;
@@ -418,7 +419,7 @@ function showReport(){
     <div class="report-scroll"><table><thead><tr><th>Card / form</th><th>Plays</th><th>Damage</th><th>Citadel</th><th>Healing</th><th>Kills</th><th>Score</th></tr></thead>
     <tbody>${stats.map(r=>`<tr><td>${teamTag(r.side)} · ${escapeHTML(r.name)}</td>${[r.plays,r.damage,r.castle,r.healing,r.kills,r.score].map(n=>'<td>'+Math.round(n)+'</td>').join('')}</tr>`).join('')}</tbody></table></div>
     <p>Score counts damage and direct healing, double credit for citadel damage and 25 points per unit kill.</p>
-    <h3>Mana history · 0–20</h3>
+    <h3>Mana history · 0–${scale}</h3>
     <p>${totals.map((t,i)=>teamTag(i)+' · '+t.spent+' mana spent · '+t.plays+' plays').join(' &nbsp; ')}</p>
     <svg role="img" aria-label="Available mana for both teams by second" viewBox="0 0 1000 100" preserveAspectRatio="none">${graph}</svg>
     <div class="replay-row">0:00 — ${stamp(duration)}</div>
@@ -629,11 +630,11 @@ function updateHUD(force=false) {
   if(!force&&s.time-state.lastHUD<.09&&!(playback?.finished&&state.lastHUD!==s.time))return;
   state.lastHUD=s.time;
   const mana=Math.max(0,team.mana),energy=Math.max(0,team.energy);
-  $('mana-value').innerHTML=`${Math.floor(mana)}<span>/20</span>`;
-  $('mana-fill').style.width=`${Math.min(100,mana/20*100)}%`;
+  $('mana-value').innerHTML=`${Math.floor(mana)}<span>/${state.engine.manaCap(0)}</span>`;
+  $('mana-fill').style.width=`${Math.min(100,mana/state.engine.manaCap(0)*100)}%`;
   $('energy-value').textContent=energy.toFixed(2);
   const owned=(s.nodes||[]).filter(n=>n.owner===0).length;
-  $('mana-bonus').textContent=`+${owned*2+(s.arena.orb?.bonusUntil[0]>s.time?2:0)}%`;
+  $('mana-bonus').textContent=`+${(team.managerBonus||0)+owned*2+(s.arena.orb?.bonusUntil[0]>s.time?2:0)}%`;
   $('match-seed').textContent=state.engine.map.name.toUpperCase();
   const arena=s.arena,left=Math.max(0,Math.ceil((arena.nextPhaseAt||0)-s.time-1e-7));
   const condition=$('arena-condition');

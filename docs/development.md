@@ -13,7 +13,7 @@ Use the local URL printed by the command. The board follows origin/main. Its edi
 
 [CAM-7](../tickets/CAM-7.md) tracks the failing tests on 0814e5a. Reproduce with `node --test tests/*.test.cjs` and compare against the specific changes before adjusting card data or tests.
 
-Run `node scripts/audit-mundane.mjs` for a read-only review of the first three upgrade targets. This does not check passive behavior. The older star-levels generator overwrites authored Mundane descriptions.
+Run `node scripts/audit-mundane.mjs` for a read-only review of the first three upgrade targets. This does not check passive behavior. The star-levels generator skips mundane.json. Verify the passive rules with `node --test tests/card-stars.test.cjs`.
 
 ## Prepare context with CodePiler
 

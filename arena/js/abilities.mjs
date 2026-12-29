@@ -38,9 +38,10 @@ const front = (ctx,u,t) => {
 };
 const aura = (ctx,u,kind,magnitude,self=false) => allies(ctx,u,radius(u,ctx),self).forEach(t=>ctx.status(t,kind,.2,magnitude,u,{area:true}));
 const growDamage = (u,amount,max=Infinity) => {u.memory.damageGrowth=Math.min(max,(u.memory.damageGrowth||0)+amount);u.stats.damage=u.def.stats.damage+u.memory.damageGrowth;};
-const markCriticalKills = (ctx,u,result) => {
-  if(result.killed)(u.memory.criticalKills||=[]).push(ctx.time+10);
-};
+const fourth=u=>u.def.starLevel===4;
+function deathFrost(ctx,u){
+  if(fourth(u))for(const t of enemies(ctx,u,2))ctx.status(t,'slow',3,.25,u);
+}
 const lyraBonus=(ctx,u)=>Math.min(5,Math.floor(Math.max(0,1-u.hp/healthCap(ctx,u))*10+1e-7))*.08;
 const enrageNaar=(ctx,u,crossed=false)=>{
   const threshold=healthCap(ctx,u)*.4;
@@ -81,6 +82,9 @@ export const ABILITIES = {
     ctx.fx('poison',u.x,u.y,{side:u.side,radius:.75,duration:3});
   }},
   stormblade:{
+    damaged(ctx,u,s,r){
+      if(fourth(u)&&r.shieldDamage>0&&!u.shield)ctx.status(u,'attackHaste',Infinity,.4,u);
+    },
     attack(ctx,u,t,hit){hit.combat={...hit.combat,multiTarget:false,maxTargets:1};},
     hit(ctx,u,t,result,hit){
       if(!damageEvent(result)||hit.stormBounce||t.isBuilding||t.isCastle)return;
@@ -173,7 +177,7 @@ export const ABILITIES = {
   'r-1':{burstBoost:{chance:.03,damage:1.1,width:3,range:2}},
   blank:{hit(ctx,u,t,result){if(result.killed&&!t.isCastle&&!t.isBuilding)growDamage(u,1,5);}},
   magmara:{hit(ctx,u,t,result){if(damageEvent(result)&&!t.isCastle&&!t.isBuilding){ctx.status(t,'burn',3,0,u,{amount:10,stack:true});ctx.fx('burn',t.x,t.y,{side:u.side});}}},
-  collector:{hit(ctx,u,t,result){if(result.killed&&!t.isCastle&&!t.isBuilding){ctx.teams[u.side].mana=Math.min(RULES.maxMana,ctx.teams[u.side].mana+2);ctx.fx('mana',u.x,u.y,{side:u.side,amount:2});}}},
+  collector:{hit(ctx,u,t,result){if(result.killed&&!t.isCastle&&!t.isBuilding){ctx.teams[u.side].mana=Math.min(ctx.manaCap(u.side),ctx.teams[u.side].mana+2);ctx.fx('mana',u.x,u.y,{side:u.side,amount:2});}}},
   umbra:{damaged(ctx,u){
     if(u.hp<=0)return;
     if(u.hp<=healthCap(ctx,u)*.75&&!u.umbraHidden){u.umbraHidden=true;ctx.status(u,'invisible',3,0,u);}
@@ -255,7 +259,14 @@ export const ABILITIES = {
     },
     hit(ctx,u,t,r,hit){if(hit?.starStrike&&damageEvent(r))u.memory.starStrike=true;},
   },
-  'b-b':{incoming(ctx,u,s,hit){if(animal(s))hit.damage*=.4;}},
+  'b-b':{
+    damaged(ctx,u,source,result){
+      if(!fourth(u))return;
+      u.memory.rageLoss=(u.memory.rageLoss||0)+result.healthDamage/healthCap(ctx,u);
+      u.memory.rageStacks=Math.min(25,Math.floor((u.memory.rageLoss+1e-8)/.03));
+    },
+    attack(ctx,u,t,hit){hit.damage*=1+.1*Math.floor((u.memory.rageStacks||0)/5);},
+    incoming(ctx,u,s,hit){if(animal(s))hit.damage*=.4;}},
   scrapy:{attack(ctx,u,t,hit){hit.bypassShield=true;if(ctx.random()<.25)hit.damage*=1.5;}},
   nitrox:{
     tick(ctx,u){aura(ctx,u,'attackHaste',.12);},
@@ -273,7 +284,14 @@ export const ABILITIES = {
         ctx.status(t,'slow',3,.02,u,{stack:true,nortex:true});
     },
   },
-  fen:{hit(ctx,u,t,result){
+  fen:{
+    attack(ctx,u){
+      if(!fourth(u)||ctx.random()>=.03)return;
+      for(const t of enemies(ctx,u,3.25))ctx.damage(u,t,20+.4*healthCap(ctx,t),{kind:'ability',secondary:true});
+      ctx.fx('explosion',u.x,u.y,{radius:3.25,side:u.side});
+      u.memory.fenPenalty=ctx.time+5;
+    },
+    hit(ctx,u,t,result){
     if(damageEvent(result)&&!t.isCastle&&!t.isBuilding)ctx.status(t,'blind',7,.125,u);
   }},
   nightprowler:{
@@ -285,7 +303,7 @@ export const ABILITIES = {
       const hide=()=>ctx.status(u,'invisible',Infinity,0,u);
       if(ctx.useAbility)ctx.useAbility(u,hide);else hide();
     },
-    attack(ctx,u,t,hit){if(hasStatus(u,'invisible',ctx.time))hit.nightAmbush=true;},
+    attack(ctx,u,t,hit){if(fourth(u)&&t.hp>healthCap(ctx,t)*.75)hit.damage*=1.26;if(hasStatus(u,'invisible',ctx.time))hit.nightAmbush=true;},
     hit(ctx,u,t,result,hit){
       if(damageEvent(result)&&hit?.nightAmbush&&!t.isCastle&&!t.isBuilding)ctx.status(t,'misfortune',8,.1,u);
     },
@@ -308,67 +326,144 @@ export const ABILITIES = {
         }
       }
     },
-    death(ctx,u){enemies(ctx,u).forEach(t=>ctx.damage(u,t,150,{kind:'ability',secondary:true}));ctx.fx('explosion',u.x,u.y,{radius:radius(u,ctx),side:u.side});},
+    death(ctx,u){if(!fourth(u))return;enemies(ctx,u).forEach(t=>ctx.damage(u,t,80,{kind:'ability',secondary:true}));ctx.fx('explosion',u.x,u.y,{radius:radius(u,ctx),side:u.side});},
   },
-  henry:{attack(ctx,u,t,hit){if(animal(t))hit.damage*=u.def.starLevel===4?1.6:1.4;}},
+  henry:{attack(ctx,u,t,hit){if(animal(t)||t.def?.type?.includes('Entity'))hit.damage*=fourth(u)?1.6:1.4;}},
   venomora:{hit(ctx,u,t,result){if(!t.isBuilding)poisonHit(ctx,u,t,result,4,2,{movementSlow:false,canCrit:u.def.starLevel===4});}},
   blocker:{
     incoming(ctx,u,s,hit){if(s&&hit.kind==='attack'&&front(ctx,u,s))hit.damage*=.7;},
-    tick(ctx,u){aura(ctx,u,'spellProtection',.2);},
+    tick(ctx,u){if(fourth(u))for(const t of allies(ctx,u,3.5))ctx.status(t,'spellProtection',.2,.25,u,{area:true});},
   },
-  ben:{hit(ctx,u,t,result){
+  ben:{
+    attack(ctx,u,t,hit){
+      if(fourth(u)&&ctx.random()<.33)hit.combat={...hit.combat,multiTarget:true,maxTargets:null,attackShape:'line'};
+    },
+    hit(ctx,u,t,result){
     if(!damageEvent(result)||t.isCastle)return;
     const wounds=u.memory.wounds||=(Object.create(null));wounds[t.id]=(wounds[t.id]||0)+1;
-    if(wounds[t.id]%4===0)ctx.status(t,'bleed',2,0,u,{amount:healthCap(ctx,t)*.01,interval:1});
+    if(wounds[t.id]%4===0)ctx.status(t,'bleed',3,0,u,{amount:healthCap(ctx,t)*.01,interval:1});
   }},
   freak:{
     tick(ctx,u,dt){periodic(u,'freakRegenClock',dt,1,()=>ctx.heal(u,1,u),ctx);},
-    death(ctx,u){const mini=u.def.forms[0];if(mini)ctx.spawn(mini,u.side,u,u.lane,{count:2,groupId:u.groupId});},
+    death(ctx,u){const mini=u.def.forms[0];if(mini)ctx.spawn(mini,u.side,u,u.lane,{count:fourth(u)?3:2,groupId:u.groupId});},
   },
-  'freak/mini-freaks':{attack(ctx,u,t,hit){hit.combat={attackShape:'single',multiTarget:false,maxTargets:1};},death(ctx,u){enemies(ctx,u).forEach(t=>ctx.damage(u,t,50,{kind:'ability',secondary:true}));ctx.fx('explosion',u.x,u.y,{radius:radius(u,ctx),side:u.side});}},
+  'freak/mini-freaks':{attack(ctx,u,t,hit){hit.combat={attackShape:'single',multiTarget:false,maxTargets:1};},death(ctx,u){deathFrost(ctx,u);enemies(ctx,u).forEach(t=>ctx.damage(u,t,25,{kind:'ability',secondary:true}));ctx.fx('explosion',u.x,u.y,{radius:radius(u,ctx),side:u.side});}},
   twins:{death(ctx,u){
     ctx.units.filter(t=>t.alive&&t.side===u.side&&t.groupId===u.groupId&&t!==u).forEach(t=>{
       if(t.memory.twinLoss)return;t.memory.twinLoss=true;
-      const old=t.maxHp;t.maxHp*=3;t.hp+=old*2;t.stats.health=t.maxHp;t.stats.damage*=2;
+      const gain=t.maxHp*(fourth(u)?2.75:1.75);
+      t.maxHp+=gain;t.hp+=gain;t.stats.health=t.maxHp;t.stats.damage*=fourth(u)?2.75:1.75;
       ctx.fx('buff',t.x,t.y,{side:t.side});
     });
   }},
   bethe:{
-    hit(ctx,u,t,r){if(!t.isCastle)markCriticalKills(ctx,u,r);},
-    tick(ctx,u){u.memory.criticalKills=(u.memory.criticalKills||[]).filter(end=>end>ctx.time);u.stats.criticalChance=clamp(u.def.stats.criticalChance+u.memory.criticalKills.length*5,0,100);},
+    hit(ctx,u,t,r){if(r.killed&&!t.isCastle&&!t.isBuilding)u.stats.criticalChance=Math.min(75,u.stats.criticalChance+5);},
+    attack(ctx,u,t,hit){if(fourth(u)&&!u.shield)hit.bypassShield=true;},
   },
-  soldier:{attack(ctx,u,t,hit){if(airborne(t))hit.damage*=1.33;}},
+  soldier:{attack(ctx,u,t,hit){
+    if(airborne(t))hit.damage*=1.34;
+    if(fourth(u)&&u.shots%5===0)hit.critical=true;
+  }},
   angels:{
+    death:deathFrost,
     spawnSchedule:{initialGap:.4,gapStep:.05},
     unitDeath(ctx,u,dead){
       if(dead.def?.id!=='angels'||dead.side!==u.side||dead===u||dead.isBuilding)return;
-      u.memory.angelDeaths=(u.memory.angelDeaths||0)+1;u.stats.damage+=2;
+      u.memory.angelDeaths=(u.memory.angelDeaths||0)+1;u.stats.damage+=1;
       ctx.fx('buff',u.x,u.y,{side:u.side,color:'#ffe6aa'});
     },
   },
   boomix:{
     attack(ctx,u,t,hit){hit.returning=true;hit.recoveryFromLaunch=true;},
-    incoming(ctx,u,source,hit){if(u.memory.returningShotId)hit.damage*=.8;},
+    incoming(ctx,u,source,hit){if(u.memory.returningShotId)hit.damage*=fourth(u)?.6:.8;},
   },
-  snaykies:{attack(ctx,u,t,hit){hit.bypassShield=true;},hit(ctx,u,t,r){poisonHit(ctx,u,t,r,2,4);}},
-  bees:{hit(ctx,u,t,r){if(!damageEvent(r)||u.memory.sacrificed)return;u.memory.sacrificed=true;poisonHit(ctx,u,t,r,8,2);ctx.damage(null,u,u.hp+u.shield+1,{kind:'sacrifice',bypassShield:true,secondary:true});}},
-  phewphew:{attack(ctx,u,t,hit){hit.shieldMultiplier=2;}},
-  hailey:{hit(ctx,u,t,r){
+  snaykies:{
+    death(ctx,u){
+      if(!fourth(u))return;
+      const target=enemies(ctx,u).sort((a,b)=>distance(u,a)-distance(u,b))[0];
+      if(target)ctx.damage(u,target,u.stats.damage,{kind:'ability',secondary:true});
+    },hit(ctx,u,t,r){poisonHit(ctx,u,t,r,2,4);}},
+  bees:{hit(ctx,u,t,r){if(!damageEvent(r)||u.memory.sacrificed)return;u.memory.sacrificed=true;poisonHit(ctx,u,t,r,fourth(u)?7:6,2);ctx.damage(null,u,u.hp+u.shield+1,{kind:'sacrifice',bypassShield:true,secondary:true});}},
+  phewphew:{attack(ctx,u,t,hit){hit.shieldMultiplier=fourth(u)?2:1.66;}},
+  hailey:{
+    damaged(ctx,u){
+      if(fourth(u)&&u.hp>0&&u.hp<.3*healthCap(ctx,u)&&!u.memory.spin){
+        u.memory.spin={next:ctx.time+.5,left:8};
+        ctx.fx('wave',u.x,u.y,{radius:radius(u,ctx),side:u.side,duration:4});
+      }
+    },
+    tick(ctx,u){
+      const spin=u.memory.spin;
+      while(spin?.left&&spin.next<=ctx.time+1e-7){
+        spin.left--;spin.next+=.5;
+        for(const t of enemies(ctx,u))ctx.damage(u,t,12,{kind:'ability',secondary:true});
+      }
+    },
+    hit(ctx,u,t,r){
     if(!damageEvent(r))return;
     // New earned chance can replace stolen points even at the base stat cap.
     const recovered=Math.min(.5,Math.max(0,-(u.criticalChanceOffset||0)));
     u.criticalChanceOffset=(u.criticalChanceOffset||0)+recovered;u.stats.criticalChance=Math.min(100,u.stats.criticalChance+.5-recovered);
   }},
-  'chrono-mage':{attack(ctx,u,t,hit){
-    if(u.shots%5||u.memory.lastWave===u.shots)return;u.memory.lastWave=u.shots;
-    allies(ctx,u).forEach(a=>{ctx.status(a,'speedBonus',5,.25,u);ctx.status(a,'attackHaste',5,.25,u);});
-    enemies(ctx,u).forEach(e=>ctx.status(e,'slow',8,.25,u));ctx.fx('wave',u.x,u.y,{radius:radius(u,ctx),side:u.side});
+  'chrono-mage':{
+    spawn(ctx,u){if(fourth(u))for(const a of allies(ctx,u,6))ctx.status(a,'damageBonus',8,.33,u);},
+    attack(ctx,u){
+      if(u.shots%5||u.memory.lastWave===u.shots)return;u.memory.lastWave=u.shots;
+      for(const a of allies(ctx,u,8)){ctx.status(a,'speedBonus',5,.25,u);ctx.status(a,'attackHaste',5,.25,u);}
+      for(const t of enemies(ctx,u,8))ctx.status(t,'slow',5,.25,u);
+      ctx.fx('wave',u.x,u.y,{radius:8,side:u.side});
+    },
+  },
+  'aegis-guard':{
+    spawn(ctx,u){if(fourth(u))for(const a of allies(ctx,u,3))ctx.status(a,'spellProtection',6,.25,u);},
+    tick(ctx,u){aura(ctx,u,'protection',.15);},
+  },
+  ironjaw:{hit(ctx,u,t,r){
+    if(!damageEvent(r))return;
+    const gain=Math.min(fourth(u)?.75:.5,(fourth(u)?50:25)-(u.memory.ironjawSiphon||0),Math.max(0,(fourth(u)?75:50)-u.stats.lifestealChance));
+    u.memory.ironjawSiphon=(u.memory.ironjawSiphon||0)+gain;
+    u.stats.lifestealChance+=gain;
   }},
-  'aegis-guard':{tick(ctx,u){aura(ctx,u,'protection',.15);}},
-  ironjaw:{hit(ctx,u,t,r){if(damageEvent(r)){const gain=Math.min(.5,Math.max(0,25-(u.memory.ironjawSiphon||0)),Math.max(0,100-u.stats.lifestealChance));u.memory.ironjawSiphon=(u.memory.ironjawSiphon||0)+gain;u.stats.lifestealChance+=gain;}}},
-  'm-manager':{tick(ctx,u,dt){periodic(u,'manaClock',dt,9,()=>{ctx.teams[u.side].mana=Math.min(RULES.maxMana,ctx.teams[u.side].mana+1);ctx.fx('mana',u.x,u.y,{side:u.side});},ctx);}},
-  srail:{tick(ctx,u){const n=enemies(ctx,u).filter(t=>front(ctx,u,t)).length;u.stats.criticalChance=Math.min(80,u.def.stats.criticalChance+n*8);}},
-  cryon:{damaged(ctx,u){if(u.hp>0&&u.hp<healthCap(ctx,u)*.2&&!u.memory.maskOff){u.memory.maskOff=true;ctx.near(u,radius(u,ctx),t=>t!==u).forEach(t=>ctx.status(t,'stun',12,0,u));ctx.fx('wave',u.x,u.y,{radius:radius(u,ctx),side:u.side});}}},
+  'm-manager':{spawn(ctx,u){
+    const team=ctx.teams[u.side];
+    if(fourth(u))team.manaCapUntil=ctx.time+12;
+  }},
+  srail:{
+    tick(ctx,u){const n=enemies(ctx,u).filter(t=>front(ctx,u,t)).length;u.stats.criticalChance=Math.min(80,u.def.stats.criticalChance+n*8);},
+    attack(ctx,u,t,hit){if(fourth(u)&&u.shots%2===0)hit.damage*=1.16;},
+  },
+  cryon:{damaged(ctx,u){
+    if(u.hp<=0||u.hp>=healthCap(ctx,u)*(fourth(u)?.3:.25)||u.memory.maskOff)return;
+    u.memory.maskOff=true;
+    const r=fourth(u)?4.5:4.25;
+    for(const t of enemies(ctx,u,r))ctx.status(t,'stun',fourth(u)?14:12,0,u);
+    ctx.fx('wave',u.x,u.y,{radius:r,side:u.side});
+  }},
+  cow:{
+    attack(ctx,u,t,hit){if(t.hp<healthCap(ctx,t)*.5)hit.damage*=2;},
+    tick(ctx,u){u.stats.lifestealChance=u.def.stats.lifestealChance+(fourth(u)&&u.hp<healthCap(ctx,u)*.4?15:0);},
+  },
+  trainer:{
+    incoming(ctx,u,t,hit){if(fourth(u)&&u.shield>0)hit.damage*=.9;},
+    damaged(ctx,u){
+      if(u.hp<=0||u.hp>=healthCap(ctx,u)*.3||u.memory.pushed)return;
+      u.memory.pushed=true;
+      for(const t of enemies(ctx,u))ctx.status(t,'knockback',0,3,u);
+    },
+  },
+  burglar:{hit(ctx,u,t,r){
+    if(!damageEvent(r)||t.isCastle)return;
+    ctx.damage(u,t,2,{kind:'ability',secondary:true});
+    if(t.alive)ctx.status(t,'poison',ctx.random()<(fourth(u)?.25:.1)?5:2,0,u,{amount:6,interval:1,stack:true});
+  }},
+  erica:{
+    attack(ctx,u,t,hit){if(fourth(u)&&ctx.random()<.1)hit.damage*=3;},
+    hit(ctx,u,t,r){
+      if(!damageEvent(r)||t.isBuilding||t.isCastle)return;
+      t.memory.gum=(t.memory.gum||0)+10;
+      if(t.memory.gum>=100){t.memory.gum=0;ctx.status(t,'imprisonment',8,0,u);}
+    },
+  },
   albert:{
     targetChanged(ctx,u,target){u.memory.albertTargetId=target?.id??null;u.memory.albertGrowth=0;u.stats.damage=u.def.stats.damage;},
     attack(ctx,u,target,hit){

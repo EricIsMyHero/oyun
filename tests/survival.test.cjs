@@ -321,7 +321,7 @@ test('all 186 repository cards can start and simulate; forms and raw data are pr
     assert.ok(st.player.shield <= st.stats.shield);
   }
   assert.equal(g.run('SURVIVAL_CHARACTERS.ase.stats.health'), 140);
-  assert.equal(g.run('SURVIVAL_CHARACTERS.soldier.stats.shield'), 120);
+  assert.equal(g.run('SURVIVAL_CHARACTERS.soldier.stats.shield'), 140);
   assert.equal(JSON.stringify(cards), snapshot);
 });
 

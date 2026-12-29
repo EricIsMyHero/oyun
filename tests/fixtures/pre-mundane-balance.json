@@ -1,0 +1,330 @@
+{
+  "b-b": {
+    "additionalStats": {
+      "healBonus": "0%"
+    }
+  },
+  "scrapy": {
+    "additionalStats": {
+      "criticDamage": "1.5x"
+    }
+  },
+  "nortex": {
+    "stats": {
+      "sps": "15",
+      "delay": "1.10s"
+    },
+    "additionalStats": {
+      "flexibility": "0%"
+    }
+  },
+  "gloop": {
+    "trait": "Gloop toxunduğu bütün uyğun rəqib kartları öz yapışqan kütləsinin içinə çəkərək onları hərəkətsiz qoyar, hücum etmələrinə mane olar və davamlı hasar verər. Onun döyüş meydanında 100 saniyəlik məhdud ömrü var və hər saniyə maksimum canının 1%-ni itirər. Ömrü başa çatdıqda və ya məhv edildikdə içindəki sağ qalan kartlar azad olar, daxili enerjisi isə partlayaraq ətrafındakı bütün rəqiblərə 150 hasar yetirər."
+  },
+  "henry": {
+    "stats": {
+      "health": "440",
+      "shield": "0",
+      "damage": "45",
+      "sps": "39",
+      "attackSpeed": "1.15s"
+    },
+    "trait": "Fermadakı dəhşətlərin yaradıcısı olan Henry, öz yaratdıqlarını və digər vəhşi heyvanları necə idarə edəcəyini yaxşı bilir. O, \"Heyvan\" tipli bütün rəqib kartlara qarşı əlavə +40% hasar verər. Bu xüsusiyyət onu heyvan mənşəli varlıqlara qarşı ən qorxulu ovçuya çevirir.",
+    "additionalStats": {
+      "range": "1200"
+    },
+    "combatStats": {
+      "attackWidth": 1200
+    }
+  },
+  "venomora": {
+    "additionalStats": {
+      "criticalChance": "5%"
+    }
+  },
+  "blocker": {
+    "stats": {
+      "shield": "90"
+    },
+    "trait": "Müasir ağır qalxan və zirehlə təchiz olunmuş Blocker qarşıdan gələn bütün birbaşa hasarları -30% azaldar. Onun yaratdığı texnoloji maneə yaxınlıqdakı dost kartları qoruyaraq, büyülərdən -20% daha az hasar almalarını təmin edər.",
+    "additionalStats": {
+      "healBonus": "0%",
+      "criticdamageminimiser": "0%",
+      "shieldtakendamage": "70%"
+    }
+  },
+  "ben": {
+    "trait": "Atışları rəqib kartları yaralayar, hər 4-cü yarada 2 saniyəlik qanama effekti verər",
+    "effects": [
+      {
+        "type": "poison",
+        "chance": 5,
+        "duration": 2
+      }
+    ]
+  },
+  "freak": {
+    "additionalStats": {
+      "damageminimiser": "0%",
+      "healrecovery": "0/s"
+    }
+  },
+  "freak/forms/0": {
+    "type": [
+      "Uzaylı"
+    ],
+    "stats": {
+      "health": "100",
+      "damage": "10",
+      "sps": "12"
+    },
+    "trait": "Freak-in parçalanmasından yaranan bu kiçik varlıqlar olduqca aqressiv və qeyri-sabitdir. Onlar döyüş meydanında məhv edildiyi an partlayar və yaxınlıqdakı rəqib kartlara birbaşa 50 hasar verərlər.",
+    "combatStats": {
+      "weight": "heavy"
+    }
+  },
+  "nightprowler": {
+    "additionalStats": {
+      "flexibility": "0%"
+    }
+  },
+  "twins": {
+    "stats": {
+      "damage": "21",
+      "sps": "23",
+      "attackSpeed": "0.90s"
+    },
+    "trait": "Biri ölərsə digəri <b>+200%</b> Can və <b>+100%</b> Hasar bonusu qazanar",
+    "additionalStats": {
+      "range": "1000"
+    },
+    "subclass": "Berserker",
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 1000,
+      "attackDistance": 500
+    }
+  },
+  "bethe": {
+    "stats": {
+      "health": "130",
+      "shield": "30",
+      "damage": "2x20",
+      "sps": "40",
+      "delay": "0.75s"
+    },
+    "trait": "Texnoloji dahi olan Bethe döyüş meydanında məhv edilən hər bir rəqib kartın enerjisini öz sisteminə inteqrasiya edir. Öldürdüyü hər bir rəqib kartdan sonra 10 saniyəlik +5% kritik hasar şansı qazanar. Bu effekt üst-üstə yığıla bildiyi üçün, kütləvi döyüşlərdə Bethe getdikcə daha ölümcül bir qüvvəyə çevrilir.",
+    "additionalStats": {
+      "range": "1100",
+      "criticalChance": "10%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "shieldtakendamage": "70%"
+    },
+    "subclass": "Snowballer",
+    "combatStats": {
+      "attackDistance": 1100
+    }
+  },
+  "snaykies": {
+    "stats": {
+      "health": "80",
+      "damage": "15",
+      "sps": "17"
+    },
+    "trait": "Vuruşları qalxandan keçər, vuruşları ekstra <b>2x4</b> Zəhər Hasarı verər",
+    "additionalStats": {
+      "criticalChance": "5%",
+      "lifestealChance": "0%",
+      "healBonus": "0%"
+    }
+  },
+  "soldier": {
+    "stats": {
+      "shield": "120"
+    },
+    "trait": "Soldier döyüş meydanındakı hava təhlükələrini zərərsizləşdirmək üçün xüsusi sursatdan istifadə edir. Göydə uçan bütün rəqib kartlara qarşı əlavə +33% hasar verər.",
+    "additionalStats": {
+      "range": "4000",
+      "criticDamage": "1.5x",
+      "shieldrecovery": "0/s",
+      "shieldtakendamage": "70%"
+    }
+  },
+  "bees": {
+    "trait": "Bu mutasiya olunmuş arı sürüsü intihar hücumu həyata keçirir. Onların ilk vuruşu rəqib kartı dərhal zəhərləyər və əlavə 8x2 hasar verər. Lakin bu ölümcül zərbədən sonra arılar özləri də tələf olurlar. Bu kart rəqib kartların ən güclü döyüşçülərini zəiflətmək üçün strateji bir \"fəda\" kartıdır.",
+    "effects": [
+      {
+        "type": "poison",
+        "damagePerSecond": 2,
+        "duration": 8
+      }
+    ]
+  },
+  "angels": {
+    "trait": "Cəmi 10 mələk yaranar. İlk mələk dərhal, ikinci 0,40 saniyə sonra yaranar; hər sonrakı mələk üçün fasilə 0,05 saniyə artar: 0,40 → 0,45 → 0,50 saniyə və s. Onuncu mələkdən sonra axın dayanar. Meydandakı hər bir Angels vahidi məhv edildikdə, meydanda sağ qalan digər dost Angels vahidləri daimi +2 hasar qazanar.",
+    "additionalStats": {
+      "criticalChance": "5%"
+    }
+  },
+  "boomix": {
+    "additionalStats": {
+      "lifestealChance": "5%"
+    }
+  },
+  "phewphew": {
+    "stats": {
+      "damage": "2x8",
+      "sps": "16",
+      "delay": "0.25s"
+    },
+    "trait": "Qalxana ekstra <b>+100%</b> Hasar bonusu verər",
+    "additionalStats": {
+      "range": "2700",
+      "dodge": "0%",
+      "healBonus": "0%",
+      "criticdamageminimiser": "0%",
+      "shieldtakendamage": "70%"
+    }
+  },
+  "chrono-mage": {
+    "trait": "Chrono Mage zamanın axınını manipulyasiya edərək hər beçinci atışında bir dalğa yaradar. Bu dalğa dost kartlar üçün zamanı sürətləndirərək onlara 5 saniyəlik +25% sürət və hücum bonusu verər, rəqiblər üçün isə zamanı ağırlaşdıraraq onları 8 saniyəlik -25% yavaşladar.",
+    "effects": [
+      {
+        "type": "slow",
+        "percentage": 25,
+        "duration": 8
+      }
+    ]
+  },
+  "ironjaw": {
+    "trait": "Hər uğurlu vuruşda Can Çalma Şansı +0,5% artar. Əlavə bonus maksimum +25%-dir; başlanğıc 25% ilə ümumi şans 50%-ə çatar.",
+    "additionalStats": {
+      "criticalChance": "10%"
+    }
+  },
+  "m-manager": {
+    "stats": {
+      "health": "130",
+      "shield": "40",
+      "damage": "6",
+      "sps": "7",
+      "attackSpeed": "0.90s"
+    },
+    "trait": "Həyatda qaldığı hər <b>9</b> saniyə üçün <b>+1</b> Mana verər",
+    "additionalStats": {
+      "range": "1000"
+    },
+    "combatStats": {
+      "attackType": "melee",
+      "multiTarget": false,
+      "maxTargets": 1,
+      "attackShape": "single",
+      "attackWidth": 500,
+      "attackDistance": 500
+    }
+  },
+  "cryon": {
+    "trait": "Canı 20%-in altına düşdükdə masqasını çıxarar və yaxınında olan bütün kartları 12 saniyəlik sərsəmlədər",
+    "additionalStats": {
+      "range": "2000"
+    },
+    "combatStats": {
+      "attackDistance": 2000
+    }
+  },
+  "cow": {
+    "additionalStats": {
+      "criticDamage": "-",
+      "lifesteal": "-",
+      "damageminimiser": "-",
+      "dodge": "-",
+      "vision": "-",
+      "healBonus": "-",
+      "healrecovery": "-",
+      "shieldrecovery": "-",
+      "criticdamageminimiser": "-",
+      "flexibility": "-",
+      "shieldtakendamage": "-"
+    }
+  },
+  "trainer": {
+    "stats": {
+      "health": "250",
+      "shield": "70"
+    },
+    "additionalStats": {
+      "criticDamage": "-",
+      "lifesteal": "-",
+      "damageminimiser": "-",
+      "dodge": "-",
+      "vision": "-",
+      "healBonus": "-",
+      "healrecovery": "-",
+      "shieldrecovery": "-",
+      "criticdamageminimiser": "-",
+      "flexibility": "-",
+      "shieldtakendamage": "-"
+    }
+  },
+  "burglar": {
+    "trait": "Rəqib kartın üstünə bir siçan atar. Bu siçan rəqib karta ekstra 2 hasar verər və onu 2 saniyəlik zəhərləyərək hər saniyə 6 hasar verər, 10% Şansla siçanın zəhər müddəti +150% artar",
+    "additionalStats": {
+      "range": "3000",
+      "criticDamage": "-",
+      "lifesteal": "-",
+      "damageminimiser": "-",
+      "dodge": "-",
+      "vision": "-",
+      "healBonus": "-",
+      "healrecovery": "-",
+      "shieldrecovery": "-",
+      "criticdamageminimiser": "-",
+      "flexibility": "-",
+      "shieldtakendamage": "-"
+    }
+  },
+  "stormblade": {
+    "trait": "Əsas hədəfdən 3 karo məsafədə maksimum 3 əlavə rəqibə hasar sıçrayar. Sıçrayan hasar əsas hasarın 50%-idir; cəmi maksimum 4 rəqibə hasar verər.",
+    "additionalStats": {
+      "speed": "1000",
+      "criticalChance": "5%",
+      "criticDamage": "1.5x",
+      "lifestealChance": "0%",
+      "criticdamageminimiser": "0%",
+      "shieldtakendamage": "70%"
+    },
+    "combatStats": {
+      "attackDistance": 2500
+    }
+  },
+  "erica": {
+    "trait": "Saqqızlar hər rəqib karta dəydikdə rəqib hər saqqız üçün 10 yük qazanar. 100 yükdə rəqib kart 8 saniyəlik həbs olunar.",
+    "additionalStats": {
+      "criticDamage": "-",
+      "lifesteal": "-",
+      "damageminimiser": "-",
+      "dodge": "-",
+      "vision": "-",
+      "healBonus": "-",
+      "healrecovery": "-",
+      "shieldrecovery": "-",
+      "criticdamageminimiser": "-",
+      "flexibility": "-",
+      "shieldtakendamage": "-"
+    }
+  },
+  "venom-needle": {
+    "stats": {
+      "health": "90",
+      "shield": "0"
+    },
+    "combatStats": {
+      "attackDistance": 1000
+    },
+    "trait": "Qalxanı qalmayan rəqibə hər uğurlu vuruş 3.00s ərzində saniyədə 3 zəhər hasarı tətbiq edir və hücum sürətini 20% azaldır. Eyni hədəfə ardıcıl üçüncü zərbə onun üzərindəki öz zəhərinin qalan hasarını dərhal vurur."
+  }
+}

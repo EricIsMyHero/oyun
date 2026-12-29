@@ -172,10 +172,10 @@ cannot move, attack, scout, or contest wells, and receive Gloop's current Damage
 at its current Attack Speed. Their sprites disappear; Gloop displays a captive
 count, and its inspector lists the held cards. Outside attacks cannot hit them.
 Cleanse releases a captive, and Predominance prevents engulfing. Surviving cards
-are released onto the road when Gloop falls, before its existing 150-damage
-death explosion. Silence pauses engulfing and digestion but never blocks release.
-Gloop lives at most **100 seconds**, losing **1% of its maximum health each
-second** regardless of shields, damage reduction, or combat immunities. Healing
+are released onto the road when Gloop falls, before its four-star
+80-damage death explosion. Silence pauses engulfing and digestion but never blocks release.
+Gloop lives **100 seconds at base or 115 seconds from star three**.
+It loses an equal fraction of maximum health each second regardless of shields, damage reduction, or combat immunities. Healing
 can offset that health loss but cannot extend its lifetime. Pausing the match
 freezes both clocks. Native ability text remains Azerbaijani.
 
@@ -522,18 +522,22 @@ Three more Mundane roots have native rules ready:
   conditional stealth state from ending on damage. Pause freezes all timers.
   The inspector shows the recovery countdown or active invisibility.
 
-The last two Mundane profiles are now complete, so **every Mundane root is
-battle-ready**:
+Mundane uses authored star values for 34 roots and Mini Freaks. The four roots
+without combat profiles (Cow, Trainer, Burglar and Erica) remain unavailable
+for deployment. Srail's 313.2% critical damage is a 3.132 multiplier. Stormblade's
+10% to 25% upgrade affects lifesteal chance, since the amount already starts at
+25%. M-Manager grants 2% faster mana generation while alive. Its fourth star
+raises the mana cap to 22 for 12 seconds on deployment.
 
 - **Angels** is one prepaid ten-body reinforcement stream. The first arrives
   immediately. Subsequent gaps are **0.40, 0.45, 0.50 … 0.80 seconds**, giving
   scheduled arrival times **0, 0.40, 0.85, 1.35, 1.90, 2.50, 3.15, 3.85, 4.60,
   5.40 seconds**. Fixed-step emission rounds up by at most one simulation tick
-  without accumulating delay. The ten-body Count and eight-mana cost stay intact;
+  without accumulating delay. Star one increases Count to twelve. As at base,
   only the initial body needs a deployment position. Reinforcements arrive at
   that position on the selected corridor, independently of the first body's
-  survival or control effects. After ten, the stream stops. Pause freezes it.
-- Each fallen friendly Angel grants **+2 permanent Damage** to currently living
+  survival or control effects. The stream stops at the selected Count. Pause freezes it.
+- Each fallen friendly Angel grants **+1 permanent Damage** to currently living
   friendly Angels across deployment groups. Enemy or unrelated deaths do not
   grant it. Future arrivals start with base Damage, because they were not yet on
   the field when those earlier Angels died. Native ability suppression follows
@@ -541,7 +545,7 @@ battle-ready**:
 - **Boomix** travels to the target's launch-time position and returns to its
   moving owner. It retains the single-target profile: at most one victim on each
   leg, with a fresh hit budget on return. The same target can take both hits.
-  During flight its native passive reduces incoming damage by **20%**. Its
+  During flight its native passive reduces incoming damage by **20% at base or 40% at star four**. Its
   **2.40-second attack interval begins at launch**; catching a weapon early
   preserves the remaining cooldown, while a late return delays the next launch
   until the weapon is caught. Only one weapon can be airborne, including during
@@ -1040,7 +1044,7 @@ The card audit also corrects four native interactions:
   back with new hits. Mimic and Format snapshot the current effective chance;
   a fresh form does not apply the previous body's adjustment twice.
 - Ironjaw's +25% is an additional bonus. Fifty successful hits add 0.5 points
-  each to the authored 25%, reaching 50%. Copied/stolen versions receive the
+  each to the authored 25%, reaching 50%. Star four grants 0.75 points per hit up to 75%. Copied/stolen versions receive the
   same additional cap relative to their own starting chance.
 
 Deadscope and Naar's source DPS now uses their base Damage divided by their

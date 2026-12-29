@@ -61,10 +61,11 @@ test('all five low-cost assassins and the unselectable reflection are authored a
 test('each new root gains at least 25% health and rounds up to the next multiple of five',async () => {
   const {catalog} = await fixture();
   const original=[52,70,93,78];
-  const expected=[65,90,120,100];
+  const expected=[65,140,120,100];
   for(const [i,id] of assassinIds.slice(0,4).entries()){
     const health=catalog.byId.get(id).stats.health;
     assert.equal(health,expected[i],id);
+    if(id==="venom-needle")continue; // Mundane now specifies 140 HP.
     assert.ok(health%5===0&&health>=original[i]*1.25&&health-5<original[i]*1.25,id);
   }
 });

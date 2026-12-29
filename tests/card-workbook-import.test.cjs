@@ -1,4 +1,4 @@
-const {restoreHistoricalStories,restoreHistoricalRoles,restoreHistoricalAbilityNames,restorePreBalance,restorePreFaction}=require('./card-role-history.cjs');
+const {restoreMundane,restoreHistoricalStories,restoreHistoricalRoles,restoreHistoricalAbilityNames,restorePreBalance,restorePreFaction}=require('./card-role-history.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'..'),manifest=require('../data/card-imports/book2.json'),before=require('./fixtures/pre-book2-cards.json');
 const files=fs.readdirSync(path.join(root,'rarity')).filter(f=>f.endsWith('.json'));
@@ -51,5 +51,5 @@ test('new Ascendant partner rows, Bolt companion, Cloud phases and Dragon choice
 test('unprovided combat facts remain explicit instead of inventing profiles, while all original Arena cards remain playable',async()=>{
  const{buildCatalog}=await import('../arena/js/catalog.mjs'),catalog=buildCatalog(cards,[]);assert.equal(catalog.cards.filter(c=>c.ready).length,148);
  for(const id of before.order)assert.equal(catalog.byId.get(id).ready,true,id);
- for(const entry of manifest.newCards){const c=byId.get(entry.id),d=catalog.byId.get(entry.id);assert.equal(d.ready,false,entry.id);assert.match(d.reasons.join(' '),/combat profile|native ability/);for(const f of walk(c)){assert.equal(f.combatStats,undefined);assert.ok(f.story?.length>=2500,f.name);assert.ok(f.class&&f.subclass,'later role audit fills class and subclass');assert.equal(f.sourceWorkbook.file,'Book2.xlsx');if(f.additionalStats)assert.equal(f.additionalStats.criticDamage,'-');}}
+ for(const entry of manifest.newCards){const c=restoreMundane(byId.get(entry.id)),d=catalog.byId.get(entry.id);assert.equal(d.ready,false,entry.id);assert.match(d.reasons.join(' '),/combat profile|native ability/);for(const f of walk(c)){assert.equal(f.combatStats,undefined);assert.ok(f.story?.length>=2500,f.name);assert.ok(f.class&&f.subclass,'later role audit fills class and subclass');assert.equal(f.sourceWorkbook.file,'Book2.xlsx');if(f.additionalStats)assert.equal(f.additionalStats.criticDamage,'-');}}
 });

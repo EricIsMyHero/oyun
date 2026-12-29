@@ -169,8 +169,8 @@ test('Misfortune also suppresses healing, shield and buff abilities, without del
   assert.equal(e.heal(t,50,u),0);assert.equal(e.giveShield(t,50,u),0);assert.equal(e.status(t,'Heal',3,5,u),null);
   assert.equal(e.useAbility(u,()=>{u.memory.gain=true;}),false);assert.equal(u.memory.gain,undefined);
   const [manager]=e.spawn(catalog.byId.get('m-manager'),0,{x:14,y:14},1,{count:1});
-  e.status(manager,'misfortune',20,1);const mana=e.teams[0].mana;e._hook('tick',manager,9);assert.equal(e.teams[0].mana,mana);
-  e.cleanse(manager);e._hook('tick',manager,9);assert.equal(e.teams[0].mana,mana+1);
+  e.status(manager,'misfortune',20,1);const mana=e.teams[0].mana;e.step(1/30);close(e.teams[0].mana,mana+1/30/1.3);
+  e.cleanse(manager);e.step(1/30);close(e.teams[0].mana,mana+2.02/30/1.3);
 });
 
 test('Stun stops movement and attacks while Root allows attacks; Imprisonment and Airborne also block damage',async()=>{
@@ -205,7 +205,7 @@ test('Knockback is instantaneous and uses tiles; hover immunity rejects only gro
   assert.ok(e.status(t,'Frozen',3,0,u));
 });
 
-for(const [id,count,amount] of [['snaykies',2,4],['bees',8,2],['toxic',2,3]])test(`${id} poison deals the authored ticks and persists after its caster dies`,async()=>{
+for(const [id,count,amount] of [['snaykies',2,4],['bees',6,2],['toxic',2,3]])test(`${id} poison deals the authored ticks and persists after its caster dies`,async()=>{
   const {e,make,catalog}=await fixture(),t=make(1,16),def=structuredClone(catalog.byId.get(id));
   Object.assign(def.stats,{range:0,speed:0,criticalChance:0,lifestealChance:0});
   const [u]=e.spawn(def,0,{x:15,y:14},1,{count:1});

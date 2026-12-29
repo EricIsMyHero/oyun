@@ -9,7 +9,7 @@ function refresh(card){
   }
 }
 const directory=new URL('../rarity/',import.meta.url);
-for(const file of fs.readdirSync(directory).filter(f=>f.endsWith('.json'))){
+for(const file of fs.readdirSync(directory).filter(f=>f.endsWith('.json')&&f!=='mundane.json')){
   const path=new URL(file,directory);
   const cards=JSON.parse(fs.readFileSync(path));
   cards.forEach(refresh);

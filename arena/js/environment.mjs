@@ -1,5 +1,4 @@
 import { distance, inRect, projectSegment } from './map.mjs';
-import { RULES } from './rules.mjs';
 
 const EPS=1e-7;
 const present=u=>u.alive&&!u.isBuilding&&!u.banished&&!u.engulfedBy&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto;
@@ -48,7 +47,7 @@ export function tickEnvironment(engine,dt) {
     .sort((a,b)=>distance(a,orb)-distance(b,orb)||a.born-b.born||a.id.localeCompare(b.id))[0];
   if(!collector)return;
   orb.available=false;orb.pickedBy=collector.side;orb.bonusUntil[collector.side]=time+30;orb.respawnAt=time+35;
-  engine.teams[collector.side].mana=Math.min(RULES.maxMana,engine.teams[collector.side].mana+5);
+  engine.teams[collector.side].mana=Math.min(engine.manaCap(collector.side),engine.teams[collector.side].mana+5);
   engine.fx('capture',orb.x,orb.y,{side:collector.side,color:'#b9a1ff',duration:1.2});
   engine.log('orb',`${collector.side?'Crimson Crown':'Azure Core'} claimed the mana orb: +5 mana, +2% regeneration for 30 seconds.`,{side:collector.side});
 }

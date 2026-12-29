@@ -68,8 +68,8 @@ test('Gloop uses the authored balance stats and 100-second lifetime',async()=>{
   const {catalog}=await fixture(),def=catalog.byId.get('gloop');
   assert.deepEqual([def.stats.speed,def.attack.damage,def.attack.interval,def.stats.sps],[750,8,1.25,6]);
   assert.equal(def.stats.life,100);assert.equal(def.raw.additionalStats.life,'100s');
-  assert.match(def.raw.trait,/100 saniyə/);assert.match(def.raw.trait,/1%/);
-  assert.match(def.raw.showlevels.level3,/100s » 120s/);
+  assert.match(def.raw.trait,/azad olar/);assert.match(def.raw.showlevels.level4,/80 hasar/);
+  assert.match(def.raw.showlevels.level3,/100s » 115s/);
 });
 
 test('Gloop loses exactly one percent of maximum health at each second and pauses with the match',async()=>{
@@ -91,7 +91,7 @@ test('healing offsets ageing but cannot extend the hard 100-second lifetime',asy
   const {e,gloop}=await fixture(),u=gloop();e.step(99);assert.equal(u.alive,true);close(u.hp,10);
   e.heal(u,990);close(u.hp,1000);e.step(1);assert.equal(u.alive,false);close(e.time,100);
   assert.equal(e.state.events.filter(ev=>ev.type==='death'&&ev.unitId===u.id).length,1);
-  assert.equal(e.state.effects.filter(fx=>fx.type==='explosion').length,1);
+  assert.equal(e.state.effects.filter(fx=>fx.type==='explosion').length,0);
 });
 
 test('Gloop approaches into actual body contact before engulfing instead of applying a root aura',async()=>{
@@ -146,13 +146,13 @@ test('engulfed cards cannot deal damage or take outside damage; Cleanse releases
   assert.equal(t.statuses.some(s=>s.kind==='engulfed'),false);assert.equal(isEntityVisible(e.state,1,t),true);
 });
 
-test('Gloop death releases survivors before its existing 150-damage explosion, exactly once',async()=>{
+test('Gloop death releases survivors before its four-star 80-damage explosion, exactly once',async()=>{
   const {e,gloop,dummy,distance}=await fixture(),u=gloop(),t=dummy(1,{x:17.4,y:14});
-  e.engulf(u,t);e.step(1.25+1/30);close(t.hp,992);
+  u.def={...u.def,starLevel:4};e.engulf(u,t);e.step(1.25+1/30);close(t.hp,992);
   e.damage(null,u,10000,{kind:'spell'});e.step(1/30);
-  assert.equal(t.engulfedBy,undefined);assert.equal(t.alive,true);close(t.hp,842);
+  assert.equal(t.engulfedBy,undefined);assert.equal(t.alive,true);close(t.hp,912);
   assert.ok(distance(u,t)>=u.radius+t.radius);assert.ok(e.units.includes(t));
-  assert.equal(e.state.effects.filter(fx=>fx.type==='explosion').length,1);e.step(.1);close(t.hp,842);
+  assert.equal(e.state.effects.filter(fx=>fx.type==='explosion').length,1);e.step(.1);close(t.hp,912);
 });
 
 test('Silence and natural expiry always release surviving captives',async()=>{

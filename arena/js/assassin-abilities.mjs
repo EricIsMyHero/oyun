@@ -88,6 +88,15 @@ export const ASSASSIN_ABILITIES = {
     },
   },
   'venom-needle': {
+    damaged(ctx,u,source,result) {
+      if(u.def.starLevel!==4||u.hp<=0)return;
+      const before=u.memory.needleLoss||0;
+      const loss=before+result.healthDamage/ctx.maxHealth(u);
+      u.memory.needleLoss=loss;
+      if(Math.floor((loss+1e-8)*5)>Math.floor((before+1e-8)*5)){
+        ctx.status(u,'untargetable',2,0,u);
+      }
+    },
     crossLanePursuit:true,
     target(ctx,u,sources) {
       return backlineTarget(ctx,u,ctx.statValue(u,'vision')/1000,sources);

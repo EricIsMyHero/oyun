@@ -226,7 +226,7 @@ export const HIGH_ASSASSIN_ABILITIES={
       ctx.damage(u,target,target.hp+1,{kind:'ability',instantKill:true,secondary:true,accuracyChecked:true});
       if(!target.alive){
         const team=ctx.teams[u.side];
-        team.mana=Math.min(RULES.maxMana,team.mana+manaRefund);
+        team.mana=Math.min(ctx.manaCap(u.side),team.mana+manaRefund);
       }
     },
   },

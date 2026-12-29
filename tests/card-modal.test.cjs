@@ -147,12 +147,12 @@ test('every root and nested card definition has an English ability title', () =>
 
 test('Henry projectile width and attack travel distance are independent of Range', () => {
   context.card=cards.find(c=>c.id==='henry');
-  assert.equal(context.card.combatStats.attackWidth,1200);
+  assert.equal(context.card.combatStats.attackWidth,1100);
   assert.equal(context.card.combatStats.attackDistance,1250);
-  assert.equal(context.card.additionalStats.range,'1200');
+  assert.equal(context.card.additionalStats.range,'1250');
   const html=run('buildCombatProfile(card)');
   assert.match(html,/Projectile Width/);
-  assert.match(html,/1\.2 tiles/);
+  assert.match(html,/1\.1 tiles/);
   assert.match(html,/Attack Distance/);
   assert.match(html,/1\.25 tiles/);
 });
@@ -239,9 +239,9 @@ test('Mundane projectile geometry follows the requested values, including Mini F
   const expected={
     hammies:[500,500], 'b-b':[500,500], scrapy:[500,500], nitrox:[500,2400], nortex:[500,500], gloop:[1000,500],
     venomora:[500,500], blocker:[500,500], fen:[1000,3600], ben:[500,500], freak:[500,500], nightprowler:[1250,1000],
-    twins:[1000,500], bethe:[1250,1100], snaykies:[500,500], soldier:[500,500], bees:[500,500], hailey:[1000,1100],
+    twins:[1100,2700], bethe:[1250,1250], snaykies:[500,500], soldier:[500,500], bees:[500,500], hailey:[1000,1100],
     angels:[500,500], boomix:[500,500], phewphew:[500,500], 'chrono-mage':[500,500], 'aegis-guard':[500,500],
-    ironjaw:[500,500], 'm-manager':[500,500], srail:[1500,500], cryon:[500,2000],
+    ironjaw:[500,500], 'm-manager':[1000,2950], srail:[1500,500], cryon:[500,2250],
   };
   for (const [id,dimensions] of Object.entries(expected)) {
     const p=cards.find(c=>c.id===id).combatStats;
@@ -254,8 +254,8 @@ test('Mundane projectile geometry follows the requested values, including Mini F
   for (const id of ['nightprowler','bethe']) assert.equal(profile(id).attackAngle,75);
   assert.equal(profile('bethe').weight,'medium');
   const mini=cards.find(c=>c.id==='freak').forms.find(c=>c.name==='Mini Freaks').combatStats;
-  assert.deepEqual([mini.attackWidth,mini.attackDistance,mini.weight],[500,500,'heavy']);
-  assert.deepEqual([profile('henry').attackWidth,profile('henry').attackDistance],[1200,1250]);
+  assert.deepEqual([mini.attackWidth,mini.attackDistance,mini.weight],[500,500,'medium']);
+  assert.deepEqual([profile('henry').attackWidth,profile('henry').attackDistance],[1100,1250]);
 });
 
 
@@ -421,7 +421,7 @@ test('Apex profiles render independent Range/travel, updated flight and whole-se
     context.card=cards.find(c=>c.id===id);
     const html=run('buildCombatProfile(card)');assert.doesNotMatch(html,/undefined|NaN/);
   }
-  const storm=cards.find(c=>c.id==='stormblade');assert.equal(storm.additionalStats.range,'1200');assert.equal(storm.combatStats.attackDistance,2500);
+  const storm=cards.find(c=>c.id==='stormblade');assert.equal(storm.additionalStats.range,'1200');assert.equal(storm.combatStats.attackDistance,1200);
   const r1=cards.find(c=>c.id==='r-1');assert.match(r1.trait,/seriyasının bütün güllələri/);assert.doesNotMatch(r1.trait,/50%|İnsan/);
   const rotter=cards.find(c=>c.id==='rotlings').forms[0];assert.match(rotter.trait,/5 saniyə/);assert.match(rotter.trait,/25%/);assert.equal(rotter.stats.number,'3');assert.doesNotMatch(rotter.trait,/Zomboids|45 saniyə/);
   assert.equal(cards.find(c=>c.id==='neon-droid').combatStats.movementType,'flying');
