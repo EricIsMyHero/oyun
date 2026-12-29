@@ -524,7 +524,7 @@ Three more Mundane roots have native rules ready:
 
 Mundane uses authored star values for 34 roots and Mini Freaks. The four roots
 without combat profiles (Cow, Trainer, Burglar and Erica) remain unavailable
-for deployment. Srail's 313.2% critical damage is a 3.132 multiplier. Stormblade's
+for deployment. Srail gains 35 damage per hit at one star and a 2× critical multiplier at two stars. Stormblade's
 10% to 25% upgrade affects lifesteal chance, since the amount already starts at
 25%. M-Manager grants 2% faster mana generation while alive. Its fourth star
 raises the mana cap to 22 for 12 seconds on deployment.

@@ -1802,8 +1802,8 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Hasar +10%  |  32 » 35.2",
-      "level2": "Critic Damage +8%  |  290 » 313.2",
+      "level1": "Damage +10%  |  32 » 35",
+      "level2": "Critical Damage +0.5x  |  1.5x » 2x",
       "level3": "Attack Width +12%  |  1500 » 1680",
       "level4": "Hər 2-ci atış ekstra +16% hasar verər."
     },

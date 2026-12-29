@@ -133,7 +133,7 @@ test('Mundane endpoints reach combat geometry, burst timing, deployment and crit
   const {byId}=buildCatalog(cards,spells,3);
   assert.equal(byId.get('henry').combat.attackWidth,1265);
   assert.equal(byId.get('srail').combat.attackWidth,1680);
-  close(byId.get('srail').stats.criticDamage,3.132);
+  close(byId.get('srail').stats.criticDamage,2);
   close(byId.get('stormblade').stats.lifestealChance,25);
   close(byId.get('venomora').attack.delay,1.29);
   close(byId.get('erica').attack.interval,.22);
@@ -187,4 +187,18 @@ test('Fourth-star Freak spawns three upgraded children and Twins applies the aut
   const a=spawn('twins'),b=spawn('twins');b.groupId=a.groupId;
   e.killUnit(a);e._drainDeaths();
   close(b.maxHp,70*3.75);close(b.stats.damage,24*2.75);
+});
+
+test('Srail rounds to 35 damage at one star and deals 70 on a critical hit from two stars',async()=>{
+  for(const level of [0,1,2,3,4]){
+    const {e,spawn,target}=await game(level);
+    const u=spawn('srail'),t=target();
+    const base=level?35:32;
+    close(u.stats.damage,base);
+    close(u.stats.criticDamage,level>=2?2:1.5);
+    e._resolveHit(u,t,{kind:'attack',damage:u.stats.damage,critical:false});
+    close(1000-t.hp,base);
+    e._resolveHit(u,t,{kind:'attack',damage:u.stats.damage,critical:true});
+    close(1000-t.hp-base,level>=2?70:base*1.5);
+  }
 });

@@ -12,8 +12,7 @@ for(const card of cards){
   for(const [index,upgrade] of starStats(card).entries()){
     const level='level'+(index+1);
     const text=card.showlevels?.[level]||'';
-    let target=text.split('»')[1];
-    if(card.id==="srail"&&level==="level2"&&!target?.trim().endsWith("x"))target=(parseFloat(target)/100).toFixed(3)+"x";
+    const target=text.split('»')[1];
     if(!target||normalize(target)!==normalize(upgrade.after)){
       issues.push('  '+level+'  '+text+'  /  Arena '+upgrade.key+' '+upgrade.after);
     }

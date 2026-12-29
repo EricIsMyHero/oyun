@@ -23,7 +23,7 @@ const mundaneKeys = {
   health:'health', can:'health', shield:'shield', qalxan:'shield', damage:'damage', hasar:'damage',
   'attack speed':'attackSpeed', 'attack speeed':'attackSpeed', delay:'delay', number:'number',
   'attack width':'attackWidth', speed:'speed', 'hərəkət sürəti':'speed', range:'range',
-  'critical chance':'criticalChance', 'critic damage':'criticDamage', 'dodge chance':'dodge',
+  'critical chance':'criticalChance', 'critical damage':'criticDamage', 'critic damage':'criticDamage', 'dodge chance':'dodge',
   'lifesteal chance':'lifestealChance', lifesteal:'lifesteal', 'life steal':'lifesteal',
   'damage reduction':'damageminimiser', 'hasarın azaldılması':'damageminimiser',
   'critic damage reduction':'criticdamageminimiser', flexibility:'flexibility', life:'life',
@@ -35,10 +35,8 @@ function mundaneUpgrade(card,level){
   const label=text.split(/[+|]/)[0].trim().toLowerCase();
   // Stormblade starts with 10% chance and already heals 25% of damage.
   const key=card.id==='stormblade'&&label==='life steal'?'lifestealChance':mundaneKeys[label];
-  let after=text.split('»')[1]?.trim();
+  const after=text.split('»')[1]?.trim();
   if(!key||!Number.isFinite(parseFloat(after)))throw Error('Invalid Mundane upgrade '+card.name+' '+text);
-  // Srail's authoring uses percentage points (313.2%), combat uses a multiplier.
-  if(key==='criticDamage'&&!after.endsWith('x'))after=Number((parseFloat(after)/100).toFixed(6))+'x';
   return {key,after,value:parseFloat(after),text};
 }
 
