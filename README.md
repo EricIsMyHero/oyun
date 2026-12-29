@@ -5,6 +5,8 @@ real-time deck battle against a bot, and a Survival mode with character upgrades
 
 [Open the Codex](https://unecstudentshub.com/oyun/) · [Play Arena](https://unecstudentshub.com/oyun/arena/) · [Arena guide](docs/arena.md)
 
+[Development workflow](docs/development.md) · [Sprintdown tickets](tickets/)
+
 ## Running Locally
 
 Start a static server from the repository root so the browser can load the JSON data.
