@@ -14,16 +14,16 @@
       "damage": "12x7",
       "sps": "28",
       "attackSpeed": "0.25s",
-      "delay": "1.25s",
+      "delay": "1.50s",
       "mana": "15",
       "number": "1"
     },
-    "trait": "Eyni rəqibə hər uğurlu vuruşdan sonra hasarı +1 artar (maksimum əlavə bonus: +3). Hədəf dəyişdikdə bonus sıfırlanar.",
+    "trait": "Bir rəqib karta vurduqda rəqib 8 yük qazanar. Rəqibdə olan hər 12 yük üçün Albert ekstra +14% hasar verər.",
     "additionalStats": {
-      "range": "1500",
+      "range": "2150",
       "speed": "900",
       "criticalChance": "5%",
-      "criticDamage": "1.5x",
+      "criticDamage": "1.25x",
       "lifestealChance": "0%",
       "lifesteal": "25%",
       "damageminimiser": "0%",
@@ -38,16 +38,16 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  250 » 275",
-      "level2": "Qalxan +12%  |  10 » 11.2",
-      "level3": "Hərəkət sürəti +10%  |  900 » 990",
-      "level4": "Yaxın döyüş hücumlarından 15% az hasar alar."
+      "level1": "Health +10%  |  250 » 275",
+      "level2": "Delay +12%  |  1.50s » 1.32s",
+      "level3": "Speed +10%  |  900 » 990",
+      "level4": "Canı 20%-in altına düşərsə 2.25 xana daxilindəki bütün rəqiblə 56 hasar verər."
     },
     "story": "Albert learned the habits of ghosts in a town so young the cemetery still had its price tag on the gate. His father painted signs for the businesses along the railway. Every time a shop changed hands the boy got a penny to scrape off the old lettering. On damp mornings, under the names of the new proprietors, he could see the first owners moving about their shops. Sometimes they saw him too.\n\nIt was easy work finding a widow's lost papers with the dead man pointing at the cupboard. By twenty Albert was making a fair living on both sides of the county line. He charged a dollar to find a spirit and considerably more to drive one out. He had a curious little gun that made a noise like a cupboard door shutting. Each time it touched the same shade it seemed to remember a little more of the creature's true shape. Three such memories and the next blow could shake a presence loose from the very timbers of a house. One touch of a different spirit and the whole acquaintance had to begin again.\n\nHe came to the Ghost Town on a summons from a woman who claimed there was somebody else living in her skin. The envelope smelled of violets and contained a silver dollar worn paper thin. He recognized the postmark from his father's old sample book. The railway had stopped going there. Albert walked the last nine miles, found every house abandoned and met a weary Sheriff in the road. The woman, said the lawman, had left with everybody else years ago. The letter bore yesterday's date.\n\nIn the hotel mirror a lady was combing her hair. In the saloon window the same hand held a glass. Soon a grinning face occupied every piece of glass on the street. Albert saw dozens of startled people behind it, crowded together as cattle at a gate. He went close enough to smell the cheap violet scent from the envelope. He kept his attention on the face even when a furious little girl with a torn toy fox rushed between his legs.\n\nOn the last blow the street went dark. People came pouring out of the glass and ran straight through him, calling to one another as they disappeared into the houses. The little girl paused to pick up her fox. She made a face at Albert, and he tipped his hat. A long black thing slithered under the Sheriff's boots and vanished into the well.\n\nAlbert rents the room above the empty sign shop now. The Sheriff pays him in coffee, and sometimes they follow that black trail as far as the grounds where Stagnantia's champions gather. It has a taste for the strongest fighters, the ones who can carry a second occupant for years without feeling the weight. After a match Albert offers to paint the victor's name on the boards for free. In the morning, when the dew comes down, he checks to see who else is there.",
     "class": "Fighter",
     "subclass": "Duelist",
     "combatStats": {
-      "attackType": "melee",
+      "attackType": "ranged",
       "multiTarget": false,
       "maxTargets": 1,
       "attackShape": "single",
@@ -82,7 +82,7 @@
       "mana": "6",
       "number": "1"
     },
-    "trait": "Chicken rəqibə toxunduqda və ya öldürüldükdə bir dəfə partlayar. Adi partlayış 2×2 karo sahədə 100 hasar verər. 80% şansla partlayışın sahəsi 3.5×3.5 karo, hasarı isə əlavə +400% bonusla 500 olar. Adi hücum etmir. Henry-nin laboratoriyasından çıxan ən təhlükəli canlı bəlkə də budur.",
+    "trait": "Chicken rəqibə toxunduqda və ya öldürüldükdə bir dəfə partlayar. Adi partlayış 2.25×2.25 xana sahədə 225 hasar verər. 40% şansla partlayışın sahəsi 3.5×3.5 xana, hasarı isə ekstra +128% hasar verər.",
     "additionalStats": {
       "range": "800",
       "speed": "1300",
@@ -91,7 +91,7 @@
       "lifestealChance": "-",
       "lifesteal": "-",
       "damageminimiser": "0%",
-      "dodge": "10%",
+      "dodge": "0%",
       "vision": "8000",
       "healBonus": "0%",
       "healrecovery": "0/s",
@@ -107,10 +107,10 @@
       "maxBurstDamage": 500
     },
     "showlevels": {
-      "level1": "Can +10%  |  50 » 55",
-      "level2": "Hasar +10%  |  100 » 110",
-      "level3": "Hərəkət sürəti +10%  |  1300 » 1430",
-      "level4": "İlk 6 saniyədə hərəkət sürəti 25% artar."
+      "level1": "Health +24%  |  50 » 62",
+      "level2": "Speed +10%  |  1300 » 1430",
+      "level3": "Dodge +10%  |  0% » 10%",
+      "level4": "İlk 6 saniyə ölümsüz (Immortal) olar."
     },
     "story": "The white hen that Henry brought to his farm had once belonged to a travelling judge. She rode on the roof of his little red carriage and laid her eggs in a velvet hat. Children along the circuit knew the judge was coming when they heard her scolding the horses. A broken axle ended her travels one wet Sunday. Henry offered to keep her until the carriage came back, and that was the last the judge saw of his bird.\n\nOn the Twisted Farm she claimed the highest perch, pecked the orange hair out of Henry's beard whenever he stooped to count the eggs, and developed a deep attachment to his red wheelbarrow. He could push it the length of the orchard and find her sitting on the handles every time he stopped. This gave him an idea for an experiment.\n\nFor several weeks the hen had the best grain on the farm. Her feet grew so hot they blistered the paint on the roost. One night she ran down the wall of the henhouse, across a pond and halfway up an apple tree before her first astonished cluck caught up with her. Henry followed the trail of smoking feathers in his slippers. He was still laughing when he sat down to make his entry in the laboratory book.\n\nWhat happened at the livestock exhibition was recorded by eleven witnesses. All agreed that Henry arrived with the bird under one arm and a little parcel of explosives marked C4 on her back. They agreed that he bowed to the judges, set her down and called her by the only name he had ever given her. Chicken. Then a man in a red coat stepped out from behind the judging table.\n\nThe accounts diverge considerably on the size of the explosion. One judge maintained that it took out a modest square of turf. The owner of the adjoining hotel testified from a bed in the street. Henry came down from the branches of a pear tree with his pockets full of orders. By evening he had sold every experimental egg on the farm. The man in the red coat, fortunately a good runner himself, joined the judge on the circuit that very winter.\n\nA fresh white blur crosses the grounds of Stagnantia whenever the farm sends its creatures to battle. Every hen of that peculiar line inherits the same incredible speed, the same indifference to fences and the same affection for the man who feeds her. Soldiers who have seen her coming describe the extraordinary concentration of a hen chasing a single grain of corn. She has no interest in a fight. One touch, even a blow that kills her, sets off the charge she carries. On a bad day for the opposition a great deal of the landscape goes with her.\n\nThe judge still travels his circuit. At Henry's gate he always asks after the original bird. This spring, as his carriage rounded the bend, something warm and surprisingly heavy settled on the roof. He took his hat off very carefully.",
     "class": "Specialist",
@@ -146,15 +146,15 @@
       "health": "110",
       "shield": "50",
       "damage": "2x11",
-      "sps": "20",
-      "attackSpeed": "0.25s",
-      "delay": "1.40s",
+      "sps": "22",
+      "attackSpeed": "0.20s",
+      "delay": "1.80s",
       "mana": "7",
       "number": "1"
     },
-    "trait": "Atışları rəqib kartı <b>3</b> saniyəlik <b>40%</b> yavaşladar, <b>18</b> saniyə hasar verməzsə hasarı <b>+275%</b> artar",
+    "trait": "Atışları rəqib kartı <b>3</b> saniyəlik <b>20%</b> yavaşladar (Slow), hər 9-cu güllə ekstra +273% hasar verər.",
     "additionalStats": {
-      "range": "6000",
+      "range": "7000",
       "speed": "850",
       "criticalChance": "5%",
       "criticDamage": "1.5x",
@@ -179,10 +179,10 @@
       }
     ],
     "showlevels": {
-      "level1": "Can +10%  |  110 » 121",
-      "level2": "Qalxan +12%  |  50 » 56",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  5% » 10%",
-      "level4": "Canı 30%-dən az olan hədəflərə 30% əlavə hasar verər."
+      "level1": "Delay +12%  |  1.80s » 1.584s",
+      "level2": "Ammo Size +1  |  2x11 » 3x11",
+      "level3": "Range +5%  |  7000 » 7350",
+      "level4": "Atışları 9% şansla rəqib kartları dondurar (Frozen)."
     },
     "story": "In the eighteenth century of a world where steam ruled the seas and the skies, a foundry apprentice named Nell was paid to paint little white eyes on machines. The Steam Alliance had discovered that men worked more easily around a great iron body if they could tell which way it was looking. Frostshot got one eye, in the middle of a forehead fashioned from a splendid piece of old oak.\n\nThe earliest drawings show a heavy wooden frame on four wheels. Brass and steel gave it the profile of a siege catapult. The first crews called it the Cryo-Catapult and took turns riding the warm side of the carriage on the long haul up to the northern works. Its gift was to send winter across a very great distance. Liquid nitrogen and the fierce steam of the Alliance met in a single white arc, and the earth where it fell grew a skin of treacherous ice.\n\nFrostshot spent its first winter defending an elevated industrial platform above the works. At daybreak the foundry boys ran races along the galleries, and the great machine followed their progress with its painted eye. One morning a boy in a blue shirt fell through a broken railing. Beneath him the broad millrace disappeared into the wheels.\n\nFor eighteen seconds the machine watched the water. In the glare of the furnaces a frost flower bloomed on every gauge. Nell, running along the bank, saw the boy go under. Then the whole millrace jumped in its bed and stopped. Ice climbed the wheel in steps so fine that she could walk down them. She pulled him out by his collar and felt him cough against her arm.\n\nIt took six days to get the works moving again. The inquiry into the delay revealed something extraordinary. For all those months the machine had been learning the speed of running children. It had waited until the current carried the boy past the place it meant to freeze.\n\nWhen the Alliance commissioned a precision marksman for an expedition through the mana breach, Nell asked for the old oak head. The engineers set its memories behind a single icy-blue optical lens. On two powerful iron legs the new Frostshot could reach the highest galleries, a sleek figure of forged steel and polished brass with a great cryogenic rifle in its hands. The four wheels went to the foundry boys for a racing cart. Nell painted an eye on that too.\n\nFrostshot crossed into Stagnantia at the head of the expedition. Nell followed on foot with a tin of white paint, convinced it would want to see a friendly face on the far side. The machine waited at the arch for her, one great hand held out to help her over the ice. These days a line of rime on a sunlit parapet is often the only sign of the Cryogenic Marksman above. Copper tubes shine through a faint cloud of cold vapor. The little gears around the lens turn as a distant runner changes pace. An ordinary shot leaves the enemy laboring through a few long seconds of winter. Given eighteen seconds of patience, the old machine can summon the cold that stopped a river.\n\nEvery so often, when children race home along the galleries at sunset, a bright blue eye follows them all the way to the stairs.",
     "class": "Marksman",
@@ -225,7 +225,7 @@
     },
     "trait": "Uçan kartlardan <b>-50%</b>, Heyvan tipli kartlardan <b>-25%</b> daha az hasar alar",
     "additionalStats": {
-      "range": "800",
+      "range": "850",
       "speed": "1050",
       "criticalChance": "5%",
       "criticDamage": "1.5x",
@@ -243,10 +243,10 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  170 » 187",
-      "level2": "Qalxan +12%  |  20 » 22.4",
-      "level3": "Hərəkət sürəti +10%  |  1050 » 1155",
-      "level4": "Canı yarıdan az olduqda hücumları 20% əlavə hasar verər."
+      "level1": "Shield +15%  |  80 » 92",
+      "level2": "Range +12%  |  850 » 952",
+      "level3": "Speed +10%  |  1050 » 1155",
+      "level4": "Canı 30%-in altına düşən bütün rəqib kartlara ekstra +28% hasar verər."
     },
     "story": "Long before men in Stagnantia learned to spin paper from bark, the Hornets of the high fern forests were building cities out of it. A single nest hung from the underside of a branch as thick as a town wall. Its outer leaves were silver in wet weather. Inside, a hundred thousand grubs slept in the warmth of jaws chewing wood.\n\nThe forest had a season when the great flying lizards came to eat. They came from above, folding their wings at the last instant to punch through the brittle roof. Whole generations of Hornets had lived and died learning to turn together in the air. At the first shadow the upper ranks rolled, locking dark plates of armor into a sloping surface that shed a diving animal like rain off a leaf. The great beasts that climbed from below met a looser spiral, each insect taking a little of the weight before giving way to the next.\n\nOne year the shadow over the nest stayed still. The workers went up to meet it. A circle of blue fire had eaten a hole in the sky, and through the hole they could smell the crushed grass of another world.\n\nThe branch snapped. An avalanche of silver paper and furious insects came tumbling through a mana portal into the heat of an afternoon in Stagnantia. The nest burst against a ridge. Guards at a nearby tower watched in wonder as the dark cloud broke into thousands of little errands. Each worker found a grub, lifted it in her jaws and carried it to a hollow in the stone.\n\nA young guard climbed down as far as the orchard wall to watch. He was the only person near enough to see how gently a jaw that could peel bark from an ironwood tree closed on the soft skin of a grub.\n\nThen somebody sounded the alarm.\n\nThe tower's brass horn struck exactly the low note a climbing beast made when it rubbed its belly against a tree. The whole ridge rose. Mana from the crossing ran in pale blue and amber veins under the Hornets' jointed armor. Their wings beat the leaves off the orchard. Droplets of shining venom from their long stingers fell among the guards like sparks, and by the time the horn fell silent the top of the tower had gone.\n\nThe new colony lives in the hollow still. Close to the opening, a visitor can hear the soft, domestic sound of thousands of jaws at work. Great sheets of paper the color of old stone are beginning to cover the hillside.\n\nOut over the arena the guards call them the Swarm of Stingers. Few creatures of the air can do much harm to that wheeling roof of armor, and even the fiercest beasts struggle to break the ranks below. At dusk the whole living storm folds back into the rock, leaving the sky clear enough to see the first stars. The smallest of the new brood have begun to hatch. Their wings already carry a little of the light of this world.",
     "class": "Fighter",
@@ -290,7 +290,7 @@
     "trait": "Hər 6 saniyədə itirilmiş qalxan miqdarının 20%-ni yeniləyər",
     "additionalStats": {
       "range": "1300",
-      "speed": "1000",
+      "speed": "900",
       "criticalChance": "25%",
       "criticDamage": "1.5x",
       "lifestealChance": "0%",
@@ -301,23 +301,17 @@
       "healBonus": "0%",
       "healrecovery": "0/s",
       "shieldrecovery": "0/s",
-      "criticdamageminimiser": "0%",
+      "criticdamageminimiser": "10%",
       "flexibility": "0%",
-      "shieldtakendamage": "70%",
+      "shieldtakendamage": "100%",
       "life": "-"
-    },
-    "effects": [
-      {
-        "type": "shield-grant",
-        "amount": 8,
-        "cooldown": 6
-      }
+    }
     ],
     "showlevels": {
-      "level1": "Qalxan +15%  |  300 » 345",
-      "level2": "Can +8%  |  140 » 151.2",
-      "level3": "Hasarın azaldılması +5 faiz bəndi  |  0% » 5%",
-      "level4": "Canı ilk dəfə yarıya düşdükdə 4 saniyə ərzində hər saniyə maksimum canının 3%-ni bərpa edər."
+      "level1": "Shield +15%  |  300 » 345",
+      "level2": "Damage Reduction +5%  |  0% » 5%",
+      "level3": "Critic Damage Reduction +20%  |  10% » 30%",
+      "level4": "Qalxanı ilk dəfə 40%-dən aşağı düşdükdə 3 saniyə ərzində hər saniyə maksimum qalxanının 6%-ni bərpa edər."
     },
     "story": "The midwife who delivered Warborn was six days late for her own wedding. She had followed a column of the Iron Legion through the mountain passes, looking for a particular woman in a company of three hundred women wearing identical coats. When she finally found her, the mother was sitting on a drum with a baby in her arms. The company had already named him and taken up a collection for his first pair of boots.\n\nHe grew up in the train of the Legion. His earliest memory was the smell of hot glue in the shield tent, where the old soldiers mended the damage of the previous day. Every evening a different pair of hands took him through the work. His mother taught him how to hold a piece of broken wood until the glue took. You could let it go after six slow counts. Let go on five and the whole thing would spring apart in your face.\n\nAs a young man he was sent to carry the company's shield of office. It had a face of smoky glass over a great many layers of wood. By then every plank in it had been replaced several times. Through the glass he could still see the names of the first bearers, written in hands that had been dust for a century.\n\nAt the fall of the long stair he heard those hands at work. The Legion was bringing the wounded down from the heights when a volley of black stones broke the shield across the middle. Warborn felt a terrible weight settle on his shoulders. He stood with his arms clamped around the pieces, counting as his mother had taught him. On six, from somewhere inside the wood, came the small impatient knock of a mallet.\n\nA strip of clear glass had grown across the break. Six seconds later another strip appeared. Only a little of what he had lost came back each time, and the stones kept falling. The men on the stair remembered seeing the face of the shield come and go like a patch of clear sky in a storm. Every stretcher reached the valley.\n\nA messenger from Stagnantia found him there trying to write a list of everyone who deserved a share in the citation. He had filled both sides of a blanket in charcoal. The messenger waited until he had finished, then offered him a place at the head of the Legion's march to the arena.\n\nWarborn carries that blanket rolled up behind his shoulders today. He has made a curious discovery about the glass. In the hands of a lone soldier it takes a cloudy gray color. Put a frightened recruit at either elbow and it shines clear as spring water. The smoky glass is crowded with names, some so recent the ink still shines. On quiet evenings he takes a turn in the repair tent, where the youngest apprentices wait eagerly for the lesson in holding two pieces of wood together. Everyone loves the part where he lets go on five.",
     "class": "Tank",
@@ -358,7 +352,7 @@
       "mana": "5",
       "number": "1"
     },
-    "trait": "Hər 2 saniyədə +5% Hasar bonusu qazanar, hasar verəndə bu bonus silinər",
+    "trait": "Hər 2 saniyədə +5% Hasar bonusu qazanar, hasar verdikdə bu bonus silinər",
     "additionalStats": {
       "range": "1000",
       "speed": "1200",
@@ -378,10 +372,10 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  110 » 121",
-      "level2": "Qalxan +12%  |  150 » 168",
-      "level3": "Hərəkət sürəti +10%  |  1200 » 1320",
-      "level4": "Yaxın döyüş hücumlarından 15% az hasar alar."
+      "level1": "Health +10%  |  110 » 121",
+      "level2": "Speed +10%  |  1200 » 1320",
+      "level3": "Flexibility +25%  |  0% » 25%",
+      "level4": "Canı 10%-in altına düşdükdə 1 saniyəlik hasar alınamaz olar və bu müddətdə 3 xana qabağa sıçrayar. Sıçrama zamanı içində keçdiyi hər bir rəqib karta 1+(rəqib kartın maksimum canının 20%-i qədər) hasar verər."
     },
     "story": "At the height of the Steam Alliance's industrial age, a factory on the east bank offered a year's wages to anyone who could get from the gatehouse to the director's desk without being seen. The apprentices tried the roof. The chimney sweeps had a very bad afternoon in the flues. In the end the prize went to a woman who stayed at home and sent her machine.\n\nThe director found the little certificate of entry on his blotter. Someone had signed it with two fine scratches in the shape of an X.\n\nThat machine became the experimental scout known as X-Bot. A slim body of forged steel, dark iron and weathered copper went through the narrow spaces between the factory's moving parts with the easy grace of a cat. The back and hips and even the calves hummed with miniature steam turbines. Behind a narrow faceplate two icy-blue eyes took in the whole world as a succession of openings, each with an exact time at which it would close.\n\nFor years the Alliance sent X-Bot into occupied districts to bring back intelligence or put a stop to production. By the time the authorities gave it the title of Steam Assassin, the copper blades on its forearms were finely scored with wear. A long wait in the dark let power gather inside the machine. Every couple of seconds the blue of its eyes grew a little brighter. The first cut spent the whole store of energy in a flash of copper and a great rolling cloud of steam.\n\nThe last order it received on the east bank was to enter its own factory. The district had been abandoned after a breach opened across the railway. The bridges were empty, the tracks shining with condensation. Somewhere in the old building a machine was still drawing a considerable amount of power.\n\nIt was the gate clock. Its hands went around once for every person who had passed through the breach. On the director's desk lay the roll of employees, with a little X beside every name except one. Out of a drawer came the faint ticking sound of a watch the scout had heard every day of its construction. Folded around it was a scrap of paper bearing the address of a workshop in Stagnantia.\n\nA pencil rolled down the sloping desk. The scout caught it, carefully flattened its point against the wood, and made a mark beside the last name on the roll. The clock registered one last crossing. In the new workshop an old woman held out her hand for the watch, listened to it and said, with some satisfaction, that her entry had beaten the evacuation train by three minutes.\n\nToday the scout runs ahead of the Alliance wherever the arena opens onto strange country. Its companions have learned to look for a low shape reflected in wet paving, hands almost touching the ground, turbines turning in the quiet. Then the vapor rolls in. Long after the patrol has given up trying to follow, somebody will discover a small X scratched in the dust on the safe side of a door.",
     "class": "Fighter",
@@ -422,9 +416,9 @@
       "mana": "7",
       "number": "1"
     },
-    "trait": "<b>25,000</b> karo gedərsə <b>+100%</b> Hasar bonusu qazanar",
+    "trait": "Hər saniyə 6 yük qazanar. 100 yükdə ultisi açılar, menzilə girən ilk rəqib karta 2.75x2.75 xanalıq bir sahədə ox hücumu başladar. Ox hücumu 2 saniyə davam edər və hər 0.4 saniyədə 9 hasar verər.",
     "additionalStats": {
-      "range": "2100",
+      "range": "2300",
       "speed": "1500",
       "criticalChance": "5%",
       "criticDamage": "1.5x",
@@ -442,10 +436,10 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Hasar +10%  |  18 » 19.8",
-      "level2": "Can +8%  |  130 » 140.4",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  5% » 10%",
-      "level4": "Hər üçüncü hücum 25% əlavə hasar verər."
+      "level1": "Damage +11%  |  18 » 20",
+      "level2": "Range +8%  |  2300 » 2507",
+      "level3": "Critical Chance +10%  |  5% » 15%",
+      "level4": "Hər 5-ci güllə ekstra +50% hasar verər."
     },
     "story": "Nyra's grandmother carried the summer pastures in the lining of her coat. Blue thread marked water, green thread good grass, and a series of tiny gold knots the places where a child had been born on the road. Nyra's knot was in the middle of a lake. Every winter the little girl made her grandmother tell the story of the caravan crossing the ice and the indignity of being delivered into a soup kettle lined with wool.\n\nBy the time she could draw a bow the lake had gone. A long wind from the east had filled the basin with sand. Year by year the old woman's stitches fell out of date. The Nomads sent their quickest walkers ahead to find new ways through the plain, and Nyra took the eastern road because the thread there ended in a question mark.\n\nThere were fine days when she could see the white backs of the herd far behind her. There were days when she saw only her own feet. Somewhere in the tedium of putting one boot in front of the other she began to hear a second footfall, an instant behind the first. She turned. The empty grass sprang upright where something had just passed.\n\nOn the twenty-fifth day the sound was loud enough to frighten the birds. Nyra had come to a dry gorge with fresh water shining in a pool at the bottom. The descent was an easy one for a girl alone. It would take the whole summer to bring the wagons down.\n\nShe sent an arrow across the gorge to mark the place for the engineers. A second sound followed the twang of the string. The arrow struck with twice the force she expected, splitting a crust of red clay on the far bank. Water came out in a narrow stream. In the morning a long buried channel was running west toward the herd.\n\nAfterward her footsteps were quiet for days. She tried to explain it to the elders. The distance she walked seemed to collect somewhere in her bones. Given a long enough journey she could lend all of it to a single arrow. One of the elders laughed so hard at the idea that Nyra challenged him to walk beside her until the sound came back. He lasted a week.\n\nFollowing the stream to its source brought the Nomads to the old stone courses of Stagnantia. Great crowds lined the banks there, watching champions contest the crossings. Nyra recognized on a banner the same gold knot her grandmother had sewn into the coat. She went down to ask its meaning and came back with a season's work as a scout.\n\nShe walks the boundaries of the arena now, sometimes making a detour so wide that her companions lose sight of her for an afternoon. When they hear two sets of footsteps returning, they give her a clear view of the field. Each night she opens the faded coat and works on an addition of her own. There is a new color in the lining, a bright red thread for the roads a person can make by going there first.",
     "class": "Marksman",
@@ -486,10 +480,10 @@
       "mana": "8",
       "number": "1"
     },
-    "trait": "Deadscope dəqiqliyini sürətlə birləşdirir. Bir rəqib kartı məhv etdikdən dərhal sonra qazandığı momentum sayəsində növbəti atışı üçün +20% hücum sürəti bonusu əldə edər. Bu, ona hədəfləri ard-arda, sürətli şəkildə zərərsizləşdirmək imkanı verir.",
+    "trait": "Bir rəqib kartı məhv etdikdən dərhal sonra qazandığı momentum sayəsində növbəti atışı üçün +20% hücum sürəti bonusu əldə edər.",
     "additionalStats": {
-      "range": "7000",
-      "speed": "900",
+      "range": "7250",
+      "speed": "800",
       "criticalChance": "5%",
       "criticDamage": "1.5x",
       "lifestealChance": "0%",
@@ -506,10 +500,10 @@
       "life": "-"
     },
     "showlevels": {
-      "level1": "Hasar +10%  |  125 » 137.5",
-      "level2": "Can +8%  |  140 » 151.2",
-      "level3": "Kritik vuruş şansı +5 faiz bəndi  |  5% » 10%",
-      "level4": "Canı 30%-dən az olan hədəflərə 30% əlavə hasar verər."
+      "level1": "Damage +12%  |  125 » 140",
+      "level2": "Critic Damage +0.25x  |  1.5x » 1.75x",
+      "level3": "Critical Chance +10%  |  5% » 15%",
+      "level4": "4 xana yaxınına bir rəqib kart yaxınlaşdıqda 6 saniyəlik görünməz olar. Bu özəlliyi hər 30 saniyə bir işlədə bilər."
     },
     "story": "The first time Deadscope went to war he was responsible for a mule, a box of maps and the safe delivery of a cake. The cake belonged to a captain whose birthday fell in the middle of a retreat. The mule ate it. For years afterward the captain sent a slice to the unit on that date, with a note asking after the animal's health.\n\nHe remembered that kindness long after he became a marksman. A man might spend all his years in wars and live to see very little of the country he crossed. Deadscope kept a record of the things he wanted to remember. A green door in a town of red ones. A woman selling hot pears beside a ruined station. The day the youngest scout in his company spoke again after six months of silence.\n\nThe army kept a different record. In a career that had taken him into middle age, he had yet to waste a single shot. An earnest young auditor once spent the better part of a winter looking for a mistake in the figures. At the end of it he asked the veteran how he accounted for his remarkable speed whenever one opponent fell and another appeared.\n\n“There's a moment,” Deadscope said, “when the whole field looks to see what happened. I get my best look at everybody then.”\n\nThe auditor took that down too.\n\nIt was his reputation that brought him to Mission 1. The officer who signed the assignment wanted a pair of experienced eyes on the strange ground opening up around Stagnantia. Deadscope had a further reason for accepting. He had watched Soldier, the young man placed in command, take the time to learn the names of every driver on a long and miserable journey. He liked the look of a leader who did that.\n\nTheir first day in the new country a sheet of blue light swept the road and took the last vehicle out of sight. Soldier called a halt. The others were shouting over one another when Deadscope quietly asked who had been at the wheel. At once the young man knew where to look. That driver always went high in a fog. They found the vehicle on a ridge overlooking the arena, passengers waving their shirts for attention.\n\nDeadscope is the senior member of the team now, a distinction he measures in miles. He still searches the distance even at supper. His appointments with Soldier happen on the long walks back from the field, when the noise has died down enough for the young leader to ask difficult questions. The answers are generally brief. Sometimes they come weeks later.\n\nOn the captain's birthday a package arrives for Mission 1. Blocker insists on cutting the cake into equal pieces and setting one aside for the mule. Somewhere in a small book full of doorways and pears, in the neat hand of a man who has given his years to war, is a drawing of them all around the table.",
     "class": "Marksman",
@@ -542,46 +536,46 @@
     "group": "beasts",
     "abilityName": "Shell Renewal",
     "stats": {
-      "health": "240",
-      "shield": "110",
-      "damage": "35",
-      "sps": "32",
-      "attackSpeed": "1.10s",
+      "health": "120",
+      "shield": "240",
+      "damage": "31",
+      "sps": "23",
+      "attackSpeed": "1.35s",
       "delay": "-",
       "mana": "11",
       "number": "1"
     },
-    "trait": "Qalxanı qırıldıqdan sonrakı <b>3</b> saniyə ərzində <b>+75</b> Qalxan qazanar",
+    "trait": "Qalxanı qırıldıqda 4 saniyəlik həbs olunar, bu müddətdə hər saniyə +52 qalxan qazanar.",
     "additionalStats": {
       "range": "800",
       "speed": "700",
-      "criticalChance": "5%",
+      "criticalChance": "0%",
       "criticDamage": "1.5x",
       "lifestealChance": "0%",
       "lifesteal": "25%",
       "damageminimiser": "0%",
       "dodge": "10%",
       "vision": "8000",
-      "healBonus": "0%",
+      "healBonus": "10%",
       "healrecovery": "0/s",
       "shieldrecovery": "0/s",
-      "criticdamageminimiser": "0%",
+      "criticdamageminimiser": "40%",
       "flexibility": "0%",
-      "shieldtakendamage": "70%",
+      "shieldtakendamage": "100%",
       "life": "-"
     },
     "effects": [
       {
         "type": "shield-grant",
-        "amount": 75,
-        "duration": 3
+        "amount": 208,
+        "duration": 4
       }
     ],
     "showlevels": {
-      "level1": "Qalxan +15%  |  110 » 126.5",
-      "level2": "Can +8%  |  240 » 259.2",
-      "level3": "Hasarın azaldılması +5 faiz bəndi  |  0% » 5%",
-      "level4": "Canı ilk dəfə yarıya düşdükdə 4 saniyə ərzində hər saniyə maksimum canının 3%-ni bərpa edər."
+      "level1": "Shield +15%  |  240 » 276",
+      "level2": "Speed +8%  |  700 » 756",
+      "level3": "Damage Reduction +5%  |  0% » 5%",
+      "level4": "Artıq qalxanı qırıldıqda 4 saniyəlik həbs olunar (Imprisonment), bu müddətdə hər saniyə +61 qalxan qazanar."
     },
     "story": "There was a valley in the age of the great ferns where the sun rose twice each morning. First came a rim of light above the eastern mountains. Then a vast dark hill moved across it, and the valley slept a little longer until Turtle had finished the first part of the journey down to the river.\n\nThe creature known as the Iron Shell was old even then. Millions of years of heat and volcanic pressure had laid down great shelves of black stone across its back. Obsidian cliffs rose above the shoulders. Warm mineral springs welled from cracks in the shell, supporting islands of moss and a delicate species of fern found nowhere else in that world. In the dry season small creatures climbed up the weathered skin of its legs to drink.\n\nEach year Turtle made the same pilgrimage to a bed of hot ash on the far side of the river. There the young hatched. The trip back took a little longer on account of the frequent stops to let the whole procession catch up.\n\nOn the last morning in the valley, lightning struck the river from underneath. A great rent in the air opened at the ford, pulling water up into a blue sky full of unfamiliar stars. Turtle planted all four feet and waited for the disturbance to pass. Trees went sailing by. In the reflection on a piece of black glass the little figures on the bank grew smaller and smaller.\n\nThen the riverbed itself came loose.\n\nThe people of Stagnantia still tell of the day a mountain fell out of the air onto the field of contest. A great circle of earth rose around it. For an instant the onlookers could see, through a ragged window above the mountain, rivers of lava running through a land of colossal animals. Something very small fell through after it. Then the window closed.\n\nTurtle could feel a terrible draft along its spine. The impact had stripped away the outer shield of stone, scattering sharp black fragments as far as the steps of the stands. In the first second a dull red light showed through the cracks. In the next, molten mineral rose through the old seams. By the third, a fresh layer of glass had cooled across the exposed shell. A single bent fern straightened in the steam.\n\nA tapping came from the bottom of the crater. Turtle lowered its great head. The young had made the crossing too.\n\nThe Iron Shell has found a new river to follow. It runs beside the arena, through a shallow place where the sun warms the sand. When fighting breaks out on the banks, Turtle puts its vast body between the noise and the little procession behind it. A sudden drop of that weight can split a field of solid rock. Even the boldest champions give the family room to pass.\n\nA new village has grown up on the western bank. On certain mornings its children enjoy the small luxury of a second sunrise.",
     "forms": [
@@ -594,31 +588,39 @@
         "group": "beasts",
         "abilityName": "Shellbound Vengeance",
         "stats": {
-          "health": "120",
+          "health": "40",
           "shield": "80",
           "damage": "6",
           "sps": "5",
           "attackSpeed": "1.20s",
           "delay": "-",
           "mana": "-",
-          "number": "4"
+          "number": "3"
         },
-        "trait": "<b>*Turtle*</b> ölərsə <b>+100%</b> Hasar bonusu qazanar, <b>*Turtle*</b>-nın arxasında gələrlər",
+        "trait": "<b>*Turtle*</b> ölərsə <b>+100%</b> Hasar bonusu qazanarlar, <b>*Turtle*</b>-nın arxasında gələrlər",
         "additionalStats": {
           "range": "800",
           "speed": "700",
-          "criticalChance": "-",
-          "criticDamage": "-",
-          "lifestealChance": "-",
-          "lifesteal": "-",
-          "damageminimiser": "-",
-          "dodge": "-"
-        },
+          "criticalChance": "0%",
+          "criticDamage": "1.5x",
+          "lifestealChance": "0%",
+          "lifesteal": "25%",
+          "damageminimiser": "0%",
+          "dodge": "0%",
+          "vision": "8000",
+          "healBonus": "0%",
+          "healrecovery": "0/s",
+          "shieldrecovery": "0/s",
+          "criticdamageminimiser": "20%",
+          "flexibility": "0%",
+          "shieldtakendamage": "100%",
+          "life": "-"
+    },
         "showlevels": {
-          "level1": "Can +10%  |  120 » 132",
-          "level2": "Qalxan +12%  |  80 » 89.6",
-          "level3": "Hərəkət sürəti +10%  |  700 » 770",
-          "level4": "Canı yarıdan az olduqda hücumları 20% əlavə hasar verər."
+          "level1": "Number +1  |  3 » 4",
+          "level2": "Shield +13%  |  80 » 90",
+          "level3": "Speed +8%  |  700 » 756",
+          "level4": "Qalxanı qırıldıqda 20% Hasar azaltma qazanarlar."
         },
         "story": "A young tortoise in the ash beds had to learn three sounds before it could safely go down to the river. One tap on the shell meant food. Two meant danger overhead. The last sound took some practice, a long rattle made by running a claw along the ridges of a neighbor's back. It meant that somebody at the tail of the procession had fallen over.\n\nThere was always somebody at the tail of the procession who had fallen over.\n\nThey had hatched in pockets of warm sand among the roots of the oldest trees in the valley. Bits of volcanic glass clung to their soft new shells. At a distance they looked like a trail of black pebbles rolling downhill in the immense shadow of Turtle. In the world of the great ferns they were small enough for a hunting bird to carry away. In the world they were about to enter, one of them would be mistaken for a delivery of coal.\n\nOn the day the river rose into the sky, the smallest of the brood felt the ground tip under its feet. It reached out and caught the shell ahead. That one reached for the next, and by the time the great blue hole had swallowed the river there was a string of little black bodies hanging from a single stubborn root.\n\nThe root came with them. They landed in a heap at the bottom of a hot, ringing hollow. Each heard the rattle of a neighbor in trouble. For quite a while there was a great deal of unnecessary turning over.\n\nIt was the smell of the fern that brought them back into line. A familiar damp green smell, impossibly high above them. They followed it through the broken earth until a broad head came down and nudged the last of them onto its feet.\n\nIn Stagnantia a keeper of the arena took on the task of counting the arrivals. He wrote Mini Turtles in his book, then spent the next three years trying to establish how many there were. In that time he made an unhappy discovery about the deep vibration that runs from the great parent's footsteps through the ground.\n\nDuring a battle on the western bank the vibration stopped. The little ones crowded together, listening. When they understood that Turtle had fallen, a bright line opened around the edge of every shell. The keeper watched them hit a barricade they had barely scuffed that morning. It folded like wet paper. In their grief the whole brood had found twice its usual strength.\n\nToday the keeper recognizes individuals by their markings. He knows the one with the white chip who likes to lead, and the broad one who steals the others' fruit. The keeper tells the story to each new class of wardens before they take charge of a procession. Whenever the great slow footsteps sound across the field, the Mini Turtles fall in behind them. The keeper walks at the very end. For all their astonishing strength, it still takes two hands and a stout stick to get the smallest one right side up.",
         "class": "Fighter",
