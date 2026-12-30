@@ -1,13 +1,13 @@
 /* Native card rules. Missing facts are explicit locks, never invented effects. */
 import { RULES, clamp, addCharge } from './rules.mjs';
-import { STATUS_INTERVALS, hasStatus, statusMagnitude, transferCriticalChance } from './statuses.mjs';
+import { isFlying, STATUS_INTERVALS, hasStatus, statusMagnitude, transferCriticalChance } from './statuses.mjs';
 import { distance } from './map.mjs';
 import { LATE_ABILITIES } from './late-abilities.mjs';
 import { ASSASSIN_ABILITIES } from './assassin-abilities.mjs';
 import { HIGH_ASSASSIN_ABILITIES } from './high-assassin-abilities.mjs';
 
 const animal = u => (u?.def?.type || []).includes('Animal');
-const airborne = u => u?.def?.combat?.movementType === 'flying';
+
 const radius = (u,ctx) => (ctx?.statValue?ctx.statValue(u,'range'):u.stats.range)/1000;
 const enemies = (ctx,u,r=radius(u,ctx)) => ctx.near(u,r,t=>(ctx.isEnemy?ctx.isEnemy(u,t):t.side!==u.side)&&!t.isCastle);
 const healthCap=(ctx,u)=>ctx.maxHealth?ctx.maxHealth(u):u.maxHp;
@@ -15,7 +15,7 @@ const shieldCap=(ctx,u)=>ctx.maxShield?ctx.maxShield(u):u.maxShield;
 const ascended=u=>u.def.ascension?.active||u.def.id.endsWith('/ascended');
 const squareFriends=(ctx,u)=>ctx.units.filter(t=>t!==u&&t.alive&&t.side===u.side&&!t.isBuilding&&!t.engulfedBy&&!t.banished&&!t.possessingId&&!t.parasitizingId&&!t.fusedInto&&Math.abs(t.x-u.x)<=1.5+1e-7&&Math.abs(t.y-u.y)<=1.5+1e-7);
 const reacherMode=(ctx,u,target=null)=>{
-  const melee=target&&target.def?.combat?.movementType!=='flying'&&Math.hypot(target.x-u.x,target.y-u.y)<=1+(target.radius||0)+1e-7;
+  const melee=target&&!isFlying(target,ctx.time)&&Math.hypot(target.x-u.x,target.y-u.y)<=1+(target.radius||0)+1e-7;
   const index=melee?0:1,mode=u.def.attack.modes[index];
   if(u.memory.combatMode!==index){u.burstIndex=0;u.burstTargetId=null;u.memory.combatMode=index;}
   Object.assign(u.stats,{damage:mode.damage,attackSpeed:mode.interval,delay:mode.delay,range:mode.range});
@@ -361,7 +361,7 @@ export const ABILITIES = {
     attack(ctx,u,t,hit){if(fourth(u)&&!u.shield)hit.bypassShield=true;},
   },
   soldier:{attack(ctx,u,t,hit){
-    if(airborne(t))hit.damage*=1.34;
+    if(isFlying(t,ctx.time))hit.damage*=1.34;
     if(fourth(u)&&u.shots%5===0)hit.critical=true;
   }},
   angels:{
@@ -494,7 +494,7 @@ export const ABILITIES = {
     attack(ctx,u,t,hit){if(ctx.time-u.memory.lastDamage>=18)hit.damage*=3.75;},
     hit(ctx,u,t,r){if(damageEvent(r)){u.memory.lastDamage=ctx.time;if(!t.isCastle)ctx.status(t,'slow',3,.4,u);}},
   },
-  hornets:{incoming(ctx,u,s,hit){if(airborne(s))hit.damage*=.5;if(animal(s))hit.damage*=.75;}},
+  hornets:{incoming(ctx,u,s,hit){if(isFlying(s,ctx.time))hit.damage*=.5;if(animal(s))hit.damage*=.75;}},
   warborn:{tick(ctx,u,dt){periodic(u,'restoreShield',dt,6,()=>ctx.giveShield(u,Math.max(0,shieldCap(ctx,u)-u.shield)*.2));}},
   'x-bot':{
     spawn(ctx,u){u.memory.lastDamage=ctx.time;},
@@ -679,7 +679,7 @@ export const ABILITIES = {
   shellbyte:{
     tick(ctx,u,dt){if(enemies(ctx,u).some(t=>ctx.canTarget(u,t))){u.memory.leapClock=0;return;}
       periodic(u,'leapClock',dt,.225,()=>{addCharge(u,3);});
-      if((u.memory.charge||0)>=100){const target=enemies(ctx,u,4.5).filter(t=>!airborne(t)&&ctx.canTarget(u,t)).sort((a,b)=>a.hp-b.hp)[0];if(target){u.memory.charge-=100;const leap=()=>{u.x=target.x+(u.side===0?-.35:.35);u.y=target.y;u.targetId=target.id;u.memory.leapStrike=true;ctx.fx('leap',u.x,u.y,{side:u.side});};if(ctx.useAbility)ctx.useAbility(u,leap);else leap();}}
+      if((u.memory.charge||0)>=100){const target=enemies(ctx,u,4.5).filter(t=>!isFlying(t,ctx.time)&&ctx.canTarget(u,t)).sort((a,b)=>a.hp-b.hp)[0];if(target){u.memory.charge-=100;const leap=()=>{u.x=target.x+(u.side===0?-.35:.35);u.y=target.y;u.targetId=target.id;u.memory.leapStrike=true;ctx.fx('leap',u.x,u.y,{side:u.side});};if(ctx.useAbility)ctx.useAbility(u,leap);else leap();}}
     },
     attack(ctx,u,t,hit){if(u.memory.leapStrike){hit.damage*=1.5;u.memory.leapStrike=false;}},
   },

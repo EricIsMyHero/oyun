@@ -3,16 +3,15 @@ import { starHook } from './stars.mjs';
 import { RULES, clamp, num, burst, energyForMana, RAY_CHARGE, addCharge } from './rules.mjs';
 import { arenaFor, bindMap, portalJump, objectiveFor, routeLength, distance, projectSegment } from './map.mjs';
 import { gateBlocked, tickTopology, topologyWaypoint, gateTravelBlocked } from './topology.mjs';
-import { createEnvironment, tickEnvironment, terrainSlow } from './environment.mjs';
+import { groundAffected, createEnvironment, tickEnvironment, terrainSlow } from './environment.mjs';
 import { ABILITIES, SPELL_RULES } from './abilities.mjs';
 import { tickAssassinField, crystalDeath } from './high-assassin-abilities.mjs';
 import { visibilitySources, isEntityVisible } from './vision.mjs';
-import { NEGATIVE_STATUSES as NEGATIVE, STATUS_INTERVALS, statusKind, statusParameters, statValue, statModifiers, statusMagnitude, effectDefinition, canApplyStatuses, canRemoveStatus, weaknessDurationMultiplier, bonusMultiplier } from './statuses.mjs';
+import { statusesAt as active, groundedFlyer, isFlying, NEGATIVE_STATUSES as NEGATIVE, STATUS_INTERVALS, statusKind, statusParameters, statValue, statModifiers, statusMagnitude, effectDefinition, canApplyStatuses, canRemoveStatus, weaknessDurationMultiplier, bonusMultiplier } from './statuses.mjs';
 import { buildBotLoadout, createBotState, tickBot } from './bot.mjs';
 import { resolveDeckCard } from './ascension.mjs';
 
 const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const active = (u,kind,time) => (u.statuses || []).filter(s => s.kind === kind && s.until > time+1e-7);
 const strongest = statusMagnitude;
 const has = (u,kind,time) => active(u,kind,time).length > 0;
 const bodyMass = { 'very-light':.5, light:.75, medium:1, heavy:1.5, 'very-heavy':2 };
@@ -20,7 +19,8 @@ const EPS = 1e-7;
 
 /** Pure fixed-step simulation. Render/UI modules never own combat timers. */
 export class ArenaEngine {
-  constructor({cards=[],spells=[],deck=[],spellDeck=[],formChoices={},seed=1,bot=true,botStyle='balanced',arenaId='verdant'}={}) {
+  constructor({cards=[],spells=[],deck=[],spellDeck=[],formChoices={},seed=1,absoluteEffects=false,bot=true,botStyle='balanced',arenaId='verdant'}={}) {
+    this.absoluteEffects=absoluteEffects;
     this.cards = new Map();
     const add = c => { this.cards.set(c.id,c); for(const f of [...(c.forms||[]),...(c.typeVariants||[])]) add(f);if(c.ascended)add(c.ascended); };
     cards.forEach(add);
@@ -75,7 +75,7 @@ export class ArenaEngine {
     if(u.memory.envyWeapon&&!has(u,'silence',this.time)&&!has(u,'imprisonment',this.time))return;
     const custom=this.ability(u)?.prepareAttack;if(custom){custom(this,u,target);return;}
     const modes=u.def.attack?.modes;if(!modes)return;
-    const index=target&&target.def?.combat?.movementType!=='flying'&&distance(u,target)<=modes[0].range/1000+(target.radius||0)+EPS?0:1,mode=modes[index];
+    const index=target&&!isFlying(target,this.time)&&distance(u,target)<=modes[0].range/1000+(target.radius||0)+EPS?0:1,mode=modes[index];
     if(u.memory.combatMode!==index){u.burstIndex=0;u.burstTargetId=null;this._cancelBurstBoost(u);u.memory.combatMode=index;}
     Object.assign(u.stats,{damage:mode.damage,attackSpeed:mode.interval,delay:mode.delay,range:mode.range});
   }
@@ -467,7 +467,7 @@ export class ArenaEngine {
     if(team.mana+EPS<cost)return {ok:false,error:'Not enough mana.'};
     const occupants=this.units.filter(u=>u.alive&&!u.engulfedBy&&!u.banished&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto&&(!preview||isEntityVisible(this.state,side,u)));
     if(!this.isDeployable(point,side,occupants.filter(u=>u.isBuilding)))return {ok:false,error:'Deploy on a road or courtyard within your castle\'s 7.5-tile range.'};
-    if(occupants.some(u=>!u.isBuilding&&u.def.combat?.movementType!=='flying'&&distance(u,point)<=.18+(u.radius||0)))return {ok:false,error:'That position is occupied.'};
+    if(occupants.some(u=>!u.isBuilding&&!isFlying(u,this.time)&&distance(u,point)<=.18+(u.radius||0)))return {ok:false,error:'That position is occupied.'};
     const lane=this.closestRoute(point).lane;
     const formation=this._formation(def,side,point,lane,occupants);
     if(!formation)return {ok:false,error:'There is not enough room for the whole formation.'};
@@ -714,7 +714,7 @@ export class ArenaEngine {
     // A successful killing blow can mark its victim before the death queue runs.
     if(!target?.alive&&!(target&&['soulMark','ink','curse'].includes(kind)&&extra.onLethalHit&&!target.memory?.deathResolved))return null;
     if(target.healthless&&NEGATIVE.has(kind))return null;
-    if(extra.groundOnly&&target.def?.combat?.groundEffectImmune)return null;
+    if(extra.groundOnly&&target.def?.combat?.groundEffectImmune&&!groundedFlyer(target,this.time))return null;
     if(NEGATIVE.has(kind)&&source?.alive&&source!==target&&!extra.reflectedStatus&&this._hook('negativeStatus',target,source,kind)){
       const mirror=this.status(source,kind,duration,magnitude,target,{...extra,originalSide:source.side,reflectedStatus:true,scheduled:true});
       if(mirror&&kind==='conversion'&&!source.isBuilding&&!source.possessedBy&&!source.memory.conversion){source.memory.conversion={side:source.side,until:mirror.until};this._possessionSide(source,target.side);}
@@ -739,7 +739,7 @@ export class ArenaEngine {
     if(entry){entry.until=Math.max(entry.until,this.time+actual);entry.magnitude=Math.max(entry.magnitude||0,magnitude);Object.assign(entry,extra);}
     else {entry={kind,until:this.time+actual,magnitude,sourceId,nextTick:this.time+extra.interval,...extra};target.statuses.push(entry);}
     entry.polarity=definition.polarity;entry.category=definition.category;
-    if(firstVisual&&['frozen','stun','slow','poison','burn','root','curse','blind','silence','weakness','absoluteWeakness'].includes(kind))this.fx('status',target.x,target.y,{side:target.side,unitId:target.id,statusKind:kind,duration:.5});
+    if(firstVisual&&['frozen','stun','slow','poison','burn','root','curse','absoluteRoot','absoluteCurse','blind','silence','weakness','absoluteWeakness'].includes(kind))this.fx('status',target.x,target.y,{side:target.side,unitId:target.id,statusKind:kind,duration:.5});
     if(kind==='taunt'){
       const radius=num(extra.radius,this.statValue(target,'range')/1000);
       this.statusMany(this.near(target,radius,u=>this.isEnemy(target,u)),'taunted',actual,0,target,{scheduled:true,area:true});
@@ -795,7 +795,7 @@ export class ArenaEngine {
       if(distance(point,memory.origin)<=target.radius*2+.1||this.castles.some(c=>c.alive&&distance(c,point)<=c.radius+target.radius+.05))continue;
       if(this.units.some(u=>u!==target&&u.alive&&!u.banished&&!u.engulfedBy&&u.isBuilding&&distance(u,point)<u.radius+target.radius))continue;
       fallback||={...point,lane};
-      if(this.units.some(u=>u!==target&&u.alive&&!u.banished&&!u.engulfedBy&&u.def.combat.movementType!=='flying'&&distance(u,point)<u.radius+target.radius))continue;
+      if(this.units.some(u=>u!==target&&u.alive&&!u.banished&&!u.engulfedBy&&!isFlying(u,this.time)&&distance(u,point)<u.radius+target.radius))continue;
       chosen={...point,lane};break;
     }
     if(!chosen&&!fallback)for(let lane=0;lane<this.map.routes.length&&!fallback;lane++)for(const fraction of [.25,.5,.75]){
@@ -837,7 +837,7 @@ export class ArenaEngine {
         const angle=i/12*Math.PI*2,radius=host.radius+target.radius+.05+ring*.25;
         const p={x:host.x+Math.cos(angle)*radius,y:host.y+Math.sin(angle)*radius};
         if(!this.finitePoint(p)||!this.isWalkable(p)||buildings.some(b=>b.alive&&distance(p,b)<target.radius+b.radius))continue;
-        if(this.units.some(u=>u!==target&&u!==host&&u.alive&&!u.engulfedBy&&u.def.combat.movementType!=='flying'&&distance(p,u)<target.radius+u.radius))continue;
+        if(this.units.some(u=>u!==target&&u!==host&&u.alive&&!u.engulfedBy&&!isFlying(u,this.time)&&distance(p,u)<target.radius+u.radius))continue;
         Object.assign(target,p);released=true;break;
       }
       if(!released){const p=this.closestRoute(host);target.x=p.x;target.y=p.y;}
@@ -1002,7 +1002,7 @@ export class ArenaEngine {
     let dx=origin.x-awayFrom.x,dy=origin.y-awayFrom.y,len=Math.hypot(dx,dy);
     if(!len){dx=target.side?-1:1;dy=0;len=1;}
     const p={x:clamp(origin.x+dx/len*tiles,.5,this.map.width-.5),y:clamp(origin.y+dy/len*tiles,.5,this.map.height-.5)};
-    if(target.def.combat.movementType!=='flying'){const q=this.closestRoute(p);target.x=q.x;target.y=q.y;}else Object.assign(target,p);
+    if(!isFlying(target,this.time)){const q=this.closestRoute(p);target.x=q.x;target.y=q.y;}else Object.assign(target,p);
     this._resetWaypoint(target);
     return true;
   }
@@ -1017,7 +1017,7 @@ export class ArenaEngine {
     if(target.engulfedBy&&!(target.engulfedBy===u.id&&this.ability(u)?.captiveTarget))return false;
     if(has(target,'untargetable',this.time)||has(target,'imprisonment',this.time))return false;
     if(layers==='none')return false;
-    const air=target.def?.combat?.movementType==='flying';
+    const air=isFlying(target,this.time);
     if(u.def?.combat?.groundTargetsRangedOnly&&(target.isBuilding||!air&&this._profile(target).attackType!=='ranged'))return false;
     return layers==='both'||(layers==='air'?air:!air);
   }
@@ -1185,7 +1185,7 @@ export class ArenaEngine {
     for(const trail of this.state.trails){
       const segments=trail.segments.filter(s=>s.until+EPS>=this.time),exposure={};
       for(const target of this.units){
-        if(!target.alive||target.id===trail.sourceId||target.banished||target.engulfedBy||target.possessingId||target.parasitizingId||target.isBuilding||target.healthless||target.side===trail.side||target.def.combat.movementType!=='ground'||target.def.combat.groundEffectImmune)continue;
+        if(!target.alive||target.id===trail.sourceId||target.banished||target.engulfedBy||target.possessingId||target.parasitizingId||target.isBuilding||target.healthless||target.side===trail.side||!groundAffected(target,this.time))continue;
         if(!segments.some(s=>projectSegment(target,s.from,s.to).distance<=trail.width/2+target.radius+EPS))continue;
         let clock=(trail.exposure[target.id]||0)+dt;
         while(target.alive&&clock+EPS>=trail.interval){
@@ -1442,7 +1442,8 @@ export class ArenaEngine {
         if(target){s.until=this.time;this.push(target,u,3);this.status(target,'stun',s.stunDuration,0,this._sourceFor(s),{scheduled:true});this.fx('wave',u.x,u.y,{side:u.side,radius:.875,color:'#f4dca0'});}
       }
       while(s.nextTick<=Math.min(this.time,s.until)+EPS){
-        if(s.kind==='bleed')this.damage(this._sourceFor(s),u,this.maxHealth(u)*.01,{kind:'dot',secondary:true});
+        if(s.kind==='absoluteRoot')this.damage(this._sourceFor(s),u,u.hp*.03,{kind:'dot',secondary:true});
+        else if(s.kind==='bleed')this.damage(this._sourceFor(s),u,this.maxHealth(u)*.01,{kind:'dot',secondary:true});
         else if(s.kind==='poison'||s.kind==='burn'){
           const source=this._sourceFor(s);
           const critical=!!s.canCrit&&!!source&&this.random()<this.statValue(source,'criticalChance')/100;
@@ -1495,7 +1496,7 @@ export class ArenaEngine {
       if(!u.statuses.some(s=>s.kind==='vortexPull'&&s.fieldId===field.id))continue;
       const fraction=Math.min(1,dt/Math.max(dt,field.until-this.time+dt));
       const p={x:u.x+(field.x-u.x)*fraction,y:u.y+(field.y-u.y)*fraction};
-      if(u.def.combat?.movementType!=='flying'&&(!this.isWalkable(p)||gateTravelBlocked(this,u,p)))continue;
+      if(!isFlying(u,this.time)&&(!this.isWalkable(p)||gateTravelBlocked(this,u,p)))continue;
       if(this.castles.some(c=>c.alive&&distance(p,c)<c.radius+u.radius))continue;
       u.x=p.x;u.y=p.y;
       this._resetWaypoint(u);
@@ -1561,16 +1562,24 @@ export class ArenaEngine {
       }
       if(field.kind==='poison-cloud'){
         for(const u of targets){
-          if(field.poisoned[u.id]||u.isBuilding||u.healthless||u.def.combat.movementType!=='ground'||u.def.combat.groundEffectImmune)continue;
+          if(field.poisoned[u.id]||u.isBuilding||u.healthless||!groundAffected(u,this.time))continue;
           if(this.status(u,'poison',3*STATUS_INTERVALS.poison,0,field.source,{amount:5,stack:true,groundOnly:true,scheduled:true,area:true}))field.poisoned[u.id]=true;
         }
         continue;
       }
       if(field.kind==='suppression'){this._fieldStatus(field,targets,'suppression',1);continue;}
-      if(field.kind==='nightfall-curse')this._fieldStatus(field,targets,'curse',field.rule.magnitude);
+      if(this.absoluteEffects&&(field.kind==='roots'||field.kind==='nightfall-curse')){
+        // One application per field, so Cleanse and flexibility remain effective.
+        field.affected??=new Set();
+        const root=field.kind==='roots';
+        for(const u of targets){
+          if(u.isBuilding||field.affected.has(u.id))continue;
+          if(this.status(u,root?'absoluteRoot':'absoluteCurse',field.until-this.time,root?0:field.rule.magnitude,field.source,{area:true,scheduled:true}))field.affected.add(u.id);
+        }
+      }else if(field.kind==='nightfall-curse')this._fieldStatus(field,targets,'curse',field.rule.magnitude);
       else for(const u of targets)this.status(u,'slow',.1,.15,field.source,{groundOnly:true,area:true});
       if(field.left>0&&field.next<=this.time+EPS){
-        for(const u of targets){if(field.kind!=='roots'||!u.def.combat.groundEffectImmune)this.damage(field.source,u,field.attack.damage,{kind:'spell'});}
+        for(const u of targets){if(field.kind!=='roots'||!u.def.combat.groundEffectImmune||groundedFlyer(u,this.time))this.damage(field.source,u,field.attack.damage,{kind:'spell'});}
         for(const c of this.castles.filter(c=>c.alive&&c.side!==field.side&&this._inside(c,field,field.shape)))this.damage(field.source,c,field.castleAttack.damage,{kind:'spell'});
         field.left--;field.next+=field.interval;
       }
@@ -1628,7 +1637,7 @@ export class ArenaEngine {
     }
   }
   _separation(){
-    const bodies=this.units.filter(u=>u.alive&&!u.engulfedBy&&!u.banished&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto&&!u.rayDash&&!u.isBuilding&&u.def.combat.movementType!=='flying');
+    const bodies=this.units.filter(u=>u.alive&&!u.engulfedBy&&!u.banished&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto&&!u.rayDash&&!u.isBuilding&&!isFlying(u,this.time));
     const count=bodies.length;
     if(count>=32 && this.scanner===undefined)this.scanner=createScanner()??undefined;
     const scanner=this.scanner;
@@ -1662,6 +1671,18 @@ export class ArenaEngine {
     }
     return true;
   }
+  _burstCurse(unit){
+    const curse=active(unit,'absoluteCurse',this.time).sort((a,b)=>b.until-a.until)[0];
+    if(!curse)return;
+    const source=this._sourceFor(curse),radius=2;
+    // The bonus is added to the remaining time, so 2s becomes 5s.
+    const duration=(curse.until-this.time)*2.5;
+    this.fx('explosion',unit.x,unit.y,{side:source?.side??1-unit.side,radius,color:'#e38bff'});
+    for(const target of this.near(unit,radius,t=>!t.isBuilding&&!t.healthless&&t.side===unit.side&&(!source||this.isEnemy(source,t)))){
+      this.damage(source,target,14,{kind:'ability',secondary:true,accuracyChecked:true});
+      if(target.alive)this.status(target,'absoluteCurse',duration,curse.magnitude,source,{area:true,scheduled:true});
+    }
+  }
   _drainDeaths(){
     let processed=0;
     while(this.deaths.length&&processed++<2048){
@@ -1674,6 +1695,7 @@ export class ArenaEngine {
       for(const captive of this.captivesOf(u))this.releaseEngulfed(captive);
       if(u.engulfedBy)this.releaseEngulfed(u);
       this._spreadInk(u);
+      if(!u.isBuilding)this._burstCurse(u);
       if(!u.isBuilding)for(const mark of active(u,'soulMark',this.time)){
         const form=this.cards.get(mark.summonFormId);
         if(form&&[0,1].includes(mark.summonSide)){
@@ -1714,7 +1736,7 @@ export class ArenaEngine {
         const fraction=step/steps,point={x:a.x+(b.x-a.x)*fraction+nx*offset,y:a.y+(b.y-a.y)*fraction+ny*offset};
         const key=`${point.x.toFixed(4)},${point.y.toFixed(4)}`;
         if(seen.has(key)||!this.isDeployable(point,side,buildings))continue;
-        if(building&&visible.some(u=>u.alive&&!u.engulfedBy&&u.def.combat?.movementType!=='flying'&&distance(u,point)<u.radius+.5))continue;
+        if(building&&visible.some(u=>u.alive&&!u.engulfedBy&&!isFlying(u,this.time)&&distance(u,point)<u.radius+.5))continue;
         seen.add(key);candidates.push(point);
       }
     }

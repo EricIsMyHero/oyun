@@ -7,7 +7,7 @@ import { paintBiome, paintEnvironment } from './biomes.mjs';
 import { projectPoint, projectDirection, unprojectPoint, transformWorld, atlasView } from './projection.mjs';
 import { SCENES, STRUCTURES, LAVA_SURFACE, paintScene, paintStructure, paintPreviewBackdrop } from './scene-art.mjs';
 import { ArenaCamera, CAMERA } from './camera.mjs';
-import { statValue } from './statuses.mjs';
+import { groundedFlyer, statValue } from './statuses.mjs';
 import { paintTree, paintRock, paintFern } from './art.mjs';
 import { ICON_PATHS, statusBadges, statusVisual, fieldVisual, effectColor, nativeCharge } from './visuals.mjs';
 
@@ -699,12 +699,12 @@ export class ArenaRenderer {
 
   unit(ctx,u,state,ui,ghost=false) {
     const s=this.view.scale,side=u.side??0,color=TEAM[side];
-    const movement=u.def?.combat?.movementType||u.def?.raw?.combatStats?.movementType||'ground';
+    const movement=groundedFlyer(u,state?.time||0)?'ground':u.def?.combat?.movementType||u.def?.raw?.combatStats?.movementType||'ground';
     const time=state?.time||0,p=this.screenAt(u),selected=ui.selectedUnitId===u.id&&!ghost;
     const size=clamp(s*.86,12,34)*(u.isBuilding?1.2:u.rayFusion?1.15:1);
     const phase=String(u.id||'').split('').reduce((sum,c)=>sum+c.charCodeAt(0),0);
     const statuses=(u.statuses||[]).filter(st=>(st.until??Infinity)>time);
-    if(state&&groundAffected(u)&&waterContains(this.map,u))statuses.push({kind:'movementSlow',magnitude:state.arena.surge ? .33 : .15,until:Infinity});
+    if(state&&groundAffected(u,time)&&waterContains(this.map,u))statuses.push({kind:'movementSlow',magnitude:state.arena.surge ? .33 : .15,until:Infinity});
     const floating=(movement==='flying'?s*(.77+Math.sin(time*4+phase)*.06):movement==='hovering'?s*(.19+Math.sin(time*3+u.x)*.05):0)+(statuses.some(st=>st.kind==='airborne')?s*.9:0);
     const stride=u.moving?Math.sin(time*11+phase)*size*.045:0;
     const py=p.y-floating-Math.abs(stride)*.4,bodyY=py-size*.57;
@@ -910,12 +910,12 @@ export class ArenaRenderer {
     if(kinds.has('stun'))for(let i=0;i<3;i++){
       const angle=time*2.5+i*Math.PI*2/3;glyph(ctx,'stun',p.x+Math.cos(angle)*size*.65,headY-size*.65+Math.sin(angle)*size*.2,size*.2,'#ffe09b');
     }
-    if(kinds.has('root')){
+    if(kinds.has('root')||kinds.has('absoluteRoot')){
       ctx.strokeStyle='#b7da8cbf';ctx.lineWidth=1.4;
       for(let i=0;i<4;i++){const x=p.x+(i-1.5)*size*.25;ctx.beginPath();ctx.moveTo(x-size*.18,py+size*.1);ctx.quadraticCurveTo(x+size*.25,py-size*.4,x,py-size*.32);ctx.stroke();}
     }
-    if(kinds.has('curse')||kinds.has('silence')||kinds.has('imprisonment')){
-      const color=kinds.has('curse')?'#e6a4f4':'#dfb1ff';
+    if((kinds.has('curse')||kinds.has('absoluteCurse'))||kinds.has('silence')||kinds.has('imprisonment')){
+      const color=(kinds.has('curse')||kinds.has('absoluteCurse'))?'#e6a4f4':'#dfb1ff';
       ellipse(ctx,p.x,py-size*.32,size*.64,size*.78,null,color+'66',1);
       for(let i=0;i<3;i++){const a=-time*.8+i*2.1;ellipse(ctx,p.x+Math.cos(a)*size*.64,py-size*.32+Math.sin(a)*size*.78,1.1,1.1,color);}
     }

@@ -25,7 +25,11 @@ const server=http.createServer(async(req,res)=>{
     await page.goto(process.env.ARENA_EFFECTS_URL||`http://127.0.0.1:${server.address().port}${prefix}arena/?arena=verdant`,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>window.arenaApp?.catalog?.cards?.length===186);
     assert.equal(await page.evaluate(()=>arenaApp.catalog.cards.filter(c=>c.ready).length),148,'all roots including the authored Ray form IDs are ready');
+    const toggle=page.locator('#absolute-effects');
+    assert.equal(await toggle.isChecked(),false);
+    await toggle.check();
     await page.locator('#quick-build').click();await page.locator('#start-match').click();
+    assert.equal(await page.evaluate(()=>arenaApp.engine.absoluteEffects),true);
     const fixture=await page.evaluate(()=>{
       const a=arenaApp,e=a.engine;e.bot=false;e.setPaused(true);e.state.units=[];e.state.effects=[];e.state.time=0;
       for(const c of e.castles)c.cooldown=Infinity;
@@ -37,7 +41,7 @@ const server=http.createServer(async(req,res)=>{
         const[u]=e.spawn(d,0,{x,y},1,{count:1,positions:[{x,y}]});u.cooldown=Infinity;
         for(const kind of kinds)e.status(u,kind,12,.25,null,{amount:0});return u;
       };
-      const combined=spawn('hammies',21,14,['frozen','slow','poison']);
+      const combined=spawn('hammies',21,14,['frozen','slow','poison','absoluteRoot']);
       spawn('hammies',18.5,13,['frozen']);spawn('hammies',24,13,['poison']);spawn('hammies',21,17,['burn']);spawn('hammies',18,18,['stun']);spawn('hammies',24,16,['curse']);spawn('hammies',23,19,['root']);
       const gloop=spawn('gloop',18,15.5,[]);e.state.time=2;e._lifeDecay(gloop);e.state.effects=e.state.effects.filter(f=>f.type==='lifeLoss');
       a.renderer.focusAt({x:21,y:14});window.effectsFixture={combined,gloop};
@@ -77,13 +81,14 @@ const server=http.createServer(async(req,res)=>{
     const point=await page.evaluate(()=>{const p=arenaApp.renderer.screenAt(effectsFixture.combined),b=document.getElementById('arena-canvas').getBoundingClientRect();return{x:b.left+p.x,y:b.top+p.y};});
     await page.evaluate(()=>arenaApp.engine.setPaused(false));
     await page.mouse.click(point.x,point.y);await page.locator('#inspector').waitFor({state:'visible'});
-    for(const kind of['frozen','slow','poison'])assert.equal(await page.locator(`#inspector [data-status="${kind}"] svg`).count(),1,`${kind} has a vector icon and a readable text label`);
+    for(const kind of['frozen','slow','poison','absoluteRoot','absoluteCurse'])assert.equal(await page.locator(`#inspector [data-status="${kind}"] svg`).count(),1,`${kind} has a vector icon and a readable text label`);
     await page.screenshot({path:'/tmp/oyun-effects-v36-inspector.png',fullPage:true});await page.locator('#inspector-close').click();
     await page.evaluate(()=>{arenaApp.engine.setPaused(true);arenaApp.renderer.zoomBy(.5);arenaApp.renderer.focusAt(effectsFixture.combined);});
     await page.screenshot({path:'/tmp/oyun-effects-v36-zoom50.png',fullPage:true});
     await page.setViewportSize({width:390,height:844});await page.waitForTimeout(100);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'effects do not cause horizontal overflow');
     await page.screenshot({path:'/tmp/oyun-effects-v36-mobile.png',fullPage:true});
+    if(process.argv.includes('--effects-only')){assert.deepEqual(errors,[]);console.log('Arena effect and inspector checks passed');return;}
     await page.setViewportSize({width:1440,height:1000});
     const charges=await page.evaluate(async()=>{
       const {nativeCharge}=await import('./js/visuals.mjs');const a=arenaApp;a.startMatch();const e=a.engine;e.bot=false;e.state.units=[];e.state.fields=[];e.state.effects=[];for(const c of e.castles)c.cooldown=Infinity;

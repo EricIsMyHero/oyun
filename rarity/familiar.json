@@ -305,8 +305,7 @@
       "flexibility": "0%",
       "shieldtakendamage": "100%",
       "life": "-"
-    }
-    ],
+    },
     "showlevels": {
       "level1": "Shield +15%  |  300 » 345",
       "level2": "Damage Reduction +5%  |  0% » 5%",

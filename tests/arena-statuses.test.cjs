@@ -232,3 +232,45 @@ test('Giga Bomb applies its impact and ten one-second burns to units and castles
   e.step(9.1);close(target.hp,750);close(e.castles[1].hp,675);
   assert.equal(e.statusSources.size,0);
 });
+
+test('Absolute Root grounds flyers until expiry and ticks on current health',async()=>{
+  const {e,make}=await fixture(),u=make(1),caster=make(0);
+  Object.assign(u.def.combat,{movementType:'flying',groundEffectImmune:true});
+  const {groundAffected}=await import('../arena/js/environment.mjs');
+  e.status(u,'Absolute Root',2,0,caster);
+  assert.ok(e._canHit(caster,u,'ground')&&groundAffected(u,e.time));
+  assert.ok(!e._canHit(caster,u,'air'));
+  e.step(1);close(u.hp,970);
+  e.step(1);close(u.hp,940.9);
+  assert.ok(e._canHit(caster,u,'air')&&!groundAffected(u,e.time));
+  e.status(u,'absoluteRoot',5,0,caster);e.cleanse(u);
+  assert.ok(e._canHit(caster,u,'air'));
+});
+
+test('Absolute Curse bursts once and passes two remaining seconds as five',async()=>{
+  const {e,make}=await fixture(),caster=make(0,17),u=make(1),v=make(1,19),far=make(1,22);
+  e.status(u,'Absolute Curse',2,0,caster);
+  e.damage(caster,u,100,{kind:'ability',accuracyChecked:true});close(u.hp,875);
+  e.damage(caster,u,1000,{kind:'ability',accuracyChecked:true});e._drainDeaths();
+  close(v.hp,986);close(caster.hp,1000);close(far.hp,1000);
+  const curse=v.statuses.find(s=>s.kind==='absoluteCurse');
+  close(curse.until-e.time,5);assert.equal(curse.sourceId,caster.id);
+  e.cleanse(v);e.damage(caster,v,2000,{kind:'ability',accuracyChecked:true});e._drainDeaths();
+  close(far.hp,1000);assert.equal(far.statuses.length,0);
+});
+
+test('Only empowered spell fields grant absolute effects, once per card',async()=>{
+  for(const [id,kind] of [['roots','absoluteRoot'],['nightfall-curse','absoluteCurse']]){
+    for(const enabled of [false,true]){
+      const {e,make,catalog}=await fixture(),u=make(1);
+      e.absoluteEffects=enabled;
+      e._applySpell(0,catalog.spells.find(s=>s.id===id),u,id);e._fields();
+      const status=u.statuses.find(s=>s.kind===kind);
+      assert.equal(!!status,enabled);
+      if(enabled){
+        close(status.until,e.state.fields[0].until);
+        e.cleanse(u);e._fields();assert.ok(!u.statuses.some(s=>s.kind===kind));
+      }
+    }
+  }
+});

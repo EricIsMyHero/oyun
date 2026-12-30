@@ -2,8 +2,8 @@ import { clamp, num } from './rules.mjs';
 
 // Canonical status rules from data/info.json. Native cards still supply their
 // own damage, duration, radius and thresholds; prose is never executed at runtime.
-export const STATUS_INTERVALS=Object.freeze({burn:1,poison:.75,bleed:1,regen:1});
-export const NEGATIVE_STATUSES=new Set(['slow','movementSlow','stun','root','silence','blind','poison','burn','bleed','curse','marked','vortexPull','misfortune','imprisonment','suppression','healBlock','fear','conversion','statReduction','airborne','betrayal','frozen','taunted','knockback','engulfed','soulMark','ink','parasite','weakness','absoluteWeakness']);
+export const STATUS_INTERVALS=Object.freeze({burn:1,poison:.75,bleed:1,regen:1,absoluteRoot:1});
+export const NEGATIVE_STATUSES=new Set(['slow','movementSlow','stun','root','silence','blind','poison','burn','bleed','curse','marked','vortexPull','misfortune','imprisonment','suppression','healBlock','fear','conversion','statReduction','airborne','betrayal','frozen','taunted','knockback','engulfed','soulMark','ink','parasite','weakness','absoluteWeakness','absoluteRoot','absoluteCurse']);
 export const STACKING_STATUSES=new Set(['burn','poison','bleed','slow','frozen']);
 export const SINGLE_TARGET_STATUSES=new Set(['berserk','untargetable','reflection','fearless','imprisonment','betrayal']);
 export const STATUS_HIERARCHY=Object.freeze([
@@ -11,19 +11,21 @@ export const STATUS_HIERARCHY=Object.freeze([
   ['predominance'],
   ['betrayal','airborne','imprisonment'],
   ['cleanse'],
-  ['root','misfortune','stun','curse','marked','vortexPull','blind','statReduction','slow','burn','poison','frozen','bleed','knockback','taunt','taunted','silence','weakness','absoluteWeakness'],
+  ['root','misfortune','stun','curse','marked','vortexPull','blind','statReduction','slow','burn','poison','frozen','bleed','knockback','taunt','taunted','silence','weakness','absoluteWeakness','absoluteRoot','absoluteCurse'],
   ['invisible','reflection','fearless','berserk','regen'],
 ].map(tier=>Object.freeze(tier)));
 const ranks=new Map(STATUS_HIERARCHY.flatMap((tier,index)=>tier.map(kind=>[kind,STATUS_HIERARCHY.length-index])));
 const BONUS_STATUSES=new Set(['damageBonus','attackHaste','speedBonus','protection','defense','spellProtection','allStatsBonus','blessedShield']);
 const SUPPRESSED_STATS=new Set(['healrecovery','lifesteal','lifestealChance','criticalChance','criticDamage','shieldrecovery']);
-const aliases={heal:'regen',healing:'regen',bleeding:'bleed',invisibility:'invisible',reflection:'reflection',statreduction:'statReduction',knockback:'knockback',movementslow:'movementSlow',healblock:'healBlock',attackhaste:'attackHaste',damagebonus:'damageBonus',speedbonus:'speedBonus',absoluteweakness:'absoluteWeakness'};
+const aliases={absoluteroot:'absoluteRoot',absolutecurse:'absoluteCurse',heal:'regen',healing:'regen',bleeding:'bleed',invisibility:'invisible',reflection:'reflection',statreduction:'statReduction',knockback:'knockback',movementslow:'movementSlow',healblock:'healBlock',attackhaste:'attackHaste',damagebonus:'damageBonus',speedbonus:'speedBonus',absoluteweakness:'absoluteWeakness'};
 // Locked possession is deliberately outside the set removed by Cleanse.
 const canonical=['blessed','regen','burn','poison','bleed','untouchable','immortal','predominance','fearless','taunt','taunted','cleanse','berserk','invisible','untargetable','reflection','possession',...NEGATIVE_STATUSES];
 const names=new Map(canonical.map(name=>[name.toLowerCase(),name]));
 export const statusKind=name=>aliases[String(name).replace(/[\s_-]/g,'').toLowerCase()]||names.get(String(name).toLowerCase())||name;
-export const statusesAt=(u,kind,time)=>(u?.statuses||[]).filter(s=>s.kind===kind&&s.until>time+1e-7);
+export const statusesAt=(u,kind,time)=>(u?.statuses||[]).filter(s=>(s.kind===kind||kind==='root'&&s.kind==='absoluteRoot'||kind==='curse'&&s.kind==='absoluteCurse')&&s.until>time+1e-7);
 export const hasStatus=(u,kind,time)=>statusesAt(u,kind,time).length>0;
+export const groundedFlyer=(u,time)=>u?.def?.combat?.movementType==='flying'&&hasStatus(u,'absoluteRoot',time);
+export const isFlying=(u,time)=>u?.def?.combat?.movementType==='flying'&&!groundedFlyer(u,time);
 export const bonusMultiplier=(u,time)=>hasStatus(u,'absoluteWeakness',time)?.7:1;
 export const canApplyStatuses=(u,time)=>!hasStatus(u,'absoluteWeakness',time);
 export function statusMagnitude(u,kind,time){
@@ -95,7 +97,7 @@ export function statusParameters(kind,magnitude,extra={}) {
   if(kind==='slow')magnitude=extra.nortex ? .02 : clamp(num(magnitude),.1,.95);
   if(kind==='blind')magnitude=clamp(num(magnitude),.125,1);
   if(kind==='misfortune')magnitude=clamp(num(magnitude),.1,1);
-  if(kind==='curse')magnitude=Math.max(.25,num(magnitude));
+  if(kind==='curse'||kind==='absoluteCurse')magnitude=Math.max(.25,num(magnitude));
   if(kind==='statReduction') {
     params.stats={...(extra.stats||{}),...(extra.stat?{[extra.stat]:magnitude}:{})};
     if(!Object.entries(params.stats).some(([,value])=>Number.isFinite(value)&&value>0))return null;

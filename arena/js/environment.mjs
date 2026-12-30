@@ -1,8 +1,9 @@
+import { groundedFlyer } from './statuses.mjs';
 import { distance, inRect, projectSegment } from './map.mjs';
 
 const EPS=1e-7;
 const present=u=>u.alive&&!u.isBuilding&&!u.banished&&!u.engulfedBy&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto;
-export const groundAffected=u=>u.def?.combat?.movementType==='ground'&&!u.def.combat.groundEffectImmune;
+export const groundAffected=(u,time)=>groundedFlyer(u,time)||u.def?.combat?.movementType==='ground'&&!u.def.combat.groundEffectImmune;
 export const isArenaNight=time=>(time+EPS)%90>=60;
 export const inArenaShadow=(map,point)=>(map.shadowZones||[]).some(zone=>distance(zone,point)<=zone.radius+EPS);
 export function waterContains(map,point) {
@@ -13,7 +14,7 @@ export function createEnvironment(map) {
     orb:['lava','prison'].includes(map.theme)?{...map.center,available:true,radius:.65,pickedBy:null,respawnAt:null,bonusUntil:[0,0]}:null};
 }
 export function terrainSlow(engine,unit) {
-  return groundAffected(unit)&&waterContains(engine.map,unit)?(engine.state.arena.surge ? .33 : .15):0;
+  return groundAffected(unit,engine.time)&&waterContains(engine.map,unit)?(engine.state.arena.surge ? .33 : .15):0;
 }
 // All phase clocks use simulation time; pausing never advances hazards or orbs.
 export function tickEnvironment(engine,dt) {
@@ -29,7 +30,7 @@ export function tickEnvironment(engine,dt) {
     const start=Math.floor((time+EPS)/45)*45;
     arena.nextPhaseAt=arena.lavaActive?start+15:start+45;
     for(const u of engine.units) {
-      if(!present(u)||!groundAffected(u)||!arena.lavaActive||!inRect(u,map.plaza)) {delete u.lavaExposure;continue;}
+      if(!present(u)||!groundAffected(u,engine.time)||!arena.lavaActive||!inRect(u,map.plaza)) {delete u.lavaExposure;continue;}
       u.lavaExposure=(u.lavaExposure||0)+dt;
       while(u.alive&&u.lavaExposure+EPS>=1) {
         u.lavaExposure-=1;

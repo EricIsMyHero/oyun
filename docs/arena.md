@@ -1358,3 +1358,12 @@ orb suppression, navigation, native-card hits and bot play. Run
 `node tests/arena-topology.browser.cjs` for desktop/phone previews, actual
 teleports, gate closing, orb removal/return, and the combined objective HUD.
 Set `ARENA_TOPOLOGY_URL` to verify the deployed build.
+
+### Absolute effects
+
+Enable **Absolute effects for both teams** in battle preparation to empower Roots and Nightfall Curse for that match. Replays keep the setting. By default both spells retain their normal rules.
+
+Each spell applies its enhanced status once per enemy card for the remaining field duration. Leaving the area does not remove it. Cleanse removes it even inside the field.
+
+- Absolute Root immobilizes the card and brings flyers into ground targeting range. Each second it deals damage based on 3% of current health.
+- Absolute Curse retains the spell's damage amplification. A cursed death causes one burst within 2 tiles, using the longest remaining Absolute Curse. The burst deals 14 base damage before spreading the effect to survivors for 2.5 times the remaining duration, subject to their normal status modifiers.
