@@ -391,7 +391,7 @@ function startMatch(options={}) {
     if($('inspector').open)closeInspector();
     state.pauseReasons.clear();
     playback=null;
-    state.engine=recordMatch({cards:state.catalog.cards,spells:state.catalog.spells,deck:[...state.deck],spellDeck:[...state.spellDeck],formChoices:{...state.formChoices},seed:state.seed++,bot:true,absoluteEffects:$('absolute-effects').checked,botStyle:$('bot-style').value,arenaId:options.arenaId||new URLSearchParams(location.search).get('arena')||'random'});
+    state.engine=recordMatch({cards:state.catalog.cards,spells:state.catalog.spells,deck:[...state.deck],spellDeck:[...state.spellDeck],formChoices:{...state.formChoices},seed:state.seed++,bot:true,botStyle:$('bot-style').value,arenaId:options.arenaId||new URLSearchParams(location.search).get('arena')||'random'});
     beginBattle();
     return true;
   } catch (error) {toast(`Unable to start this deck: ${error.message}`,true);return false;}

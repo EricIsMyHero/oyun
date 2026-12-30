@@ -155,7 +155,7 @@ test('Giga Bomb scales each castle burn tick with current vision',async()=>{
   near(e.damage(scout,castle,10,{kind:'attack',secondary:true}).total,10);
 });
 
-test('Nightfall amplifies incoming damage inside its four-tile area only',async()=>{
+test('Nightfall afflicts cards in its four-tile area until the curse expires even after leaving',async()=>{
   const {e,unit,cast}=await fixture();
   const target=unit(1,23.9,14),outside=unit(1,24.5,14),source=unit(0,21,14);
   cast('nightfall-curse');
@@ -164,6 +164,8 @@ test('Nightfall amplifies incoming damage inside its four-tile area only',async(
   near(e.damage(source,target,20,{kind:'spell'}).total,30);
   target.x=25;
   e.step(.05);
+  near(e.damage(source,target,20,{kind:'spell'}).total,30);
+  e.step(6.3);
   near(e.damage(source,target,20,{kind:'spell'}).total,20);
 });
 

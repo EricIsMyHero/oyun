@@ -244,7 +244,8 @@ test('Absolute Root grounds flyers until expiry and ticks on current health',asy
   e.step(1);close(u.hp,940.9);
   assert.ok(e._canHit(caster,u,'air')&&!groundAffected(u,e.time));
   e.status(u,'absoluteRoot',5,0,caster);e.cleanse(u);
-  assert.ok(e._canHit(caster,u,'air'));
+  assert.ok(e._canHit(caster,u,'ground'));
+  e.status(u,'predominance',2);assert.ok(e._canHit(caster,u,'air'));
 });
 
 test('Absolute Curse bursts once and passes two remaining seconds as five',async()=>{
@@ -255,22 +256,35 @@ test('Absolute Curse bursts once and passes two remaining seconds as five',async
   close(v.hp,986);close(caster.hp,1000);close(far.hp,1000);
   const curse=v.statuses.find(s=>s.kind==='absoluteCurse');
   close(curse.until-e.time,5);assert.equal(curse.sourceId,caster.id);
-  e.cleanse(v);e.damage(caster,v,2000,{kind:'ability',accuracyChecked:true});e._drainDeaths();
+  far.x=20;e.status(v,'predominance',2);e.damage(caster,v,2000,{kind:'ability',accuracyChecked:true});e._drainDeaths();
   close(far.hp,1000);assert.equal(far.statuses.length,0);
 });
 
-test('Only empowered spell fields grant absolute effects, once per card',async()=>{
+test('All Absolute effects belong to Tier 3 and resist Cleanse',async()=>{
+  const {STATUS_HIERARCHY}=await import('../arena/js/statuses.mjs');
+  const {e,make}=await fixture();
+  for(const kind of ['absoluteWeakness','absoluteRoot','absoluteCurse']){
+    assert.ok(STATUS_HIERARCHY[2].includes(kind));
+    const u=make(1);
+    e.status(u,kind,3);e.cleanse(u);
+    assert.ok(u.statuses.some(s=>s.kind===kind));
+    e.status(u,'predominance',1);
+    assert.ok(!u.statuses.some(s=>s.kind===kind));
+    assert.equal(e.status(u,kind,3),null);
+  }
+});
+
+test('Roots and Nightfall Curse always apply their Absolute effect once per enemy card',async()=>{
   for(const [id,kind] of [['roots','absoluteRoot'],['nightfall-curse','absoluteCurse']]){
-    for(const enabled of [false,true]){
-      const {e,make,catalog}=await fixture(),u=make(1);
-      e.absoluteEffects=enabled;
-      e._applySpell(0,catalog.spells.find(s=>s.id===id),u,id);e._fields();
+    for(const side of [0,1]){
+      const {e,make,catalog}=await fixture(),u=make(1-side,18),ally=make(side,19);
+      e._applySpell(side,catalog.spells.find(s=>s.id===id),u,id);e._fields();
       const status=u.statuses.find(s=>s.kind===kind);
-      assert.equal(!!status,enabled);
-      if(enabled){
-        close(status.until,e.state.fields[0].until);
-        e.cleanse(u);e._fields();assert.ok(!u.statuses.some(s=>s.kind===kind));
-      }
+      assert.ok(status);close(status.until,e.state.fields[0].until);
+      assert.ok(!ally.statuses.some(s=>s.kind===kind));
+      e.cleanse(u);e._fields();assert.ok(u.statuses.includes(status));
+      e.status(u,'predominance',.1);e.step(.2);
+      assert.ok(!u.statuses.some(s=>s.kind===kind));
     }
   }
 });

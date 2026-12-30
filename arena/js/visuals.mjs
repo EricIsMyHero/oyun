@@ -99,8 +99,8 @@ export function nativeCharge(unit,time=0){
 }
 
 const FIELDS=Object.freeze({
-  roots:{label:'Roots',color:'#a9d77f',icon:'root',texture:'roots'},
-  'nightfall-curse':{label:'Nightfall Curse',color:'#c3a0f7',icon:'curse',texture:'runes'},
+  roots:{label:'Roots',color:'#a9d77f',icon:'absoluteRoot',texture:'roots'},
+  'nightfall-curse':{label:'Nightfall Curse',color:'#c3a0f7',icon:'absoluteCurse',texture:'runes'},
   suppression:{label:'Spirit of the Wild',color:'#8bdfdc',icon:'lock',texture:'runes'},
   'void-rift':{label:'Void Rift',color:'#c7a0ff',icon:'wind',texture:'runes'},
   'black-hole':{label:'Black Hole',color:'#ad7bdf',icon:'wind',texture:'runes'},

@@ -26,8 +26,8 @@ test('only the stronger vulnerability applies, Flexibility applies once, and pos
   close(e.status(u,'slow',4,.2).until,4*1.5*.8);
   close(e.status(u,'curse',4,.25).until,4*1.33*.8);
   close(e.status(u,'Heal',4,1).until,4);assert.equal(e.status(u,'blind',Infinity,.25).until,Infinity);
-  const before=e.status(u,'root',2).until;e.cleanse(u);assert.equal(u.statuses.length,1,'Cleanse keeps Heal');
-  e.status(u,'root',2);close(u.statuses.find(s=>s.kind==='root').until,1.6);assert.ok(before>1.6);
+  const before=e.status(u,'root',2).until;e.cleanse(u);assert.deepEqual(u.statuses.map(s=>s.kind),['absoluteWeakness','regen']);
+  close(e.status(u,'root',2).until,before);assert.ok(before>1.6);
 });
 
 test('adding vulnerability does not retroactively extend effects already applied',async()=>{
@@ -41,7 +41,8 @@ test('Absolute Weakness blocks outgoing positive and negative effects, including
   assert.equal(e.cleanse(ally,{source:u}),false);assert.equal(e.push(enemy,u,1),false);close(enemy.x,16);
   e.useAbility(u,()=>assert.equal(e.status(enemy,'stun',2),null),'an inferred native caster is also blocked');
   close(e.damage(u,enemy,10,{kind:'ability'}).total,10);
-  e.cleanse(u);assert.ok(e.status(enemy,'slow',2,.2,u));
+  e.cleanse(u);assert.equal(e.status(enemy,'slow',2,.2,u),null);
+  e.status(u,'predominance',1);assert.ok(e.status(enemy,'slow',2,.2,u));
 });
 
 test('a previously applied damage-over-time packet continues after its caster receives Absolute Weakness',async()=>{
@@ -87,7 +88,7 @@ test('priority resolves removal interactions: Stun leaves Heal, Reflection and B
 test('Cleanse removes lower negative effects but preserves high controls and all positive buffs',async()=>{
   const {e,spawn}=await fixture(),u=spawn();
   for(const kind of['regen','reflection','frozen','weakness','absoluteWeakness','airborne','betrayal','imprisonment'])e.status(u,kind,8,1);
-  e.cleanse(u);assert.deepEqual(u.statuses.map(s=>s.kind),['regen','reflection','airborne','betrayal','imprisonment']);
+  e.cleanse(u);assert.deepEqual(u.statuses.map(s=>s.kind),['regen','reflection','absoluteWeakness','airborne','betrayal','imprisonment']);
   e.status(u,'predominance',2);assert.deepEqual(u.statuses.map(s=>s.kind),['regen','reflection','predominance']);
   assert.equal(e.status(u,'weakness',4),null);assert.equal(e.status(u,'absoluteWeakness',4),null);
 });
@@ -100,7 +101,8 @@ test('Predominance can release Imprisonment while Cleanse cannot, without leavin
 
 test('Weakness and Absolute Weakness do not override Whisper native locked possession',async()=>{
   const {e,spawn}=await fixture(),whisper=spawn('whisper'),target=spawn('hammies',1,15.5);
-  e.status(whisper,'absoluteWeakness',2);assert.equal(e.possess(whisper,target),false);e.cleanse(whisper);assert.equal(e.possess(whisper,target),true);
+  e.status(whisper,'absoluteWeakness',2);assert.equal(e.possess(whisper,target),false);e.cleanse(whisper);assert.equal(e.possess(whisper,target),false);
+  e.status(whisper,'predominance',1);assert.equal(e.possess(whisper,target),true);
   const until=whisper.whisperState.until;e.status(target,'absoluteWeakness',2);e.cleanse(target);assert.equal(target.possessedBy,whisper.id);close(whisper.whisperState.until,until);
 });
 

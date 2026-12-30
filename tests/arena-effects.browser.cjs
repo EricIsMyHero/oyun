@@ -25,11 +25,7 @@ const server=http.createServer(async(req,res)=>{
     await page.goto(process.env.ARENA_EFFECTS_URL||`http://127.0.0.1:${server.address().port}${prefix}arena/?arena=verdant`,{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>window.arenaApp?.catalog?.cards?.length===186);
     assert.equal(await page.evaluate(()=>arenaApp.catalog.cards.filter(c=>c.ready).length),148,'all roots including the authored Ray form IDs are ready');
-    const toggle=page.locator('#absolute-effects');
-    assert.equal(await toggle.isChecked(),false);
-    await toggle.check();
     await page.locator('#quick-build').click();await page.locator('#start-match').click();
-    assert.equal(await page.evaluate(()=>arenaApp.engine.absoluteEffects),true);
     const fixture=await page.evaluate(()=>{
       const a=arenaApp,e=a.engine;e.bot=false;e.setPaused(true);e.state.units=[];e.state.effects=[];e.state.time=0;
       for(const c of e.castles)c.cooldown=Infinity;

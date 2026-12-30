@@ -9,9 +9,9 @@ export const SINGLE_TARGET_STATUSES=new Set(['berserk','untargetable','reflectio
 export const STATUS_HIERARCHY=Object.freeze([
   ['untargetable','untouchable','immortal'],
   ['predominance'],
-  ['betrayal','airborne','imprisonment'],
+  ['betrayal','airborne','imprisonment','absoluteWeakness','absoluteRoot','absoluteCurse'],
   ['cleanse'],
-  ['root','misfortune','stun','curse','marked','vortexPull','blind','statReduction','slow','burn','poison','frozen','bleed','knockback','taunt','taunted','silence','weakness','absoluteWeakness','absoluteRoot','absoluteCurse'],
+  ['root','misfortune','stun','curse','marked','vortexPull','blind','statReduction','slow','burn','poison','frozen','bleed','knockback','taunt','taunted','silence','weakness'],
   ['invisible','reflection','fearless','berserk','regen'],
 ].map(tier=>Object.freeze(tier)));
 const ranks=new Map(STATUS_HIERARCHY.flatMap((tier,index)=>tier.map(kind=>[kind,STATUS_HIERARCHY.length-index])));

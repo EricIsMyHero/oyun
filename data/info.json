@@ -82,7 +82,7 @@
         "Predominance: Removes current lower-priority negative status effects and grants immunity to all new negative effects for a limited time. Unrelated positive buffs remain active.",
         "Fearless: Grants damage reduction to an ally card when no other ally cards are nearby, or when surrounded by more than 5 enemy cards.",
         "Taunt: Forces nearby enemy cards to focus their attacks exclusively on the casting ally card for a set duration.",
-        "Cleanse: Instantly removes lower-priority negative effects. Cannot remove Airborne, Betrayal or Imprisonment. Positive buffs remain active.",
+        "Cleanse: Instantly removes lower-priority negative effects. Cannot remove Airborne, Betrayal, Imprisonment or any Absolute effect. Positive buffs remain active.",
         "Berserk: Increases attack speed or attack damage when health falls below a threshold.",
         "Invisibility: For a set duration and under certain conditions, an ally card cannot be targeted by any enemy card. The effect ends immediately if the card takes damage from spells or any other source.",
         "Untargetable: For a set duration and under certain conditions, an ally card can neither be targeted nor damaged by enemy cards.",
@@ -131,9 +131,9 @@
       "list": [
         "Tier 1 — Highest - Untargetable, Untouchable, Immortal.",
         "Tier 2 - Predominance. Blocks all negative status effects, including Weakness and Absolute Weakness.",
-        "Tier 3 - Betrayal, Airborne, Imprisonment.",
+        "Tier 3 - Betrayal, Airborne, Imprisonment, Absolute Root, Absolute Curse, Absolute Weakness.",
         "Tier 4 - Cleanse. An instant effect that cannot remove a higher tier.",
-        "Tier 5 - Root, Absolute Root, Absolute Curse, Misfortune, Stun, Curse, Blind, Stat Reduction, Slow, Burn, Poison, Frozen, Bleeding, Knockback, Taunt, Silence, Weakness, Absolute Weakness.",
+        "Tier 5 - Root, Misfortune, Stun, Curse, Blind, Stat Reduction, Slow, Burn, Poison, Frozen, Bleeding, Knockback, Taunt, Silence, Weakness.",
         "Tier 6 — Lowest - Invisibility, Reflection, Fearless, Berserk, Heal.",
         "Example - Stun and Heal may remain active together. Cleanse removes Stun, but cannot free an imprisoned card. Predominance can remove Imprisonment. Neither removes unrelated positive buffs.",
         "Locked possession - Whisper retains its special unbreakable native possession rule. Predominance shortens its control duration by 25% instead of removing it."

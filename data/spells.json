@@ -78,7 +78,7 @@
     "name": "Nightfall Curse",
     "type": "Normal",
     "rarity": "Epic",
-    "treat": "Sahənin içindəki bütün rəqib kartlar 50% daha çox hasar alar.",
+    "treat": "Mütləq lənətə düşən rəqib kartlar 50% daha çox hasar alır. Lənətli kart öldükdə 2 xana radiusunda 14 hasar verir və qalan lənət müddətini 150% artıraraq sağ qalan rəqib kartlara ötürür.",
     "story": "-",
     "stats": {
       "damageToCard": "7x7",
@@ -123,7 +123,7 @@
     "name": "Roots",
     "type": "Normal",
     "rarity": "Common",
-    "treat": "Rəqib kartları 15% Yavaşladar",
+    "treat": "Mütləq kök rəqib kartların hərəkətini dayandırır, uçan kartları yerə çəkir və hər saniyə cari canlarının 3%-i qədər hasar verir.",
     "story": "-",
     "stats": {
       "damageToCard": "15x8",

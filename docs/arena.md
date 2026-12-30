@@ -1094,7 +1094,7 @@ routes and guaranteed two-minute overtime; those game rules have not changed.
 | Predominance | Clears current negatives and blocks new negatives during its duration. |
 | Fearless | Uses the supplied reduction when no other allied cards are nearby or more than five enemies are nearby. |
 | Taunt | Nearby legal enemies focus the taunter, interrupting a different burst target; immunity, sight and target layers still apply. |
-| Cleanse | Removes lower-priority negatives, restores temporary conversion and cancels a cleansed Frozen's pending slow. Cannot remove Betrayal, Airborne or Imprisonment. Positive buffs remain. |
+| Cleanse | Removes lower-priority negatives, restores temporary conversion and cancels a cleansed Frozen's pending slow. Cannot remove Betrayal, Airborne, Imprisonment or any Absolute effect. Positive buffs remain. |
 | Berserk | Applies supplied damage and/or attack-rate bonuses below a supplied health fraction. |
 | Invisibility | Prevents enemy acquisition until expiry or actual incoming damage. Area hits can still connect. |
 | Untargetable | Prevents enemy acquisition and every incoming damage type. |
@@ -1125,11 +1125,10 @@ from strongest to weakest, are:
 
 1. Untargetable, Untouchable, Immortal.
 2. Predominance (clears and blocks all ordinary negatives).
-3. Betrayal, Airborne, Imprisonment.
+3. Betrayal, Airborne, Imprisonment, Absolute Root, Absolute Curse, Absolute Weakness.
 4. Cleanse (instant removal of lower-priority negatives only).
 5. Root, Misfortune, Stun, Curse, Blind, Stat Reduction, Slow, Burn, Poison,
-   Frozen, Bleeding, Knockback, Taunt; Silence and both Weakness effects use this
-   ordinary-negative tier.
+   Frozen, Bleeding, Knockback, Taunt, Silence, Weakness.
 6. Invisibility, Reflection, Fearless, Berserk, Heal.
 
 Whisper's explicitly unbreakable native possession remains a separate exception:
@@ -1361,9 +1360,9 @@ Set `ARENA_TOPOLOGY_URL` to verify the deployed build.
 
 ### Absolute effects
 
-Enable **Absolute effects for both teams** in battle preparation to empower Roots and Nightfall Curse for that match. Replays keep the setting. By default both spells retain their normal rules.
+Roots always applies Absolute Root and Nightfall Curse always applies Absolute Curse for both teams.
 
-Each spell applies its enhanced status once per enemy card for the remaining field duration. Leaving the area does not remove it. Cleanse removes it even inside the field.
+Each spell applies its enhanced status once per enemy card for the remaining field duration. Leaving the area does not remove it. All three Absolute effects outrank Cleanse. Predominance removes and blocks them.
 
 - Absolute Root immobilizes the card and brings flyers into ground targeting range. Each second it deals damage based on 3% of current health.
 - Absolute Curse retains the spell's damage amplification. A cursed death causes one burst within 2 tiles, using the longest remaining Absolute Curse. The burst deals 14 base damage before spreading the effect to survivors for 2.5 times the remaining duration, subject to their normal status modifiers.

@@ -19,8 +19,7 @@ const EPS = 1e-7;
 
 /** Pure fixed-step simulation. Render/UI modules never own combat timers. */
 export class ArenaEngine {
-  constructor({cards=[],spells=[],deck=[],spellDeck=[],formChoices={},seed=1,absoluteEffects=false,bot=true,botStyle='balanced',arenaId='verdant'}={}) {
-    this.absoluteEffects=absoluteEffects;
+  constructor({cards=[],spells=[],deck=[],spellDeck=[],formChoices={},seed=1,bot=true,botStyle='balanced',arenaId='verdant'}={}) {
     this.cards = new Map();
     const add = c => { this.cards.set(c.id,c); for(const f of [...(c.forms||[]),...(c.typeVariants||[])]) add(f);if(c.ascended)add(c.ascended); };
     cards.forEach(add);
@@ -1549,7 +1548,7 @@ export class ArenaEngine {
       if(field.kind==='stagnantias-wrath'){this._tickWrath(field,targets);continue;}
       if(field.until<=this.time+EPS){
         if(field.kind==='blinding-mist')for(const u of this.units)u.statuses=u.statuses.filter(s=>s.mistFieldId!==field.id);
-        if(field.kind==='suppression'||field.kind==='nightfall-curse')this._fieldStatus(field,[],field.kind,0);
+        if(field.kind==='suppression')this._fieldStatus(field,[],field.kind,0);
         continue;
       }
       if(field.kind==='blinding-mist'){
@@ -1568,16 +1567,14 @@ export class ArenaEngine {
         continue;
       }
       if(field.kind==='suppression'){this._fieldStatus(field,targets,'suppression',1);continue;}
-      if(this.absoluteEffects&&(field.kind==='roots'||field.kind==='nightfall-curse')){
-        // One application per field, so Cleanse and flexibility remain effective.
+      if(field.kind==='roots'||field.kind==='nightfall-curse'){
+        // Apply once so Predominance and flexibility remain effective.
         field.affected??=new Set();
-        const root=field.kind==='roots';
         for(const u of targets){
           if(u.isBuilding||field.affected.has(u.id))continue;
-          if(this.status(u,root?'absoluteRoot':'absoluteCurse',field.until-this.time,root?0:field.rule.magnitude,field.source,{area:true,scheduled:true}))field.affected.add(u.id);
+          if(this.status(u,field.rule.kind,field.until-this.time,field.rule.magnitude,field.source,{area:true,scheduled:true}))field.affected.add(u.id);
         }
-      }else if(field.kind==='nightfall-curse')this._fieldStatus(field,targets,'curse',field.rule.magnitude);
-      else for(const u of targets)this.status(u,'slow',.1,.15,field.source,{groundOnly:true,area:true});
+      }
       if(field.left>0&&field.next<=this.time+EPS){
         for(const u of targets){if(field.kind!=='roots'||!u.def.combat.groundEffectImmune||groundedFlyer(u,this.time))this.damage(field.source,u,field.attack.damage,{kind:'spell'});}
         for(const c of this.castles.filter(c=>c.alive&&c.side!==field.side&&this._inside(c,field,field.shape)))this.damage(field.source,c,field.castleAttack.damage,{kind:'spell'});
