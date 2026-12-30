@@ -1,3 +1,4 @@
+import { createScanner } from './separation.mjs';
 import { starHook } from './stars.mjs';
 import { RULES, clamp, num, burst, energyForMana, RAY_CHARGE, addCharge } from './rules.mjs';
 import { arenaFor, bindMap, portalJump, objectiveFor, routeLength, distance, projectSegment } from './map.mjs';
@@ -1628,17 +1629,38 @@ export class ArenaEngine {
   }
   _separation(){
     const bodies=this.units.filter(u=>u.alive&&!u.engulfedBy&&!u.banished&&!u.possessingId&&!u.parasitizingId&&!u.fusedInto&&!u.rayDash&&!u.isBuilding&&u.def.combat.movementType!=='flying');
-    for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){
-      const a=bodies[i],b=bodies[j],min=(a.radius+b.radius)*.72;
-      let dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
-      if(d>=min)continue;if(d<.001){dx=0;dy=(i%2?1:-1)*.001;d=.001;}
-      const overlap=Math.min(.04,(min-d)*.3),total=a.mass+b.mass;
-      for(const [u,sign,weight] of [[a,1,b.mass/total],[b,-1,a.mass/total]]){
-        if(this._holding(u)||['stun','root','imprisonment','airborne','frozen','vortexPull'].some(kind=>has(u,kind,this.time)))continue;
-        const p={x:u.x+dx/d*overlap*sign*weight,y:u.y+dy/d*overlap*sign*weight};
-        if(this.isWalkable(p)&&!gateTravelBlocked(this,u,p)&&!this.castles.some(c=>c.alive&&distance(p,c)<c.radius+u.radius)){u.x=p.x;u.y=p.y;}
+    const count=bodies.length;
+    if(count>=32 && this.scanner===undefined)this.scanner=createScanner()??undefined;
+    const scanner=this.scanner;
+    if(scanner&&count>=32&&count<=scanner.limit){
+      for(let i=0;i<count;i++)scanner.write(i,bodies[i]);
+      let pair=scanner.next(count,0,1);
+      while(pair){
+        const i=Math.floor(pair/count),j=pair%count;
+        if(this._resolveOverlap(bodies,i,j)){
+          scanner.write(i,bodies[i]);
+          scanner.write(j,bodies[j]);
+        }
+        pair=scanner.next(count,i,j+1);
       }
+      return;
     }
+    for(let i=0;i<count;i++)for(let j=i+1;j<count;j++)this._resolveOverlap(bodies,i,j);
+  }
+  _resolveOverlap(bodies,i,j){
+    const a=bodies[i],b=bodies[j],min=(a.radius+b.radius)*.72;
+    let dx=a.x-b.x,dy=a.y-b.y;
+    if(Math.abs(dx)>min||Math.abs(dy)>min)return false;
+    let d=Math.hypot(dx,dy);
+    if(d>=min)return false;
+    if(d<.001){dx=0;dy=(i%2?1:-1)*.001;d=.001;}
+    const overlap=Math.min(.04,(min-d)*.3),total=a.mass+b.mass;
+    for(const [u,sign,weight] of [[a,1,b.mass/total],[b,-1,a.mass/total]]){
+      if(this._holding(u)||['stun','root','imprisonment','airborne','frozen','vortexPull'].some(kind=>has(u,kind,this.time)))continue;
+      const p={x:u.x+dx/d*overlap*sign*weight,y:u.y+dy/d*overlap*sign*weight};
+      if(this.isWalkable(p)&&!gateTravelBlocked(this,u,p)&&!this.castles.some(c=>c.alive&&distance(p,c)<c.radius+u.radius)){u.x=p.x;u.y=p.y;}
+    }
+    return true;
   }
   _drainDeaths(){
     let processed=0;

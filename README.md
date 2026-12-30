@@ -24,6 +24,8 @@ Run the Node.js regression suite from the same directory.
 node --test tests/*.test.cjs
 ```
 
+See [Arena performance](docs/arena-performance.md) for Rust build instructions, fallback behavior and browser benchmarks.
+
 ## Combat Intelligence
 
 Run `node scripts/combat-intelligence.mjs --probe --runs 10` for a mirrored

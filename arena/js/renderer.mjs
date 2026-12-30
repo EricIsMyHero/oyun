@@ -186,6 +186,37 @@ export class ArenaRenderer {
   }
 
   drawTerrain(ctx,view) {
+    // A stationary camera repeatedly samples the same large atlas. Cache only
+    // the static pixels, never fog, combat overlays or animated landmarks.
+    const mini=view!==this.view;
+    const slot=mini?'miniTerrain':'mainTerrain';
+    const {width,height,dpr,scale,ox,oy}=view;
+    const w=Math.round(width*dpr),h=Math.round(height*dpr);
+    if(!this.camera.active||this.view.width<600||w*h>2500000||!w||!h){
+      this[slot]=null;
+      return this.paintTerrain(ctx,view);
+    }
+    const key=[this.backgroundKey,w,h,scale,ox,oy,dpr].join(':');
+    const cache=this[slot]??={canvas:document.createElement('canvas')};
+    // Do not resample into an extra surface on each pan or zoom step.
+    if(cache.requested!==key){
+      cache.requested=key;
+      return this.paintTerrain(ctx,view);
+    }
+    if(cache.key!==key){
+      if(cache.canvas.width!==w||cache.canvas.height!==h){
+        cache.canvas.width=w;cache.canvas.height=h;
+      }
+      const layer=cache.canvas.getContext('2d');
+      layer.setTransform(dpr,0,0,dpr,0,0);
+      this.paintTerrain(layer,view);
+      cache.key=key;
+    }
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);
+    ctx.drawImage(cache.canvas,0,0);ctx.restore();
+  }
+
+  paintTerrain(ctx,view) {
     const atlas=this.backgroundView,ratio=view.scale/atlas.scale;
     ctx.fillStyle='#0a171b';ctx.fillRect(0,0,view.width,view.height);
     paintPreviewBackdrop(this,ctx,view);
@@ -213,6 +244,7 @@ export class ArenaRenderer {
     this.images.clear();this.shotTimes.clear();
     for(const portrait of this.portraits.values()){portrait.width=1;portrait.height=1;}
     this.portraits.clear();
+    this.mainTerrain=this.miniTerrain=null;
     this.fog.width=1;this.fog.height=1;this.fogKey=null;
     if(this.backdrop){this.backdrop.width=1;this.backdrop.height=1;}
     this.background.width=1;this.background.height=1;this.minimapFog.width=1;this.minimapFog.height=1;

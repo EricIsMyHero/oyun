@@ -1,3 +1,4 @@
+import { loadSeparation } from './separation.mjs';
 import { buildCatalog, loadCatalog } from './catalog.mjs';
 import { BOT_STYLES } from './bot.mjs';
 import { recordMatch, Playback } from './replay.mjs';
@@ -894,6 +895,7 @@ async function load() {
   }
 }
 $('retry-load').addEventListener('click',load);
+void loadSeparation();
 window.arenaApp={
   get catalog(){return state.catalog;},get engine(){return state.engine;},get renderer(){return state.renderer;},get deck(){return [...state.deck];},get spellDeck(){return [...state.spellDeck];},get formChoices(){return {...state.formChoices};},get selection(){return state.selection;},
   startMatch,returnToLobby,previewArena,quickBuild,selectHand,selectSpell,clearSelection,
