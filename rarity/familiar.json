@@ -18,7 +18,7 @@
       "mana": "15",
       "number": "1"
     },
-    "trait": "Bir rəqib karta vurduqda rəqib 8 yük qazanar. Rəqibdə olan hər 12 yük üçün Albert ekstra +14% hasar verər.",
+    "trait": "Bir rəqib karta vurduqda hər güllə üçün rəqib kart 3 yük qazanar. Rəqibdə olan hər 12 yük üçün Albert ekstra +14% hasar verər.",
     "additionalStats": {
       "range": "2150",
       "speed": "900",
@@ -683,7 +683,7 @@
     "trait": "İlk <b>16</b> saniyə <b>+50%</b> Hız bonusu, ilk vuruşu ekstra <b>+60%</b> Hasar bonusu qazanar",
     "additionalStats": {
       "range": "1000",
-      "speed": "1500",
+      "speed": "1350",
       "criticalChance": "0%",
       "criticDamage": "1.5x",
       "lifestealChance": "0%",
@@ -696,14 +696,14 @@
       "shieldrecovery": "0/s",
       "criticdamageminimiser": "0%",
       "flexibility": "0%",
-      "shieldtakendamage": "70%",
+      "shieldtakendamage": "20%",
       "life": "-"
     },
     "showlevels": {
-      "level1": "Can +10%  |  160 » 176",
-      "level2": "Hasar +10%  |  20 » 22",
-      "level3": "Yayınma şansı +5 faiz bəndi  |  10% » 15%",
-      "level4": "Canı 80%-dən çox olan hədəflərə 20% əlavə hasar verər."
+      "level1": "Health +10%  |  160 » 176",
+      "level2": "Damage +10%  |  20 » 22",
+      "level3": "Dodge Chance +10%  |  10% » 20%",
+      "level4": "Canı hər 25% azaldıqda uluyar. Bu uluyuş özünü və 3 xana yaxınındakı dost kartlara +25% Saldırı hızı qazandırar."
     },
     "story": "In the forests beyond the first storm, a young wolf once spent an entire spring trying to outrun a shadow. A high ridge cut across the valley where the pack hunted. When the sun rose, the line of the ridge raced away over the forest floor. Every morning the wolf set off after it, sending a spray of wet leaves over the noses of its sleeping littermates.\n\nBy the end of the summer it could reach the river ahead of the light.\n\nSpeed earned the wolf a place at the front of the hunt. The pack pursued great animals whose antlers could lift a grown wolf into the branches. One chance to turn such a creature came at the instant it caught the scent of danger, while its weight still rested on the wrong foot. The young hunter learned to put the strength of its whole body into that first contact. The long white scar below its shoulder marked the day it arrived a fraction late.\n\nYears passed. A new generation learned to follow the great dark shape that went ahead of them in the trees. Its fur swallowed the last light of evening. Its eyes shone through the mist by the river. Even at rest the broad shoulders of the pack alpha seemed to lean a little into tomorrow's run.\n\nOne dawn the shadow went the wrong way. It came racing toward the sleeping hollow, a wall of darkness edged in crackling blue. The wolf sprang to meet it. The ground gave way under its claws, and the smell of the pack went out of the air.\n\nThrough the far side of the mana portal it saw a scatter of tiny trees and an open space full of shouting animals on two legs. One held a strip of hide stretched tight between his hands. The wolf knew that smell. It leaped.\n\nA drummer in Stagnantia is still dining out on the tale of the day an animal bigger than his house took his drum and disappeared into the forest. He makes a good business selling little painted copies of the paw print left in the hide. The lost instrument had been made from the hide of a long-antlered animal found near a smaller breach in the spring. He admits, if asked, that the beast had carried the drum away very gently.\n\nFeral Wolf lives among the ancient roots at the edge of the arena now. The mist of the lost forest still runs through its dark coat. For sixteen seconds at the beginning of a chase it moves half again as fast as its long stride ought to carry it. The first collision can send a charging beast tumbling through the brush. Afterward the wolf settles into the tireless pace that carried a pack across a continent.\n\nAt dawn, from the ridge above the field, it calls into the wind. For a long time only the drummer answered, tapping out a rhythm on a borrowed drum. Lately there has been another sound beyond the trees, high and uncertain, the voice of a young wolf learning how far a call will carry.",
     "class": "Assassin",
@@ -736,7 +736,7 @@
     "abilityName": "Resilient Vanguard",
     "stats": {
       "health": "770",
-      "shield": "300",
+      "shield": "370",
       "damage": "12",
       "sps": "7",
       "attackSpeed": "1.80s",
@@ -744,12 +744,12 @@
       "mana": "16",
       "number": "1"
     },
-    "trait": "Trac döyüş meydanında aldığı hər bir zərbə ilə daha da təhlükəli və dayanıqlı bir döyüşçüyə çevrilir. O, aldığı hər 24 hasardan sonra daimi olaraq +0,5% hasar azaltma və +0,5% hücum sürəti qazanar. Uzunmüddətli qarşıdurmalarda Trac həm keçilməz bir sipərə, həm də sürətli bir hücumçuya çevrilər.",
+    "trait": "Trac aldığı hər 28 hasar üçün +0.5% hasar azaltma qazanar. Uzunmüddətli qarşıdurmalarda Trac həm keçilməz bir sipərə, həm də sürətli bir hücumçuya çevrilər.",
     "additionalStats": {
-      "range": "1000",
+      "range": "1100",
       "speed": "900",
-      "criticalChance": "30%",
-      "criticDamage": "1.5x",
+      "criticalChance": "20%",
+      "criticDamage": "1.25x",
       "lifestealChance": "0%",
       "lifesteal": "25%",
       "damageminimiser": "0%",
@@ -760,14 +760,14 @@
       "shieldrecovery": "0/s",
       "criticdamageminimiser": "0%",
       "flexibility": "0%",
-      "shieldtakendamage": "70%",
+      "shieldtakendamage": "80%",
       "life": "-"
     },
     "showlevels": {
-      "level1": "Qalxan +15%  |  300 » 345",
-      "level2": "Can +8%  |  770 » 831.6",
-      "level3": "Hasarın azaldılması +5 faiz bəndi  |  0% » 5%",
-      "level4": "Canı 40%-dən aşağı olduqda 15% daha az hasar alar."
+      "level1": "Shield +6%  |  370 » 392",
+      "level2": "Range +9%  |  1100 » 1199",
+      "level3": "Damage Reduction +5%  |  0% » 5%",
+      "level4": "Aldığı hər 8-ci hasarı görməzdən gələr və hasarın 150%-i qədər də can yeniləyər (Max:50)."
     },
     "story": "Before the songs and the gold, Trac carried a pot of blue paint along the border of the kingdom. He was the mason's youngest son, entrusted with the delicate business of renewing the line on the boundary stones. On one side of the line a farmer paid his taxes to the crown. On the other he paid them to the lord beyond the hills. Every spring the stones had a way of moving a little in the night.\n\nThe year Trac turned sixteen the stones went missing altogether. A column of horsemen rode down from the hills and found the young man on a bridge with his long-handled brush and a drover's sword. Behind him a flock of sheep was filing patiently into the fortified town. He had promised the drover he would see the last of them safely across.\n\nHe took a tremendous beating. An arrow of divine fire from somewhere high on the gatehouse finally scattered the riders, and a boy about his own age came running down the steps to haul him inside. As the two sat catching their breath, the archer asked how on earth Trac had managed to move so quickly at the end.\n\nTrac had been trying to work that out himself. Each time a blow landed his body seemed to remember something. The next hurt a little less. The heavy sword came up a little sooner. By the time the last sheep had crossed, a ridiculous gray creature that insisted on stopping to eat the moss, he could almost feel the rhythm of the fight through the stones of the bridge.\n\nThe royal army took them both. Through years of marches and bitter little wars, Fire Archer kept watch over Trac's back, and Trac found the way through the thickest fighting. Together they held the passes when the snow came early and the river towns when the thaw came late. The crown gave them matching suits of gold. In the clear light of the hills the sight of Trac at the head of a charge could dazzle a horseman half a valley away.\n\nThe summons to Stagnantia came on the eve of his greatest victory feast. The very same border stones had been turning up around an arena far beyond the hills. Villagers who went to collect them for the crown had found themselves caught in a war between powers they scarcely understood. Trac left a note for his hosts and slipped out through the kitchen. Fire Archer was waiting with the horses.\n\nToday the Royal Blood call Trac the golden pillar of the kingdom. He has stood at the front through more battles than even the court singers can keep straight. The longer the struggle lasts, the harder it becomes to put a mark on him, the faster his great sword moves. There is one visible blemish on the splendid armor. Across the left shoulder, at the height of a child's hand, somebody has painted a little blue sheep. He gives it a fresh coat every spring.",
     "class": "Tank",
@@ -777,13 +777,13 @@
       "multiTarget": true,
       "maxTargets": null,
       "attackShape": "square",
-      "attackWidth": 1000,
+      "attackWidth": 1100,
       "weight": "heavy",
       "targets": "ground",
-      "attackDistance": 500,
+      "attackDistance": 1100,
       "attackDistanceMatchesRange": false,
       "attackAngle": null,
-      "impactSize": "1 × 1 tiles",
+      "impactSize": "1.1 × 1.1 tiles",
       "projectileEndEffect": null,
       "movementType": "ground",
       "groundEffectImmune": false
