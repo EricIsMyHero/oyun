@@ -708,7 +708,7 @@
       "Entity"
     ],
     "rarity": "Apex",
-    "group": "",
+    "group": "ancients",
     "abilityName": "Rain Phase",
     "stats": {
       "health": "-",
@@ -761,7 +761,7 @@
           "Entity"
         ],
         "rarity": "Apex",
-        "group": "",
+        "group": "ancients",
         "abilityName": "Downpour Phase",
         "stats": {
           "health": "-",
@@ -814,7 +814,7 @@
           "Entity"
         ],
         "rarity": "Apex",
-        "group": "",
+        "group": "ancients",
         "abilityName": "Tempest Phase",
         "stats": {
           "health": "-",
@@ -1063,7 +1063,7 @@
       "Human"
     ],
     "rarity": "Apex",
-    "group": "",
+    "group": "the-holy-sanctuary",
     "abilityName": "Shared Aegis",
     "stats": {
       "health": "275",
@@ -1641,7 +1641,7 @@
       "Human"
     ],
     "rarity": "Apex",
-    "group": "",
+    "group": "royal-blood",
     "abilityName": "Fearless Breaker",
     "stats": {
       "health": "310",
@@ -1695,7 +1695,7 @@
       "Human"
     ],
     "rarity": "Apex",
-    "group": "",
+    "group": "the-nomads",
     "abilityName": "Last Hunt",
     "stats": {
       "health": "80",
@@ -1748,7 +1748,7 @@
       "Human"
     ],
     "rarity": "Apex",
-    "group": "",
+    "group": "the-joy-of-the-zenith-city",
     "abilityName": "Mark of Misfortune",
     "stats": {
       "health": "310",
@@ -1785,7 +1785,7 @@
       "level3": "Çeviklik +10 faiz bəndi  |  0% » 10%",
       "level4": "Hər üçüncü uğurlu vuruş rəqib kartı 2 saniyəlik 20% yavaşladar."
     },
-    "story": "Radglic grew up in the back room of a fairground stall where a painted wheel promised a prize to anyone who could land a brass counter on the green. His uncle kept the green slice moving with a pedal under the boards. The boy’s job was to ring a bell whenever a customer came close and look suitably astonished on the rare occasions when somebody won.\n\nThe summer he turned seventeen a woman in a yellow hat won twenty-one times in a row. She took her prizes in the form of an enormous blue bear, a jar of peppermints and the right to speak privately with the boy. She ran a business insuring caravans against bad luck. She needed an apprentice who could recognize the difference between a genuine run of misfortune and a man working a pedal.\n\nRadglic spent five years on the road learning the habits of chance. He could detect a curse in a handful of oats and tell from the way a wheel came off a cart whether the axle had been jinxed. His teacher kept the misfortunes she collected in little brass counters. She showed him how to press a run of missed opportunities into the metal, where it would wait patiently for another owner.\n\nThe last caravan they insured carried a shipment of festival mirrors to Stagnantia. Halfway through the hills a gang of mounted thieves surrounded the wagons. The woman in the yellow hat offered them the strongbox. Their leader opened it, saw a heap of worthless tokens and tossed the contents into the fire.\n\nThe next twelve seconds were the worst of Radglic’s life. Three out of every four things he attempted went spectacularly wrong. He caught his sleeve on a door, dropped the reins, sat on a hot pan and somehow landed in the driver’s seat of the only cart still moving. In the mirror beside him he saw the gang faring even worse. His teacher was doubled over with laughter.\n\nAt the city gates she gave him the surviving counters and his own license. She kept the yellow hat as a condition of her retirement. He bought his own from a milliner on the square and paid extra to have a bigger feather put in it. He set up beside the arena, where there was a thriving demand for the removal of curses and a much more lucrative trade in putting them back. With a quick succession of light strikes he measures out a fifth of a rival’s strength. At that exact loss the brass takes hold, and for twelve long seconds the simplest action becomes an adventure in probability.\n\nRadglic is a marksman of considerable repute these days. His uncle still works the fairs. Every summer a large man in a yellow hat visits the painted wheel, sets down a single brass counter and asks to play for the blue bear. Under the boards, with a resigned little squeak, the pedal comes off.",
+    "story": "Radglic grew up in the back room of a fairground stall where a painted wheel promised a prize to anyone who could land a brass counter on the green. His uncle kept the green slice moving with a pedal under the boards. The boy’s job was to ring a bell whenever a customer came close and look suitably astonished on the rare occasions when somebody won.\n\nThe summer he turned seventeen a woman in a yellow hat won twenty-one times in a row. She took her prizes in the form of an enormous blue bear, a jar of peppermints and the right to speak privately with the boy. She ran a business insuring caravans against bad luck. She needed an apprentice who could recognize the difference between a genuine run of misfortune and a man working a pedal.\n\nRadglic spent five years on the road learning the habits of chance. He could detect a curse in a handful of oats and tell from the way a wheel came off a cart whether the axle had been jinxed. His teacher kept the misfortunes she collected in little brass counters. She showed him how to press a run of missed opportunities into the metal, where it would wait patiently for another owner.\n\nThe last caravan they insured carried a shipment of festival mirrors to Stagnantia. Halfway through the hills a gang of mounted thieves surrounded the wagons. The woman in the yellow hat offered them the strongbox. Their leader opened it, saw a heap of worthless tokens and tossed the contents into the fire.\n\nThe next twelve seconds were the worst of Radglic’s life. Three out of every four things he attempted went spectacularly wrong. He caught his sleeve on a door, dropped the reins, sat on a hot pan and somehow landed in the driver’s seat of the only cart still moving. In the mirror beside him he saw the gang faring even worse. His teacher was doubled over with laughter.\n\nAt the city gates she gave him the surviving counters and his own license. She kept the yellow hat as a condition of her retirement. He bought his own from a milliner on the square and paid extra to have a bigger feather put in it. He set up beside the arena, where there was a thriving demand for the removal of curses and a much more lucrative trade in putting them back. With a quick succession of light strikes he measures out a fifth of a rival’s strength. At that exact loss the brass takes hold, and for twelve long seconds the simplest action becomes an adventure in probability.\n\nAt the Zenith City festival he stands with Tooni and Spinata on the vegetable side of the market feud. His hair fades from radish red to white, and the chambers of his prize wheel fit together like cloves of garlic. Avara can tell from the pitch of the little brass bell when Radglic has turned the wheel toward the fruit stalls.\n\nRadglic is a marksman of considerable repute these days. His uncle still works the fairs. Every summer a large man in a yellow hat visits the painted wheel, sets down a single brass counter and asks to play for the blue bear. Under the boards, with a resigned little squeak, the pedal comes off.",
     "class": "Marksman",
     "subclass": "Debuffer",
     "sourceWorkbook": {

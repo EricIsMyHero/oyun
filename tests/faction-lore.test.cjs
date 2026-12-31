@@ -42,15 +42,62 @@ test('Every faction has a distinct story and records each member exactly once', 
 
 test('The Last Academy came from four times on Veloria via four distinct worlds', () => {
   const { arrivals } = groups.find(g => g.name === 'The Last Academy');
-  const journeys = arrivals.flatMap(row => row.journeys);
+  const visitors = arrivals.filter(row => row.world !== book.home);
+  assert.deepEqual(arrivals.filter(row => row.world === book.home).flatMap(row => row.members), ['Dr. Golbert']);
+  const journeys = visitors.flatMap(row => row.journeys);
   assert.deepEqual(journeys.map(j => j.traveller).sort(), ['Artist', 'Cassandra', 'Mr. Ray', 'Mrs. Ray']);
   assert.equal(new Set(journeys.map(j => j.departureYear)).size, 4);
   assert.equal(new Set(journeys.map(j => j.wokeIn)).size, 4);
-  for (const { world, year, journeys } of arrivals) {
+  for (const { world, year, journeys } of visitors) {
     assert.equal(world, '12583639');
     for (const j of journeys) {
       assert.ok(worlds.has(j.wokeIn) && j.wokeIn !== world && j.wokeIn !== book.home);
       assert.ok(j.trialYear >= 2420 && j.trialYear < 2432 && j.trialYear < year);
+    }
+  }
+});
+
+test('The portrait roster agrees with faction records, nested forms and Arena artwork paths', async () => {
+  const {slugify,imageFor} = await import('../arena/js/catalog.mjs');
+  const cards = require('node:fs').readdirSync(require('node:path').join(__dirname, '../rarity'))
+    .filter(file => file.endsWith('.json')).flatMap(file => require('../rarity/' + file));
+  const roster = {
+    'the-bounty-hunters': ['Burglar'],
+    'the-velvet-orbit-club': ['Erica'],
+    'emerald-mire-clan': ['Venom Needle', 'Crystal Venomancer'],
+    'the-last-academy': ['Dr. Golbert'],
+    'the-spellbound': ['Indi', 'Mystic Magician', 'ShockWave'],
+    'the-street-brawlers': ['Punchman', 'Bro', 'Leader', 'Nancy'],
+    'the-dreadful-swamp': ['Witch', 'Plauge'],
+    'the-joy-of-the-zenith-city': ['Tooni', 'Spinata', 'Radglic'],
+    'the-silent-brotherhood': ['Shadow Thief', 'Soul Harvester'],
+    'crimson-moon-cult': ['Blood Moth', 'Blade of the Crimson Moon'],
+    'the-breakwater-castaways': ['Hostess'],
+    'the-far-east': ['Kitsune', 'Huáng-chén', 'Three Wise Monkeys'],
+    'the-vampire-family': ['Mertel', 'Marcy', 'Servant'],
+    'chrono-mechanics': ['Veronica'],
+    'keepers-of-the-fractured-rift': ['Rift Stalker', 'Void Executioner'],
+    'corsair-bay': ['Captain Vane'],
+    'the-primal-vanguard': ['Spiritcaller'],
+    'constructs': ['Bolt'],
+    'ancients': ['Cloud', 'Dragon'],
+    'the-holy-sanctuary': ['Esma', 'Shield Maiden'],
+    'royal-blood': ['Legendary Warrior'],
+    'the-nomads': ['Lily', 'Atlas'],
+    'conclave-of-illusions': ['Mirror Phantom', 'Chaos Shade'],
+    'the-amazing-circus': ['Great Stan'],
+    'the-condemned': ['Survivor'],
+    'the-iron-legion': ['Little Princess'],
+  };
+  for (const [id,names] of Object.entries(roster)) {
+    for (const name of names) {
+      const card = cards.find(c => c.name === name);
+      assert.equal(card.group,id,name);
+      assert.deepEqual(groups.filter(g => g.members.includes(name)).map(g => slugify(g.name)),[id],name);
+      for (const form of [card, ...(card.forms || []), card.type1, card.type2, card.upgradedsecondForm].filter(Boolean)) {
+        assert.equal(form.group,id,form.name);
+        assert.equal(new URL(imageFor(form)).pathname.split('/')[1],id,form.name);
+      }
     }
   }
 });

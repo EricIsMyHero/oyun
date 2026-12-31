@@ -758,7 +758,7 @@
       "Human"
     ],
     "rarity": "Ascendant",
-    "group": "",
+    "group": "the-nomads",
     "abilityName": "Hypnotic Charge",
     "stats": {
       "health": "160",
@@ -795,7 +795,7 @@
       "level3": "Hərəkət sürəti +10%  |  1000 » 1100",
       "level4": "Hər üçüncü uğurlu vuruş rəqib kartı 2 saniyəlik 20% yavaşladar."
     },
-    "story": "The summer Atlas turned twelve, the river below his house changed its mind and went up the valley. A whole flotilla of laundry baskets went with it. At dusk they returned in perfect order, the linen neatly folded and embroidered with the names of people who had drowned there. His mother took the baskets in, sold the linen and apprenticed the boy to a traveling investigator of unusual tides.\n\nHis chief duty was to make observations at regular intervals. Atlas loved this work. In an exercise book with a swollen spine he recorded the time between one ripple and the next, the distance a frightened bird would fly before it began to sing again, the number of times his employer could say “extraordinary” in a morning. He discovered that almost anything would follow a rhythm if given a little encouragement. A tap on a distant rock would turn a school of fish. Touch the water itself and the fish turned sooner.\n\nHe made a decent living for years coaxing lost cattle home through the mountain fog. Then the inland floods came, and one of the herds he was sent to fetch turned out to be a company of men. They were marching into deep water in single file, eyes open, keeping time to a sound he could feel in his teeth.\n\nHe tried calling across the valley. One man looked round and went on walking. Atlas ran down to the bank and took his hand. He beat a new measure against the man's palm until the fingers closed around his own. For a few precious seconds the stranger let himself be led uphill. At the edge of the grass he came to his senses, saw his comrades in the river and turned to help.\n\nIt took all night to get them out. In the morning Atlas found a little brass disc under the tongue of each survivor. On one face was an image of Stagnantia's arena. On the other, in the fine script he remembered from a basket of folded linen, was a date still three weeks away.\n\nHe went to keep the appointment. The great doors opened at his touch and a thousand feet fell into step on the other side. For the first time in his life he was frightened of what he could do.\n\nAtlas works the approaches to those doors today. Each distant strike builds a pattern in an enemy's thoughts. At close quarters he can set the pattern much faster, drawing a dangerous opponent toward a waiting companion in a short, bewildered trance. He keeps an exact account of every second he borrows from another mind. The old exercise book is nearly full. At the bottom of each page there is a line for the moment a person chooses a direction of their own.",
+    "story": "Stella could always tell when her boyfriend was worried. Atlas would take out his little book and start measuring things. On the morning the soldiers closed the summer pass, he had already counted the stitches in her left wing twice.\n\n“Did you find the one I missed?” she asked.\n\nHe looked up in alarm. She kissed him on the forehead and went to fetch the harness.\n\nAtlas had learned to keep time on a river that sometimes ran uphill. As a boy he could turn a shoal of fish by tapping a stone on the bank. A pattern carried farther across open water, but it took hold much sooner if he put his hand into the current. Years later, when a strange rhythm drew a company of men into a flood, he led them back to shore one by one, beating a different measure against their palms.\n\nThe Nomads found him asleep on the bank with a wet notebook tucked inside his shirt. They needed a guide who could bring cattle home in fog. He needed somewhere to dry his socks. By the time the grass turned gold he knew every wagon by the sound of its axle.\n\nHe fell in love with Stella over a disagreement about where to camp. His calculations favored a sheltered hollow. From her glider she had spotted the dark line of a buried stream beneath it. They pitched on the ridge and watched his excellent campsite fill with water. For the rest of that summer she saved him a place beside her at supper.\n\nNow a line of soldiers stood across the road, demanding payment for grass the Nomads had grazed for generations. Atlas set a brass disc swinging. He struck its rim with a fingernail. A guard at the front began to sway. When the man came close enough, Atlas caught his wrist and tapped the last beats directly against his skin.\n\nHe had six seconds.\n\nHe led the guard toward a waiting outrider. The wagons started to turn. Then a second company appeared behind them, and the shadow of a little blue goose swept over his boots.\n\nStella hit the road hard enough to knock the front rank flat. Her glider tore loose and sailed through the line of bright flags. Atlas waved the last wagon through the gap and ran back to find her sitting in the dust, laughing, with half a flagpole across her knees.\n\nThat night he opened his notebook. Stella leaned over his shoulder, expecting a precise account of the landing. Instead she found a rough drawing of a loft above the Arena stables. There was room for two beds, a workbench and a pair of wings laid out flat.\n\n“One bed,” she said, borrowing his pencil. “And a much bigger workbench.”\n\nThe drawing is still there. On the facing page Stella wrote the one measurement he had forgotten that morning. From the moment the last wagon cleared the pass to the moment he came running back for her, it took him exactly six seconds.",
     "class": "Mage",
     "subclass": "Controller",
     "sourceWorkbook": {
@@ -816,7 +816,7 @@
         "Human"
       ],
       "rarity": "Ascendant",
-      "group": "",
+      "group": "the-nomads",
       "abilityName": "Hypnotic Charge",
       "stats": {
         "health": "260",
@@ -871,7 +871,7 @@
       "Human"
     ],
     "rarity": "Ascendant",
-    "group": "",
+    "group": "the-amazing-circus",
     "abilityName": "Hemorrhage Volley",
     "stats": {
       "health": "80",
@@ -929,7 +929,7 @@
         "Human"
       ],
       "rarity": "Ascendant",
-      "group": "",
+      "group": "the-amazing-circus",
       "abilityName": "Hemorrhage Volley",
       "stats": {
         "health": "160",
@@ -984,7 +984,7 @@
       "Human"
     ],
     "rarity": "Ascendant",
-    "group": "",
+    "group": "the-vampire-family",
     "abilityName": "Crimson Haste",
     "stats": {
       "health": "100",
@@ -1042,7 +1042,7 @@
         "Human"
       ],
       "rarity": "Ascendant",
-      "group": "",
+      "group": "the-vampire-family",
       "abilityName": "Crimson Haste",
       "stats": {
         "health": "120",
@@ -1097,7 +1097,7 @@
       "Human"
     ],
     "rarity": "Ascendant",
-    "group": "",
+    "group": "the-holy-sanctuary",
     "abilityName": "Restorative Guard",
     "stats": {
       "health": "130",
@@ -1155,7 +1155,7 @@
         "Human"
       ],
       "rarity": "Ascendant",
-      "group": "",
+      "group": "the-holy-sanctuary",
       "abilityName": "Restorative Guard",
       "stats": {
         "health": "180",
@@ -1210,7 +1210,7 @@
       "Human"
     ],
     "rarity": "Ascendant",
-    "group": "",
+    "group": "the-spellbound",
     "abilityName": "Concussive Pulse",
     "stats": {
       "health": "180",
@@ -1268,7 +1268,7 @@
         "Human"
       ],
       "rarity": "Ascendant",
-      "group": "",
+      "group": "the-spellbound",
       "abilityName": "Concussive Pulse",
       "stats": {
         "health": "235",

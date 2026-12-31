@@ -86,7 +86,21 @@ function restorePreBalance(card){
 }
 const rebalancedPower={nightfang:336,maapp:410,'maapp/upgradedsecondForm':428,"hammies":262,"b-b":316,"scrapy":345,"nitrox":324,"nortex":312,"gloop":463,"henry":303,"venomora":322,"blocker":375,"fen":362,"ben":319,"freak":360,"freak/forms/0":297,"nightprowler":371,"twins":395,"bethe":322,"snaykies":335,"soldier":300,"bees":339,"hailey":385,"angels":385,"boomix":347,"phewphew":325,"chrono-mage":367,"aegis-guard":322,"ironjaw":339,"m-manager":378,"srail":342,"cryon":417,"cow":322,"trainer":299,"burglar":305,"stormblade":393,"erica":372,"venom-needle":359};
 const previousGroups={gloop:'ancients',venomora:'the-nether-flux',witch:'',plauge:'',toxic:'the-nether-flux'};
+// These cards and their forms had blank factions in the workbook snapshots.
+const previouslyUnaffiliated = new Set([
+ 'burglar', 'erica', 'dr-golbert', 'indi', 'punchman', 'bro',
+ 'tooni', 'spinata', 'leader', 'hostess', 'mystic-magician', 'kitsune',
+ 'mertel', 'nancy', 'veronica', 'captain-vane', 'spiritcaller', 'bolt',
+ 'cloud', 'esma', 'legendary-warrior', 'lily', 'radglic', 'atlas',
+ 'great-stan', 'marcy', 'shield-maiden', 'shockwave', 'huang-chen', 'servant',
+ 'survivor', 'little-princess', 'three-wise-monkeys', 'dragon'
+]);
 function restorePreFaction(card){
+ if(previouslyUnaffiliated.has(card.id)){
+  const copy=structuredClone(card);
+  visitDefinitions(copy,card.id,form=>{form.group='';});
+  return copy;
+ }
  if(!Object.hasOwn(previousGroups,card.id))return card;
  return {...card,group:previousGroups[card.id]};
 }

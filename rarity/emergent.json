@@ -973,7 +973,7 @@
       "Human"
     ],
     "rarity": "Emergent",
-    "group": "",
+    "group": "the-far-east",
     "abilityName": "Focused Recovery",
     "isEmergent": true,
     "stats": {
@@ -1027,7 +1027,7 @@
       "Human"
     ],
     "rarity": "Emergent",
-    "group": "",
+    "group": "the-vampire-family",
     "abilityName": "Relentless Stagger",
     "isEmergent": true,
     "stats": {
@@ -1081,7 +1081,7 @@
       "Human"
     ],
     "rarity": "Emergent",
-    "group": "",
+    "group": "the-condemned",
     "abilityName": "March of Survival",
     "isEmergent": true,
     "stats": {
@@ -1135,7 +1135,7 @@
       "Human"
     ],
     "rarity": "Emergent",
-    "group": "",
+    "group": "the-iron-legion",
     "abilityName": "The Long Vigil",
     "isEmergent": true,
     "stats": {
@@ -1173,7 +1173,7 @@
       "level3": "Hərəkət sürəti +10%  |  1000 » 1100",
       "level4": "Canı yarıdan az olduqda hücumları 20% əlavə hasar verər."
     },
-    "story": "At the court of the western hills every daughter of the reigning house was called Little Princess until she rode through the city gate at the head of a procession of her own. The youngest daughter had been waiting for that ride so long that the children who used to run behind her pony were bringing children of their own to wave at her from the market square.\n\nShe had a particular procession in mind. Years before, a young prince from across the valley had come to the palace on a white horse with a torn ear. He had an unfortunate tendency to forget the words to formal speeches. Halfway through his welcome address he caught her eye, began to laugh and invited her to help him finish it. They spent the next three summers writing increasingly ridiculous speeches for one another.\n\nWhen war came to the valley he took the white horse to carry terms of peace to the far side of Stagnantia. He promised to meet her at the northern gate on the first morning the road was open again. She went there the next day with a basket of bread and two apples. On the day after that she brought a practice sword as well. The guard on the early watch offered her his stool. She thanked him and sat for exactly as long as it took to discover that from the stool she could see only the very top of the nearest hill.\n\nThe guard captain showed her a simple exercise to pass the time. At the sound of the first bell she was to make one careful stroke. With each beat of the pendulum she was to add a little speed and a little force. On the eightieth beat she could rest. For months the captain could stop her final stroke with one hand. By the following winter he was borrowing a second shield from the armory.\n\nA messenger eventually brought word that a rider on a white horse had been seen outside the Arena. The princess left the city in a plain traveling coat and arrived at the northern entrance just as the gates were closing. The man on duty remembered the horse. He had even kept a piece of paper the rider dropped, the opening lines of a speech so absurd that she laughed and cried in the same breath.\n\nShe keeps her vigil at the Arena now. The longer an opponent leaves her standing, the harder and faster the blows fall. Each time she takes her place at the gate she begins the old exercise with a little more confidence. On quiet days the guard captain comes down from the hills to see how she is getting on. He brings several shields.\n\nHer basket still holds two apples. One is for a horse with a torn ear. The other is for the young man who, she suspects, will need a moment to collect his thoughts when he sees the procession of companions she has gathered on the road home.",
+    "story": "At the court of the western hills every daughter of the reigning house was called Little Princess until she rode through the city gate at the head of a procession of her own. The youngest daughter had been waiting for that ride so long that the children who used to run behind her pony were bringing children of their own to wave at her from the market square.\n\nShe had a particular procession in mind. Years before, a young prince from across the valley had come to the palace on a white horse with a torn ear. He had an unfortunate tendency to forget the words to formal speeches. Halfway through his welcome address he caught her eye, began to laugh and invited her to help him finish it. They spent the next three summers writing increasingly ridiculous speeches for one another.\n\nWhen war came to the valley he took the white horse to carry terms of peace to the far side of Stagnantia. He promised to meet her at the northern gate on the first morning the road was open again. She went there the next day with a basket of bread and two apples. On the day after that she brought a practice sword as well. The guard on the early watch offered her his stool. She thanked him and sat for exactly as long as it took to discover that from the stool she could see only the very top of the nearest hill.\n\nThe guard captain showed her a simple exercise to pass the time. At the sound of the first bell she was to make one careful stroke. With each beat of the pendulum she was to add a little speed and a little force. On the eightieth beat she could rest. For months the captain could stop her final stroke with one hand. By the following winter he was borrowing a second shield from the armory.\n\nA messenger eventually brought word that a rider on a white horse had been seen outside the Arena. The princess left the city in a plain traveling coat and arrived at the northern entrance just as the gates were closing. The man on duty remembered the horse. He had even kept a piece of paper the rider dropped, the opening lines of a speech so absurd that she laughed and cried in the same breath.\n\nShe keeps her vigil at the Arena now. The longer an opponent leaves her standing, the harder and faster the blows fall. Each time she takes her place at the gate she begins the old exercise with a little more confidence. On quiet days the guard captain comes down from the hills to see how she is getting on. He brings several shields.\n\nAt the western gate the Iron Legion gave her a riveted coat and a practice weapon made of hornbeam blocks on a tension cable. The quartermaster insisted on measuring her reach himself. The next morning he sent for a thicker shield.\n\nHer basket still holds two apples. One is for a horse with a torn ear. The other is for the young man who, she suspects, will need a moment to collect his thoughts when he sees the procession of companions she has gathered on the road home.",
     "class": "Fighter",
     "subclass": "Snowballer",
     "sourceWorkbook": {
@@ -1189,7 +1189,7 @@
       "Animal"
     ],
     "rarity": "Emergent",
-    "group": "",
+    "group": "the-far-east",
     "abilityName": "Threefold Affliction",
     "isEmergent": true,
     "stats": {

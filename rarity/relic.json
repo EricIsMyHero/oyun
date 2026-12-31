@@ -1866,7 +1866,7 @@
       "Human"
     ],
     "rarity": "Relic",
-    "group": "",
+    "group": "corsair-bay",
     "abilityName": "Scouting Mark",
     "stats": {
       "health": "250",
@@ -1919,7 +1919,7 @@
       "Human"
     ],
     "rarity": "Relic",
-    "group": "",
+    "group": "the-primal-vanguard",
     "abilityName": "Totemic Rebirth",
     "stats": {
       "health": "140",
@@ -1972,7 +1972,7 @@
       "Robot"
     ],
     "rarity": "Relic",
-    "group": "",
+    "group": "constructs",
     "abilityName": "Binding Leap",
     "stats": {
       "health": "70",
@@ -2025,7 +2025,7 @@
           "Robot"
         ],
         "rarity": "Relic",
-        "group": "",
+        "group": "constructs",
         "abilityName": "Finishing Leap",
         "stats": {
           "health": "100",

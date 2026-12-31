@@ -1695,7 +1695,7 @@
       "Human"
     ],
     "rarity": "Arcane",
-    "group": "",
+    "group": "the-street-brawlers",
     "abilityName": "Growing Momentum",
     "stats": {
       "health": "140",
@@ -1748,7 +1748,7 @@
       "Human"
     ],
     "rarity": "Arcane",
-    "group": "",
+    "group": "the-breakwater-castaways",
     "abilityName": "Stunning Hatchet",
     "stats": {
       "health": "270",
@@ -1785,7 +1785,7 @@
       "level3": "Hərəkət sürəti +10%  |  1000 » 1100",
       "level4": "İlk 6 saniyədə hərəkət sürəti 25% artar."
     },
-    "story": "The oldest entry in Sophie’s guest book is a drawing of a horse with six legs. Her father made her copy down the names of visitors as soon as she could hold a pen, and the first guest arrived in a snowstorm so thick that all she could see from the window was a confusion of legs. The horse belonged to a pair of brothers who spent the next twenty years asking for the same room and arguing over which of them she had mistaken for its hindquarters.\n\nShe inherited the inn at the crossing along with a hundred such friendships, a respectable debt and a small hatchet with a pearwood handle. The hatchet was useful for splitting kindling, opening stubborn crates and ringing the iron triangle above the kitchen door when both her hands were full of flour. Sophie could hit the triangle from the bottom of the stairs. Guests learned to duck when she called for supper.\n\nBusiness improved when the Arena opened a new road through the valley. So did the quality of the trouble. One night a company of deserters took the corner table and sent the youngest among them upstairs to collect the guests’ valuables. Sophie heard the familiar scrape of a boot on the loose tread. Then came the sound of one of the brothers begging a stranger to leave his old horse alone.\n\nThe hatchet struck the intruder squarely on the helmet. He sat down on the stairs and remained there, blinking slowly, while Sophie crossed the room to retrieve it. Two of his companions got in the way. She sent them spinning with a flurry of quick, economical slaps of the kind she usually reserved for a particularly obstinate lump of dough.\n\nBy daybreak the remaining deserters had settled their bill, and an Arena steward staying in the attic had offered her a season’s wages for six afternoons of work. Sophie looked at the figure he had written on the back of a receipt. It would pay for a new roof and enough fresh linen to keep the place in business for a decade. She asked him to come up a little on the linen. He agreed, largely because the young man from the stairs had just woken up and was asking what day it was.\n\nThe Hostess now travels to the Arena between market days. The longer her hatchet has to turn in the air, the longer a dazed opponent will sit contemplating the sky. While she is walking over to pick it up, even a man twice her weight can expect to have his ears boxed several times in quick succession.\n\nAfter a match she goes straight home to see to the evening meal. The brothers have given her a splendid new sign, painted by a professional at considerable expense. It shows a blue hill, a warm square of light in a window and, in the foreground, a very fine six-legged horse.",
+    "story": "On the morning of the flight Sophie put a spare pair of stockings, a packet of peppermints and a small sewing kit in her bag. Of the three, the sewing kit lasted longest. She used the last of the navy thread on the island to put the sleeve back on a little boy’s jacket.\n\nShe had worked the route for six years. There was a point after the meal service when the evening sun would come through the windows on the left and paint a row of orange ovals along the overhead lockers. On the last flight the light came up through the floor.\n\nThe first impact knocked a cart onto its side. The second folded the service door around its hinges. When the cabin stopped moving Sophie could hear the sea coming in under the seats. She reached into the emergency locker and took down the short red axe.\n\nShe cut a handhold in the door, made room for a shoulder and worked the opening wider until the passengers could climb through. A woman outside took the children. A man who had spent the first half of the flight complaining about his seat went back three times to carry people out. Sophie was waist deep in water by the time she stepped onto the reef.\n\nOn shore she counted the survivors. Then she asked each of them to tell her the name of the person who had sat beside them. It was the second count that sent a party back to the tail of the aircraft, where they found the flight engineer sitting on a piece of luggage with a badly twisted ankle.\n\nFor weeks the Castaways used the axe to split timber, cut webbing and open stubborn tins. The red paint wore away along the edge. Sophie tore a strip from the ragged hem of her uniform and bound it around the grip. She kept her bright neck scarf for signaling the search parties through the palms.\n\nOne evening something large came out of the trees and charged the rain shelter. Sophie threw the axe. The flat of its head caught the creature just above the eyes. It sat down hard in the sand. She was already running to pick up the axe when it remembered what it had come for. From farther away she found that she could give the head an extra turn and buy the camp a few more precious moments.\n\nAt the Arena in Stagnantia the announcer asked what name he should put on the board. Somebody at the back of the line called out “Hostess!” and the whole party began to clap. Sophie recognized the man who had complained about his seat.\n\nShe keeps the axe in her hand on the walk from the harbor to the ring. Its bright red head is easy to spot above a crowd. People from the island still look for it when they come through the passage under the ticket office. They know that once they reach Sophie, somebody will notice if the person beside them is missing.",
     "class": "Fighter",
     "subclass": "Skirmisher",
     "sourceWorkbook": {
@@ -1801,7 +1801,7 @@
       "Human"
     ],
     "rarity": "Arcane",
-    "group": "",
+    "group": "the-spellbound",
     "abilityName": "Elemental Rotation",
     "stats": {
       "health": "200",
@@ -1854,7 +1854,7 @@
       "Animal"
     ],
     "rarity": "Arcane",
-    "group": "",
+    "group": "the-far-east",
     "abilityName": "Ghostwalk",
     "stats": {
       "health": "100",
@@ -1907,7 +1907,7 @@
       "Entity"
     ],
     "rarity": "Arcane",
-    "group": "",
+    "group": "the-vampire-family",
     "abilityName": "Blood Conversion",
     "stats": {
       "health": "125",
@@ -1961,7 +1961,7 @@
       "Human"
     ],
     "rarity": "Arcane",
-    "group": "",
+    "group": "the-street-brawlers",
     "abilityName": "Restless Charge",
     "stats": {
       "health": "150",
@@ -2014,7 +2014,7 @@
       "Human"
     ],
     "rarity": "Arcane",
-    "group": "",
+    "group": "chrono-mechanics",
     "abilityName": "Renewing Ward",
     "stats": {
       "health": "215",
@@ -2051,7 +2051,7 @@
       "level3": "Hasarın azaldılması +5 faiz bəndi  |  0% » 5%",
       "level4": "Döyüşə girəndə 3 xana daxilindəki digər müttəfiqlər 5 saniyəlik 15% daha az hasar alar."
     },
-    "story": "Veronica grew up in the sail loft above a little harbor where every boat had a different idea of what it meant to be seaworthy. The oldest fishing smack in the fleet had been patched so many times that her father offered a silver penny to anyone who could find a piece of the original sail. Veronica spent a whole summer looking for it. In the end she found a square of weathered canvas inside the hem, just big enough to cover the palm of her hand.\n\nThat scrap became the first piece of a remarkable coat. She sewed a patch from every vessel in the harbor into the lining, matching the weight of the cloth to the burden each boat carried. A small square for a ferry, a long strip of oiled linen for a ship that crossed the open sea. She meant to give the coat to her father on the day he retired.\n\nA storm came in early that year. The fleet was still outside the breakwater when the first great wave lifted the roof off the sail loft. Veronica wrapped the coat around her shoulders and ran down to the quay. Through the rain she could see her father in the harbor boat, trying to bring a line to a crew stranded on the rocks.\n\nThe lining stirred against her back. A pale sheet of light rose over the men in the boat, curved to fit their shoulders and broke under the weight of the next wave. Veronica counted the seconds until the sea would strike again. At twelve the light came back. By morning every patch in the coat was wet with salt, and every hand in the fleet had come home.\n\nThe harbor council sent her to Stagnantia to learn how the old cloth had taken on such power. At the Arena she found a woman who had sailed on the fishing smack long before Veronica was born. The original sail had belonged to a hospital ship. Generations of people had stitched little wishes for a safe return into its hem. The woman showed her how to read them. A pair of crossed stitches meant a brother at sea. A crooked loop with two knots stood for a child waiting on shore.\n\nVeronica took a place among the Arena’s shieldbearers to learn how far those wishes could travel. Close companions find a ward settling over them, a small sure measure of protection made stronger by the life of the person beneath it. When a blow tears the ward apart, the old thread begins to draw itself together. Twelve seconds later the cloth of light is whole again.\n\nHer father has finally retired. On fine days he sits outside the loft accepting scraps of canvas from crews ready to put their oldest sails to rest. He has promised a silver penny to anyone who can find a working boat in the harbor whose colors are missing from his daughter’s coat. He has had the same penny in his pocket for seven years.",
+    "story": "Veronica grew up in the sail loft above a little harbor where every boat had a different idea of what it meant to be seaworthy. The oldest fishing smack in the fleet had been patched so many times that her father offered a silver penny to anyone who could find a piece of the original sail. Veronica spent a whole summer looking for it. In the end she found a square of weathered canvas inside the hem, just big enough to cover the palm of her hand.\n\nThat scrap became the first piece of a remarkable coat. She sewed a patch from every vessel in the harbor into the lining, matching the weight of the cloth to the burden each boat carried. A small square for a ferry, a long strip of oiled linen for a ship that crossed the open sea. She meant to give the coat to her father on the day he retired.\n\nA storm came in early that year. The fleet was still outside the breakwater when the first great wave lifted the roof off the sail loft. Veronica wrapped the coat around her shoulders and ran down to the quay. Through the rain she could see her father in the harbor boat, trying to bring a line to a crew stranded on the rocks.\n\nThe lining stirred against her back. A pale sheet of light rose over the men in the boat, curved to fit their shoulders and broke under the weight of the next wave. Veronica counted the seconds until the sea would strike again. At twelve the light came back. By morning every patch in the coat was wet with salt, and every hand in the fleet had come home.\n\nThe harbor council sent her to Stagnantia to learn how the old cloth had taken on such power. At the Arena she found a woman who had sailed on the fishing smack long before Veronica was born. The original sail had belonged to a hospital ship. Generations of people had stitched little wishes for a safe return into its hem. The woman showed her how to read them. A pair of crossed stitches meant a brother at sea. A crooked loop with two knots stood for a child waiting on shore.\n\nVeronica took a place among the Arena’s shieldbearers to learn how far those wishes could travel. Close companions find a ward settling over them, a small sure measure of protection made stronger by the life of the person beneath it. When a blow tears the ward apart, the old thread begins to draw itself together. Twelve seconds later the cloth of light is whole again.\n\nThe Chrono Mechanics gave Veronica a bench in their loft and an escapement with twelve ceramic teeth. She mounted it on her loom. A torn ward would draw a thread from the shuttle with every tick until the twelfth pulled the seam tight. She kept the first piece of mended sailcloth under the glass of the workshop clock.\n\nHer father has finally retired. On fine days he sits outside the loft accepting scraps of canvas from crews ready to put their oldest sails to rest. He has promised a silver penny to anyone who can find a working boat in the harbor whose colors are missing from his daughter’s coat. He has had the same penny in his pocket for seven years.",
     "class": "Support",
     "subclass": "Shieldbearer",
     "sourceWorkbook": {

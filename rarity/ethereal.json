@@ -2136,7 +2136,7 @@
       "Animal"
     ],
     "rarity": "Ethereal",
-    "group": "",
+    "group": "ancients",
     "abilityName": "Dragon's Return",
     "isDual": true,
     "stats": {
@@ -2149,7 +2149,7 @@
         "Animal"
       ],
       "rarity": "Ethereal",
-      "group": "",
+      "group": "ancients",
       "abilityName": "Light Dragon's Return",
       "stats": {
         "health": "280",
@@ -2202,7 +2202,7 @@
         "Animal"
       ],
       "rarity": "Ethereal",
-      "group": "",
+      "group": "ancients",
       "abilityName": "Dark Dragon's Return",
       "stats": {
         "health": "280",

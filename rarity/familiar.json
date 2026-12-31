@@ -1689,7 +1689,7 @@
       "Human"
     ],
     "rarity": "Familiar",
-    "group": "",
+    "group": "the-last-academy",
     "abilityName": "Siphoned Silence",
     "stats": {
       "health": "120",
@@ -1742,7 +1742,7 @@
       "Human"
     ],
     "rarity": "Familiar",
-    "group": "",
+    "group": "the-spellbound",
     "abilityName": "Serpent Pursuit",
     "stats": {
       "health": "175",
@@ -1795,7 +1795,7 @@
       "Human"
     ],
     "rarity": "Familiar",
-    "group": "",
+    "group": "the-street-brawlers",
     "abilityName": "Heavy Hands",
     "stats": {
       "health": "160",
@@ -1901,7 +1901,7 @@
       "Human"
     ],
     "rarity": "Familiar",
-    "group": "",
+    "group": "the-street-brawlers",
     "abilityName": "Surrounded and Unbroken",
     "stats": {
       "health": "400",
@@ -1954,7 +1954,7 @@
       "Human"
     ],
     "rarity": "Familiar",
-    "group": "",
+    "group": "the-joy-of-the-zenith-city",
     "abilityName": "Charged Tremor",
     "stats": {
       "health": "100",
@@ -1991,7 +1991,7 @@
       "level3": "Hərəkət sürəti +10%  |  900 » 990",
       "level4": "Hər üçüncü uğurlu vuruş rəqib kartı 2 saniyəlik 20% yavaşladar."
     },
-    "story": "Tooni spent the first part of her life a long way underground, listening to a city go about its business above her head. Her family looked after the springs that fed the public fountains. From a little room at the bottom of a marble stair she could tell when the fish market opened, when the court went into session and when the afternoon dancing began in the square.\n\nHer favorite hour was just before dawn. With the streets empty she could hear the long, low note the earth made all by itself. She would lay her palms against the floor and let a little of that sound gather there. It tickled. Sometimes she carried it upstairs and let it go under her father's chair at breakfast to make the spoons jump.\n\nAs the city grew, the sound grew with it. A pair of heavy boots could send a ripple through the water in her cup. A company of guards marching overhead made her fingers ache. She learned to let the pressure out a little at a time through the fountain in the merchants' quarter, where the sudden appearance of a column of water was generally received with applause.\n\nThe day the stair came down she had been trying to work out why the court fountain had run dry. She heard men in the passage above her, the crack of a stone cover breaking and the thin hiss of sand pouring into the main channel. Somebody wanted the city thirsty before the siege.\n\nThe men found her by the sound of her little lamp falling over. They came down the narrow passage together. Tooni, feeling along the wall in the dark, could tell exactly how many of them there were. Each footstep gave her more of the deep sound to hold. Her hands were trembling. She put them flat against the floor.\n\nFor a moment there was water everywhere. The men went down, their legs moving with the painful slowness of people trying to run in a dream. The marble stair folded neatly into the passage behind them. High above, in the court of a very surprised magistrate, a fountain went through a roof.\n\nTooni came out by way of an old supply tunnel. It had been sealed for generations, and its far end opened beneath the stands of Stagnantia. There she heard a sound so rich and complicated that she sat down in the wet and listened until the last spectators went home.\n\nShe has a room under the arena now. The steady voice of the earth fills her hands slowly, even in an empty field. In a close press of enemies the force gathers with astonishing speed. When she releases it, the ground shudders under everyone who has come too near, and for three seconds their feet seem to weigh as much as the stones beneath them.\n\nIn the merchants' quarter there is a new custom. At the end of every match the children gather around the fountain, sleeves rolled up, and wait for Tooni to send word that she won.",
+    "story": "Tooni spent the first part of her life a long way underground, listening to a city go about its business above her head. Her family looked after the springs that fed the public fountains. From a little room at the bottom of a marble stair she could tell when the fish market opened, when the court went into session and when the afternoon dancing began in the square.\n\nHer favorite hour was just before dawn. With the streets empty she could hear the long, low note the earth made all by itself. She would lay her palms against the floor and let a little of that sound gather there. It tickled. Sometimes she carried it upstairs and let it go under her father's chair at breakfast to make the spoons jump.\n\nAs the city grew, the sound grew with it. A pair of heavy boots could send a ripple through the water in her cup. A company of guards marching overhead made her fingers ache. She learned to let the pressure out a little at a time through the fountain in the merchants' quarter, where the sudden appearance of a column of water was generally received with applause.\n\nThe day the stair came down she had been trying to work out why the court fountain had run dry. She heard men in the passage above her, the crack of a stone cover breaking and the thin hiss of sand pouring into the main channel. Somebody wanted the city thirsty before the siege.\n\nThe men found her by the sound of her little lamp falling over. They came down the narrow passage together. Tooni, feeling along the wall in the dark, could tell exactly how many of them there were. Each footstep gave her more of the deep sound to hold. Her hands were trembling. She put them flat against the floor.\n\nFor a moment there was water everywhere. The men went down, their legs moving with the painful slowness of people trying to run in a dream. The marble stair folded neatly into the passage behind them. High above, in the court of a very surprised magistrate, a fountain went through a roof.\n\nTooni came out by way of an old supply tunnel. It had been sealed for generations, and its far end opened beneath the stands of Stagnantia. There she heard a sound so rich and complicated that she sat down in the wet and listened until the last spectators went home.\n\nShe has a room under the arena now. The steady voice of the earth fills her hands slowly, even in an empty field. In a close press of enemies the force gathers with astonishing speed. When she releases it, the ground shudders under everyone who has come too near, and for three seconds their feet seem to weigh as much as the stones beneath them.\n\nWhen the fruit merchants of Zenith City took over the morning market, the vegetable quarter sent Tooni to shake them out of bed. Her tomato-red topknot and the pale onion rings embroidered on her sash made her easy to pick out from the rooftops. Bastra learned to watch the surface of her tea. If it rippled on a windless morning, Tooni had brought both of her lacquered bowls.\n\nIn the merchants' quarter there is a new custom. At the end of every match the children gather around the fountain, sleeves rolled up, and wait for Tooni to send word that she won.",
     "class": "Mage",
     "subclass": "Controller",
     "sourceWorkbook": {
@@ -2007,7 +2007,7 @@
       "Human"
     ],
     "rarity": "Familiar",
-    "group": "",
+    "group": "the-joy-of-the-zenith-city",
     "abilityName": "Predominant Thirst",
     "stats": {
       "health": "180",
@@ -2044,7 +2044,7 @@
       "level3": "Hərəkət sürəti +10%  |  1200 » 1320",
       "level4": "Uğurlu vuruşların verdiyi hasarın 8%-i qədər can bərpa edər."
     },
-    "story": "Spinata inherited a vineyard with a fine view of the sea, a heavy debt and a row of vines that ripened in the dark. Her father had kept those grapes for his private customers. They came to the house after sunset, paid in beautiful old coins and made a point of asking permission before crossing the threshold.\n\nFor six years she conducted the business exactly as he had. Then a summer of hard white sun burned the ordinary crop to raisins on the vine. With the collectors due at the end of the week and a house full of people to feed, Spinata took a basket into the dark row and tasted the family secret.\n\nShe could hear the heart of the man asleep in the watch hut at the bottom of the hill. She could hear a dozen little hearts beating in a nest beneath the gutter. Most troubling of all, she could hear her own heart slowing down to listen.\n\nThe first of her father's customers to arrive that evening took one look at her and asked for a second glass. He explained that among his kind the wine was a courtesy to the living. A little of it made the drinker content to sit at a table with warm company. In a human being the fruit woke the very appetite it was meant to soothe.\n\nSpinata sold him the vineyard for the balance of the debt. He gave her a letter to a physician in Stagnantia who had studied the peculiar habits of the blood. She took a place on the morning ship, grateful to discover that she could still enjoy the sun.\n\nPirates boarded them within sight of the harbor. She fought beside the crew until a deep cut across her shoulder sent her reeling against the rail. A strange clarity came over her as the blood ran down her arm. The spell that had held half the sailors rigid on the deck slid off her like rain. She caught a pirate by the wrist. For an instant his strong pulse beat in her own veins.\n\nWith each blow she landed the chance of feeling that pulse again grew a little greater. By the time the harbor watch came alongside, the cut had begun to close.\n\nThe physician offered her an upstairs room and six months of observation. She preferred the arrangement proposed by the mistress of the arena, who offered her a wage and opponents who understood what they were agreeing to. The two women have since become close friends.\n\nSpinata fights in the afternoon sun. Once a quarter of her strength has gone, an extraordinary command of her own body takes hold. Each exchange brings the thirst closer to the surface, until a touch can carry a little life from her opponent back into her. She knows when to leave the field. Every evening she sets a table on the terrace of her lodgings, lays out bread and olives, and waits for the sound of familiar footsteps. Her friends have standing permission to come in.",
+    "story": "Spinata inherited a vineyard with a fine view of the sea, a heavy debt and a row of vines that ripened in the dark. Her father had kept those grapes for his private customers. They came to the house after sunset, paid in beautiful old coins and made a point of asking permission before crossing the threshold.\n\nFor six years she conducted the business exactly as he had. Then a summer of hard white sun burned the ordinary crop to raisins on the vine. With the collectors due at the end of the week and a house full of people to feed, Spinata took a basket into the dark row and tasted the family secret.\n\nShe could hear the heart of the man asleep in the watch hut at the bottom of the hill. She could hear a dozen little hearts beating in a nest beneath the gutter. Most troubling of all, she could hear her own heart slowing down to listen.\n\nThe first of her father's customers to arrive that evening took one look at her and asked for a second glass. He explained that among his kind the wine was a courtesy to the living. A little of it made the drinker content to sit at a table with warm company. In a human being the fruit woke the very appetite it was meant to soothe.\n\nSpinata sold him the vineyard for the balance of the debt. He gave her a letter to a physician in Stagnantia who had studied the peculiar habits of the blood. She took a place on the morning ship, grateful to discover that she could still enjoy the sun.\n\nPirates boarded them within sight of the harbor. She fought beside the crew until a deep cut across her shoulder sent her reeling against the rail. A strange clarity came over her as the blood ran down her arm. The spell that had held half the sailors rigid on the deck slid off her like rain. She caught a pirate by the wrist. For an instant his strong pulse beat in her own veins.\n\nWith each blow she landed the chance of feeling that pulse again grew a little greater. By the time the harbor watch came alongside, the cut had begun to close.\n\nThe physician offered her an upstairs room and six months of observation. She preferred the arrangement proposed by the mistress of the arena, who offered her a wage and opponents who understood what they were agreeing to. The two women have since become close friends.\n\nIn Zenith City the vegetable merchants know her by the spinach leaves folded into her hair and the little potato-shaped pins that hold them there. She fights alongside Tooni and Radglic against the fruit merchants. Maapp once offered her a basket of mangoes for a truce. Spinata sent it back full of soil, with instructions for planting the stones.\n\nSpinata fights in the afternoon sun. Once a quarter of her strength has gone, an extraordinary command of her own body takes hold. Each exchange brings the thirst closer to the surface, until a touch can carry a little life from her opponent back into her. She knows when to leave the field. Every evening she sets a table on the terrace of her lodgings, lays out bread and olives, and waits for the sound of familiar footsteps. Her friends have standing permission to come in.",
     "class": "Fighter",
     "subclass": "Vampire",
     "sourceWorkbook": {

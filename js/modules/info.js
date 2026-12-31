@@ -125,7 +125,7 @@ function arrivalRecord(archive, arrival, groupIndex) {
   const {worlds, groups, book} = archive;
   const {year, world, members, journeys} = arrival;
   const source = worlds.get(world);
-  const label = book.home === world ? 'Local record' : 'From ' + source.name;
+  const label = arrival.registration ? 'Faction registration' : book.home === world ? 'Local record' : 'From ' + source.name;
   const via = worlds.get(arrival.via);
   return `<li class="arrival">
     <time>${year}</time><div>
@@ -191,7 +191,7 @@ async function buildChronicle() {
       <section id="arrival-register">
         <p class="section-eyebrow">The clerk’s copy · ${book.home}</p>
         <h3 class="codex-heading">Arrival register</h3>
-        <p class="codex-para">The clerk grouped arrivals by faction and year, using the calendar of Stagnantia. For locals, the year marks their first appearance in the arena district. Select a faction to read how its members came here.</p>
+        <p class="codex-para">The clerk grouped arrivals by faction and year, using the calendar of Stagnantia. For locals, the year marks their first appearance in the arena district. Faction registrations mark the year of enrollment when the arrival date is unknown. Select a faction to read how its members came here.</p>
         <details><summary>World directory · ${book.worlds.length} worlds</summary>${worldDirectory(book.worlds)}</details>
         <div class="archive-actions">
           <select aria-label="Filter arrivals by faction">
